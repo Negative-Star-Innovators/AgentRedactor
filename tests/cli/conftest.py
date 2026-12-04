@@ -66,6 +66,18 @@ def _engine_diagnostics(config_dir: Path, process=None) -> str:
             lines.append(f"engine log unreadable: {exc}")
     else:
         lines.append("engine log: absent (initialize logging writes it before everything else)")
+    if sys.platform == "darwin" and process and process.poll() is not None:
+        reports_dir = Path.home() / "Library" / "Logs" / "DiagnosticReports"
+        reports = sorted(
+            reports_dir.glob("agentredactor*.ips"),
+            key=lambda path: path.stat().st_mtime,
+            reverse=True) if reports_dir.is_dir() else []
+        for report in reports:
+            if time.time() - report.stat().st_mtime > 900:
+                continue
+            lines.append(f"macOS crash report: {report}")
+            lines.append(report.read_text(encoding="utf-8", errors="replace")[-20000:])
+            break
     return "\n".join(lines)
 
 
