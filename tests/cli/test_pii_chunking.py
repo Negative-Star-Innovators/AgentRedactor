@@ -33,7 +33,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import CliEngine, ENGINE_EXE
+from conftest import CliEngine, ENGINE_EXE, _engine_diagnostics
 from config_factory import create_settings
 from gui_process import _find_free_port, _wait_for_port
 from mock_llm import MockLLM
@@ -234,9 +234,19 @@ def test_anthropic_opaque_fields_preserved_and_siblings_redacted(
             headers={"Content-Type": "application/json",
                      "Authorization": "Bearer sk-chunk-test-key"},
         )
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            assert resp.status == 200
-            resp.read()
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                assert resp.status == 200
+                resp.read()
+        except Exception as error:
+            process = chunk_engine.process
+            return_code = process.poll() if process else None
+            pid = process.pid if process else None
+            raise AssertionError(
+                f"opaque-field proxy request failed: path={path} stream={stream} "
+                f"port={chunk_engine.proxy_port} pid={pid} returncode={return_code}\n"
+                + _engine_diagnostics(chunk_engine.config_dir, process)
+            ) from error
 
         forwarded = mock_upstream.last_request["messages"][-1]["content"]
         assert forwarded[0]["signature"] == signature
