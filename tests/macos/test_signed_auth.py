@@ -48,6 +48,12 @@ def dismiss_first_launch_login_prompt(app: MacAppProcess) -> None:
     gui_driver.wait_until(
         "login prompt dismissed", lambda: gui_driver.dump(app.pid),
         lambda text: "AXSheet" not in text)
+    gui_driver.wait_until(
+        "login sheet window closed", lambda: gui_driver.window_count(app.pid),
+        lambda count: count == 1)
+    gui_driver.wait_until(
+        "master-password control ready", lambda: gui_driver.dump(app.pid),
+        lambda text: "settings.master-password.enable" in text)
 
 
 def test_signed_password_lifecycle(tmp_path: Path) -> None:
@@ -66,10 +72,14 @@ def test_signed_password_lifecycle(tmp_path: Path) -> None:
         gui_driver.wait_window(app.pid)
         dismiss_first_launch_login_prompt(app)
         gui_driver.click(app.pid, "settings.master-password.enable")
-        gui_driver.wait_until(
-            "protection enabled",
-            lambda: app.api("GET", "/settings"),
-            lambda settings: settings.get("masterPasswordEnabled") is True)
+        try:
+            gui_driver.wait_until(
+                "protection enabled",
+                lambda: app.api("GET", "/settings"),
+                lambda settings: settings.get("masterPasswordEnabled") is True)
+        except AssertionError as error:
+            raise AssertionError(
+                "protection was not enabled; UI hierarchy:\n" + gui_driver.dump(app.pid)) from error
         wait_unlocked(app, True)
         assert gui_driver.auth_count() == 0
 
