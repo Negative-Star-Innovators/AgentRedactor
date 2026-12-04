@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Užklausos: {0}   PII: {1}   Regex: {2}   Raktiniai žodžiai: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Iš naujo paleisti norint pritaikyti šioje versijoje dar negalima. Atnaujinkite iš naujo atsisiųsdami programą.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Pirmiausia įjunkite žurnalų vedimą.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Paleisti „Agent Redactor“ prisijungus?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ne, daugiau neklausti</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Paleisti prisijungus</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Privatumo politika</value></data>
 </root>

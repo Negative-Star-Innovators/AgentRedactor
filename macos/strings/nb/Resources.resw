@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Forespørsler: {0}   PII: {1}   Regex: {2}   Nøkkelord: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Omstart for å aktualisere er ikke tilgjengelig i denne byggingen ennå. Last ned appen på nytt for å oppdatere.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Aktiver logging først.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Start Agent Redactor ved pålogging?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nei, ikke spør igjen</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Start ved pålogging</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Personvernerklæring</value></data>
 </root>

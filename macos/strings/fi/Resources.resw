@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Pyynnöt: {0}   PII: {1}   Regex: {2}   Avainsanat: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Käynnistys uudelleen ottaaksesi käyttöön ei ole vielä saatavilla tässä versiossa. Päivitä lataamalla sovellus uudelleen.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Ota loki ensin käyttöön.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Käynnistetäänkö Agent Redactor kirjauduttaessa?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ei, älä kysy uudelleen</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Käynnistä kirjauduttaessa</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Tietosuojakäytäntö</value></data>
 </root>

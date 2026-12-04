@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Maombi: {0}   PII: {1}   Regex: {2}   Maneno Muhimu: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Kuanzisha upya ili kutumia bado haipatikani katika jengo hili. Pakua tena programu kusasisha.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Washa kumbukumbu kwanza.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Anzisha Agent Redactor unapoingia?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Hapana, usiulize tena</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Anzisha unapoingia</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Sera ya Faragha</value></data>
 </root>

@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>요청: {0}   PII: {1}   Regex: {2}   키워드: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>이 빌드에서는 다시 시작하여 적용이 아직 지원되지 않습니다. 업데이트하려면 앱을 다시 다운로드하세요.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>먼저 로깅을 활성화하세요.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>로그인할 때 Agent Redactor를 시작하시겠습니까?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>아니요, 다시 묻지 않음</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>로그인 시 시작</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>개인정보 처리방침</value></data>
 </root>

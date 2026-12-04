@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Permintaan: {0}   PII: {1}   Regex: {2}   Kata kunci: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Mula semula untuk mengaplikasikan belum tersedia dalam binaan ini. Muat turun semula aplikasi untuk mengemas kini.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Dayakan pencatatan log dahulu.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Mulakan Agent Redactor semasa log masuk?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Tidak, jangan tanya lagi</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Mulakan semasa log masuk</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Dasar Privasi</value></data>
 </root>

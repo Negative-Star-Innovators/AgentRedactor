@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Bukatu: {0}   PII: {1}   Regex: {2}   Mahimman kalmomi: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Sake farawa don aiwatarwa ba ya samuwa a wannan gini ba tukuna. Sake saukar app don sabuntawa.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Fara kunna rajistan ayyuka da farko.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Ana son a fara Agent Redactor lokacin shiga?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>A’a, kada a sake tambaya</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Fara lokacin shiga</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Manufar sirri</value></data>
 </root>

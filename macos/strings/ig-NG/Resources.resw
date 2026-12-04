@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Arịrịọ: {0}   PII: {1}   Regex: {2}   Keywords: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Ị weghachite iji tinye ọzọ adịghị na wụnye a. Biko weghachite ngwa iji melite ya.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Kwali ndekọ akwụkwọ ọzọ.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Malite Agent Redactor mgbe ị na-abanye?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Mba, ịjụla ọzọ</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Malite mgbe ị na-abanye</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Iwu Nzuzo</value></data>
 </root>

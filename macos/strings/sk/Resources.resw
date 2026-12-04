@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Požiadavky: {0}   PII: {1}   Regex: {2}   Kľúčové slová: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Reštartovanie na aplikovanie ešte nie je v tomto zostavení dostupné. Aktualizujte opätovným stiahnutím aplikácie.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Najprv povoľte protokolovanie.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Spustiť Agent Redactor pri prihlásení?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nie, už sa nepýtať</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Spustiť pri prihlásení</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Zásady ochrany osobných údajov</value></data>
 </root>

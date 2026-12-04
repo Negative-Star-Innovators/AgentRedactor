@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>கோரிக்கைகள்: {0}   PII: {1}   Regex: {2}   முக்கியசொற்கள்: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>இந்த உருவாக்கத்தில் மீண்டும் தொடங்கி அமல்படுத்த இன்னும் கிடைக்காது. புதுப்பிக்க ஆப்ஸை மீண்டும் பதிவிறக்கவும்.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>முதலில் பதிவை இயக்கவும்.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>உள்நுழையும் போது Agent Redactor-ஐத் தொடங்கவா?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>வேண்டாம், மீண்டும் கேட்காதீர்கள்</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>உள்நுழையும் போது தொடங்கு</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>தனியுரிமைக் கொள்கை</value></data>
 </root>

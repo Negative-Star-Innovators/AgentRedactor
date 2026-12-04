@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Zahtevi: {0}   PII: {1}   Regex: {2}   Ključne reči: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Ponovno pokretanje za primenu još nije dostupno u ovoj verziji. Ponovo preuzmite aplikaciju radi ažuriranja.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Prvo omogućite zapisivanje u dnevnik.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Pokrenuti Agent Redactor pri prijavljivanju?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ne, ne pitaj ponovo</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Pokreni pri prijavljivanju</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Politika privatnosti</value></data>
 </root>

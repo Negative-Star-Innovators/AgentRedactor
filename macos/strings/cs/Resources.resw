@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Požadavky: {0}   PII: {1}   Regex: {2}   Klíčová slova: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Restartování k aplikaci aktualizace zatím v této sestavení není k dispozici. Aktualizujte opětovným stažením aplikace.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Nejprve povolte protokolování.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Spustit Agent Redactor při přihlášení?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ne, už se neptat</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Spustit při přihlášení</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Zásady ochrany osobních údajů</value></data>
 </root>

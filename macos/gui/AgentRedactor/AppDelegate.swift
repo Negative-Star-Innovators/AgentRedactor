@@ -85,7 +85,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             }
             self.showMainWindow()
             #if APPSTORE
-            self.presentOpenAtLoginPromptIfNeeded()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                self.presentOpenAtLoginPromptIfNeeded()
+            }
             #endif
             #if !APPSTORE
             // Background self-update check (Linux MainWindow parity: runs
@@ -131,7 +133,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
               let window = NSApp.mainWindow ?? NSApp.windows.first else { return }
         let alert = NSAlert()
         alert.messageText = LocString("MacOpenAtLogin_PromptTitle")
-        alert.informativeText = LocString("MacOpenAtLogin_PromptMessage")
         alert.addButton(withTitle: LocString("MacOpenAtLogin_NotNowButton"))
         alert.addButton(withTitle: LocString("MacOpenAtLogin_EnableButton"))
         alert.beginSheetModal(for: window) { response in

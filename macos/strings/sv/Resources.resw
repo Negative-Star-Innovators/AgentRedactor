@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Begäranden: {0}   PII: {1}   Regex: {2}   Nyckelord: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Omstart för att verkställa är inte tillgänglig i den här versionen ännu. Ladda ner appen igen för att uppdatera.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Aktivera loggning först.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Starta Agent Redactor vid inloggning?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nej, fråga inte igen</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Starta vid inloggning</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Integritetspolicy</value></data>
 </root>

@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Запити: {0}   PII: {1}   Regex: {2}   Ключові слова: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Перезапуск для застосування ще недоступний у цій збірці. Щоб оновити, завантажте застосунок повторно.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Спочатку ввімкніть ведення журналу.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Запускати Agent Redactor під час входу?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ні, більше не питати</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Запускати під час входу</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Політика конфіденційності</value></data>
 </root>

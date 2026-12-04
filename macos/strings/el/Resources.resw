@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Αιτήματα: {0}   PII: {1}   Regex: {2}   Λέξεις-κλειδιά: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Η επανεκκίνηση για εφαρμογή δεν είναι διαθέσιμη ακόμη σε αυτήν την έκδοση. Κατεβάστε ξανά την εφαρμογή για ενημέρωση.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Ενεργοποιήστε πρώτα την καταγραφή.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Εκκίνηση του Agent Redactor κατά τη σύνδεση;</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Όχι, μην ρωτήσεις ξανά</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Εκκίνηση κατά τη σύνδεση</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Πολιτική απορρήτου</value></data>
 </root>

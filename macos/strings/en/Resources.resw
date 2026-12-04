@@ -32,10 +32,9 @@
   <data name="MacPassword_EnableTitle" xml:space="preserve"><value>Enable master password</value></data>
   <data name="MacProfiles_AddProfile" xml:space="preserve"><value>Add</value></data>
   <data name="MacNav_SelectProfileHint" xml:space="preserve"><value>Select a profile in the sidebar, or create one with the + button above the list.</value></data>
-  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Open at Login</value></data>
-  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Not Now</value></data>
-  <data name="MacOpenAtLogin_PromptMessage" xml:space="preserve"><value>Agent Redactor can open automatically when you log in. You can change this later in Settings.</value></data>
-  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Open Agent Redactor at Login?</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Start on Login</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>No, Don’t Ask Again</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Start Agent Redactor on login?</value></data>
   <data name="MacProfileScope_Label" xml:space="preserve"><value>Profile:</value></data>
   <data name="MacQuit_KeepEngine_Message" xml:space="preserve"><value>Quit Agent Redactor? The engine keeps running in the background.</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Privacy Policy</value></data>
