@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Cereri: {0}   PII: {1}   Regex: {2}   Cuvinte cheie: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Repornirea pentru aplicare nu este încă disponibilă în această versiune. Re-descărcați aplicația pentru a actualiza.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Activați mai întâi jurnalizarea.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Pornește Agent Redactor la autentificare?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nu, nu mai întreba</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Pornește la autentificare</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Politica de confidențialitate</value></data>
 </root>

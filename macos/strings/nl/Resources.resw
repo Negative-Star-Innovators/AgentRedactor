@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Aanvragen: {0}   PII: {1}   Regex: {2}   Trefwoorden: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Opnieuw opstarten om toe te passen is in deze build nog niet beschikbaar. Download de app opnieuw om bij te werken.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Schakel eerst logboekregistratie in.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Agent Redactor starten bij het aanmelden?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nee, niet meer vragen</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Starten bij het aanmelden</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Privacybeleid</value></data>
 </root>

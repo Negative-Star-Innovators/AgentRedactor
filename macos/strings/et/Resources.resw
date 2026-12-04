@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Päringud: {0}   PII: {1}   Regex: {2}   Märksõnad: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Taaskäivitamine rakendamiseks pole selles versioonis veel saadaval. Uuendamiseks laadige rakendus uuesti alla.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Lubage kõigepealt logimine.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Käivita Agent Redactor sisselogimisel?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ei, ära küsi uuesti</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Käivita sisselogimisel</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Privaatsuspoliitika</value></data>
 </root>

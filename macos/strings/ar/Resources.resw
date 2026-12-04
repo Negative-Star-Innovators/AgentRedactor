@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>الطلبات: {0}   PII: {1}   Regex: {2}   الكلمات الرئيسية: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>إعادة التشغيل للتطبيق غير متوفرة في هذا الإصدار بعد. أعد تنزيل التطبيق للتحديث.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>فعّل التسجيل أولاً.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>هل تريد بدء Agent Redactor عند تسجيل الدخول؟</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>لا، لا تسأل مرة أخرى</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>البدء عند تسجيل الدخول</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>سياسة الخصوصية</value></data>
 </root>

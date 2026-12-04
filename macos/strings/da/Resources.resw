@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Anmodninger: {0}   PII: {1}   Regex: {2}   Nøgleord: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Genstart for at anvende er endnu ikke tilgængelig i denne version. Download appen igen for at opdatere.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Aktivér først logning.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Skal Agent Redactor starte ved log ind?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nej, spørg ikke igen</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Start ved log ind</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Privatlivspolitik</value></data>
 </root>

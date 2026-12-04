@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Anfragen: {0}   PII: {1}   Regex: {2}   Schlüsselwörter: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Neustarten zum Anwenden ist in diesem Build noch nicht verfügbar. Laden Sie die App erneut herunter, um sie zu aktualisieren.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Aktivieren Sie zuerst die Protokollierung.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Agent Redactor bei der Anmeldung starten?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nein, nicht erneut fragen</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Bei der Anmeldung starten</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Datenschutzerklärung</value></data>
 </root>

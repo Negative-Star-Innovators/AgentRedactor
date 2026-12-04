@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Сұраулар: {0}   PII: {1}   Regex: {2}   Негізгі сөздер: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Осы нұсқада қолдану үшін қайта іске қосу әлі қолжетімді емес. Жаңарту үшін қолданбаны қайта жүктеп алыңыз.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Алдымен журналдауды қосыңыз.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Жүйеге кіргенде Agent Redactor іске қосылсын ба?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Жоқ, енді сурама</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Жүйеге кіргенде іске қосу</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Құпиялылық саясаты</value></data>
 </root>

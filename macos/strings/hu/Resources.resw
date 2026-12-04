@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Kérések: {0}   PII: {1}   Regex: {2}   Kulcsszavak: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Az újraindítással történő alkalmazás még nem érhető el ebben a változatban. A frissítéshez töltse le újra az alkalmazást.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Először engedélyezze a naplózást.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Elinduljon az Agent Redactor bejelentkezéskor?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nem, ne kérdezze újra</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Indítás bejelentkezéskor</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Adatvédelmi szabályzat</value></data>
 </root>

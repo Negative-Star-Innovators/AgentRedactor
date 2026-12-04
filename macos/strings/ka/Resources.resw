@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>მოთხოვნები: {0}   PII: {1}   Regex: {2}   საკვანძო სიტყვები: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>გადატვირთვა ცვლილების დასატანად ამ აგებულებაში ჯერ მიუწვდომელია. განახლებისთვის თავიდან ჩამოტვირთეთ აპლიკაცია.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>ჯერ ჩართეთ ჟურნალი.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>გავუშვა Agent Redactor სისტემაში შესვლისას?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>არა, აღარ კითხო</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>გაშვება სისტემაში შესვლისას</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>კონფიდენციალურობის პოლიტიკა</value></data>
 </root>

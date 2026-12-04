@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Talbiet: {0}   PII: {1}   Regex: {2}   Kelmiet Muftieħa: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Ir-riżartar biex tapplika għadu mhux disponibbli f'din il-verżjoni. Iddownlodja l-app mill-ġdid biex tiġġedded.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Attiva l-logging l-ewwel.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Nistartja Agent Redactor meta tadħol?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Le, tistaqsinix mill-ġdid</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Ibda meta tadħol</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Politika tal-Privatezza</value></data>
 </root>

@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Pedidos: {0}   PII: {1}   Regex: {2}   Palavras-chave: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Reiniciar para aplicar ainda não está disponível nesta versão. Transfira novamente a aplicação para atualizar.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Ative primeiro o registo.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Iniciar o Agent Redactor ao iniciar sessão?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Não, não voltar a perguntar</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Iniciar ao iniciar sessão</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Política de Privacidade</value></data>
 </root>

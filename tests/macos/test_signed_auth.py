@@ -49,8 +49,8 @@ def authenticate(app: MacAppProcess) -> None:
 def dismiss_first_launch_login_prompt(app: MacAppProcess) -> None:
     gui_driver.wait_until(
         "first-launch login sheet", lambda: gui_driver.dump(app.pid),
-        lambda text: "Not Now" in text)
-    gui_driver.click_title(app.pid, "Not Now")
+        lambda text: "No, Don’t Ask Again" in text)
+    gui_driver.click_title(app.pid, "No, Don’t Ask Again")
     gui_driver.wait_until(
         "login prompt dismissed", lambda: gui_driver.dump(app.pid),
         lambda text: "AXSheet" not in text)
@@ -102,7 +102,7 @@ def test_signed_password_lifecycle(tmp_path: Path) -> None:
         app.start()
         app.wait_for_engine()
         gui_driver.wait_window(app.pid)
-        if "Not Now" in gui_driver.dump(app.pid):
+        if "No, Don’t Ask Again" in gui_driver.dump(app.pid):
             dismiss_first_launch_login_prompt(app)
         authenticate(app)
         wait_unlocked(app, True)

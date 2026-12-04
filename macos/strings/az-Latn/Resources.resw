@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Sorğular: {0}   PII: {1}   Regex: {2}   Açar sözlər: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Bu qurğuda yenidən başladaraq tətbiq hələ mümkün deyil. Yeniləmək üçün tətbiqi yenidən yükləyin.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Əvvəlcə jurnalı aktivləşdirin.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Giriş zamanı Agent Redactor başladılsın?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Yox, bir daha soruşma</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Giriş zamanı başlat</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Məxfilik siyasəti</value></data>
 </root>

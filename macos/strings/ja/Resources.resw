@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>リクエスト: {0}   PII: {1}   Regex: {2}   キーワード: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>このビルドでは再起動による適用はまだ利用できません。アプリを再ダウンロードして更新してください。</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>先にログを有効にしてください。</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>ログイン時に Agent Redactor を起動しますか？</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>いいえ、今後は確認しない</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>ログイン時に起動</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>プライバシーポリシー</value></data>
 </root>

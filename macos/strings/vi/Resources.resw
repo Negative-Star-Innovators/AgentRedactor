@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Yêu cầu: {0}   PII: {1}   Regex: {2}   Từ khóa: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Khởi động lại để áp dụng chưa khả dụng trong bản dựng này. Tải lại ứng dụng để cập nhật.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Bật nhật ký trước.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Khởi động Agent Redactor khi đăng nhập?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Không, không hỏi lại</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Khởi động khi đăng nhập</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Chính sách quyền riêng tư</value></data>
 </root>

@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Заявки: {0}   PII: {1}   Regex: {2}   Ключови думи: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Рестартирането за прилагане все още не е налично в тази компилация. Изтеглете отново приложението, за да го актуализирате.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Първо активирайте регистрирането.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Да се стартира ли Agent Redactor при влизане?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Не, не питай отново</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Стартиране при влизане</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Политика за поверителност</value></data>
 </root>

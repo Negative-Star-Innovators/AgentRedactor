@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Mga Request: {0}   PII: {1}   Regex: {2}   Mga Keyword: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Hindi pa available ang i-restart para mag-apply sa build na ito. I-download ulit ang app para mag-update.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>I-enable muna ang logging.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Simulan ang Agent Redactor sa pag-log in?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Hindi, huwag nang magtanong ulit</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Simulan sa pag-log in</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Patakaran sa Privacy</value></data>
 </root>

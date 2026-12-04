@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Հարցումներ: {0}   PII: {1}   Regex: {2}   Բանալի բառեր: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Կիրառելու համար վերագործարկումը դեռ հասանելի չէ այս տարբերակում։ Թարմացնելու համար կրկին ներբեռնեք հավելվածը։</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Սկզբում միացրեք մատյանները։</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Գործարկե՞լ Agent Redactor-ը մուտք գործելիս</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ոչ, այլևս չհարցնել</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Գործարկել մուտք գործելիս</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Գաղտնիության քաղաքականություն</value></data>
 </root>

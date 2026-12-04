@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>درخواستیں: {0}   PII: {1}   Regex: {2}   مطلوبہ الفاظ: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>اس بلڈ میں لاگو کرنے کے لیے دوبارہ شروع کرنا ابھی دستیاب نہیں ہے۔ اپ ڈیٹ کرنے کے لیے ایپ دوبارہ ڈاؤن لوڈ کریں۔</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>پہلے لاگنگ فعال کریں۔</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>کیا لاگ اِن پر Agent Redactor شروع کریں؟</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>نہیں، دوبارہ نہ پوچھیں</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>لاگ اِن پر شروع کریں</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>رازداری کی پالیسی</value></data>
 </root>

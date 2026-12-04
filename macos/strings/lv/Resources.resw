@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Pieprasījumi: {0}   PII: {1}   Regex: {2}   Atslēgvārdi: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Pārstartēšana, lai lietotu izmaiņas, šajā versijā vēl nav pieejama. Lai atjauninātu, lejupielādējiet lietotni vēlreiz.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Vispirms ieslēdziet žurnālošanu.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Vai palaist Agent Redactor, piesakoties?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nē, vairs nejautāt</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Palaist, piesakoties</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Privātuma politika</value></data>
 </root>

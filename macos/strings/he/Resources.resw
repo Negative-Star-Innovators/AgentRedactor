@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>בקשות: {0}   PII: {1}   Regex: {2}   מילות מפתח: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>הפעלה מחדש כדי להחיל אינה זמינה עדיין בגרסה זו. הורד מחדש את האפליקציה כדי לעדכן.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>הפעל תחילה רישום ביומן.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>להפעיל את Agent Redactor בכניסה למערכת?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>לא, אל תשאל שוב</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>הפעלה בכניסה למערכת</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>מדיניות פרטיות</value></data>
 </root>

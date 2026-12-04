@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>Beiðnir: {0}   PII: {1}   Regex: {2}   Lykilorð: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Endurræsing til að virkja er ekki tiltæk í þessari útgáfu ennþá. Halaðu forritinu aftur niður til að uppfæra.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Virkjaðu fyrst annálskrifu.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Ræsa Agent Redactor við innskráningu?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nei, ekki spyrja aftur</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Ræsa við innskráningu</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Persónuverndarstefna</value></data>
 </root>

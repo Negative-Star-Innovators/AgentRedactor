@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>คำขอ: {0}   PII: {1}   Regex: {2}   คำสำคัญ: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>การเริ่มระบบใหม่เพื่อนำไปใช้ยังไม่พร้อมใช้งานในเวอร์ชันนี้ ดาวน์โหลดแอปอีกครั้งเพื่ออัปเดต</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>เปิดใช้งานการบันทึกก่อน</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>เริ่ม Agent Redactor เมื่อเข้าสู่ระบบหรือไม่</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>ไม่ ไม่ต้องถามอีก</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>เริ่มเมื่อเข้าสู่ระบบ</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>นโยบายความเป็นส่วนตัว</value></data>
 </root>

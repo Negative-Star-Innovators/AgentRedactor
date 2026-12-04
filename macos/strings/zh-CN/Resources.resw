@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>请求: {0}   PII: {1}   Regex: {2}   关键词: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>此版本尚不支持重启以应用更新。请重新下载应用以更新。</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>请先启用日志记录。</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>登录时启动 Agent Redactor 吗？</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>不，不再询问</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>登录时启动</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>隐私政策</value></data>
 </root>

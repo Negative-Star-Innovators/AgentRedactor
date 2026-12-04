@@ -28,4 +28,8 @@
   <data name="MacStats_Format" xml:space="preserve"><value>İstekler: {0}   PII: {1}   Regex: {2}   Anahtar Kelimeler: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Bu derlemede uygulamak için yeniden başlatma henüz kullanılamıyor. Güncellemek için uygulamayı yeniden indirin.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Önce günlük kaydını etkinleştirin.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Oturum açıldığında Agent Redactor başlatılsın mı?</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Hayır, bir daha sorma</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Oturum açıldığında başlat</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Gizlilik Politikası</value></data>
 </root>
