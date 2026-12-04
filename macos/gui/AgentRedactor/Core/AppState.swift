@@ -72,7 +72,7 @@ final class AppState: ObservableObject, @unchecked Sendable {
         do {
             if value {
                 try service.register()
-            } else {
+            } else if service.status == .enabled {
                 try await service.unregister()
             }
             LoginItemPreferences.record(service.status)
