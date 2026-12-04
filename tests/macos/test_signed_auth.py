@@ -30,12 +30,17 @@ def wait_unlocked(app: MacAppProcess, unlocked: bool) -> None:
         lambda status: status.get("unlocked") is unlocked)
 
 
-def authenticate() -> None:
+def authenticate(app: MacAppProcess) -> None:
     password = os.environ.get("AGENTREDACTOR_TEST_MAC_PASSWORD")
     if not password:
         raise RuntimeError("AGENTREDACTOR_TEST_MAC_PASSWORD is required")
-    gui_driver.wait_until("Apple authentication prompt", gui_driver.auth_count,
-                          lambda count: count > 0)
+    try:
+        gui_driver.wait_until("Apple authentication prompt", gui_driver.auth_count,
+                              lambda count: count > 0)
+    except AssertionError as error:
+        raise AssertionError(
+            "Apple authentication did not appear; UI hierarchy:\n"
+            + gui_driver.dump(app.pid)) from error
     gui_driver.submit_auth(password)
     gui_driver.wait_until("authentication completed", gui_driver.auth_count,
                           lambda count: count == 0)
@@ -89,7 +94,7 @@ def test_signed_password_lifecycle(tmp_path: Path) -> None:
         assert gui_driver.auth_count() == 0
         app.reopen()
         gui_driver.wait_window(app.pid)
-        authenticate()
+        authenticate(app)
         wait_unlocked(app, True)
 
         app.stop()
@@ -97,11 +102,13 @@ def test_signed_password_lifecycle(tmp_path: Path) -> None:
         app.start()
         app.wait_for_engine()
         gui_driver.wait_window(app.pid)
-        authenticate()
+        if "Not Now" in gui_driver.dump(app.pid):
+            dismiss_first_launch_login_prompt(app)
+        authenticate(app)
         wait_unlocked(app, True)
 
         gui_driver.click(app.pid, "settings.master-password.disable")
-        authenticate()
+        authenticate(app)
         gui_driver.wait_until(
             "protection disabled",
             lambda: app.api("GET", "/settings"),
