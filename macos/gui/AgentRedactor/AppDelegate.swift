@@ -84,10 +84,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 return
             }
             self.showMainWindow()
+            #if APPSTORE
+            self.presentOpenAtLoginPromptIfNeeded()
+            #endif
+            #if !APPSTORE
             // Background self-update check (Linux MainWindow parity: runs
             // whether or not the settings page is ever opened; prompts only
             // when an update is ready).
             self.appState.checkForUpdatesOnLaunch()
+            #endif
         }
     }
 
@@ -119,6 +124,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         appState.noteUserActivity()
         requestUnlockOnReturn()
     }
+
+    #if APPSTORE
+    private func presentOpenAtLoginPromptIfNeeded() {
+        guard !LoginItemPreferences.storePromptShown,
+              let window = NSApp.mainWindow ?? NSApp.windows.first else { return }
+        let alert = NSAlert()
+        alert.messageText = LocString("MacOpenAtLogin_PromptTitle")
+        alert.informativeText = LocString("MacOpenAtLogin_PromptMessage")
+        alert.addButton(withTitle: LocString("MacOpenAtLogin_NotNowButton"))
+        alert.addButton(withTitle: LocString("MacOpenAtLogin_EnableButton"))
+        alert.beginSheetModal(for: window) { response in
+            Task { @MainActor in
+                let enabled = response == .alertSecondButtonReturn
+                let result = await self.appState.setStartOnBootFromUserAction(enabled)
+                if case .failure(let error) = result {
+                    let failure = NSAlert()
+                    failure.messageText = LocString("Dialog_Error_Title")
+                    failure.informativeText = error.surfacedMessage
+                    failure.runModal()
+                }
+            }
+        }
+        LoginItemPreferences.markStorePromptShown()
+    }
+    #endif
 
     private func requestUnlockOnReturn() {
         guard !quitInProgress, !terminating, NSApp.isActive,

@@ -10,7 +10,9 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject var appState: AppState
     @ObservedObject private var loc = LocalizationManager.shared
+    #if !APPSTORE
     @State private var updateApplyError: ErrorAlert?
+    #endif
     @State private var profilePendingRemoval: ApiKeyProfileModel?
 
     var body: some View {
@@ -103,6 +105,7 @@ struct RootView: View {
                 .transition(.opacity)
             }
         }
+        #if !APPSTORE
         // Restart-to-update prompt (Linux updateDownloaded dialog parity):
         // shown for both the launch-time background check and the settings
         // button, with version + release notes from the feed.
@@ -127,6 +130,7 @@ struct RootView: View {
                 message: Text(item.message),
                 dismissButton: .default(Text(LocString("Dialog_OKButton"))))
         }
+        #endif
         .alert(item: $profilePendingRemoval) { profile in
             Alert(
                 title: Text(LocString("Dialog_RemoveProfile_Title")),
@@ -140,6 +144,7 @@ struct RootView: View {
         .environment(\.layoutDirection, loc.layoutDirection)
     }
 
+    #if !APPSTORE
     private var updatePromptBinding: Binding<UpdateReleaseInfo?> {
         Binding(
             get: { appState.updatePrompt },
@@ -155,6 +160,7 @@ struct RootView: View {
         }
         return message
     }
+    #endif
 }
 
 /// Profile switcher in the sidebar; the selection is the working profile for

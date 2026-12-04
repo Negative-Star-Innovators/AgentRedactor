@@ -46,8 +46,8 @@ file(COPY
     "${PACKAGE_DIR}/runtimes/${ORT_RID}/native/onnxruntime_providers_shared.dll"
     DESTINATION "${CURRENT_PACKAGES_DIR}/bin")
 
-# License
-file(COPY "${PACKAGE_DIR}/LICENSE"
+# License and redistribution notices
+file(COPY "${PACKAGE_DIR}/LICENSE" "${PACKAGE_DIR}/ThirdPartyNotices.txt"
     DESTINATION "${CURRENT_PACKAGES_DIR}/share/onnxruntime")
-
-file(WRITE "${CURRENT_PACKAGES_DIR}/share/onnxruntime/copyright" "")
+file(COPY_FILE "${PACKAGE_DIR}/LICENSE"
+    "${CURRENT_PACKAGES_DIR}/share/onnxruntime/copyright")

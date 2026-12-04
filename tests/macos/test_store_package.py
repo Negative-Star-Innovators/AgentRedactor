@@ -40,6 +40,10 @@ def test_store_package_layout_and_entitlements() -> None:
     assert "com.apple.security.keychain-access-groups" not in values
 
     resources = app / "Contents" / "Resources"
+    notices = (resources / "THIRD_PARTY_NOTICES.txt").read_text(encoding="utf-8")
+    assert "OpenAI-PrivacyFilter-LICENSE" in notices
+    assert "ONNX Runtime — ThirdPartyNotices.txt" in notices
+    assert "OpenSSL-LICENSE" in notices
     engine = resources / "agentredactor"
     assert engine.is_file()
     subprocess.run(["codesign", "--verify", "--strict", str(engine)],
@@ -52,6 +56,11 @@ def test_store_package_layout_and_entitlements() -> None:
     assert (resources / "models" / "onnx" / "model_quantized.onnx_data").stat().st_size == 1618042064
     assert not (app / "Contents" / "MacOS" / "UpdateMac").exists()
     assert not (app / "Contents" / "Frameworks" / "velopack_libc_osx.dylib").exists()
+    gui_strings = subprocess.run(
+        ["strings", str(app / "Contents" / "MacOS" / "AgentRedactor")],
+        check=True, capture_output=True, text=True, timeout=60).stdout
+    assert "updates/osx-arm64" not in gui_strings
+    assert "AGENTREDACTOR_UPDATE_FEED" not in gui_strings
 
     with (app / "Contents" / "Info.plist").open("rb") as handle:
         info = plistlib.load(handle)

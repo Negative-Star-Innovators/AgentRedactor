@@ -8,6 +8,7 @@ name: Release macOS
 # expensive steps while still reporting the required build check as successful.
 on:
   pull_request:
+  workflow_dispatch:
   workflow_call:
     inputs:
       version:
@@ -72,8 +73,8 @@ jobs:
     runs-on: macos-15
     environment: ${{ inputs.sign && 'macos-selfrelease' || 'macos-pr-unsigned' }}
     env:
-      # Reusable calls and code diffs always build; docs-only PRs skip.
-      RUN_BUILD: ${{ github.event_name == 'workflow_call' || needs.changes.outputs.macos == 'true' }}
+      # Reusable calls, manual runs, and code diffs always build; docs-only PRs skip.
+      RUN_BUILD: ${{ github.event_name != 'pull_request' || needs.changes.outputs.macos == 'true' }}
       # Empty on PRs; the resolve step uses version.txt or a synthetic vNext.
       EXPECTED_VERSION: ${{ inputs.version }}
     steps:

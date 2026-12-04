@@ -144,6 +144,15 @@ cp "$ENGINE_SRC" "$APP_BUNDLE/Contents/Resources/agentredactor"
 chmod +x "$APP_BUNDLE/Contents/Resources/agentredactor"
 cp "$REPO_ROOT/third_party/hf_tokenizer/LICENSE.tokenizers" "$APP_BUNDLE/Contents/Resources/LICENSE.tokenizers.txt"
 
+bash "$MACOS_DIR/fetch-deps.sh"
+NOTICE_ARGS=(
+    --platform macos
+    --output "$APP_BUNDLE/Contents/Resources/THIRD_PARTY_NOTICES.txt"
+    --onnxruntime-root "$MACOS_DIR/third_party/onnxruntime"
+)
+if [[ "$SELFRELEASE" == "1" ]]; then NOTICE_ARGS+=(--selfrelease); fi
+python3 "$REPO_ROOT/scripts/package_third_party_notices.py" "${NOTICE_ARGS[@]}"
+
 # --- 5. Velopack updater dylib (self-release only) -----------------------------
 # The GUI dlopens this at runtime (it is NOT linked at build time, so dev
 # builds compile and run without it). vpk pack places UpdateMac + the

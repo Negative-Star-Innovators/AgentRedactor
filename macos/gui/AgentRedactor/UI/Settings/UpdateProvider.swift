@@ -1,3 +1,4 @@
+#if !APPSTORE
 import Foundation
 
 struct UpdateReleaseInfo: Equatable, Identifiable {
@@ -64,7 +65,7 @@ enum UpdateFeed {
 
 /// Update-checking behind a protocol so self-release builds can swap in the
 /// real Velopack provider (VelopackUpdateProvider, compiled in only with
-/// SELFRELEASE) while store/sandbox/dev builds keep the feed-check stub.
+/// SELFRELEASE) while development builds keep the feed-check stub.
 protocol UpdateProvider {
     func checkForUpdates() async -> Result<UpdateCheckResult, Error>
     func applyStagedUpdate() async -> Result<Void, Error>
@@ -151,3 +152,5 @@ final class VelopackFeedUpdateProvider: UpdateProvider {
         return .orderedSame
     }
 }
+
+#endif

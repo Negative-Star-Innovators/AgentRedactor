@@ -149,7 +149,7 @@ jobs:
           path: |
             vcpkg/installed
             vcpkg/downloads
-          key: vcpkg-${{ matrix.arch }}-${{ hashFiles('repo/windows/vcpkg.json') }}
+          key: vcpkg-${{ matrix.arch }}-${{ hashFiles('repo/windows/vcpkg.json', 'repo/windows/vcpkg-overlays/**') }}
           restore-keys: vcpkg-${{ matrix.arch }}-
 
       - name: Install vcpkg dependencies (first run per arch is slow, then cached)

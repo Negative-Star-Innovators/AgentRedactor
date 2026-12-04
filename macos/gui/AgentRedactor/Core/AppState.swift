@@ -63,6 +63,28 @@ final class AppState: ObservableObject, @unchecked Sendable {
         return await task.value
     }
 
+    @MainActor
+    @discardableResult
+    func setStartOnBootFromUserAction(_ value: Bool) async -> Result<Void, Error> {
+        let result = await setStartOnBoot(value)
+        guard case .success = result else { return result }
+        let service = SMAppService.mainApp
+        do {
+            if value {
+                try service.register()
+            } else {
+                try await service.unregister()
+            }
+            LoginItemPreferences.record(service.status)
+            return .success(())
+        } catch {
+            if value {
+                _ = await setStartOnBoot(false)
+            }
+            return .failure(error)
+        }
+    }
+
     // MARK: - Optimistic logging toggles (same principle as start-on-boot)
 
     @Published private(set) var loggingEnabledOverride: Bool?
@@ -150,6 +172,7 @@ final class AppState: ObservableObject, @unchecked Sendable {
     private var shutdownDone = false
     private var inactivityReset: DispatchWorkItem?
     private var localAuthInFlight = false
+    private var loginItemDisableWriteInFlight = false
 
     /// App version stamped into Info.plist (version.txt parity on other
     /// platforms comes at release-packaging time).
@@ -178,9 +201,19 @@ final class AppState: ObservableObject, @unchecked Sendable {
             }
         }
         if !ok { return false }
+        await prepareLoginItemForLaunch()
         await refreshProfilesFull()
         startPolling()
         return true
+    }
+
+    private func prepareLoginItemForLaunch() async {
+        #if APPSTORE
+        guard !LoginItemPreferences.storePromptShown else { return }
+        try? await SMAppService.mainApp.unregister()
+        LoginItemPreferences.record(.notRegistered)
+        _ = await setStartOnBoot(false)
+        #endif
     }
 
     /// Mirrors AppState::EnsureEngineRunning: connect + ping; restart the
@@ -626,10 +659,9 @@ final class AppState: ObservableObject, @unchecked Sendable {
 
     // MARK: - Updates (linux/gui AppUpdateManager + MainWindow parity)
 
+    #if !APPSTORE
     /// The real Velopack updater in self-release builds (when the bundled
-    /// dylib loaded), the feed-check-only stub otherwise. MSIX parity: a
-    /// future store/sandbox build compiles the updater out entirely via the
-    /// SELFRELEASE flag, leaving the stub.
+    /// dylib loaded), or the feed-check-only stub in development builds.
     #if SELFRELEASE
     let updateProvider: UpdateProvider = VelopackUpdateProvider.loadIfAvailable()
         ?? VelopackFeedUpdateProvider()
@@ -708,6 +740,7 @@ final class AppState: ObservableObject, @unchecked Sendable {
     func dismissUpdatePrompt() {
         updatePrompt = nil
     }
+    #endif
 
     // MARK: - Inactivity re-lock (10 min, reset by app input — Linux parity)
 
@@ -733,17 +766,50 @@ final class AppState: ObservableObject, @unchecked Sendable {
 
     // MARK: - Start on login (SMAppService ↔ persisted setting agreement)
 
-    /// Keeps the login item in agreement with the persisted setting (e.g.
-    /// changed via the CLI while the GUI was closed) — the Linux Autostart
-    /// reconciliation in app_state.cpp, for SMAppService.
+    /// Store builds register only from explicit user actions. Self-release
+    /// builds also apply fresh/CLI opt-ins, but an enabled-to-notRegistered
+    /// transition is a System Settings revocation and must persist Off.
     private func syncLoginItem(with settings: EngineSettings) {
         let service = SMAppService.mainApp
-        let registered = service.status == .enabled
-        if settings.startOnBoot != registered {
-            if settings.startOnBoot {
-                try? service.register()
-            } else {
-                try? service.unregister()
+        let previous = LoginItemPreferences.previouslyEnabled
+        #if APPSTORE
+        let storeBuild = true
+        #else
+        let storeBuild = false
+        #endif
+        let action = LoginItemReconciliation.action(
+            storeBuild: storeBuild,
+            settingEnabled: settings.startOnBoot,
+            serviceStatus: service.status,
+            previouslyEnabled: previous)
+
+        if loginItemDisableWriteInFlight, settings.startOnBoot, service.status != .enabled {
+            return
+        }
+        switch action {
+        case .none:
+            LoginItemPreferences.record(service.status)
+        case .register:
+            do {
+                try service.register()
+            } catch {
+                NSLog("[AppState] login-item registration failed: %@", error.localizedDescription)
+            }
+            LoginItemPreferences.record(service.status)
+        case .unregister:
+            do {
+                try service.unregister()
+            } catch {
+                NSLog("[AppState] login-item unregistration failed: %@", error.localizedDescription)
+            }
+            LoginItemPreferences.record(service.status)
+        case .persistDisabled:
+            LoginItemPreferences.record(.notRegistered)
+            guard !loginItemDisableWriteInFlight else { return }
+            loginItemDisableWriteInFlight = true
+            Task { @MainActor in
+                _ = await self.setStartOnBoot(false)
+                self.loginItemDisableWriteInFlight = false
             }
         }
     }

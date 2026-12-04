@@ -38453,6 +38453,46 @@
         }
       }
     },
+    "MacOpenAtLogin_EnableButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open at Login"
+          }
+        }
+      }
+    },
+    "MacOpenAtLogin_NotNowButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Now"
+          }
+        }
+      }
+    },
+    "MacOpenAtLogin_PromptMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agent Redactor can open automatically when you log in. You can change this later in Settings."
+          }
+        }
+      }
+    },
+    "MacOpenAtLogin_PromptTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Agent Redactor at Login?"
+          }
+        }
+      }
+    },
     "MacPassword_AlreadyEnabled" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -41679,6 +41719,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "結束 Agent Redactor？引擎將在背景繼續執行。"
+          }
+        }
+      }
+    },
+    "MacSettings_PrivacyPolicy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
           }
         }
       }

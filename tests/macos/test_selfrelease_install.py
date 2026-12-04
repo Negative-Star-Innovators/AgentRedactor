@@ -227,6 +227,10 @@ def test_selfrelease_fresh_install_macos(tmp_path):
             and engine.is_file(), (
             f"Unexpected install layout; expected Agent Redactor.app with "
             f"UpdateMac and a bundled engine under {APP_PATH}")
+        notices = (APP_PATH / "Contents" / "Resources" / "THIRD_PARTY_NOTICES.txt").read_text(
+            encoding="utf-8")
+        assert "ONNX Runtime — ThirdPartyNotices.txt" in notices
+        assert "Velopack-LICENSE" in notices
 
         # 3. Version assertion (when the caller knows what it built).
         expected_version = os.environ.get("AGENTREDACTOR_EXPECT_VERSION")

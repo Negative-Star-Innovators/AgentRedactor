@@ -127,7 +127,10 @@ architecture from the host (`uname -m`); on aarch64 it packs
 `-r linux-arm64 -c linux-arm64` and uses the aarch64 Qt plugin dir. Prereqs:
 the .NET SDK and the pinned Velopack CLI
 (`dotnet tool install -g vpk --version 1.2.0` — keep it in sync with
-`linux/fetch-velopack.sh`). On aarch64, point `ONNXRUNTIME_INCLUDE_DIR` /
+`linux/fetch-velopack.sh`). The ONNX Runtime directory must also contain the
+`LICENSE` and `ThirdPartyNotices.txt` files from the pinned NuGet package;
+release packaging combines these with the Qt/Linux distribution copyright
+files into `THIRD_PARTY_NOTICES.txt`. On aarch64, point `ONNXRUNTIME_INCLUDE_DIR` /
 `ONNXRUNTIME_LIB` at the linux-aarch64 onnxruntime tarball instead.
 
 ```bash

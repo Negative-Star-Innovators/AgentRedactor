@@ -68,7 +68,8 @@ bash "${ROOT}/fetch-velopack.sh"
 echo "==> Building engine (Release, AR_SELFRELEASE=ON, version ${VERSION})"
 cmake -S "${ROOT}" -B "${ROOT}/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
-    -DAR_SELFRELEASE=ON
+    -DAR_SELFRELEASE=ON \
+    -DAR_APPSTORE=OFF
 cmake --build "${ROOT}/build"
 
 echo "==> Building + assembling AgentRedactor.app (build-app.sh --selfrelease:"

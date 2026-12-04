@@ -53,6 +53,11 @@ windows/
   delivered from the same host via the bundled Velopack `Update.exe`. The
   version comes from `version.txt`.
 
+Both channels package `THIRD_PARTY_NOTICES.txt`, generated from the exact
+ONNX Runtime NuGet notices, restored Microsoft NuGet package notices, common
+license files, and the generated Rust dependency notices. Self-release also
+includes the Velopack license.
+
 ## Build Requirements
 
 - Windows 10/11

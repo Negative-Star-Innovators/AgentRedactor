@@ -122,6 +122,7 @@ jobs:
           echo "4557021fec4da3924e2e12ff44b1cc50b176de0d2c5c7daa89ab11c208b3a454  ort.nupkg" | sha256sum -c -
           unzip -q ort.nupkg -d ort_pkg
           cp -r ort_pkg/build/native/include/. "$ONNXRUNTIME_DIR/include/"
+          cp ort_pkg/LICENSE ort_pkg/ThirdPartyNotices.txt "$ONNXRUNTIME_DIR/"
           cp ort_pkg/runtimes/${rid}/native/* "$ONNXRUNTIME_DIR/lib/"
           # The NuGet .so is unversioned but its embedded SONAME is
           # libonnxruntime.so.1 — the loader loads by SONAME, so the engine

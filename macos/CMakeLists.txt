@@ -21,13 +21,17 @@ endif()
 # an Intel build would substitute the osx-x64 tarball (same version pin).
 set(CMAKE_OSX_DEPLOYMENT_TARGET "14.0" CACHE STRING "Minimum macOS version")
 
-# Velopack self-release builds (macos/build-release.sh passes
-# -DAR_SELFRELEASE=ON, mirroring linux/CMakeLists.txt). Nothing consumes the
-# define yet — the SwiftUI GUI owns update checks and engine-side Velopack
-# wiring will key off this same flag later.
+# Store and self-release builds use different fresh-install startup defaults.
 option(AR_SELFRELEASE "Enable Velopack self-update in the engine/GUI" OFF)
+option(AR_APPSTORE "Use Mac App Store consent and startup defaults" OFF)
+if (AR_SELFRELEASE AND AR_APPSTORE)
+    message(FATAL_ERROR "AR_SELFRELEASE and AR_APPSTORE are mutually exclusive")
+endif()
 if (AR_SELFRELEASE)
     add_compile_definitions(AR_SELFRELEASE)
+endif()
+if (AR_APPSTORE)
+    add_compile_definitions(AR_APPSTORE)
 endif()
 
 # Version source of truth is shared with the Windows and Linux builds.

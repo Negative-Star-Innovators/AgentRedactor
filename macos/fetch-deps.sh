@@ -27,6 +27,8 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 DEST="${ROOT}/third_party/onnxruntime"
 
 if [ -f "${DEST}/include/onnxruntime_cxx_api.h" ] \
+    && [ -f "${DEST}/LICENSE" ] \
+    && [ -f "${DEST}/ThirdPartyNotices.txt" ] \
     && ls "${DEST}"/lib/libonnxruntime.*.dylib >/dev/null 2>&1; then
     echo "onnxruntime ${ORT_VERSION} already present in ${DEST}"
 else
@@ -44,6 +46,7 @@ else
     rm -rf "${DEST}"
     mkdir -p "${DEST}/include" "${DEST}/lib"
     cp -R "${TMP}/pkg/build/native/include/." "${DEST}/include/"
+    cp "${TMP}/pkg/LICENSE" "${TMP}/pkg/ThirdPartyNotices.txt" "${DEST}/"
     cp "${TMP}/pkg/runtimes/osx-arm64/native/libonnxruntime.dylib" "${DEST}/lib/"
     # Recreate the release-tarball layout: CMake links the versioned name and
     # the packaging scripts copy through libonnxruntime.1.dylib (cp -L).
