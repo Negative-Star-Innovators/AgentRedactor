@@ -116,10 +116,9 @@ final class StatusBarController: NSObject, ObservableObject {
     @objc private func startOnBootClicked() {
         let newValue = !appState.startOnBootEffective
         Task {
-            // Same authoritative path as the GUI checkbox: instant override,
-            // serialized writes, poll-confirmed handoff (and the poll's
-            // syncLoginItem reconciles SMAppService registration).
-            _ = await appState.setStartOnBoot(newValue)
+            // Explicit user action: this registers/unregisters immediately and
+            // persists the same engine setting used by the Settings toggle.
+            _ = await appState.setStartOnBootFromUserAction(newValue)
         }
     }
 

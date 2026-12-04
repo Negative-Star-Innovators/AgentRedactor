@@ -14,7 +14,8 @@
 # Flavor differences (SWIFT_ACTIVE_COMPILATION_CONDITIONS=APPSTORE):
 #   - no Velopack updater / update feed (the Store updates the app)
 #   - no CLI-on-PATH auto install (sandboxed apps cannot create PATH entries)
-#   - everything else is identical to the self-release build
+#   - Open at Login defaults Off with a one-time explicit opt-in prompt
+#   - remaining behavior matches the self-release build
 #
 # Signing is driven by env vars:
 #   SIGN_APP_IDENTITY         "Apple Distribution: Name (TEAMID)" — signs the
@@ -55,7 +56,8 @@ bash "${ROOT}/fetch-deps.sh"
 echo "==> Building engine (Release, version ${VERSION})"
 cmake -S "${ROOT}" -B "${ROOT}/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
-    -DAR_SELFRELEASE=OFF
+    -DAR_SELFRELEASE=OFF \
+    -DAR_APPSTORE=ON
 cmake --build "${ROOT}/build"
 
 echo "==> Building + assembling AgentRedactor.app (build-app.sh --appstore:"

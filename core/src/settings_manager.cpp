@@ -8,6 +8,14 @@
 
 namespace AgentRedactor {
 
+namespace {
+#ifdef AR_APPSTORE
+constexpr bool DEFAULT_START_ON_BOOT = false;
+#else
+constexpr bool DEFAULT_START_ON_BOOT = true;
+#endif
+}
+
 SettingsManager::SettingsManager(const std::filesystem::path& configDir) {
     if (configDir.empty()) {
         configDir_ = Utils::GetAppDataPath();
@@ -25,7 +33,7 @@ SettingsManager::SettingsManager(const std::filesystem::path& configDir) {
         SaveSettings();
     }
     if (!settings_.contains("start_on_boot")) {
-        settings_["start_on_boot"] = true;
+        settings_["start_on_boot"] = DEFAULT_START_ON_BOOT;
         SaveSettings();
     }
     // NOTE: the legacy verbose_logging -> logging_enabled rename lives in
@@ -43,7 +51,7 @@ SettingsManager::SettingsManager(const std::filesystem::path& configDir) {
 bool SettingsManager::IsStartOnBoot() const {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     if (settings_.contains("start_on_boot")) return settings_["start_on_boot"].get<bool>();
-    return true;
+    return DEFAULT_START_ON_BOOT;
 }
 
 void SettingsManager::SetStartOnBoot(bool enabled) {

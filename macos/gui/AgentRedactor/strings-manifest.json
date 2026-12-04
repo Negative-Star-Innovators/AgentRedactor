@@ -2254,6 +2254,9 @@
     "zh-CN": "验证错误",
     "zh-TW": "驗證錯誤"
   },
+  "Error_SaveProfileFailed": {
+    "en": "The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again."
+  },
   "FatalError_Caption": {
     "af": "Agent Redactor - Ineenstorting",
     "ar": "وكيل Redactor - تحطم",
@@ -6544,6 +6547,18 @@
     "zh-CN": "在边栏中选择一个配置文件，或点击列表上方的 + 按钮新建一个。",
     "zh-TW": "在側邊欄中選取設定檔，或按一下列表上方的 + 按鈕來新增。"
   },
+  "MacOpenAtLogin_EnableButton": {
+    "en": "Open at Login"
+  },
+  "MacOpenAtLogin_NotNowButton": {
+    "en": "Not Now"
+  },
+  "MacOpenAtLogin_PromptMessage": {
+    "en": "Agent Redactor can open automatically when you log in. You can change this later in Settings."
+  },
+  "MacOpenAtLogin_PromptTitle": {
+    "en": "Open Agent Redactor at Login?"
+  },
   "MacPassword_AlreadyEnabled": {
     "af": "Beskerming is reeds geaktiveer. Gebruik eerder Verander of Deaktiveer.",
     "ar": "الحماية مفعّلة بالفعل. استخدم تغيير أو تعطيل بدلاً من ذلك.",
@@ -7093,6 +7108,9 @@
     "vi": "Thoát Agent Redactor? Công cụ vẫn chạy trong nền.",
     "zh-CN": "退出 Agent Redactor？引擎将在后台继续运行。",
     "zh-TW": "結束 Agent Redactor？引擎將在背景繼續執行。"
+  },
+  "MacSettings_PrivacyPolicy": {
+    "en": "Privacy Policy"
   },
   "MacSettings_StartOnLogin": {
     "af": "Maak oop by aanmelding",

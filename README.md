@@ -266,4 +266,6 @@ OpenRouter API key (copy `third_party_tests\.env.example` to `.env`).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Desktop release packages include
+`THIRD_PARTY_NOTICES.txt`; its sources and release generator live under
+`third_party/notices/` and `scripts/package_third_party_notices.py`.

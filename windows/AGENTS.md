@@ -49,7 +49,7 @@ Key sources:
 - `src/` / `include/` — Windows-only sources (system tray, secure storage/DPAPI, update manager).
 - `HomePage.xaml` / `MainWindow.xaml` — WinUI 3 UI.
 - `buildquick.ps1` — Fast local build (builds BOTH vcxprojs + copies models/resources).
-- `build.ps1` — Full release build (MSIX packaging; much slower). With `-SelfRelease` it builds the Velopack channel instead (no MSIX).
+- `build.ps1` — Full release build (MSIX packaging; much slower). With `-SelfRelease` it builds the Velopack channel instead (no MSIX). Both channels generate and package `THIRD_PARTY_NOTICES.txt` from `scripts/package_third_party_notices.py`, using the exact ONNX Runtime NuGet notices and restored Microsoft package notices. Keep the ONNX overlay's license/notice copying intact.
 - `build-selfrelease.ps1` — Self-release wrapper: reads `version.txt`, calls `build.ps1 -SelfRelease`, then runs `vpk pack`.
 - `version.txt` — Single version source of truth for BOTH release channels.
   `build.ps1` passes it to both vcxprojs as `-p:AppVersion=<version.txt>` for

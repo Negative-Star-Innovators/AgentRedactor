@@ -32,8 +32,13 @@
   <data name="MacPassword_EnableTitle" xml:space="preserve"><value>Enable master password</value></data>
   <data name="MacProfiles_AddProfile" xml:space="preserve"><value>Add</value></data>
   <data name="MacNav_SelectProfileHint" xml:space="preserve"><value>Select a profile in the sidebar, or create one with the + button above the list.</value></data>
+  <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Open at Login</value></data>
+  <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Not Now</value></data>
+  <data name="MacOpenAtLogin_PromptMessage" xml:space="preserve"><value>Agent Redactor can open automatically when you log in. You can change this later in Settings.</value></data>
+  <data name="MacOpenAtLogin_PromptTitle" xml:space="preserve"><value>Open Agent Redactor at Login?</value></data>
   <data name="MacProfileScope_Label" xml:space="preserve"><value>Profile:</value></data>
   <data name="MacQuit_KeepEngine_Message" xml:space="preserve"><value>Quit Agent Redactor? The engine keeps running in the background.</value></data>
+  <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Privacy Policy</value></data>
   <data name="MacSettings_StartOnLogin" xml:space="preserve"><value>Open at Login</value></data>
   <data name="MacStats_Format" xml:space="preserve"><value>Requests: {0}   PII: {1}   Regex: {2}   Keywords: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Restart-to-apply is not available in this build yet. Re-download the app to update.</value></data>

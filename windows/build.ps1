@@ -199,6 +199,19 @@ if ($SelfRelease) {
 if ($LASTEXITCODE -ne 0) { throw "Engine build failed" }
 Copy-Item "$root\..\third_party\hf_tokenizer\LICENSE.tokenizers" "$outDir\LICENSE.tokenizers.txt" -Force
 
+$vcpkgRoot = if ($env:VCPKG_ROOT) { $env:VCPKG_ROOT } else { [IO.Path]::GetFullPath("$root\..\..\vcpkg") }
+$vcpkgTriplet = if ($Platform -eq "ARM64") { "arm64-windows" } else { "x64-windows" }
+$noticeArgs = @(
+    "$root\..\scripts\package_third_party_notices.py",
+    "--platform", "windows",
+    "--output", "$outDir\THIRD_PARTY_NOTICES.txt",
+    "--onnxruntime-root", "$vcpkgRoot\installed\$vcpkgTriplet",
+    "--packages-dir", "$root\packages"
+)
+if ($SelfRelease) { $noticeArgs += "--selfrelease" }
+& python @noticeArgs
+if ($LASTEXITCODE -ne 0) { throw "Third-party notice generation failed" }
+
 # ============================================================================
 # VERIFY FRESH OUTPUTS
 # ============================================================================

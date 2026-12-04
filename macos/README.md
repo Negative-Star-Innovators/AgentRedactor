@@ -101,9 +101,14 @@ CLI (`dotnet tool install -g vpk --version 1.2.0` — keep it in sync with
 `macos/build-store.sh` produces the sandboxed Store variant in
 `macos/build-store/app/AgentRedactor.app` (MSIX parity):
 
-- `build-app.sh --appstore` compiles the `APPSTORE` Swift condition: no
-  Velopack updater (the Store updates the app) and no CLI-on-PATH auto
-  install (sandboxed apps cannot create PATH entries).
+- `build-app.sh --appstore` compiles the `APPSTORE` Swift condition and
+  `build-store.sh` builds the engine with `AR_APPSTORE=ON`: no update check,
+  update feed, updater UI, or CLI-on-PATH auto install. Open at Login defaults
+  to Off and a one-time first-launch prompt offers an explicit opt-in. Only
+  the prompt, Settings toggle, and tray toggle register the Store login item.
+  Self-release keeps its existing fresh-install startup default. Both flavors
+  honor a user disabling the login item in System Settings instead of
+  re-registering it.
 - The AI model weights are **baked in** (unlike the self-release channel's
   first-run download): Store updates are delta-based, so the 1.6 GB is
   downloaded once. Weights are fetched from the R2 models endpoint into
@@ -116,6 +121,9 @@ CLI (`dotnet tool install -g vpk --version 1.2.0` — keep it in sync with
   sandboxed engine from starting. The config dir needs no code change:
   sandboxed processes get `HOME` = the app container, so the existing
   `~/Library/Application Support/AgentRedactor` path resolves inside it.
+- Release builds include `Contents/Resources/THIRD_PARTY_NOTICES.txt`, generated
+  from the common/platform license files, exact ONNX Runtime NuGet notices,
+  restored package notices, and the generated Rust dependency notices.
 - Signing: `SIGN_APP_IDENTITY` ("Apple Distribution: ...") +
   `APPLE_TEAM_ID`. The bundled ONNX Runtime / OpenSSL dylibs are re-signed
   with the same identity — the App Store rejects
@@ -137,9 +145,8 @@ and mirrors the Windows build's gating:
   `velopack_libc_osx.dylib` (fetched by `fetch-velopack.sh`) into
   `Contents/Frameworks/`. Dev builds (`macos/build-app.sh`) leave the
   updater out entirely — the settings update entry keeps a feed-check-only
-  stub that says apply is unavailable, exactly like the MSIX build excluding
-  `Update.exe`; a future sandboxed/App-Store build gets the same exclusion
-  for free by not passing the flag.
+  stub that says apply is unavailable. Store builds compile the entire update
+  provider, launch check, Settings card, and restart prompt out with `APPSTORE`.
 - The dylib is **dlopen'd at runtime** (`VelopackUpdateProvider.swift`), not
   linked — its install name is a build-machine path, and dev builds must
   compile and run without the gitignored blob. There is no build-time header

@@ -1,0 +1,46 @@
+AGENT REDACTOR THIRD-PARTY NOTICES
+
+Agent Redactor incorporates the following third-party software and model
+components. The release build appends the applicable copyright and license
+texts to this document. Build-only tools are not listed unless their code is
+included in a released application.
+
+Common desktop components
+- OpenAI Privacy Filter (OpenAI), Apache License 2.0
+  https://github.com/openai/privacy-filter
+- ONNX Runtime (Microsoft), MIT License plus its bundled third-party notices
+  https://github.com/microsoft/onnxruntime
+- JSON for Modern C++ / nlohmann-json (Niels Lohmann), MIT License
+  https://github.com/nlohmann/json
+- Hugging Face Tokenizers and Rust dependencies, Apache/MIT and other licenses
+  listed in the generated tokenizer notices
+  https://github.com/huggingface/tokenizers
+
+macOS
+- OpenSSL 3, Apache License 2.0 (Store and self-release)
+  https://github.com/openssl/openssl
+- Velopack, MIT License (self-release only)
+  https://github.com/velopack/velopack
+
+Windows
+- Windows Implementation Libraries (WIL), MIT License
+  https://github.com/microsoft/wil
+- Microsoft Windows App SDK, C++/WinRT, and WebView2 package notices are taken
+  from the restored NuGet packages when those components are present.
+- Velopack, MIT License (self-release only)
+
+Linux
+- Qt 6, GNU Lesser General Public License version 3. Qt is dynamically linked;
+  the bundled Qt libraries may be replaced with another build. Qt source is
+  available at https://download.qt.io/official_releases/qt/ and corresponding
+  source for the exact bundled version is available on request.
+- libcurl, curl license; OpenSSL 3, Apache License 2.0; libsecret, GNU Lesser
+  General Public License version 2.1 or later.
+- Velopack, MIT License.
+- Additional distribution libraries copied into the AppImage are identified
+  from their Debian/Ubuntu package copyright files during the release build.
+
+The Apache License 2.0 requires preservation of applicable attribution
+notices. The MIT and curl licenses require their copyright and permission
+notices to accompany distributed copies. LGPL components additionally retain
+their license and corresponding-source/relinking rights.

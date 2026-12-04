@@ -57,6 +57,8 @@ cmake --build "${BUILD}"
 echo "==> Staging AppDir at ${STAGE}"
 rm -rf "${STAGE}" "${OUT}"
 mkdir -p "${STAGE}/plugins"
+NOTICE_ORIGINS="${BUILD}/notice-origins.tsv"
+: > "${NOTICE_ORIGINS}"
 
 cp "${BUILD}/gui/agentredactor-gui" "${STAGE}/agentredactor-gui.real"
 cp "${BUILD}/engine/agentredactor" "${STAGE}/agentredactor"
@@ -92,7 +94,10 @@ for bin in "${STAGE}/agentredactor-gui.real" "${STAGE}/agentredactor"; do
         if [[ "${name}" =~ ${EXCLUDE} ]]; then continue; fi
         # Skip existing files with a test instead of cp -n: -n is deprecated
         # (GNU cp prints a portability warning per call — hundreds per build).
-        [ -e "${STAGE}/${name}" ] || cp "${path}" "${STAGE}/${name}" || true
+        if [ ! -e "${STAGE}/${name}" ]; then
+            cp "${path}" "${STAGE}/${name}" || true
+            printf '%s\t%s\n' "${STAGE}/${name}" "${path}" >> "${NOTICE_ORIGINS}"
+        fi
     done
 done
 
@@ -109,7 +114,10 @@ done
 find "${STAGE}/plugins" -name '*.so' -print0 | while IFS= read -r -d '' so; do
     ldd "${so}" | awk '/=> \// {print $1, $3}' | while read -r name path; do
         if [[ "${name}" =~ ${EXCLUDE} ]]; then continue; fi
-        [ -e "${STAGE}/${name}" ] || cp "${path}" "${STAGE}/${name}" || true
+        if [ ! -e "${STAGE}/${name}" ]; then
+            cp "${path}" "${STAGE}/${name}" || true
+            printf '%s\t%s\n' "${STAGE}/${name}" "${path}" >> "${NOTICE_ORIGINS}"
+        fi
     done
 done
 
@@ -126,6 +134,13 @@ bundled Qt libraries with your own build. Qt source code is available from
 https://download.qt.io/official_releases/qt/ and corresponding source for the
 exact bundled version on request.
 EOF
+
+ONNX_ROOT="$(cd "$(dirname "${ONNX_LIB}")/.." && pwd)"
+python3 "${ROOT}/../scripts/package_third_party_notices.py" \
+    --platform linux --selfrelease \
+    --output "${STAGE}/THIRD_PARTY_NOTICES.txt" \
+    --onnxruntime-root "${ONNX_ROOT}" \
+    --linux-origin-manifest "${NOTICE_ORIGINS}"
 
 # Bundled shared objects come from the CI host and may have no RUNPATH, so
 # transitive deps (QtCore -> ICU, curl -> OpenSSL) would resolve to the

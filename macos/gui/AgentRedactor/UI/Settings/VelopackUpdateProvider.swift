@@ -6,8 +6,7 @@ import Foundation
 //
 // The pinned velopack_libc dylib (macos/third_party/velopack, copied into
 // Contents/Frameworks by build-app.sh --selfrelease) is loaded with dlopen so
-// dev builds — and any future store/sandbox build shipping without the
-// dylib — never hard-depend on it (no header/link dependency at build time;
+// development builds shipping without the dylib never hard-depend on it
 // the include dir is only needed to regenerate this mirror). Hardened-runtime
 // releases load it under the com.apple.security.cs.disable-library-validation
 // entitlement (the dylib is third-party/ad-hoc signed, same as the bundled

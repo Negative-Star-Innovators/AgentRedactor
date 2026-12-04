@@ -1,10 +1,8 @@
 import SwiftUI
-import ServiceManagement
 
 /// Settings page: language combo (53 languages, live switch), start-on-login
-/// (SMAppService — the macOS equivalent of the Windows startup task / Linux
-/// autostart entry), update check, and master-password enable/disable through
-/// direct Apple authentication followed by the control API.
+/// (SMAppService), privacy-policy access, optional self-release update check,
+/// and master-password enable/disable through direct Apple authentication.
 struct SettingsPage: View {
     @EnvironmentObject var appState: AppState
     @ObservedObject private var loc = LocalizationManager.shared
@@ -14,6 +12,9 @@ struct SettingsPage: View {
             MasterPasswordCard()
             LanguageCard()
             StartOnLoginCard()
+            Link(destination: URL(string: "https://agentredactor.negativestarinnovators.com/privacy.html")!) {
+                LocText("MacSettings_PrivacyPolicy")
+            }
             #if !APPSTORE
             UpdatesCard()
             #endif
@@ -79,9 +80,9 @@ private struct StartOnLoginCard: View {
                         // serializes the engine write; the override holds
                         // until the poll confirms (no bounce).
                         Task {
-                            switch await appState.setStartOnBoot(newValue) {
+                            switch await appState.setStartOnBootFromUserAction(newValue) {
                             case .success:
-                                setLoginItemEnabled(newValue)
+                                break
                             case .failure(let error):
                                 serviceError = error.surfacedMessage
                             }
@@ -100,24 +101,11 @@ private struct StartOnLoginCard: View {
         }
     }
 
-    /// SMAppService is the macOS equivalent of the Windows startup task /
-    /// Linux autostart .desktop entry. Kept in agreement with the persisted
-    /// engine setting by the settings poll (see AppState.syncLoginItem).
-    func setLoginItemEnabled(_ enabled: Bool) {
-        do {
-            if enabled {
-                try SMAppService.mainApp.register()
-            } else {
-                try SMAppService.mainApp.unregister()
-            }
-        } catch {
-            serviceError = error.localizedDescription
-        }
-    }
 }
 
 // MARK: - Updates
 
+#if !APPSTORE
 private struct UpdatesCard: View {
     @EnvironmentObject var appState: AppState
     @State private var checking = false
@@ -168,6 +156,7 @@ private struct UpdatesCard: View {
         }
     }
 }
+#endif
 
 // MARK: - Master password
 
