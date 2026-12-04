@@ -28,6 +28,7 @@ import asyncio
 import json
 import re
 import threading
+import time
 import urllib.request
 from pathlib import Path
 
@@ -107,6 +108,26 @@ def chunk_engine(tmp_path_factory: pytest.TempPathFactory, mock_upstream: MockLL
     eng.start()
     yield eng
     eng.stop()
+
+
+def _run_cli_and_wait_for_listener(engine: CliEngine, *args: str) -> None:
+    log_path = engine.config_dir / "agent_redactor.log"
+    log_offset = log_path.stat().st_size
+    result = engine.run_cli(*args)
+    assert result.returncode == 0, result.stdout + result.stderr
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        with log_path.open("rb") as log_file:
+            log_file.seek(log_offset)
+            restarted = (
+                f"[EngineApp] Started proxy on port {engine.proxy_port}".encode()
+                in log_file.read())
+        if restarted and _wait_for_port(engine.proxy_port, timeout=0.2):
+            return
+        time.sleep(0.05)
+    raise AssertionError(
+        f"listener did not restart after {' '.join(args)}\n"
+        + _engine_diagnostics(engine.config_dir, engine.process))
 
 
 def test_chunked_inference_window_and_accuracy(
@@ -199,10 +220,8 @@ def test_tokenizer_reference_ids_and_offsets(chunk_engine: CliEngine, mock_upstr
 def test_anthropic_opaque_fields_preserved_and_siblings_redacted(
     chunk_engine: CliEngine, mock_upstream: MockLLM
 ) -> None:
-    regex = chunk_engine.run_cli("regex", "add", r"sk-[a-z0-9-]+")
-    assert regex.returncode == 0, regex.stdout + regex.stderr
-    keyword = chunk_engine.run_cli("keywords", "add", "Pear")
-    assert keyword.returncode == 0, keyword.stdout + keyword.stderr
+    _run_cli_and_wait_for_listener(chunk_engine, "regex", "add", r"sk-[a-z0-9-]+")
+    _run_cli_and_wait_for_listener(chunk_engine, "keywords", "add", "Pear")
 
     signature = "sig-Pear-sk-opaque123-" + "A" * 10000
     redacted_data = "data-Pear-sk-opaque456-" + "B" * 10000
