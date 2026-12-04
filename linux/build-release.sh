@@ -25,6 +25,7 @@ OUT="${BUILD}/velopack"
 VERSION="$(tr -d '[:space:]' < "${ROOT}/../windows/version.txt")"
 ONNX_INCLUDE="${ONNXRUNTIME_INCLUDE_DIR:-$HOME/onnxruntime/include}"
 ONNX_LIB="${ONNXRUNTIME_LIB:-$HOME/onnxruntime/lib/libonnxruntime.so}"
+ONNX_ROOT="$(cd "$(dirname "${ONNX_LIB}")/.." && pwd)"
 
 # Arch-aware: mirrors the Windows win / win-arm64 channel split. The x64
 # channel keeps the original 'linux' name; ARM64 uses 'linux-arm64'.
@@ -96,7 +97,10 @@ for bin in "${STAGE}/agentredactor-gui.real" "${STAGE}/agentredactor"; do
         # (GNU cp prints a portability warning per call — hundreds per build).
         if [ ! -e "${STAGE}/${name}" ]; then
             cp "${path}" "${STAGE}/${name}" || true
-            printf '%s\t%s\n' "${STAGE}/${name}" "${path}" >> "${NOTICE_ORIGINS}"
+            case "${path}" in
+                "${ONNX_ROOT}"/*) ;;
+                *) printf '%s\t%s\n' "${STAGE}/${name}" "${path}" >> "${NOTICE_ORIGINS}" ;;
+            esac
         fi
     done
 done
@@ -116,7 +120,10 @@ find "${STAGE}/plugins" -name '*.so' -print0 | while IFS= read -r -d '' so; do
         if [[ "${name}" =~ ${EXCLUDE} ]]; then continue; fi
         if [ ! -e "${STAGE}/${name}" ]; then
             cp "${path}" "${STAGE}/${name}" || true
-            printf '%s\t%s\n' "${STAGE}/${name}" "${path}" >> "${NOTICE_ORIGINS}"
+            case "${path}" in
+                "${ONNX_ROOT}"/*) ;;
+                *) printf '%s\t%s\n' "${STAGE}/${name}" "${path}" >> "${NOTICE_ORIGINS}" ;;
+            esac
         fi
     done
 done
@@ -135,7 +142,6 @@ https://download.qt.io/official_releases/qt/ and corresponding source for the
 exact bundled version on request.
 EOF
 
-ONNX_ROOT="$(cd "$(dirname "${ONNX_LIB}")/.." && pwd)"
 python3 "${ROOT}/../scripts/package_third_party_notices.py" \
     --platform linux --selfrelease \
     --output "${STAGE}/THIRD_PARTY_NOTICES.txt" \
