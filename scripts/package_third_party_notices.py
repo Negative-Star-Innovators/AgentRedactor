@@ -39,6 +39,16 @@ def nuget_notices(root: Path) -> list[tuple[str, Path]]:
     return found
 
 
+def dpkg_candidates(origin: str) -> list[str]:
+    candidates = [origin]
+    if origin.startswith("/lib/"):
+        candidates.append("/usr/lib/" + origin.removeprefix("/lib/"))
+    resolved = str(Path(origin).resolve())
+    if resolved not in candidates:
+        candidates.append(resolved)
+    return candidates
+
+
 def debian_notices(manifest: Path) -> list[tuple[str, str]]:
     origins = set()
     for line in read(manifest).splitlines():
@@ -48,9 +58,13 @@ def debian_notices(manifest: Path) -> list[tuple[str, str]]:
         origins.add(origin)
     packages = set()
     for origin in sorted(origins):
-        result = subprocess.run(
-            ["dpkg-query", "-S", origin], capture_output=True, text=True, check=False)
-        if result.returncode != 0:
+        result = None
+        for candidate in dpkg_candidates(origin):
+            result = subprocess.run(
+                ["dpkg-query", "-S", candidate], capture_output=True, text=True, check=False)
+            if result.returncode == 0:
+                break
+        if result is None or result.returncode != 0:
             raise RuntimeError(f"No Debian package owns bundled file {origin}")
         packages.add(result.stdout.split(":", 1)[0].strip())
     notices = []

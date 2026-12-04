@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from scripts.package_third_party_notices import dpkg_candidates
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/package_third_party_notices.py"
 
@@ -54,3 +56,11 @@ def test_linux_license_set(tmp_path: Path) -> None:
     assert "LGPL-3.0" in result
     assert "GPL-3.0" in result
     assert "Velopack-LICENSE" in result
+
+
+def test_linux_merged_usr_paths() -> None:
+    candidates = dpkg_candidates("/lib/aarch64-linux-gnu/libICE.so.6")
+    assert candidates[:2] == [
+        "/lib/aarch64-linux-gnu/libICE.so.6",
+        "/usr/lib/aarch64-linux-gnu/libICE.so.6",
+    ]
