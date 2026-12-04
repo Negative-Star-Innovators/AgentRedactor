@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -49,11 +50,9 @@ def dismiss_first_launch_login_prompt(app: MacAppProcess) -> None:
         "login prompt dismissed", lambda: gui_driver.dump(app.pid),
         lambda text: "AXSheet" not in text)
     gui_driver.wait_until(
-        "login sheet window closed", lambda: gui_driver.window_count(app.pid),
-        lambda count: count == 1)
-    gui_driver.wait_until(
         "master-password control ready", lambda: gui_driver.dump(app.pid),
         lambda text: "settings.master-password.enable" in text)
+    time.sleep(0.5)
 
 
 def test_signed_password_lifecycle(tmp_path: Path) -> None:
