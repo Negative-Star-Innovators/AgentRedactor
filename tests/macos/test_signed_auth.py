@@ -40,6 +40,18 @@ def authenticate() -> None:
                           lambda count: count == 0)
 
 
+def dismiss_first_launch_login_prompt(app: MacAppProcess) -> None:
+    initial_ui = gui_driver.wait_until(
+        "initial Store UI", lambda: gui_driver.dump(app.pid),
+        lambda text: "Not Now" in text or "settings.master-password.enable" in text)
+    if "Not Now" not in initial_ui:
+        return
+    gui_driver.click_title(app.pid, "Not Now")
+    gui_driver.wait_until(
+        "login prompt dismissed", lambda: gui_driver.dump(app.pid),
+        lambda text: "AXSheet" not in text)
+
+
 def test_signed_password_lifecycle(tmp_path: Path) -> None:
     app_path = Path(os.environ.get("AGENTREDACTOR_APP", ""))
     if not app_path.is_dir():
@@ -54,6 +66,7 @@ def test_signed_password_lifecycle(tmp_path: Path) -> None:
         app.start()
         app.wait_for_engine()
         gui_driver.wait_window(app.pid)
+        dismiss_first_launch_login_prompt(app)
         gui_driver.click(app.pid, "settings.master-password.enable")
         gui_driver.wait_until(
             "protection enabled",
