@@ -41,11 +41,9 @@ def authenticate() -> None:
 
 
 def dismiss_first_launch_login_prompt(app: MacAppProcess) -> None:
-    initial_ui = gui_driver.wait_until(
-        "initial Store UI", lambda: gui_driver.dump(app.pid),
-        lambda text: "Not Now" in text or "settings.master-password.enable" in text)
-    if "Not Now" not in initial_ui:
-        return
+    gui_driver.wait_until(
+        "first-launch login sheet", lambda: gui_driver.dump(app.pid),
+        lambda text: "Not Now" in text)
     gui_driver.click_title(app.pid, "Not Now")
     gui_driver.wait_until(
         "login prompt dismissed", lambda: gui_driver.dump(app.pid),
