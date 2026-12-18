@@ -183,7 +183,11 @@ Deploys run from CI (`.github/workflows/deploy-worker.yml`): PRs touching
 `install.ps1` PowerShell parse check; if the secrets below are configured, PRs
 also upload an **inactive** Worker version (`wrangler versions upload`) — it
 proves credentials + bundle work without touching what production serves.
-Pushes to `main` (and manual dispatches) deploy for real and then smoke-test
+Cloudflare rejects that upload when a new Durable Object class needs its first
+migration. In that case validation reports the limitation without deploying;
+an approved `wrangler deploy` must apply the initial migration before inactive
+version uploads can resume. Pushes to `main` (and manual dispatches) deploy
+for real and then smoke-test
 the live endpoints (`/health`, `/install.ps1`, a `/models` Range request, the
 update feeds).
 
