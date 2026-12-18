@@ -15,6 +15,8 @@ void InitializeLogging(const std::filesystem::path& logDir = L"");
 void LogMessage(const std::wstring& message);
 // Always-written lifecycle diagnostics (no user content allowed).
 void LogLifecycleMessage(const std::wstring& message);
+// Explicitly approved operational diagnostics eligible for an opt-in report.
+void LogShareableMessage(const std::wstring& message);
 
 // Runtime flag backing LOG/LOGF/LOG_TRAFFIC. LogManager is the single
 // source of truth and pushes changes here via SetFileLoggingEnabled.

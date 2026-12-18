@@ -58,13 +58,22 @@ if [ "${ARCH}" != "arm64" ]; then
 fi
 CHANNEL="osx-arm64"
 VPK_RID="osx-arm64"
+current_phase="Setup"
+phase_start=$SECONDS
+mark_phase() {
+    echo "CI_TIMING phase=${current_phase} elapsedSeconds=$((SECONDS - phase_start))"
+    current_phase="$1"
+    phase_start=$SECONDS
+}
 
+mark_phase "Fetch dependencies"
 echo "==> Fetching dependencies"
 bash "${ROOT}/fetch-deps.sh"
 bash "${ROOT}/fetch-velopack.sh"
 
 # Release build into the canonical macos/build tree — build-app.sh expects the
 # engine at macos/build/agentredactor (or macos/build/engine/agentredactor).
+mark_phase "Engine compile"
 echo "==> Building engine (Release, AR_SELFRELEASE=ON, version ${VERSION})"
 cmake -S "${ROOT}" -B "${ROOT}/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
@@ -72,6 +81,7 @@ cmake -S "${ROOT}" -B "${ROOT}/build" -G Ninja \
     -DAR_APPSTORE=OFF
 cmake --build "${ROOT}/build"
 
+mark_phase "GUI build and app assembly"
 echo "==> Building + assembling AgentRedactor.app (build-app.sh --selfrelease:"
 echo "    engine is AR_SELFRELEASE=ON, GUI compiles the updater in + bundles"
 echo "    velopack_libc_osx.dylib)"
@@ -80,6 +90,7 @@ bash "${ROOT}/build-app.sh" --selfrelease
 APP_BUNDLE_SRC="${ROOT}/build/AgentRedactor.app"
 [ -d "${APP_BUNDLE_SRC}" ] || { echo "ERROR: ${APP_BUNDLE_SRC} missing" >&2; exit 1; }
 
+mark_phase "Stage and bundle"
 echo "==> Staging app at ${STAGE_ROOT}"
 rm -rf "${STAGE_ROOT}" "${OUT}"
 mkdir -p "${STAGE_ROOT}"
@@ -172,6 +183,7 @@ else
 fi
 codesign --verify --deep --strict --verbose=2 "${STAGE_ROOT}/AgentRedactor.app"
 
+mark_phase "Velopack pack"
 echo "==> Packing Velopack updates (channel ${CHANNEL}, rid ${VPK_RID})"
 sign_args=()
 if [ "${NO_SIGN}" -eq 0 ] && [ -n "${SIGN_APP_IDENTITY:-}" ]; then
@@ -220,6 +232,7 @@ else
         --outputDir "${OUT}"
 fi
 
+mark_phase "Create and sign DMG"
 echo "==> Creating drag-and-drop DMG"
 DMG="${OUT}/AgentRedactor-${CHANNEL}.dmg"
 DMG_ROOT="${BUILD}/dmg-root"
@@ -330,5 +343,6 @@ test -f "${OUT}/releases.${CHANNEL}.json" || { echo "ERROR: missing releases.${C
 ls "${OUT}"/*-full.nupkg >/dev/null 2>&1 || { echo "ERROR: no full nupkg in ${OUT}" >&2; exit 1; }
 test -f "${DMG}" || { echo "ERROR: missing ${DMG}" >&2; exit 1; }
 
+mark_phase "Complete"
 echo "==> Done. Artifacts in ${OUT}:"
 ls -la "${OUT}"

@@ -41,6 +41,10 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Run Worker unit tests
+        working-directory: cloudflare
+        run: npm test
+
       # Compiles/bundles the Worker without uploading — catches syntax and
       # wrangler.toml errors on PRs (no credentials needed).
       - name: Validate Worker build (wrangler deploy --dry-run)

@@ -95,7 +95,7 @@ if (Test-Path $versionFile) {
 }
 $versionCore = ($buildVersion -split '[-+]')[0]
 $appVersionQuad = ($versionCore -replace '\.', ',') + ',0'
-$msbuildArgs = @("$root\AgentRedactor.vcxproj", "-p:Configuration=$Configuration", "-p:Platform=$Platform", "-p:RestorePackages=false", "-p:AppVersion=$buildVersion", "-p:AppVersionQuad=`"$appVersionQuad`"", "-m", "-verbosity:minimal")
+$msbuildArgs = @("$root\AgentRedactor.vcxproj", "-p:Configuration=$Configuration", "-p:Platform=$Platform", "-p:RestorePackages=false", "-p:AppVersion=$buildVersion", "-p:AppVersionQuad=`"$appVersionQuad`"", "-p:DevelopmentDefines=AGENTREDACTOR_DEVELOPMENT", "-m", "-verbosity:minimal")
 if ($VcpkgRoot) { $msbuildArgs += "-p:VcpkgRoot=$VcpkgRoot" }
 & $msbuild @msbuildArgs
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }

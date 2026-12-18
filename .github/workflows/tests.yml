@@ -1,5 +1,8 @@
 name: Tests
 
+env:
+  PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+
 # The tests drive the real application UI with FlaUI, so they need an
 # interactive Windows desktop session. The hosted jobs call the reusable
 # workflow in tests-gui.yml (same one the Self-Release pipeline uses to gate

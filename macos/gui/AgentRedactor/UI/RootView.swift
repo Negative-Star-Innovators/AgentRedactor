@@ -14,10 +14,11 @@ struct RootView: View {
     @State private var updateApplyError: ErrorAlert?
     #endif
     @State private var profilePendingRemoval: ApiKeyProfileModel?
+    @State private var showSupportReport = false
 
     var body: some View {
         NavigationSplitView {
-            List {
+            VStack(spacing: 0) {
                 HStack {
                     LocText("HomePage_ProfilesHeader.Text")
                     Spacer()
@@ -52,8 +53,24 @@ struct RootView: View {
                     .accessibilityIdentifier("profiles.add")
                 }
                 .accessibilityElement(children: .contain)
-                .listRowSeparator(.hidden)
-                SidebarProfileList(profilePendingRemoval: $profilePendingRemoval)
+                .padding()
+                Button {
+                    showSupportReport = true
+                } label: {
+                    Label {
+                        LocText("SupportReport_Button.Content")
+                    } icon: {
+                        Image(systemName: "exclamationmark.bubble")
+                    }
+                }
+                .buttonStyle(.borderless)
+                .padding(.horizontal)
+                .padding(.bottom, 12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("support.report")
+                List {
+                    SidebarProfileList(profilePendingRemoval: $profilePendingRemoval)
+                }
             }
             .navigationSplitViewColumnWidth(min: 200, ideal: 220)
         } detail: {
@@ -139,6 +156,10 @@ struct RootView: View {
                     Task { await appState.removeProfile(id: profile.id) }
                 },
                 secondaryButton: .cancel(Text(LocString("Dialog_CancelButton"))))
+        }
+        .sheet(isPresented: $showSupportReport) {
+            SupportReportView()
+                .environmentObject(appState)
         }
         .id(loc.effectiveTag) // force re-resolution of every string on language switch
         .environment(\.layoutDirection, loc.layoutDirection)

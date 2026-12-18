@@ -153,6 +153,7 @@ namespace FlaUIHelper
 
         private static int Main(string[] args)
         {
+            Console.OutputEncoding = new System.Text.UTF8Encoding(false);
             if (args.Length == 0)
             {
                 PrintUsage();
@@ -166,6 +167,10 @@ namespace FlaUIHelper
                     string command = args[0].ToLowerInvariant();
                     switch (command)
                     {
+                        case "click":
+                            return Click(automation, args);
+                        case "set-text":
+                            return SetText(automation, args);
                         case "add-keyword":
                             return AddKeyword(automation, args);
                         case "get-keywords":
@@ -2604,10 +2609,37 @@ namespace FlaUIHelper
 
         // --- Shared helpers ---
 
+        private static int Click(UIA3Automation automation, string[] args)
+        {
+            string id = GetArg(args, "--id");
+            if (string.IsNullOrEmpty(id)) return 1;
+            var window = PrepareWindow(automation);
+            var element = FindByAutomationId(window, id);
+            if (element == null) throw new InvalidOperationException($"Control '{id}' not found.");
+            InvokeElement(element);
+            Thread.Sleep(SettleDelayMs);
+            Console.WriteLine("OK");
+            return 0;
+        }
+
+        private static int SetText(UIA3Automation automation, string[] args)
+        {
+            string id = GetArg(args, "--id");
+            string value = GetArg(args, "--value");
+            if (string.IsNullOrEmpty(id) || value == null) return 1;
+            var window = PrepareWindow(automation);
+            var element = FindByAutomationId(window, id);
+            if (element == null) throw new InvalidOperationException($"Control '{id}' not found.");
+            SetTextBoxValue(element.AsTextBox(), value);
+            Console.WriteLine("OK");
+            return 0;
+        }
+
         private static Window PrepareWindow(UIA3Automation automation)
         {
             var window = GetMainWindow(automation);
-            window.WaitUntilClickable(TimeSpan.FromSeconds(5));
+            if (window.FindFirstDescendant(x => x.ByAutomationId("SupportReportDescription")) == null)
+                window.WaitUntilClickable(TimeSpan.FromSeconds(5));
             BringToForeground(window);
             MaximizeWindow(window);
             Thread.Sleep(WindowPrepareDelayMs);

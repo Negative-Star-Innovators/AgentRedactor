@@ -207,6 +207,29 @@ final class AppState: ObservableObject, @unchecked Sendable {
         return true
     }
 
+    func supportDiagnostics() async -> [SupportLogEntry] {
+        await withCheckedContinuation { continuation in
+            engineQueue.async {
+                guard let response = try? self.client.get("/support/diagnostics"),
+                      response.status == 200,
+                      let raw = response.body as? [Any] else {
+                    continuation.resume(returning: [])
+                    return
+                }
+                continuation.resume(returning: raw.compactMap(SupportLogEntry.fromJSON))
+            }
+        }
+    }
+
+    func clearSupportDiagnostics() async {
+        _ = await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            engineQueue.async {
+                _ = try? self.client.delete("/logs")
+                continuation.resume()
+            }
+        }
+    }
+
     private func prepareLoginItemForLaunch() async {
         #if APPSTORE
         guard !LoginItemPreferences.storePromptShown else { return }

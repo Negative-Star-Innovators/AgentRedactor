@@ -1,0 +1,323 @@
+#include "pch.h"
+#include "SupportReportDialog.h"
+#include "AppState.h"
+#include "SupportReportClient.h"
+#include "constants.h"
+#include "localization.h"
+#include "utils.h"
+#include <wil/cppwinrt_helpers.h>
+#include <regex>
+#include <winrt/Microsoft.UI.Xaml.Automation.h>
+#include <winrt/Windows.ApplicationModel.DataTransfer.h>
+
+using namespace winrt;
+using namespace Microsoft::UI::Xaml;
+using namespace Microsoft::UI::Xaml::Controls;
+using namespace Microsoft::UI::Xaml::Automation;
+
+namespace AgentRedactor {
+namespace {
+std::wstring WindowsVersion() {
+    using VersionFunction = LONG(WINAPI*)(OSVERSIONINFOEXW*);
+    auto ntdll = GetModuleHandleW(L"ntdll.dll");
+    auto function = ntdll ? reinterpret_cast<VersionFunction>(GetProcAddress(ntdll, "RtlGetVersion")) : nullptr;
+    OSVERSIONINFOEXW version = {};
+    version.dwOSVersionInfoSize = sizeof(version);
+    if (function && function(&version) == 0) {
+        return std::to_wstring(version.dwMajorVersion) + L"." + std::to_wstring(version.dwMinorVersion)
+            + L"." + std::to_wstring(version.dwBuildNumber);
+    }
+    return L"unknown";
+}
+
+std::wstring Trimmed(std::wstring value) {
+    const auto first = value.find_first_not_of(L" \t\r\n");
+    if (first == std::wstring::npos) return L"";
+    const auto last = value.find_last_not_of(L" \t\r\n");
+    return value.substr(first, last - first + 1);
+}
+
+bool ValidEmail(const std::wstring& email) {
+    if (email.empty()) return true;
+    if (email.size() > 254) return false;
+    return std::regex_match(email, std::wregex(L"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"));
+}
+
+TextBlock MakeText(const std::wstring& text) {
+    TextBlock block;
+    block.Text(text);
+    block.TextWrapping(TextWrapping::Wrap);
+    return block;
+}
+
+template<typename T>
+void SetAutomationId(const T& control, const std::wstring& id) {
+    AutomationProperties::SetAutomationId(control, id);
+}
+}
+
+SupportReportDialog::SupportReportDialog() {
+    dialog_.Title(box_value(LocString(L"SupportReport_Title/Text")));
+    dialog_.PrimaryButtonText(LocString(L"SupportReport_SendButton/Content"));
+    dialog_.CloseButtonText(LocString(L"SupportReport_CancelButton/Content"));
+    dialog_.DefaultButton(ContentDialogButton::Primary);
+    dialog_.PrimaryButtonClick([this](winrt::Windows::Foundation::IInspectable const&, ContentDialogButtonClickEventArgs const& args) {
+        args.Cancel(true);
+        SendReportAsync();
+    });
+
+    StackPanel content;
+    content.Spacing(12);
+    content.Width(640);
+    content.Children().Append(MakeText(LocString(L"SupportReport_Intro/Text")));
+
+    StackPanel links;
+    links.Orientation(Orientation::Horizontal);
+    links.Spacing(12);
+    HyperlinkButton privacy;
+    privacy.Content(box_value(LocString(L"SupportReport_Privacy/Content")));
+    privacy.NavigateUri(Windows::Foundation::Uri(L"https://agentredactor.negativestarinnovators.com/privacy"));
+    privacy.Padding(Thickness{0});
+    links.Children().Append(privacy);
+    HyperlinkButton support;
+    support.Content(box_value(L"support@negativestarinnovators.com"));
+    support.NavigateUri(Windows::Foundation::Uri(L"mailto:support@negativestarinnovators.com"));
+    support.Padding(Thickness{0});
+    links.Children().Append(support);
+    content.Children().Append(links);
+
+    content.Children().Append(MakeText(LocString(L"SupportReport_BuildHeader/Text")));
+    buildInfoText_.FontFamily(Media::FontFamily(L"Consolas"));
+    buildInfoText_.FontSize(12);
+    buildInfoText_.TextWrapping(TextWrapping::Wrap);
+    Border buildBorder;
+    buildBorder.CornerRadius(CornerRadius{6});
+    buildBorder.BorderThickness(Thickness{1});
+    buildBorder.Padding(Thickness{12});
+    buildBorder.Child(buildInfoText_);
+    content.Children().Append(buildBorder);
+
+    content.Children().Append(MakeText(LocString(L"SupportReport_EmailLabel/Text")));
+    emailBox_.PlaceholderText(LocString(L"SupportReport_EmailPlaceholder/PlaceholderText"));
+    emailBox_.MaxLength(254);
+    SetAutomationId(emailBox_, L"SupportReportEmail");
+    content.Children().Append(emailBox_);
+    content.Children().Append(MakeText(LocString(L"SupportReport_DescriptionLabel/Text")));
+    descriptionBox_.PlaceholderText(LocString(L"SupportReport_DescriptionPlaceholder/PlaceholderText"));
+    descriptionBox_.Height(110);
+    descriptionBox_.MaxLength(8000);
+    descriptionBox_.AcceptsReturn(true);
+    descriptionBox_.TextWrapping(TextWrapping::Wrap);
+    SetAutomationId(descriptionBox_, L"SupportReportDescription");
+    content.Children().Append(descriptionBox_);
+
+    includeLogsCheck_.Content(box_value(LocString(L"SupportReport_IncludeLogs/Content")));
+    SetAutomationId(includeLogsCheck_, L"SupportReportIncludeLogs");
+    includeLogsCheck_.Click([this](winrt::Windows::Foundation::IInspectable const&, RoutedEventArgs const&) { IncludeLogs_Click(); });
+    content.Children().Append(includeLogsCheck_);
+    auto hint = MakeText(LocString(L"SupportReport_LogsHint/Text"));
+    hint.FontSize(12);
+    hint.Opacity(0.7);
+    content.Children().Append(hint);
+
+    logsPanel_.Visibility(Visibility::Collapsed);
+    logsStatusText_.TextWrapping(TextWrapping::Wrap);
+    logsPanel_.Children().Append(logsStatusText_);
+    logsList_.MaxHeight(220);
+    logsList_.SelectionMode(ListViewSelectionMode::None);
+    logsPanel_.Children().Append(logsList_);
+    content.Children().Append(logsPanel_);
+
+
+    statusText_.TextWrapping(TextWrapping::Wrap);
+    SetAutomationId(statusText_, L"SupportReportStatus");
+    content.Children().Append(statusText_);
+
+    referenceText_.Visibility(Visibility::Collapsed);
+    SetAutomationId(referenceText_, L"SupportReportReference");
+    content.Children().Append(referenceText_);
+    copyReferenceButton_.Content(box_value(LocString(L"SupportReport_CopyReference/Content")));
+    copyReferenceButton_.HorizontalAlignment(HorizontalAlignment::Left);
+    copyReferenceButton_.Visibility(Visibility::Collapsed);
+    SetAutomationId(copyReferenceButton_, L"SupportReportCopyReference");
+    copyReferenceButton_.Click([this](winrt::Windows::Foundation::IInspectable const&, RoutedEventArgs const&) { CopyReference_Click(); });
+    content.Children().Append(copyReferenceButton_);
+
+    ScrollViewer scroll;
+    scroll.VerticalScrollBarVisibility(ScrollBarVisibility::Auto);
+    scroll.MaxHeight(680);
+    scroll.Content(content);
+    dialog_.Content(scroll);
+
+    std::wstring engineVersion = L"unavailable";
+    if (auto app = AppState::Instance()) {
+        nlohmann::json status;
+        if (app->GetStatusSnapshot(status)) {
+            engineVersion = Utils::Utf8ToWide(status.value("engineVersion", std::string("unavailable")));
+        }
+    }
+#if defined(AGENTREDACTOR_SELFRELEASE)
+    const std::string channel = "self-release";
+    const std::string package = "velopack";
+#elif defined(AGENTREDACTOR_DEVELOPMENT)
+    const std::string channel = "development";
+    const std::string package = "development";
+#else
+    const std::string channel = "microsoft-store";
+    const std::string package = "msix";
+#endif
+#if defined(_M_ARM64)
+    const std::string arch = "arm64";
+#else
+    const std::string arch = "x64";
+#endif
+    const std::string appVersion = Utils::WideToUtf8(APP_VERSION);
+    const std::string osVersion = Utils::WideToUtf8(WindowsVersion());
+    build_ = {
+        {"appVersion", appVersion},
+        {"engineVersion", Utils::WideToUtf8(engineVersion)},
+        {"os", "windows"},
+        {"osVersion", osVersion},
+        {"arch", arch},
+        {"channel", channel},
+        {"package", package}
+    };
+    buildInfoText_.Text(LocFormat(L"SupportReport_BuildFormat/Text", {
+        APP_VERSION, engineVersion, L"Windows", Utils::Utf8ToWide(osVersion),
+        Utils::Utf8ToWide(arch), Utils::Utf8ToWide(channel), Utils::Utf8ToWide(package)
+    }));
+
+    descriptionBox_.TextChanged([this](winrt::Windows::Foundation::IInspectable const&, TextChangedEventArgs const&) { UpdateSendState(); });
+    UpdateSendState();
+}
+
+void SupportReportDialog::IncludeLogs_Click() {
+    const bool include = includeLogsCheck_.IsChecked().GetBoolean();
+    logsPanel_.Visibility(include ? Visibility::Visible : Visibility::Collapsed);
+    if (include && !diagnosticsLoaded_) LoadDiagnostics();
+    UpdateSendState();
+}
+
+void SupportReportDialog::LoadDiagnostics() {
+    diagnosticsLoaded_ = true;
+    diagnostics_ = nlohmann::json::array();
+    logChecks_.clear();
+    logsList_.Items().Clear();
+    if (auto app = AppState::Instance(); app && app->Engine()) {
+        nlohmann::json entries;
+        if (app->Engine()->Get(L"/support/diagnostics", entries) && entries.is_array()) {
+            for (const auto& entry : entries) {
+                if (!entry.is_object() || entry.value("sensitivity", std::string()) != "shareable") continue;
+                if (!entry.contains("id") || !entry.contains("timestamp") || !entry.contains("session") ||
+                    !entry.contains("summary") || !entry.contains("details")) continue;
+                diagnostics_.push_back(entry);
+            }
+        }
+    }
+
+    int index = 0;
+    for (const auto& entry : diagnostics_) {
+        std::wstring text = L"[" + Utils::Utf8ToWide(entry["timestamp"].get<std::string>())
+            + L"] [" + Utils::Utf8ToWide(entry["session"].get<std::string>()) + L"] "
+            + Utils::Utf8ToWide(entry["summary"].get<std::string>());
+        const std::string details = entry["details"].get<std::string>();
+        if (!details.empty()) text += L"\n" + Utils::Utf8ToWide(details);
+        CheckBox check;
+        check.Content(box_value(text));
+        check.IsChecked(true);
+        SetAutomationId(check, L"SupportReportLog_" + std::to_wstring(index));
+        check.Click([this](winrt::Windows::Foundation::IInspectable const&, RoutedEventArgs const&) { UpdateSendState(); });
+        logChecks_.push_back(check);
+        logsList_.Items().Append(check);
+        ++index;
+    }
+    logsStatusText_.Text(diagnostics_.empty()
+        ? LocString(L"SupportReport_NoLogs/Text")
+        : LocFormat(L"SupportReport_LogCount/Text", { std::to_wstring(diagnostics_.size()) }));
+}
+
+void SupportReportDialog::UpdateSendState() {
+    bool hasLogs = false;
+    if (includeLogsCheck_.IsChecked().GetBoolean()) {
+        for (const auto& check : logChecks_) {
+            if (check.IsChecked().GetBoolean()) {
+                hasLogs = true;
+                break;
+            }
+        }
+    }
+    const bool hasDescription = !Trimmed(descriptionBox_.Text().c_str()).empty();
+    dialog_.IsPrimaryButtonEnabled(!sending_ && (hasDescription || hasLogs));
+}
+
+nlohmann::json SupportReportDialog::BuildReport() {
+    nlohmann::json logs = nlohmann::json::array();
+    if (includeLogsCheck_.IsChecked().GetBoolean()) {
+        for (size_t index = 0; index < logChecks_.size() && index < diagnostics_.size(); ++index) {
+            if (logChecks_[index].IsChecked().GetBoolean()) logs.push_back(diagnostics_[index]);
+        }
+    }
+    nlohmann::json report = {
+        {"schemaVersion", 1},
+        {"description", Utils::WideToUtf8(descriptionBox_.Text().c_str())},
+        {"build", build_},
+        {"logs", std::move(logs)}
+    };
+    const std::wstring email = Trimmed(emailBox_.Text().c_str());
+    if (!email.empty()) report["email"] = Utils::WideToUtf8(email);
+    return report;
+}
+
+void SupportReportDialog::SetSending(bool sending) {
+    sending_ = sending;
+    emailBox_.IsEnabled(!sending);
+    descriptionBox_.IsEnabled(!sending);
+    includeLogsCheck_.IsEnabled(!sending);
+    logsList_.IsEnabled(!sending);
+    UpdateSendState();
+}
+
+winrt::fire_and_forget SupportReportDialog::SendReportAsync() {
+    auto lifetime = shared_from_this();
+    if (lifetime->sending_) co_return;
+    const std::wstring email = Trimmed(lifetime->emailBox_.Text().c_str());
+    if (!ValidEmail(email)) {
+        lifetime->statusText_.Text(LocString(L"SupportReport_EmailInvalid/Text"));
+        co_return;
+    }
+    const auto report = lifetime->BuildReport();
+    const std::wstring description = Trimmed(lifetime->descriptionBox_.Text().c_str());
+    if (description.empty() && report["logs"].empty()) {
+        lifetime->statusText_.Text(LocString(L"SupportReport_SendValidation/Text"));
+        co_return;
+    }
+
+    lifetime->statusText_.Text(LocString(L"SupportReport_Sending/Text"));
+    lifetime->SetSending(true);
+    co_await resume_background();
+    const auto result = SupportReportClient::Submit(report);
+    co_await wil::resume_foreground(lifetime->dialog_.DispatcherQueue());
+    lifetime->SetSending(false);
+    if (!result.success) {
+        lifetime->statusText_.Text(LocFormat(L"SupportReport_Error/Text", { result.error }));
+        co_return;
+    }
+
+    lifetime->reference_ = result.reference;
+    lifetime->referenceText_.Text(LocFormat(L"SupportReport_ReferenceFormat/Text", { result.reference }));
+    lifetime->referenceText_.Visibility(Visibility::Visible);
+    lifetime->copyReferenceButton_.Visibility(Visibility::Visible);
+    lifetime->statusText_.Text(email.empty()
+        ? LocFormat(L"SupportReport_SuccessWithoutEmail/Text", { result.reference })
+        : LocFormat(L"SupportReport_SuccessWithEmail/Text", { result.reference, email }));
+    lifetime->dialog_.IsPrimaryButtonEnabled(false);
+    lifetime->dialog_.CloseButtonText(LocString(L"SupportReport_DoneButton/Content"));
+}
+
+void SupportReportDialog::CopyReference_Click() {
+    if (reference_.empty()) return;
+    Windows::ApplicationModel::DataTransfer::DataPackage package;
+    package.SetText(reference_);
+    Windows::ApplicationModel::DataTransfer::Clipboard::SetContent(package);
+}
+}

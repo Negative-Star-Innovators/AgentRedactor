@@ -684,4 +684,30 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>This entry already exists.</value>
   </data>
+
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Information that will be sent</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App version: {0}&#xA;Engine version: {1}&#xA;OS: {2} {3}&#xA;Architecture: {4}&#xA;Channel: {5}&#xA;Package: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Email address (optional, only for replies about this report)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>What went wrong? Required if you do not include diagnostics.</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Describe the problem, what you expected, and steps to reproduce it.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Include up to 100 shareable diagnostic entries</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Only explicitly shareable operational diagnostics from the current and previous sessions are eligible. Sensitive traffic logs are never included. Review every entry and uncheck anything you do not want to send.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>No shareable diagnostics are available. You can still send a description and build information.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Review {0} entries. Uncheck an entry to exclude it.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Send report</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Done</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Enter a description or include at least one diagnostic entry.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Enter a valid email address or leave it empty.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Sending your report…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Report submitted successfully. Reference: {0}. We may reply to you at {1}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Report submitted successfully. Reference: {0}. For follow-up, email support@negativestarinnovators.com and include this reference.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Reference: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Copy reference</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Report not sent: {0}</value></data>
 </root>

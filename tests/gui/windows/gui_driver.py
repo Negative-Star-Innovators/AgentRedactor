@@ -267,6 +267,14 @@ def set_show_sensitive(enabled: bool) -> None:
     )
 
 
+def click(automation_id: str) -> None:
+    _run_helper("click", "--id", automation_id)
+
+
+def set_text(automation_id: str, value: str) -> None:
+    _run_helper("set-text", "--id", automation_id, "--value", value)
+
+
 def get_is_enabled(automation_id: str) -> bool:
     """Return whether the control with the given AutomationId is enabled."""
     output = _run_helper("get-is-enabled", "--id", automation_id).strip()

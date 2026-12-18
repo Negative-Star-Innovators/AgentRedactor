@@ -1,5 +1,8 @@
 name: Build Linux
 
+env:
+  PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+
 # Linux CI builds the core + engine + Qt GUI on Ubuntu (x64 and arm64), runs
 # the cross-platform and Linux suites, and packs final-version candidates on
 # main. Tags and manual publish dispatches promote the exact tested candidate
@@ -63,6 +66,11 @@ jobs:
             BASE="${{ github.event.before }}"
           fi
           python3 scripts/ci_platform_changes.py --base "$BASE"
+
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py
 
   build:
     needs: changes

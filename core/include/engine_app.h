@@ -78,6 +78,8 @@ private:
     HttpResponse ApiUnlock(const std::string& body);
     HttpResponse ApiHelloVerify(const std::wstring& query);
     HttpResponse ApiGetLogs(const std::wstring& profileParam);
+    HttpResponse ApiDeleteLogs();
+    HttpResponse ApiGetSupportDiagnostics();
 
     static HttpResponse JsonResponse(int statusCode, const std::string& body);
 

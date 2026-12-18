@@ -1,5 +1,8 @@
 name: GUI Tests (reusable)
 
+env:
+  PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+
 # Reusable FlaUI GUI-test job, called by:
 #   - tests.yml               (manual dispatch; tests the Store-channel
 #                              AgentRedactor-release-bin[-arm64] artifact from
@@ -44,6 +47,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: repo
+
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 repo/scripts/ci_run_timing.py
 
       - name: Download prebuilt AgentRedactor binaries (current run)
         if: inputs.run-id == ''

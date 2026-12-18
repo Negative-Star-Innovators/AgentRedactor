@@ -16,6 +16,14 @@ $root = $PSScriptRoot
 $buildDir = "$root\build"
 $outDir = "$buildDir\$Platform\Release"
 $archLower = $Platform.ToLower()
+$script:currentPhase = "Tool discovery"
+$script:phaseStart = Get-Date
+function Mark-BuildPhase([string]$Name) {
+    $elapsed = [Math]::Round(((Get-Date) - $script:phaseStart).TotalSeconds, 3)
+    Write-Host "CI_TIMING phase=$script:currentPhase elapsedSeconds=$elapsed"
+    $script:currentPhase = $Name
+    $script:phaseStart = Get-Date
+}
 
 # Both channels are versioned from version.txt unless -Version is given.
 if (-not $PSBoundParameters.ContainsKey('Version')) {
@@ -136,12 +144,14 @@ if ($Clean -and (Test-Path $buildDir)) {
 # ============================================================================
 # BUILD
 # ============================================================================
+Mark-BuildPhase "NuGet restore"
 Write-Host ""
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host "Restoring NuGet packages..." -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 & $nuget restore "$root\AgentRedactor.vcxproj" -PackagesDirectory "$root\packages"
 if ($LASTEXITCODE -ne 0) { throw "NuGet restore failed" }
+Mark-BuildPhase "GUI compile"
 
 Write-Host ""
 Write-Host "========================================" -ForegroundColor Cyan
@@ -176,6 +186,7 @@ if ($SelfRelease) {
 }
 & $msbuild @msbuildArgs
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+Mark-BuildPhase "Engine compile"
 
 # --- Build the engine (headless proxy process, no NuGet) ---------------------
 Write-Host ""
@@ -197,6 +208,7 @@ if ($SelfRelease) {
 }
 & $msbuild @engineBuildArgs
 if ($LASTEXITCODE -ne 0) { throw "Engine build failed" }
+Mark-BuildPhase "Notices and model staging"
 Copy-Item "$root\..\third_party\hf_tokenizer\LICENSE.tokenizers" "$outDir\LICENSE.tokenizers.txt" -Force
 
 $vcpkgRoot = if ($env:VCPKG_ROOT) { $env:VCPKG_ROOT } else { [IO.Path]::GetFullPath("$root\..\..\vcpkg") }
@@ -265,6 +277,7 @@ foreach ($ico in $icoFiles) {
 # GENERATE RESOURCES.PRI
 # ============================================================================
 Write-Host ""
+Mark-BuildPhase "Resource generation"
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host "Generating resources.pri..." -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
@@ -295,6 +308,7 @@ Write-Host "Generated resources.pri" -ForegroundColor Green
 Remove-Item -Path $priStage -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -Path "$outDir\resources.pri.xml" -Force -ErrorAction SilentlyContinue
 Remove-Item -Path "$outDir\resources.language-*.pri.xml" -Force -ErrorAction SilentlyContinue
+Mark-BuildPhase "Packaging"
 
 # ============================================================================
 # MSIX (Store channel only)
@@ -347,6 +361,7 @@ if ($SelfRelease) {
     Write-Host "EXE output: $outDir\AgentRedactorUI.exe" -ForegroundColor Green
     Write-Host "Velopack output: $velopackOut" -ForegroundColor Green
     Write-Host "========================================" -ForegroundColor Green
+    Mark-BuildPhase "Complete"
     return
 }
 
@@ -433,3 +448,4 @@ Write-Host "Build complete!" -ForegroundColor Green
 Write-Host "EXE output: $outDir\AgentRedactorUI.exe" -ForegroundColor Green
 Write-Host "MSIX output: $msixPath" -ForegroundColor Green
 Write-Host "========================================" -ForegroundColor Green
+Mark-BuildPhase "Complete"

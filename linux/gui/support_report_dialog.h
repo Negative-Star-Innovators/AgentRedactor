@@ -1,0 +1,52 @@
+#pragma once
+
+#include <QDialog>
+#include <QJsonArray>
+#include <QJsonObject>
+
+class AppState;
+class QCheckBox;
+class QLabel;
+class QLineEdit;
+class QListWidget;
+class QNetworkAccessManager;
+class QNetworkReply;
+class QPlainTextEdit;
+class QProgressBar;
+class QPushButton;
+
+class SupportReportDialog : public QDialog {
+    Q_OBJECT
+public:
+    explicit SupportReportDialog(AppState* appState, QWidget* parent = nullptr);
+
+private slots:
+    void loadDiagnostics();
+    void updateSendState();
+    void sendReport();
+    void copyReference();
+
+private:
+    QJsonObject buildReport() const;
+    void setSending(bool sending);
+    void finishReply(QNetworkReply* reply);
+
+    AppState* appState_ = nullptr;
+    QNetworkAccessManager* network_ = nullptr;
+    QJsonObject build_;
+    QJsonArray diagnostics_;
+    QLineEdit* emailEdit_ = nullptr;
+    QPlainTextEdit* descriptionEdit_ = nullptr;
+    QCheckBox* includeLogsCheck_ = nullptr;
+    QListWidget* logsList_ = nullptr;
+    QLabel* logsStatus_ = nullptr;
+    QLabel* statusLabel_ = nullptr;
+    QLabel* referenceLabel_ = nullptr;
+    QProgressBar* progress_ = nullptr;
+    QPushButton* sendButton_ = nullptr;
+    QPushButton* closeButton_ = nullptr;
+    QPushButton* copyReferenceButton_ = nullptr;
+    QString reference_;
+    bool diagnosticsLoaded_ = false;
+    bool sending_ = false;
+};
