@@ -848,10 +848,19 @@ async def test_support_report_preview_and_cancel(gui: GuiContext) -> None:
     app = gui.app
     app.press_named("Report a problem")
     app.find(name="Information that will be sent")
-    app.press_named("Include up to 100 shareable diagnostic entries")
+    app.press_named("Include up to 100 shareable diagnostic entries", role="check box")
+
+    def preview_text() -> str:
+        values = []
+        for node in app.find_all():
+            value = app.text_of(node) or node.get_name()
+            if value:
+                values.append(value)
+        return "\n".join(values)
+
     wait_until(
         "shareable diagnostics",
-        lambda: app.dump_tree(max_lines=250),
+        preview_text,
         lambda text: "Engine started" in text and "Channel: development" in text,
     )
     app.press_named("Cancel")
