@@ -47,6 +47,7 @@ struct SupportReportView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     GroupBox {
                         Text(build.displayText)
+                            .accessibilityLabel(build.displayText)
                             .font(.system(.caption, design: .monospaced))
                             .textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading)

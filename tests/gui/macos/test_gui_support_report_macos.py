@@ -24,10 +24,18 @@ def test_support_report_preview_and_cancel(app: MacAppProcess) -> None:
         lambda exists: exists,
     )
     gui_driver.click(app.pid, "supportReport.includeLogs")
+    from conftest import SOURCE_APP
+    is_selfrelease = (SOURCE_APP / "Contents" / "Frameworks" / "velopack_libc_osx.dylib").is_file()
+    channel = os.environ.get("AGENTREDACTOR_TEST_CHANNEL", "self-release" if is_selfrelease else "development")
+    package = os.environ.get("AGENTREDACTOR_TEST_PACKAGE", "dmg" if is_selfrelease else "development")
     gui_driver.wait_until(
         "shareable diagnostics",
         lambda: gui_driver.dump(app.pid),
-        lambda text: "Engine started" in text and "Channel: development" in text,
+        lambda text: (
+            "Engine started" in text
+            and f"Channel: {channel}" in text
+            and f"Package: {package}" in text
+        ),
     )
     gui_driver.click(app.pid, "supportReport.cancel")
     gui_driver.wait_until(
