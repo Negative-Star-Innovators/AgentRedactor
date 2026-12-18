@@ -148,7 +148,17 @@ func run(_ arguments: [String]) throws {
                 let title = attribute(element, kAXTitleAttribute) as? String ?? ""
                 let identifier = attribute(element, kAXIdentifierAttribute) as? String ?? ""
                 let description = attribute(element, kAXDescriptionAttribute) as? String ?? ""
-                print("\(role) title=\(title) id=\(identifier) description=\(description)")
+                var text = ""
+                if role == "AXStaticText", let raw = attribute(element, kAXValueAttribute) {
+                    if let value = raw as? String {
+                        text = value
+                    } else if let value = raw as? NSAttributedString {
+                        text = value.string
+                    } else {
+                        text = String(describing: raw)
+                    }
+                }
+                print("\(role) title=\(title) id=\(identifier) description=\(description) value=\(text)")
             }
         }
     case "activate":
