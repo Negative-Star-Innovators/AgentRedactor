@@ -120,7 +120,7 @@ jobs:
             exit 1
           }
           echo "$out"
-          url=$(echo "$out" | grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' | head -1)
+          url=$(echo "$out" | grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' | head -1 || true)
           if [ -n "$url" ]; then
             echo "Preview URL: $url — smoke-testing (best effort)"
             curl -sf "$url/health" | grep -q '"ok":true' && echo 'preview /health OK' \
