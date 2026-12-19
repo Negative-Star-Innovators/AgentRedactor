@@ -73,7 +73,7 @@ async function readBody(request) {
 export function validateReport(report) {
   checkKeys(report, ['schemaVersion', 'description', 'email', 'build', 'logs'], 'report');
   if (report.schemaVersion !== 1) throw new ReportError(400, 'Unsupported report schema.');
-  const description = text(report.description, 'description', MAX_DESCRIPTION);
+  const description = text(report.description, 'description', MAX_DESCRIPTION, { required: true });
   const email = report.email === undefined ? '' : text(report.email, 'email', 254);
   if (email && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /[\r\n]/.test(email))) {
     throw new ReportError(400, 'Email address is invalid.');
@@ -108,9 +108,6 @@ export function validateReport(report) {
     if (clean.sensitivity !== 'shareable') throw new ReportError(400, 'Only shareable diagnostics may be submitted.');
     return clean;
   });
-  if (!description.trim() && logs.length === 0) {
-    throw new ReportError(400, 'Provide a description or include at least one diagnostic entry.');
-  }
   return { schemaVersion: 1, description, email, build, logs };
 }
 
@@ -154,7 +151,7 @@ function emailText(report, reference) {
     `Reply email: ${report.email || 'Not provided'}`,
     '',
     'DESCRIPTION',
-    report.description || '(No description provided; diagnostics included.)',
+    report.description,
   ];
   if (report.logs.length) {
     lines.push('', `SHAREABLE DIAGNOSTICS (${report.logs.length} entries)`);

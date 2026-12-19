@@ -128,6 +128,7 @@ SupportReportDialog::SupportReportDialog() {
     logsPanel_.Children().Append(logsStatusText_);
     logsList_.MaxHeight(220);
     logsList_.SelectionMode(ListViewSelectionMode::None);
+    logsList_.IsItemClickEnabled(false);
     logsPanel_.Children().Append(logsList_);
     content.Children().Append(logsPanel_);
 
@@ -258,7 +259,6 @@ void SupportReportDialog::IncludeLogs_Click() {
 void SupportReportDialog::LoadDiagnostics() {
     diagnosticsLoaded_ = true;
     diagnostics_ = nlohmann::json::array();
-    logChecks_.clear();
     logsList_.Items().Clear();
     if (auto app = AppState::Instance(); app && app->Engine()) {
         nlohmann::json entries;
@@ -272,21 +272,15 @@ void SupportReportDialog::LoadDiagnostics() {
         }
     }
 
-    int index = 0;
     for (const auto& entry : diagnostics_) {
         std::wstring text = L"[" + Utils::Utf8ToWide(entry["timestamp"].get<std::string>())
             + L"] [" + Utils::Utf8ToWide(entry["session"].get<std::string>()) + L"] "
             + Utils::Utf8ToWide(entry["summary"].get<std::string>());
         const std::string details = entry["details"].get<std::string>();
         if (!details.empty()) text += L"\n" + Utils::Utf8ToWide(details);
-        CheckBox check;
-        check.Content(MakeText(text));
-        check.IsChecked(true);
-        SetAutomationId(check, L"SupportReportLog_" + std::to_wstring(index));
-        check.Click([this](winrt::Windows::Foundation::IInspectable const&, RoutedEventArgs const&) { UpdateSendState(); });
-        logChecks_.push_back(check);
-        logsList_.Items().Append(check);
-        ++index;
+        auto block = MakeText(text);
+        block.FontSize(12);
+        logsList_.Items().Append(block);
     }
     logsStatusText_.Text(diagnostics_.empty()
         ? LocString(L"SupportReport_NoLogs/Text")
@@ -294,25 +288,14 @@ void SupportReportDialog::LoadDiagnostics() {
 }
 
 void SupportReportDialog::UpdateSendState() {
-    bool hasLogs = false;
-    if (includeLogsCheck_.IsChecked().GetBoolean()) {
-        for (const auto& check : logChecks_) {
-            if (check.IsChecked().GetBoolean()) {
-                hasLogs = true;
-                break;
-            }
-        }
-    }
     const bool hasDescription = !Trimmed(descriptionBox_.Text().c_str()).empty();
-    dialog_.IsPrimaryButtonEnabled(!sending_ && (hasDescription || hasLogs));
+    dialog_.IsPrimaryButtonEnabled(!sending_ && hasDescription);
 }
 
 nlohmann::json SupportReportDialog::BuildReport() {
     nlohmann::json logs = nlohmann::json::array();
     if (includeLogsCheck_.IsChecked().GetBoolean()) {
-        for (size_t index = 0; index < logChecks_.size() && index < diagnostics_.size(); ++index) {
-            if (logChecks_[index].IsChecked().GetBoolean()) logs.push_back(diagnostics_[index]);
-        }
+        for (const auto& entry : diagnostics_) logs.push_back(entry);
     }
     nlohmann::json report = {
         {"schemaVersion", 1},
@@ -350,7 +333,7 @@ winrt::fire_and_forget SupportReportDialog::SendReportAsync() {
     }
     const auto report = lifetime->BuildReport();
     const std::wstring description = Trimmed(lifetime->descriptionBox_.Text().c_str());
-    if (description.empty() && report["logs"].empty()) {
+    if (description.empty()) {
         lifetime->statusText_.Text(LocString(L"SupportReport_SendValidation/Text"));
         co_return;
     }

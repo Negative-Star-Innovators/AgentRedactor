@@ -8,7 +8,6 @@ struct SupportReportView: View {
     @State private var problemDescription = ""
     @State private var includeLogs = true
     @State private var diagnostics: [SupportLogEntry] = []
-    @State private var selectedIDs: Set<String> = []
     @State private var diagnosticsLoaded = false
     @State private var sending = false
     @State private var statusMessage = ""
@@ -19,12 +18,8 @@ struct SupportReportView: View {
         SupportBuildMetadata.current(engineVersion: appState.status.engineVersion)
     }
 
-    private var hasSelectedLogs: Bool {
-        includeLogs && diagnostics.contains { selectedIDs.contains($0.id) }
-    }
-
     private var canSend: Bool {
-        !sending && (!problemDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || hasSelectedLogs)
+        !sending && !problemDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     var body: some View {
@@ -100,28 +95,17 @@ struct SupportReportView: View {
                             ScrollView {
                                 VStack(alignment: .leading, spacing: 10) {
                                     ForEach(diagnostics) { entry in
-                                        Toggle(isOn: Binding(
-                                            get: { selectedIDs.contains(entry.id) },
-                                            set: { selected in
-                                                if selected {
-                                                    selectedIDs.insert(entry.id)
-                                                } else {
-                                                    selectedIDs.remove(entry.id)
-                                                }
-                                            })) {
-                                            VStack(alignment: .leading, spacing: 3) {
-                                                Text("[\(entry.timestamp)] [\(entry.session)] \(entry.summary)")
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text("[\(entry.timestamp)] [\(entry.session)] \(entry.summary)")
+                                                .font(.system(.caption, design: .monospaced))
+                                                .textSelection(.enabled)
+                                            if !entry.details.isEmpty {
+                                                Text(entry.details)
                                                     .font(.system(.caption, design: .monospaced))
+                                                    .foregroundStyle(.secondary)
                                                     .textSelection(.enabled)
-                                                if !entry.details.isEmpty {
-                                                    Text(entry.details)
-                                                        .font(.system(.caption, design: .monospaced))
-                                                        .foregroundStyle(.secondary)
-                                                        .textSelection(.enabled)
-                                                }
                                             }
                                         }
-                                        .toggleStyle(.checkbox)
                                         .accessibilityIdentifier("supportReport.log.\(entry.id)")
                                     }
                                 }
@@ -219,7 +203,6 @@ struct SupportReportView: View {
         Task {
             let entries = await appState.supportDiagnostics()
             diagnostics = entries
-            selectedIDs = Set(entries.map(\.id))
         }
     }
 
@@ -231,8 +214,8 @@ struct SupportReportView: View {
             statusIsError = true
             return
         }
-        let selectedLogs = includeLogs ? diagnostics.filter { selectedIDs.contains($0.id) } : []
-        if problemDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && selectedLogs.isEmpty {
+        let selectedLogs = includeLogs ? diagnostics : []
+        if problemDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             statusMessage = LocString("SupportReport_SendValidation.Text")
             statusIsError = true
             return

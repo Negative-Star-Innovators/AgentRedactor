@@ -103,14 +103,14 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     descriptionEdit_->setObjectName(QStringLiteral("supportReportDescription"));
     descriptionEdit_->setPlaceholderText(tr("Describe the problem, what you expected, and steps to reproduce it."));
     descriptionEdit_->setMaximumHeight(110);
-    form->addRow(tr("What went wrong? Required if you do not include diagnostics."), descriptionEdit_);
+    form->addRow(tr("What went wrong? (required)"), descriptionEdit_);
     layout->addLayout(form);
 
     includeLogsCheck_ = new QCheckBox(tr("Include logs"), this);
     includeLogsCheck_->setObjectName(QStringLiteral("supportReportIncludeLogs"));
     includeLogsCheck_->setChecked(true);
     layout->addWidget(includeLogsCheck_);
-    auto* hint = new QLabel(tr("Logs may contain sensitive data. Remove any entry you don't want to send."), this);
+    auto* hint = new QLabel(tr("Review the logs below. If anything looks sensitive, deselect Include logs."), this);
     hint->setWordWrap(true);
     layout->addWidget(hint);
     logsStatus_ = new QLabel(this);
@@ -204,7 +204,6 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
         if (checked && !diagnosticsLoaded_) loadDiagnostics();
         updateSendState();
     });
-    connect(logsList_, &QListWidget::itemChanged, this, &SupportReportDialog::updateSendState);
     connect(descriptionEdit_, &QPlainTextEdit::textChanged, this, &SupportReportDialog::updateSendState);
     connect(sendButton_, &QPushButton::clicked, this, &SupportReportDialog::sendReport);
     connect(closeButton_, &QPushButton::clicked, this, &QDialog::accept);
@@ -236,33 +235,21 @@ void SupportReportDialog::loadDiagnostics() {
         const QString details = entry.value(QStringLiteral("details")).toString();
         if (!details.isEmpty()) text += QStringLiteral("\n") + details;
         auto* item = new QListWidgetItem(text, logsList_);
-        item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsUserCheckable);
-        item->setCheckState(Qt::Checked);
+        item->setFlags(Qt::ItemIsEnabled);
     }
     logsStatus_->setText(diagnostics_.isEmpty()
         ? tr("No shareable diagnostics are available. You can still send a description and build information.")
-        : tr("Review %1 entries. Uncheck an entry to exclude it.").arg(diagnostics_.size()));
+        : tr("%1 log entries shown below.").arg(diagnostics_.size()));
 }
 
 void SupportReportDialog::updateSendState() {
-    bool hasLogs = false;
-    if (includeLogsCheck_->isChecked()) {
-        for (int index = 0; index < logsList_->count(); ++index) {
-            if (logsList_->item(index)->checkState() == Qt::Checked) {
-                hasLogs = true;
-                break;
-            }
-        }
-    }
-    sendButton_->setEnabled(!sending_ && (!descriptionEdit_->toPlainText().trimmed().isEmpty() || hasLogs));
+    sendButton_->setEnabled(!sending_ && !descriptionEdit_->toPlainText().trimmed().isEmpty());
 }
 
 QJsonObject SupportReportDialog::buildReport() const {
     QJsonArray logs;
     if (includeLogsCheck_->isChecked()) {
-        for (int index = 0; index < logsList_->count() && index < diagnostics_.size(); ++index) {
-            if (logsList_->item(index)->checkState() == Qt::Checked) logs.append(diagnostics_[index]);
-        }
+        for (const auto& entry : diagnostics_) logs.append(entry);
     }
     QJsonObject report{
         {QStringLiteral("schemaVersion"), 1},
@@ -295,8 +282,8 @@ void SupportReportDialog::sendReport() {
         return;
     }
     const auto report = buildReport();
-    if (descriptionEdit_->toPlainText().trimmed().isEmpty() && report.value(QStringLiteral("logs")).toArray().isEmpty()) {
-        statusLabel_->setText(tr("Enter a description or include at least one diagnostic entry."));
+    if (descriptionEdit_->toPlainText().trimmed().isEmpty()) {
+        statusLabel_->setText(tr("Enter a description before sending your report."));
         return;
     }
     setSending(true);

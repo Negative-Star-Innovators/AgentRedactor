@@ -70802,7 +70802,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What went wrong? Required if you do not include diagnostics."
+            "value" : "What went wrong? (required)"
           }
         }
       }
@@ -70892,7 +70892,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Review {0} entries. Uncheck an entry to exclude it."
+            "value" : "{0} log entries shown below."
           }
         }
       }
@@ -70902,7 +70902,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Logs may contain sensitive data. Remove any entry you don't want to send."
+            "value" : "Review the logs below. If anything looks sensitive, deselect Include logs."
           }
         }
       }
@@ -70952,7 +70952,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter a description or include at least one diagnostic entry."
+            "value" : "Enter a description before sending your report."
           }
         }
       }

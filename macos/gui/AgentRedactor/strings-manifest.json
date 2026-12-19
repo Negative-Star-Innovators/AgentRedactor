@@ -10963,7 +10963,7 @@
     "en": "Copy reference"
   },
   "SupportReport_DescriptionLabel.Text": {
-    "en": "What went wrong? Required if you do not include diagnostics."
+    "en": "What went wrong? (required)"
   },
   "SupportReport_DescriptionPlaceholder.PlaceholderText": {
     "en": "Describe the problem, what you expected, and steps to reproduce it."
@@ -10990,10 +10990,10 @@
     "en": "Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report."
   },
   "SupportReport_LogCount.Text": {
-    "en": "Review {0} entries. Uncheck an entry to exclude it."
+    "en": "{0} log entries shown below."
   },
   "SupportReport_LogsHint.Text": {
-    "en": "Logs may contain sensitive data. Remove any entry you don't want to send."
+    "en": "Review the logs below. If anything looks sensitive, deselect Include logs."
   },
   "SupportReport_NoLogs.Text": {
     "en": "No shareable diagnostics are available. You can still send a description and build information."
@@ -11008,7 +11008,7 @@
     "en": "Send report"
   },
   "SupportReport_SendValidation.Text": {
-    "en": "Enter a description or include at least one diagnostic entry."
+    "en": "Enter a description before sending your report."
   },
   "SupportReport_Sending.Text": {
     "en": "Sending your report…"

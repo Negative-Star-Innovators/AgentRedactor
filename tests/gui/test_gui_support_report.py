@@ -144,7 +144,7 @@ def read_clipboard() -> str:
 
 
 @pytest.mark.asyncio
-async def test_support_report_cancel_then_send_with_selected_diagnostics(
+async def test_support_report_requires_description_and_sends_reviewed_logs(
     support_gui_app: GuiAppProcess,
     support_server: MockSupportServer,
 ) -> None:
@@ -152,22 +152,18 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
     wait_until(
         "support report dialog with default logs",
         dialog_text,
-        lambda text: "Information that will be sent" in text and "Review " in text,
+        lambda text: "Information that will be sent" in text and "log entries shown below" in text,
     )
     assert "Include logs" in dialog_text()
-    assert "Logs may contain sensitive data. Remove any entry you don't want to send." in dialog_text()
+    assert "What went wrong? (required)" in dialog_text()
+    assert "Review the logs below. If anything looks sensitive, deselect Include logs." in dialog_text()
+    assert "Uncheck an entry" not in dialog_text()
+    assert "Engine started" in dialog_text()
     assert get_is_checked("SupportReportIncludeLogs") is True
-    assert get_is_enabled("PrimaryButton") is True
-
-    click("SupportReportIncludeLogs")
-    assert get_is_checked("SupportReportIncludeLogs") is False
     assert get_is_enabled("PrimaryButton") is False
-    click("SupportReportIncludeLogs")
-    wait_until("logs re-included", dialog_text, lambda text: "Review " in text)
-    assert get_is_checked("SupportReportIncludeLogs") is True
-    assert get_is_enabled("PrimaryButton") is True
 
     set_text("SupportReportDescription", "Invalid email must not submit anything")
+    assert get_is_enabled("PrimaryButton") is True
     set_text("SupportReportEmail", "not-an-email")
     click("PrimaryButton")
     wait_until("email validation", dialog_text, lambda text: "Enter a valid email address" in text)
@@ -183,16 +179,13 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
     assert support_server.reports == []
 
     click("ReportProblemButton")
-    wait_until("logs loaded by default", dialog_text, lambda text: "Review " in text)
+    wait_until("logs loaded by default", dialog_text, lambda text: "log entries shown below" in text)
     assert get_is_checked("SupportReportIncludeLogs") is True
-    match = re.search(r"Review (\d+) entries", dialog_text())
+    assert get_is_enabled("PrimaryButton") is False
+    match = re.search(r"(\d+) log entries shown below", dialog_text())
     assert match is not None
     total_diagnostics = int(match.group(1))
     assert total_diagnostics >= 2
-    assert get_is_checked("SupportReportLog_0") is True
-    click("SupportReportLog_0")
-    assert get_is_checked("SupportReportLog_0") is False
-    assert get_is_enabled("PrimaryButton") is True
 
     set_text("SupportReportEmail", "person@example.com")
     set_text("SupportReportDescription", "The proxy listener failed during this test.")
@@ -221,7 +214,7 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
     assert report["build"]["arch"] == "x64"
     assert report["build"]["channel"] == os.environ.get("AGENTREDACTOR_TEST_CHANNEL", "development")
     assert report["build"]["package"] == os.environ.get("AGENTREDACTOR_TEST_PACKAGE", "development")
-    assert len(report["logs"]) == total_diagnostics - 1
+    assert len(report["logs"]) == total_diagnostics
     assert all(entry["sensitivity"] == "shareable" for entry in report["logs"])
     assert all(set(entry) == {"id", "timestamp", "session", "summary", "details", "sensitivity"} for entry in report["logs"])
     assert all("profileAlias" not in entry and "body" not in entry for entry in report["logs"])
@@ -235,7 +228,7 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
 
 
 @pytest.mark.asyncio
-async def test_support_report_logs_without_description_or_email(
+async def test_support_report_deselect_logs_sends_description_only(
     support_gui_app: GuiAppProcess,
     support_server: MockSupportServer,
 ) -> None:
@@ -243,14 +236,15 @@ async def test_support_report_logs_without_description_or_email(
     wait_until(
         "support report dialog with default logs",
         dialog_text,
-        lambda text: "Information that will be sent" in text and "Review " in text,
+        lambda text: "Information that will be sent" in text and "log entries shown below" in text,
     )
     assert get_is_checked("SupportReportIncludeLogs") is True
-    assert get_is_enabled("PrimaryButton") is True
-    click("SupportReportIncludeLogs")
     assert get_is_enabled("PrimaryButton") is False
     click("SupportReportIncludeLogs")
-    wait_until("logs re-included", dialog_text, lambda text: "Review " in text)
+    assert get_is_checked("SupportReportIncludeLogs") is False
+    assert get_is_enabled("PrimaryButton") is False
+
+    set_text("SupportReportDescription", "Send without any logs please")
     assert get_is_enabled("PrimaryButton") is True
     support_server.fail_next = True
     click("PrimaryButton")
@@ -274,8 +268,7 @@ async def test_support_report_logs_without_description_or_email(
     click("SupportReportCopyReference")
     assert read_clipboard() == "AR-0123456789ABCDEF"
     report = support_server.reports[-1]
-    assert report["description"] == ""
+    assert report["description"] == "Send without any logs please"
     assert "email" not in report
-    assert report["logs"]
-    assert all(entry["sensitivity"] == "shareable" for entry in report["logs"])
+    assert report["logs"] == []
     dismiss_content_dialog()

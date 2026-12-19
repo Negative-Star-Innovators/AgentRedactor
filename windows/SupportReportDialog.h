@@ -39,7 +39,6 @@ namespace AgentRedactor
 
         nlohmann::json build_;
         nlohmann::json diagnostics_ = nlohmann::json::array();
-        std::vector<winrt::Microsoft::UI::Xaml::Controls::CheckBox> logChecks_;
         std::wstring reference_;
         bool diagnosticsLoaded_ = false;
         bool sending_ = false;

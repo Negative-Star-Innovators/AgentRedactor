@@ -80,9 +80,8 @@ test('accepts macOS App Store metadata', () => {
   assert.equal(valid.build.package, 'pkg');
 });
 
-test('allows logs without a description and omits replyTo without email', async () => {
+test('omits replyTo without email', async () => {
   const report = makeReport();
-  report.description = '';
   delete report.email;
   const env = makeEnv();
   const response = await supportReport(request(report), env);
@@ -90,11 +89,20 @@ test('allows logs without a description and omits replyTo without email', async 
   assert.equal(env.sent[0].replyTo, undefined);
 });
 
-test('requires a description or at least one selected diagnostic', () => {
-  const report = makeReport();
-  report.description = '   ';
-  report.logs = [];
-  assert.throws(() => validateReport(report), /Provide a description/);
+test('requires a non-empty description even when logs are included', async () => {
+  for (const description of ['', '   ', undefined]) {
+    const report = makeReport();
+    if (description === undefined) {
+      delete report.description;
+    } else {
+      report.description = description;
+    }
+    assert.throws(() => validateReport(report), /description (is required|must be a string)/);
+    const env = makeEnv();
+    const response = await supportReport(request(report), env);
+    assert.equal(response.status, 400);
+    assert.equal(env.sent.length, 0);
+  }
 });
 
 test('rejects sensitive or unexpected fields', () => {
