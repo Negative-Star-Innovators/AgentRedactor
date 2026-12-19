@@ -4,10 +4,8 @@
 #include "constants.h"
 
 #include <QCheckBox>
-#include <QClipboard>
 #include <QDesktopServices>
 #include <QFormLayout>
-#include <QGuiApplication>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QJsonDocument>
@@ -18,9 +16,9 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QPlainTextEdit>
-#include <QProgressBar>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QStackedLayout>
 #include <QSysInfo>
 #include <QTimer>
 #include <QUrl>
@@ -33,8 +31,9 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     setModal(true);
     resize(680, 720);
 
-    auto* layout = new QVBoxLayout(this);
-    auto* intro = new QLabel(tr("Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report."), this);
+    formPage_ = new QWidget(this);
+    auto* layout = new QVBoxLayout(formPage_);
+    auto* intro = new QLabel(tr("Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report."), formPage_);
     intro->setWordWrap(true);
     layout->addWidget(intro);
     auto* links = new QHBoxLayout;
@@ -119,25 +118,11 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     logsList_->setMaximumHeight(220);
     layout->addWidget(logsList_);
 
-    progress_ = new QProgressBar(this);
-    progress_->setRange(0, 0);
-    progress_->setVisible(false);
-    layout->addWidget(progress_);
-    statusLabel_ = new QLabel(this);
+    statusLabel_ = new QLabel(formPage_);
     statusLabel_->setObjectName(QStringLiteral("supportReportStatus"));
     statusLabel_->setWordWrap(true);
     layout->addWidget(statusLabel_);
-    referenceLabel_ = new QLabel(this);
-    referenceLabel_->setObjectName(QStringLiteral("supportReportReference"));
-    referenceLabel_->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
-    referenceLabel_->setVisible(false);
-    layout->addWidget(referenceLabel_);
 
-    copyReferenceButton_ = new QPushButton(tr("Copy reference"), this);
-    copyReferenceButton_->setObjectName(QStringLiteral("supportReportCopyReference"));
-    copyReferenceButton_->setVisible(false);
-    connect(copyReferenceButton_, &QPushButton::clicked, this, &SupportReportDialog::copyReference);
-    layout->addWidget(copyReferenceButton_);
     auto* buttons = new QHBoxLayout;
     buttons->addStretch();
     sendButton_ = new QPushButton(tr("Send report"), this);
@@ -147,6 +132,39 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     buttons->addWidget(sendButton_);
     buttons->addWidget(closeButton_);
     layout->addLayout(buttons);
+
+    stateStack_ = new QStackedLayout(this);
+    stateStack_->addWidget(formPage_);
+
+    sendingPage_ = new QWidget(this);
+    auto* sendingLayout = new QVBoxLayout(sendingPage_);
+    auto* sendingLabel = new QLabel(tr("Sending your report…"), sendingPage_);
+    sendingLabel->setObjectName(QStringLiteral("supportReportSending"));
+    sendingLabel->setAlignment(Qt::AlignCenter);
+    sendingLabel->setWordWrap(true);
+    sendingLayout->addWidget(sendingLabel);
+    stateStack_->addWidget(sendingPage_);
+
+    confirmationPage_ = new QWidget(this);
+    auto* confirmationLayout = new QVBoxLayout(confirmationPage_);
+    confirmationLayout->addStretch();
+    confirmationLabel_ = new QLabel(confirmationPage_);
+    confirmationLabel_->setObjectName(QStringLiteral("supportReportConfirmation"));
+    confirmationLabel_->setAlignment(Qt::AlignCenter);
+    confirmationLabel_->setWordWrap(true);
+    confirmationLayout->addWidget(confirmationLabel_);
+    referenceLabel_ = new QLabel(confirmationPage_);
+    referenceLabel_->setObjectName(QStringLiteral("supportReportReference"));
+    referenceLabel_->setAlignment(Qt::AlignCenter);
+    referenceLabel_->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
+    confirmationLayout->addWidget(referenceLabel_);
+    confirmationLayout->addStretch();
+    auto* doneButton = new QPushButton(tr("Done"), confirmationPage_);
+    doneButton->setObjectName(QStringLiteral("supportReportDone"));
+    connect(doneButton, &QPushButton::clicked, this, &QDialog::accept);
+    confirmationLayout->addWidget(doneButton, 0, Qt::AlignCenter);
+    stateStack_->addWidget(confirmationPage_);
+    stateStack_->setCurrentWidget(formPage_);
 
     connect(includeLogsCheck_, &QCheckBox::toggled, this, [this](bool checked) {
         logsList_->setVisible(checked);
@@ -226,7 +244,7 @@ QJsonObject SupportReportDialog::buildReport() const {
 
 void SupportReportDialog::setSending(bool sending) {
     sending_ = sending;
-    progress_->setVisible(sending);
+    stateStack_->setCurrentWidget(sending ? sendingPage_ : formPage_);
     emailEdit_->setEnabled(!sending);
     descriptionEdit_->setEnabled(!sending);
     includeLogsCheck_->setEnabled(!sending);
@@ -262,27 +280,20 @@ void SupportReportDialog::finishReply(QNetworkReply* reply) {
     const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
     const auto document = QJsonDocument::fromJson(reply->readAll());
     reply->deleteLater();
-    setSending(false);
     const auto object = document.object();
     if (status == 201 && object.value(QStringLiteral("reference")).isString()) {
+        sending_ = false;
         reference_ = object.value(QStringLiteral("reference")).toString();
         referenceLabel_->setText(tr("Reference: %1").arg(reference_));
-        referenceLabel_->setVisible(true);
-        copyReferenceButton_->setVisible(true);
-        statusLabel_->setText(emailEdit_->text().trimmed().isEmpty()
+        confirmationLabel_->setText(emailEdit_->text().trimmed().isEmpty()
             ? tr("Report submitted successfully. Reference: %1. For follow-up, email support@negativestarinnovators.com and include this reference.").arg(reference_)
             : tr("Report submitted successfully. Reference: %1. We may reply to you at %2.").arg(reference_, emailEdit_->text().trimmed()));
-        sendButton_->setEnabled(false);
-        closeButton_->setText(tr("Done"));
-        closeButton_->setEnabled(true);
+        stateStack_->setCurrentWidget(confirmationPage_);
         return;
     }
+    setSending(false);
     QString error = object.value(QStringLiteral("error")).toString();
     if (error.isEmpty()) error = reply->errorString();
     if (error.isEmpty()) error = tr("The support service returned an unexpected response.");
     statusLabel_->setText(tr("Report not sent: %1").arg(error));
-}
-
-void SupportReportDialog::copyReference() {
-    if (!reference_.isEmpty()) QGuiApplication::clipboard()->setText(reference_);
 }

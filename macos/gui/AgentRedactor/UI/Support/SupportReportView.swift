@@ -1,5 +1,4 @@
 import SwiftUI
-import AppKit
 
 struct SupportReportView: View {
     @EnvironmentObject var appState: AppState
@@ -29,6 +28,11 @@ struct SupportReportView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            if sending {
+                sendingView
+            } else if !reference.isEmpty {
+                confirmationView
+            } else {
             LocText("SupportReport_Title.Text")
                 .font(.title2)
                 .bold()
@@ -129,30 +133,12 @@ struct SupportReportView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
 
-            if sending {
-                ProgressView()
-                    .controlSize(.small)
-            }
             if !statusMessage.isEmpty {
                 Text(statusMessage)
                     .font(.callout)
                     .foregroundStyle(statusIsError ? Color.red : Color.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("supportReport.status")
-            }
-            if !reference.isEmpty {
-                Text(LocFormat("SupportReport_ReferenceFormat.Text", reference))
-                    .font(.system(.body, design: .monospaced))
-                    .bold()
-                    .textSelection(.enabled)
-                    .accessibilityIdentifier("supportReport.reference")
-                Button {
-                    NSPasteboard.general.clearContents()
-                    NSPasteboard.general.setString(reference, forType: .string)
-                } label: {
-                    LocText("SupportReport_CopyReference.Content")
-                }
-                .accessibilityIdentifier("supportReport.copyReference")
             }
 
             HStack {
@@ -164,11 +150,11 @@ struct SupportReportView: View {
                 }
                 .disabled(!canSend)
                 .accessibilityIdentifier("supportReport.send")
-                Button(reference.isEmpty ? LocString("SupportReport_CancelButton.Content") : LocString("SupportReport_DoneButton.Content")) {
+                Button(LocString("SupportReport_CancelButton.Content")) {
                     dismiss()
                 }
-                .disabled(sending)
                 .accessibilityIdentifier("supportReport.cancel")
+            }
             }
         }
         .padding(22)
@@ -176,6 +162,40 @@ struct SupportReportView: View {
         .onChange(of: problemDescription) { _, newValue in
             if newValue.count > 8000 { problemDescription = String(newValue.prefix(8000)) }
         }
+    }
+
+    private var sendingView: some View {
+        VStack {
+            Spacer()
+            ProgressView {
+                LocText("SupportReport_Sending.Text")
+            }
+            .accessibilityIdentifier("supportReport.status")
+            Spacer()
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var confirmationView: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            Text(statusMessage)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("supportReport.status")
+            Text(LocFormat("SupportReport_ReferenceFormat.Text", reference))
+                .font(.system(.body, design: .monospaced))
+                .bold()
+                .textSelection(.enabled)
+                .accessibilityIdentifier("supportReport.reference")
+            Spacer()
+            HStack {
+                Spacer()
+                Button(LocString("SupportReport_DoneButton.Content")) { dismiss() }
+                    .accessibilityIdentifier("supportReport.cancel")
+                Spacer()
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private func loadDiagnostics() {

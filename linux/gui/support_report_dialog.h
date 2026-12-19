@@ -12,8 +12,8 @@ class QListWidget;
 class QNetworkAccessManager;
 class QNetworkReply;
 class QPlainTextEdit;
-class QProgressBar;
 class QPushButton;
+class QStackedLayout;
 
 class SupportReportDialog : public QDialog {
     Q_OBJECT
@@ -24,7 +24,6 @@ private slots:
     void loadDiagnostics();
     void updateSendState();
     void sendReport();
-    void copyReference();
 
 private:
     QJsonObject buildReport() const;
@@ -42,10 +41,13 @@ private:
     QLabel* logsStatus_ = nullptr;
     QLabel* statusLabel_ = nullptr;
     QLabel* referenceLabel_ = nullptr;
-    QProgressBar* progress_ = nullptr;
+    QLabel* confirmationLabel_ = nullptr;
+    QStackedLayout* stateStack_ = nullptr;
+    QWidget* formPage_ = nullptr;
+    QWidget* sendingPage_ = nullptr;
+    QWidget* confirmationPage_ = nullptr;
     QPushButton* sendButton_ = nullptr;
     QPushButton* closeButton_ = nullptr;
-    QPushButton* copyReferenceButton_ = nullptr;
     QString reference_;
     bool diagnosticsLoaded_ = false;
     bool sending_ = false;

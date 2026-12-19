@@ -8,7 +8,6 @@
 #include <wil/cppwinrt_helpers.h>
 #include <regex>
 #include <winrt/Microsoft.UI.Xaml.Automation.h>
-#include <winrt/Windows.ApplicationModel.DataTransfer.h>
 
 using namespace winrt;
 using namespace Microsoft::UI::Xaml;
@@ -134,23 +133,32 @@ SupportReportDialog::SupportReportDialog() {
     SetAutomationId(statusText_, L"SupportReportStatus");
     content.Children().Append(statusText_);
 
-    referenceText_.Visibility(Visibility::Collapsed);
-    SetAutomationId(referenceText_, L"SupportReportReference");
-    content.Children().Append(referenceText_);
-    copyReferenceButton_.Content(box_value(LocString(L"SupportReport_CopyReference/Content")));
-    copyReferenceButton_.HorizontalAlignment(HorizontalAlignment::Left);
-    copyReferenceButton_.Visibility(Visibility::Collapsed);
-    SetAutomationId(copyReferenceButton_, L"SupportReportCopyReference");
-    copyReferenceButton_.Click([this](winrt::Windows::Foundation::IInspectable const&, RoutedEventArgs const&) { CopyReference_Click(); });
-    content.Children().Append(copyReferenceButton_);
+    formScroll_.VerticalScrollBarVisibility(ScrollBarVisibility::Auto);
+    formScroll_.HorizontalScrollBarVisibility(ScrollBarVisibility::Disabled);
+    formScroll_.HorizontalScrollMode(ScrollMode::Disabled);
+    formScroll_.MaxHeight(680);
+    formScroll_.Content(content);
 
-    ScrollViewer scroll;
-    scroll.VerticalScrollBarVisibility(ScrollBarVisibility::Auto);
-    scroll.HorizontalScrollBarVisibility(ScrollBarVisibility::Disabled);
-    scroll.HorizontalScrollMode(ScrollMode::Disabled);
-    scroll.MaxHeight(680);
-    scroll.Content(content);
-    dialog_.Content(scroll);
+    sendingText_ = MakeText(LocString(L"SupportReport_Sending/Text"));
+    sendingText_.FontSize(18);
+    sendingText_.HorizontalAlignment(HorizontalAlignment::Center);
+    sendingText_.VerticalAlignment(VerticalAlignment::Center);
+    sendingText_.Visibility(Visibility::Collapsed);
+    SetAutomationId(sendingText_, L"SupportReportSending");
+
+    confirmationText_ = MakeText(L"");
+    confirmationText_.FontSize(16);
+    confirmationText_.HorizontalAlignment(HorizontalAlignment::Center);
+    confirmationText_.VerticalAlignment(VerticalAlignment::Center);
+    confirmationText_.Visibility(Visibility::Collapsed);
+    SetAutomationId(confirmationText_, L"SupportReportConfirmation");
+
+    Grid stateRoot;
+    stateRoot.MaxWidth(640);
+    stateRoot.Children().Append(formScroll_);
+    stateRoot.Children().Append(sendingText_);
+    stateRoot.Children().Append(confirmationText_);
+    dialog_.Content(stateRoot);
 
     std::wstring engineVersion = L"unavailable";
     if (auto app = AppState::Instance()) {
@@ -273,6 +281,11 @@ nlohmann::json SupportReportDialog::BuildReport() {
 
 void SupportReportDialog::SetSending(bool sending) {
     sending_ = sending;
+    formScroll_.Visibility(sending ? Visibility::Collapsed : Visibility::Visible);
+    sendingText_.Visibility(sending ? Visibility::Visible : Visibility::Collapsed);
+    confirmationText_.Visibility(Visibility::Collapsed);
+    dialog_.PrimaryButtonText(sending ? L"" : LocString(L"SupportReport_SendButton/Content"));
+    dialog_.CloseButtonText(sending ? L"" : LocString(L"SupportReport_CancelButton/Content"));
     emailBox_.IsEnabled(!sending);
     descriptionBox_.IsEnabled(!sending);
     includeLogsCheck_.IsEnabled(!sending);
@@ -300,27 +313,21 @@ winrt::fire_and_forget SupportReportDialog::SendReportAsync() {
     co_await resume_background();
     const auto result = SupportReportClient::Submit(report);
     co_await wil::resume_foreground(lifetime->dialog_.DispatcherQueue());
-    lifetime->SetSending(false);
     if (!result.success) {
+        lifetime->SetSending(false);
         lifetime->statusText_.Text(LocFormat(L"SupportReport_Error/Text", { result.error }));
         co_return;
     }
 
-    lifetime->reference_ = result.reference;
-    lifetime->referenceText_.Text(LocFormat(L"SupportReport_ReferenceFormat/Text", { result.reference }));
-    lifetime->referenceText_.Visibility(Visibility::Visible);
-    lifetime->copyReferenceButton_.Visibility(Visibility::Visible);
-    lifetime->statusText_.Text(email.empty()
+    lifetime->sending_ = false;
+    lifetime->formScroll_.Visibility(Visibility::Collapsed);
+    lifetime->sendingText_.Visibility(Visibility::Collapsed);
+    lifetime->confirmationText_.Text(email.empty()
         ? LocFormat(L"SupportReport_SuccessWithoutEmail/Text", { result.reference })
         : LocFormat(L"SupportReport_SuccessWithEmail/Text", { result.reference, email }));
-    lifetime->dialog_.IsPrimaryButtonEnabled(false);
+    lifetime->confirmationText_.Visibility(Visibility::Visible);
+    lifetime->dialog_.PrimaryButtonText(L"");
     lifetime->dialog_.CloseButtonText(LocString(L"SupportReport_DoneButton/Content"));
-}
-
-void SupportReportDialog::CopyReference_Click() {
-    if (reference_.empty()) return;
-    Windows::ApplicationModel::DataTransfer::DataPackage package;
-    package.SetText(reference_);
-    Windows::ApplicationModel::DataTransfer::Clipboard::SetContent(package);
+    lifetime->dialog_.DefaultButton(ContentDialogButton::Close);
 }
 }

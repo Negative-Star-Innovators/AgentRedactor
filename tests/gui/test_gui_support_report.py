@@ -29,12 +29,22 @@ from windows.gui_driver import (
 class MockSupportServer:
     def __init__(self) -> None:
         self.reports: list[dict] = []
+        self.responses = 0
         self.runner: web.AppRunner | None = None
         self.url = ""
+        self.delay = 0.0
+        self.fail_next = False
 
     async def start(self) -> None:
         async def handle(request: web.Request) -> web.Response:
             self.reports.append(await request.json())
+            if self.delay:
+                await asyncio.sleep(self.delay)
+            if self.fail_next:
+                self.fail_next = False
+                self.responses += 1
+                return web.json_response({"error": "test failure"}, status=503)
+            self.responses += 1
             return web.json_response({"reference": "AR-0123456789ABCDEF"}, status=201)
 
         app = web.Application()
@@ -104,12 +114,20 @@ async def support_gui_app(
             pass
 
 
-async def wait_for_report(server: MockSupportServer, timeout: float = 20.0) -> None:
+async def wait_for_report(server: MockSupportServer, timeout: float = 20.0, count: int = 1) -> None:
     deadline = time.monotonic() + timeout
-    while not server.reports:
+    while server.responses < count:
         if time.monotonic() >= deadline:
-            raise AssertionError("timed out waiting for submitted report")
+            raise AssertionError("timed out waiting for support response")
         await asyncio.sleep(0.25)
+
+
+async def wait_for_dialog_state(predicate, description: str, timeout: float = 10.0) -> None:
+    deadline = time.monotonic() + timeout
+    while not predicate(dialog_text()):
+        if time.monotonic() >= deadline:
+            raise AssertionError(f"timed out waiting for {description}: {dialog_text()!r}")
+        await asyncio.sleep(0.1)
 
 
 def dialog_text() -> str:
@@ -151,9 +169,17 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
 
     set_text("SupportReportEmail", "person@example.com")
     set_text("SupportReportDescription", "The proxy listener failed during this test.")
+    support_server.delay = 1.0
     click("PrimaryButton")
+    await wait_for_dialog_state(
+        lambda text: "Sending your report" in text and "Information that will be sent" not in text,
+        "sending-only view",
+    )
     await wait_for_report(support_server)
     wait_until("reference confirmation", dialog_text, lambda text: "AR-0123456789ABCDEF" in text)
+    assert "Information that will be sent" not in dialog_text()
+    assert "Copy reference" not in dialog_text()
+    assert get_is_enabled("CloseButton") is True
 
     report = support_server.reports[0]
     assert report["schemaVersion"] == 1
@@ -168,7 +194,10 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
     assert all(set(entry) == {"id", "timestamp", "session", "summary", "details", "sensitivity"} for entry in report["logs"])
     assert all("profileAlias" not in entry and "body" not in entry for entry in report["logs"])
     assert report["logs"][0]["summary"] != "Engine started"
-    assert get_is_enabled("SupportReportCopyReference") is True
+    dismiss_content_dialog()
+    click("ReportProblemButton")
+    wait_until("new report form", dialog_text, lambda text: "Information that will be sent" in text)
+    assert "AR-0123456789ABCDEF" not in dialog_text()
     dismiss_content_dialog()
 
 
@@ -183,18 +212,26 @@ async def test_support_report_logs_without_description_or_email(
     click("SupportReportIncludeLogs")
     wait_until("shareable diagnostics", dialog_text, lambda text: "Review " in text)
     assert get_is_enabled("PrimaryButton") is True
+    support_server.fail_next = True
     click("PrimaryButton")
     await wait_for_report(support_server)
+    wait_until("submission failure", dialog_text, lambda text: "Report not sent: test failure" in text)
+    assert "Information that will be sent" in dialog_text()
+    assert get_is_enabled("PrimaryButton") is True
+    click("PrimaryButton")
+    await wait_for_report(support_server, count=2)
     wait_until(
         "support contact confirmation",
         dialog_text,
         lambda text: "support@negativestarinnovators.com" in text and "AR-0123456789ABCDEF" in text,
     )
 
-    report = support_server.reports[0]
+    assert "Information that will be sent" not in dialog_text()
+    assert "Copy reference" not in dialog_text()
+    assert get_is_enabled("CloseButton") is True
+    report = support_server.reports[-1]
     assert report["description"] == ""
     assert "email" not in report
     assert report["logs"]
     assert all(entry["sensitivity"] == "shareable" for entry in report["logs"])
-    assert get_is_enabled("SupportReportCopyReference") is True
     dismiss_content_dialog()
