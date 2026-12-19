@@ -68,12 +68,13 @@ SupportReportDialog::SupportReportDialog() {
 
     StackPanel content;
     content.Spacing(12);
-    content.Width(640);
+    content.MaxWidth(640);
+    content.HorizontalAlignment(HorizontalAlignment::Stretch);
     content.Children().Append(MakeText(LocString(L"SupportReport_Intro/Text")));
 
     StackPanel links;
-    links.Orientation(Orientation::Horizontal);
-    links.Spacing(12);
+    links.Orientation(Orientation::Vertical);
+    links.Spacing(4);
     HyperlinkButton privacy;
     privacy.Content(box_value(LocString(L"SupportReport_Privacy/Content")));
     privacy.NavigateUri(Windows::Foundation::Uri(L"https://agentredactor.negativestarinnovators.com/privacy"));
@@ -111,7 +112,7 @@ SupportReportDialog::SupportReportDialog() {
     SetAutomationId(descriptionBox_, L"SupportReportDescription");
     content.Children().Append(descriptionBox_);
 
-    includeLogsCheck_.Content(box_value(LocString(L"SupportReport_IncludeLogs/Content")));
+    includeLogsCheck_.Content(MakeText(LocString(L"SupportReport_IncludeLogs/Content")));
     SetAutomationId(includeLogsCheck_, L"SupportReportIncludeLogs");
     includeLogsCheck_.Click([this](winrt::Windows::Foundation::IInspectable const&, RoutedEventArgs const&) { IncludeLogs_Click(); });
     content.Children().Append(includeLogsCheck_);
@@ -145,6 +146,8 @@ SupportReportDialog::SupportReportDialog() {
 
     ScrollViewer scroll;
     scroll.VerticalScrollBarVisibility(ScrollBarVisibility::Auto);
+    scroll.HorizontalScrollBarVisibility(ScrollBarVisibility::Disabled);
+    scroll.HorizontalScrollMode(ScrollMode::Disabled);
     scroll.MaxHeight(680);
     scroll.Content(content);
     dialog_.Content(scroll);
@@ -223,7 +226,7 @@ void SupportReportDialog::LoadDiagnostics() {
         const std::string details = entry["details"].get<std::string>();
         if (!details.empty()) text += L"\n" + Utils::Utf8ToWide(details);
         CheckBox check;
-        check.Content(box_value(text));
+        check.Content(MakeText(text));
         check.IsChecked(true);
         SetAutomationId(check, L"SupportReportLog_" + std::to_wstring(index));
         check.Click([this](winrt::Windows::Foundation::IInspectable const&, RoutedEventArgs const&) { UpdateSendState(); });

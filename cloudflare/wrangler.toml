@@ -17,7 +17,7 @@ class_name = "SupportRateLimiter"
 
 [[migrations]]
 tag = "v1"
-new_classes = ["SupportRateLimiter"]
+new_sqlite_classes = ["SupportRateLimiter"]
 
 # Custom domain: attach api.agentredactor.negativestarinnovators.com
 # Requires the negativestarinnovators.com zone to be active on Cloudflare.

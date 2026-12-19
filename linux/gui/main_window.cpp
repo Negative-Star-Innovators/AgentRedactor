@@ -244,6 +244,11 @@ void MainWindow::buildUi() {
     connect(profileList_, &QListWidget::currentRowChanged,
         this, &MainWindow::onProfileSelectionChanged);
     sidebarLayout->addWidget(profileList_);
+    reportProblemBtn_ = new QPushButton(sidebar);
+    reportProblemBtn_->setObjectName(QStringLiteral("reportProblemButton"));
+    reportProblemBtn_->setFlat(true);
+    connect(reportProblemBtn_, &QPushButton::clicked, this, &MainWindow::onReportProblem);
+    sidebarLayout->addWidget(reportProblemBtn_);
     auto* sideBtns = new QHBoxLayout;
     addProfileBtn_ = new QPushButton(sidebar);
     removeProfileBtn_ = new QPushButton(sidebar);
@@ -252,11 +257,6 @@ void MainWindow::buildUi() {
     sideBtns->addWidget(addProfileBtn_);
     sideBtns->addWidget(removeProfileBtn_);
     sidebarLayout->addLayout(sideBtns);
-    reportProblemBtn_ = new QPushButton(sidebar);
-    reportProblemBtn_->setObjectName(QStringLiteral("reportProblemButton"));
-    reportProblemBtn_->setFlat(true);
-    connect(reportProblemBtn_, &QPushButton::clicked, this, &MainWindow::onReportProblem);
-    sidebarLayout->addWidget(reportProblemBtn_);
     sidebar->setMinimumWidth(220);
     sidebar->setMaximumWidth(280);
     splitter->addWidget(sidebar);

@@ -31,12 +31,12 @@
                 </ListView.ItemContainerStyle>
             </ListView>
 
-            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="8,0,8,8" Spacing="8">
+            <HyperlinkButton x:Name="ReportProblemBtn" Grid.Row="2" Margin="8,0,8,8"
+                HorizontalAlignment="Left" AutomationProperties.AutomationId="ReportProblemButton"/>
+            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="8,0,8,16" Spacing="8">
                 <Button x:Name="AddProfileBtn" Padding="16,4"/>
                 <Button x:Name="RemoveProfileBtn" Padding="16,4"/>
             </StackPanel>
-            <HyperlinkButton x:Name="ReportProblemBtn" Grid.Row="3" Margin="8,0,8,16"
-                HorizontalAlignment="Left" AutomationProperties.AutomationId="ReportProblemButton"/>
         </Grid>
 
         <!-- Right Column: Scrollable Content -->
