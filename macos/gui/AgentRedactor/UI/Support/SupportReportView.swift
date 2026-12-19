@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 struct SupportReportView: View {
     @EnvironmentObject var appState: AppState
@@ -190,6 +191,13 @@ struct SupportReportView: View {
             Spacer()
             HStack {
                 Spacer()
+                Button {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(reference, forType: .string)
+                } label: {
+                    LocString("SupportReport_CopyReference.Content")
+                }
+                .accessibilityIdentifier("supportReport.copyReference")
                 Button(LocString("SupportReport_DoneButton.Content")) { dismiss() }
                     .accessibilityIdentifier("supportReport.cancel")
                 Spacer()

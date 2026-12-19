@@ -172,13 +172,16 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
     support_server.delay = 1.0
     click("PrimaryButton")
     await wait_for_dialog_state(
-        lambda text: "Sending your report" in text and "Information that will be sent" not in text,
+        lambda text: not text.startswith("Report a problem")
+        and "Sending your report" in text
+        and "Information that will be sent" not in text,
         "sending-only view",
     )
     await wait_for_report(support_server)
     wait_until("reference confirmation", dialog_text, lambda text: "AR-0123456789ABCDEF" in text)
+    assert not dialog_text().startswith("Report a problem")
     assert "Information that will be sent" not in dialog_text()
-    assert "Copy reference" not in dialog_text()
+    assert get_is_enabled("SupportReportCopyReference") is True
     assert get_is_enabled("CloseButton") is True
 
     report = support_server.reports[0]
@@ -197,6 +200,7 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
     dismiss_content_dialog()
     click("ReportProblemButton")
     wait_until("new report form", dialog_text, lambda text: "Information that will be sent" in text)
+    assert dialog_text().startswith("Report a problem")
     assert "AR-0123456789ABCDEF" not in dialog_text()
     dismiss_content_dialog()
 
@@ -216,6 +220,7 @@ async def test_support_report_logs_without_description_or_email(
     click("PrimaryButton")
     await wait_for_report(support_server)
     wait_until("submission failure", dialog_text, lambda text: "Report not sent: test failure" in text)
+    assert dialog_text().startswith("Report a problem")
     assert "Information that will be sent" in dialog_text()
     assert get_is_enabled("PrimaryButton") is True
     click("PrimaryButton")
@@ -226,8 +231,9 @@ async def test_support_report_logs_without_description_or_email(
         lambda text: "support@negativestarinnovators.com" in text and "AR-0123456789ABCDEF" in text,
     )
 
+    assert not dialog_text().startswith("Report a problem")
     assert "Information that will be sent" not in dialog_text()
-    assert "Copy reference" not in dialog_text()
+    assert get_is_enabled("SupportReportCopyReference") is True
     assert get_is_enabled("CloseButton") is True
     report = support_server.reports[-1]
     assert report["description"] == ""

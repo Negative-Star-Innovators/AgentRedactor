@@ -4,8 +4,10 @@
 #include "constants.h"
 
 #include <QCheckBox>
+#include <QClipboard>
 #include <QDesktopServices>
 #include <QFormLayout>
+#include <QGuiApplication>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QJsonDocument>
@@ -159,6 +161,10 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     referenceLabel_->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     confirmationLayout->addWidget(referenceLabel_);
     confirmationLayout->addStretch();
+    copyReferenceButton_ = new QPushButton(tr("Copy reference"), confirmationPage_);
+    copyReferenceButton_->setObjectName(QStringLiteral("supportReportCopyReference"));
+    connect(copyReferenceButton_, &QPushButton::clicked, this, &SupportReportDialog::copyReference);
+    confirmationLayout->addWidget(copyReferenceButton_, 0, Qt::AlignCenter);
     auto* doneButton = new QPushButton(tr("Done"), confirmationPage_);
     doneButton->setObjectName(QStringLiteral("supportReportDone"));
     connect(doneButton, &QPushButton::clicked, this, &QDialog::accept);
@@ -244,6 +250,7 @@ QJsonObject SupportReportDialog::buildReport() const {
 
 void SupportReportDialog::setSending(bool sending) {
     sending_ = sending;
+    setWindowTitle(sending ? QString() : tr("Report a problem"));
     stateStack_->setCurrentWidget(sending ? sendingPage_ : formPage_);
     emailEdit_->setEnabled(!sending);
     descriptionEdit_->setEnabled(!sending);
@@ -296,4 +303,8 @@ void SupportReportDialog::finishReply(QNetworkReply* reply) {
     if (error.isEmpty()) error = reply->errorString();
     if (error.isEmpty()) error = tr("The support service returned an unexpected response.");
     statusLabel_->setText(tr("Report not sent: %1").arg(error));
+}
+
+void SupportReportDialog::copyReference() {
+    if (!reference_.isEmpty()) QGuiApplication::clipboard()->setText(reference_);
 }

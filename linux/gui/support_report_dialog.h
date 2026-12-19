@@ -24,6 +24,7 @@ private slots:
     void loadDiagnostics();
     void updateSendState();
     void sendReport();
+    void copyReference();
 
 private:
     QJsonObject buildReport() const;
@@ -48,6 +49,7 @@ private:
     QWidget* confirmationPage_ = nullptr;
     QPushButton* sendButton_ = nullptr;
     QPushButton* closeButton_ = nullptr;
+    QPushButton* copyReferenceButton_ = nullptr;
     QString reference_;
     bool diagnosticsLoaded_ = false;
     bool sending_ = false;
