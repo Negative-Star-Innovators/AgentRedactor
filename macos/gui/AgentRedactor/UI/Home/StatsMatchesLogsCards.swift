@@ -197,7 +197,11 @@ struct LogsCard: View {
         alert.addButton(withTitle: LocString("Dialog_CancelButton"))
         guard alert.runModal() == .alertFirstButtonReturn else { return }
 
+        Task { await appState.clearSupportDiagnostics() }
         try? FileManager.default.removeItem(at: AppPaths.logFile)
+        for name in ["support_diagnostics.json", "support_diagnostics.previous.json"] {
+            try? FileManager.default.removeItem(at: AppPaths.configDir.appendingPathComponent(name))
+        }
         if let entries = try? FileManager.default.contentsOfDirectory(
             at: AppPaths.sessionsDir, includingPropertiesForKeys: nil) {
             for entry in entries {

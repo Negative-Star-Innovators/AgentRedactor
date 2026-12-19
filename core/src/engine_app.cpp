@@ -298,7 +298,12 @@ EngineApp::~EngineApp() {
 
 bool EngineApp::Initialize(const std::filesystem::path& dataDir) {
     settings_ = std::make_unique<SettingsManager>(dataDir);
-    logManager_ = std::make_unique<LogManager>();
+    logManager_ = std::make_unique<LogManager>(settings_->GetConfigDir());
+#ifdef AR_VERSION_STRING
+    logManager_->AddDiagnostic(L"Engine started", L"version=" + Utils::Utf8ToWide(AR_VERSION_STRING));
+#else
+    logManager_->AddDiagnostic(L"Engine started", L"version=dev");
+#endif
 
 #ifdef __APPLE__
     // macOS: resolve the Keychain-backed machine key off the request path.
@@ -341,11 +346,13 @@ bool EngineApp::Initialize(const std::filesystem::path& dataDir) {
             modelDownloadRequired_ = true;
         }
         LOG_LIFECYCLE(L"[EngineApp] Model weights missing; proxy startup blocked until the first-run download completes");
+        logManager_->AddDiagnostic(L"Model weights missing; proxy startup is waiting for download");
     } else if (!detector_->Initialize()) {
         // Weights are present but the model failed to load. This is the same
         // degraded fallback the app has always had (regex/keyword-only); the
         // blocking flow above only covers missing weights.
         LOG_LIFECYCLE(L"[EngineApp] WARNING: PII Detector failed to initialize although model weights are present.");
+        logManager_->AddDiagnostic(L"PII detector initialization failed");
     }
 
     logManager_->SetLoggingEnabled(settings_->IsLoggingEnabled());
@@ -363,6 +370,7 @@ bool EngineApp::Initialize(const std::filesystem::path& dataDir) {
     if (!controlServer_.Start(ControlServer::kDefaultPort, settings_->GetConfigDir(),
             [this](const HttpRequest& req) { return this->HandleControlRequest(req); })) {
         LOG_LIFECYCLE(L"[EngineApp] Failed to start the control API");
+        logManager_->AddDiagnostic(L"Control API startup failed");
         return false;
     }
 
@@ -461,6 +469,7 @@ void EngineApp::StartModelDownloadIfNeeded() {
         while (!ok) {
             ++attempt;
             LOGF_LIFECYCLE(L"[EngineApp] Model download attempt %d", attempt);
+            logManager_->AddDiagnostic(L"Model download attempt", L"attempt=" + std::to_wstring(attempt));
             try {
                 ok = ModelDownloader::EnsureModelFiles(fallbackDir, progress);
             } catch (...) {
@@ -520,6 +529,9 @@ void EngineApp::StartModelDownloadIfNeeded() {
             LOG_LIFECYCLE(initOk
                 ? L"[EngineApp] Model downloaded and initialized"
                 : L"[EngineApp] Model downloaded but detector initialization failed");
+            logManager_->AddDiagnostic(initOk
+                ? L"Model downloaded and initialized"
+                : L"Model downloaded but detector initialization failed");
             ok = initOk;
         }
 
@@ -552,10 +564,12 @@ void EngineApp::StartProxyServersLocked() {
         };
         if (server->Start(port, handler)) {
             LOGF_LIFECYCLE(L"[EngineApp] Started proxy on port %d for profile '%ls'", port, profile.alias.c_str());
+            logManager_->AddDiagnostic(L"Proxy listener started", L"port=" + std::to_wstring(port));
             runningPorts_.insert(port);
             servers_.push_back(std::move(server));
         } else {
             LOGF_LIFECYCLE(L"[EngineApp] FAILED to start proxy on port %d for profile '%ls'", port, profile.alias.c_str());
+            logManager_->AddDiagnostic(L"Proxy listener failed to start", L"port=" + std::to_wstring(port));
         }
     }
 }
@@ -934,6 +948,12 @@ HttpResponse EngineApp::HandleProxyRequest(int port, const std::string& method, 
     auto requestElapsedMs = std::chrono::duration_cast<std::chrono::milliseconds>(requestEnd - requestStart).count();
     LOGF(L"[EngineApp] Request timing: total=%lld ms, port=%d, status=%d, bodyIn=%zu, bodyOut=%zu",
         requestElapsedMs, port, statusCode, body.size(), finalBody.size());
+    logManager_->AddDiagnostic(
+        L"Proxy request completed: " + Utils::Utf8ToWide(method) + L" status=" + std::to_wstring(statusCode),
+        L"port=" + std::to_wstring(port) + L" durationMs=" + std::to_wstring(requestElapsedMs)
+            + L" requestBytes=" + std::to_wstring(body.size()) + L" responseBytes=" + std::to_wstring(finalBody.size())
+            + L" pii=" + std::to_wstring(state.piiMap.size()) + L" regex=" + std::to_wstring(state.regexMap.size())
+            + L" keywords=" + std::to_wstring(state.keywordMap.size()));
 
     return clientResp;
 }
@@ -971,6 +991,8 @@ HttpResponse EngineApp::HandleControlRequest(const HttpRequest& request) {
             if (Utils::StartsWith(query, prefix)) profileParam = query.substr(prefix.size());
             return ApiGetLogs(profileParam);
         }
+        if (path == L"/logs" && method == "DELETE") return ApiDeleteLogs();
+        if (path == L"/support/diagnostics" && method == "GET") return ApiGetSupportDiagnostics();
         if (path == L"/engine/restart-listeners" && method == "POST") {
             RequestProxyRestart();
             return JsonResponse(200, "{\"ok\": true}");
@@ -1399,12 +1421,35 @@ HttpResponse EngineApp::ApiGetLogs(const std::wstring& profileParam) {
     json arr = json::array();
     for (const auto& e : entries) {
         json ej;
+        ej["id"] = Utils::WideToUtf8(e.id);
         ej["timestamp"] = Utils::WideToUtf8(e.timestamp);
+        ej["session"] = Utils::WideToUtf8(e.session);
         ej["profileAlias"] = Utils::WideToUtf8(e.profileAlias);
         ej["direction"] = static_cast<int>(e.direction);
         ej["summary"] = Utils::WideToUtf8(e.summary);
         ej["details"] = Utils::WideToUtf8(e.details);
+        ej["sensitivity"] = e.sensitivity == LogSensitivity::Shareable ? "shareable" : "sensitive";
         arr.push_back(std::move(ej));
+    }
+    return JsonResponse(200, arr.dump());
+}
+
+HttpResponse EngineApp::ApiDeleteLogs() {
+    logManager_->ClearLogs();
+    return JsonResponse(200, "{\"ok\":true}");
+}
+
+HttpResponse EngineApp::ApiGetSupportDiagnostics() {
+    json arr = json::array();
+    for (const auto& e : logManager_->GetShareableLogs(100)) {
+        arr.push_back({
+            {"id", Utils::WideToUtf8(e.id)},
+            {"timestamp", Utils::WideToUtf8(e.timestamp)},
+            {"session", Utils::WideToUtf8(e.session)},
+            {"summary", Utils::WideToUtf8(e.summary)},
+            {"details", Utils::WideToUtf8(e.details)},
+            {"sensitivity", "shareable"}
+        });
     }
     return JsonResponse(200, arr.dump());
 }

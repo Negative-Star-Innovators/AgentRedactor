@@ -1,0 +1,243 @@
+from __future__ import annotations
+
+from collections.abc import AsyncIterator
+import asyncio
+import json
+import os
+from pathlib import Path
+import time
+
+import pytest
+import pytest_asyncio
+from aiohttp import web
+
+from config_factory import create_settings
+from gui_process import GuiAppProcess
+from mock_llm import MockLLM
+from windows.gui_driver import (
+    click,
+    dismiss_content_dialog,
+    get_content_dialog_text,
+    get_is_checked,
+    get_is_enabled,
+    quit_app,
+    set_text,
+    wait_until,
+)
+
+
+class MockSupportServer:
+    def __init__(self) -> None:
+        self.reports: list[dict] = []
+        self.responses = 0
+        self.runner: web.AppRunner | None = None
+        self.url = ""
+        self.delay = 0.0
+        self.fail_next = False
+
+    async def start(self) -> None:
+        async def handle(request: web.Request) -> web.Response:
+            self.reports.append(await request.json())
+            if self.delay:
+                await asyncio.sleep(self.delay)
+            if self.fail_next:
+                self.fail_next = False
+                self.responses += 1
+                return web.json_response({"error": "test failure"}, status=503)
+            self.responses += 1
+            return web.json_response({"reference": "AR-0123456789ABCDEF"}, status=201)
+
+        app = web.Application()
+        app.router.add_post("/support/report", handle)
+        self.runner = web.AppRunner(app)
+        await self.runner.setup()
+        site = web.TCPSite(self.runner, "127.0.0.1", 0)
+        await site.start()
+        self.url = f"http://127.0.0.1:{site._server.sockets[0].getsockname()[1]}/support/report"
+
+    async def stop(self) -> None:
+        if self.runner:
+            await self.runner.cleanup()
+
+
+@pytest_asyncio.fixture
+async def support_server() -> AsyncIterator[MockSupportServer]:
+    server = MockSupportServer()
+    await server.start()
+    yield server
+    await server.stop()
+
+
+@pytest_asyncio.fixture
+async def support_gui_app(
+    user_data_backup,
+    proxy_port: int,
+    mock_llm: MockLLM,
+    support_server: MockSupportServer,
+) -> AsyncIterator[GuiAppProcess]:
+    config_dir = Path(os.environ.get("AGENTREDACTOR_CONFIG_DIR", str(user_data_backup)))
+    create_settings(
+        data_dir=config_dir,
+        upstream_url=mock_llm.base_url,
+        api_key="test-api-key",
+        proxy_port=proxy_port,
+        logging_enabled=True,
+        keywords=[],
+        regex_patterns=[],
+    )
+    if language := os.environ.get("AGENTREDACTOR_TEST_LANGUAGE"):
+        settings_path = config_dir / "settings.json"
+        settings = json.loads(settings_path.read_text(encoding="utf-8"))
+        settings["app_language"] = language
+        settings_path.write_text(json.dumps(settings, indent=2), encoding="utf-8")
+
+    if os.environ.get("AGENTREDACTOR_TEST_CHANNEL") == "self-release":
+        local_data = Path(os.environ["LOCALAPPDATA"]) / "AgentRedactor"
+        backed_up_weights = local_data.with_name("AgentRedactor.gui_test_backup") / "models" / "onnx" / "model_quantized.onnx_data"
+        project_weights = Path(__file__).resolve().parents[2] / "windows" / "models" / "onnx" / "model_quantized.onnx_data"
+        source = backed_up_weights if backed_up_weights.is_file() else project_weights
+        if not source.is_file():
+            pytest.skip("Self-release GUI test requires existing local model weights")
+        destination = local_data / "models" / "onnx" / source.name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        os.link(source, destination)
+
+    app = GuiAppProcess(proxy_port=proxy_port, support_url=support_server.url)
+    app.start()
+    try:
+        yield app
+    finally:
+        app.stop()
+        try:
+            quit_app()
+        except Exception:
+            pass
+
+
+async def wait_for_report(server: MockSupportServer, timeout: float = 20.0, count: int = 1) -> None:
+    deadline = time.monotonic() + timeout
+    while server.responses < count:
+        if time.monotonic() >= deadline:
+            raise AssertionError("timed out waiting for support response")
+        await asyncio.sleep(0.25)
+
+
+async def wait_for_dialog_state(predicate, description: str, timeout: float = 10.0) -> None:
+    deadline = time.monotonic() + timeout
+    while not predicate(dialog_text()):
+        if time.monotonic() >= deadline:
+            raise AssertionError(f"timed out waiting for {description}: {dialog_text()!r}")
+        await asyncio.sleep(0.1)
+
+
+def dialog_text() -> str:
+    return "\n".join(get_content_dialog_text())
+
+
+@pytest.mark.asyncio
+async def test_support_report_cancel_then_send_with_selected_diagnostics(
+    support_gui_app: GuiAppProcess,
+    support_server: MockSupportServer,
+) -> None:
+    click("ReportProblemButton")
+    wait_until("support report dialog", dialog_text, lambda text: "Information that will be sent" in text)
+    assert get_is_enabled("PrimaryButton") is False
+
+    set_text("SupportReportDescription", "Invalid email must not submit anything")
+    set_text("SupportReportEmail", "not-an-email")
+    click("PrimaryButton")
+    wait_until("email validation", dialog_text, lambda text: "Enter a valid email address" in text)
+    assert support_server.reports == []
+    set_text("SupportReportEmail", "")
+    set_text("SupportReportDescription", "Cancel must not submit anything")
+    dismiss_content_dialog()
+    wait_until(
+        "support report closed",
+        dialog_text,
+        lambda text: "Information that will be sent" not in text,
+    )
+    assert support_server.reports == []
+
+    click("ReportProblemButton")
+    click("SupportReportIncludeLogs")
+    wait_until("shareable diagnostics", dialog_text, lambda text: "Review " in text)
+    assert "Sensitive traffic logs are never included" in dialog_text()
+    assert get_is_checked("SupportReportLog_0") is True
+    click("SupportReportLog_0")
+    assert get_is_checked("SupportReportLog_0") is False
+    assert get_is_enabled("PrimaryButton") is True
+
+    set_text("SupportReportEmail", "person@example.com")
+    set_text("SupportReportDescription", "The proxy listener failed during this test.")
+    support_server.delay = 1.0
+    click("PrimaryButton")
+    await wait_for_dialog_state(
+        lambda text: not text.startswith("Report a problem")
+        and "Sending your report" in text
+        and "Information that will be sent" not in text,
+        "sending-only view",
+    )
+    await wait_for_report(support_server)
+    wait_until("reference confirmation", dialog_text, lambda text: "AR-0123456789ABCDEF" in text)
+    assert not dialog_text().startswith("Report a problem")
+    assert "Information that will be sent" not in dialog_text()
+    assert get_is_enabled("SupportReportCopyReference") is True
+    assert get_is_enabled("CloseButton") is True
+
+    report = support_server.reports[0]
+    assert report["schemaVersion"] == 1
+    assert report["description"] == "The proxy listener failed during this test."
+    assert report["email"] == "person@example.com"
+    assert report["build"]["os"] == "windows"
+    assert report["build"]["arch"] == "x64"
+    assert report["build"]["channel"] == os.environ.get("AGENTREDACTOR_TEST_CHANNEL", "development")
+    assert report["build"]["package"] == os.environ.get("AGENTREDACTOR_TEST_PACKAGE", "development")
+    assert report["logs"]
+    assert all(entry["sensitivity"] == "shareable" for entry in report["logs"])
+    assert all(set(entry) == {"id", "timestamp", "session", "summary", "details", "sensitivity"} for entry in report["logs"])
+    assert all("profileAlias" not in entry and "body" not in entry for entry in report["logs"])
+    assert report["logs"][0]["summary"] != "Engine started"
+    dismiss_content_dialog()
+    click("ReportProblemButton")
+    wait_until("new report form", dialog_text, lambda text: "Information that will be sent" in text)
+    assert dialog_text().startswith("Report a problem")
+    assert "AR-0123456789ABCDEF" not in dialog_text()
+    dismiss_content_dialog()
+
+
+@pytest.mark.asyncio
+async def test_support_report_logs_without_description_or_email(
+    support_gui_app: GuiAppProcess,
+    support_server: MockSupportServer,
+) -> None:
+    click("ReportProblemButton")
+    wait_until("support report dialog", dialog_text, lambda text: "Information that will be sent" in text)
+    assert get_is_enabled("PrimaryButton") is False
+    click("SupportReportIncludeLogs")
+    wait_until("shareable diagnostics", dialog_text, lambda text: "Review " in text)
+    assert get_is_enabled("PrimaryButton") is True
+    support_server.fail_next = True
+    click("PrimaryButton")
+    await wait_for_report(support_server)
+    wait_until("submission failure", dialog_text, lambda text: "Report not sent: test failure" in text)
+    assert dialog_text().startswith("Report a problem")
+    assert "Information that will be sent" in dialog_text()
+    assert get_is_enabled("PrimaryButton") is True
+    click("PrimaryButton")
+    await wait_for_report(support_server, count=2)
+    wait_until(
+        "support contact confirmation",
+        dialog_text,
+        lambda text: "support@negativestarinnovators.com" in text and "AR-0123456789ABCDEF" in text,
+    )
+
+    assert not dialog_text().startswith("Report a problem")
+    assert "Information that will be sent" not in dialog_text()
+    assert get_is_enabled("SupportReportCopyReference") is True
+    assert get_is_enabled("CloseButton") is True
+    report = support_server.reports[-1]
+    assert report["description"] == ""
+    assert "email" not in report
+    assert report["logs"]
+    assert all(entry["sensitivity"] == "shareable" for entry in report["logs"])
+    dismiss_content_dialog()

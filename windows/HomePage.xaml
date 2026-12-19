@@ -18,6 +18,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" x:Name="ProfilesHeader" FontSize="16" FontWeight="SemiBold" Margin="16,16,16,8"/>
@@ -30,7 +31,9 @@
                 </ListView.ItemContainerStyle>
             </ListView>
 
-            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="8,0,8,16" Spacing="8">
+            <HyperlinkButton x:Name="ReportProblemBtn" Grid.Row="2" Margin="8,0,8,8"
+                HorizontalAlignment="Left" AutomationProperties.AutomationId="ReportProblemButton"/>
+            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="8,0,8,16" Spacing="8">
                 <Button x:Name="AddProfileBtn" Padding="16,4"/>
                 <Button x:Name="RemoveProfileBtn" Padding="16,4"/>
             </StackPanel>

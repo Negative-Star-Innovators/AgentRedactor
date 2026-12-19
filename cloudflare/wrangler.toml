@@ -1,6 +1,23 @@
 name = "agentredactor-api"
 main = "src/index.js"
-compatibility_date = "2025-01-01"
+compatibility_date = "2026-12-01"
+
+[vars]
+SUPPORT_REPORT_SUBJECT_PREFIX = "[Agent Redactor]"
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "support@negativestarinnovators.com"
+allowed_sender_addresses = ["support@negativestarinnovators.com"]
+remote = true
+
+[[durable_objects.bindings]]
+name = "SUPPORT_RATE_LIMITER"
+class_name = "SupportRateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SupportRateLimiter"]
 
 # Custom domain: attach api.agentredactor.negativestarinnovators.com
 # Requires the negativestarinnovators.com zone to be active on Cloudflare.

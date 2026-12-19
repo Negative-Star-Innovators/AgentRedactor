@@ -48,6 +48,7 @@ Key sources:
 - `../core/src/` / `../core/include/` — OS-agnostic C++ core (proxy, PII detector, settings, redaction engines, etc.), compiled directly by both vcxprojs; `core/CMakeLists.txt` is scaffolding for future platform builds.
 - `src/` / `include/` — Windows-only sources (system tray, secure storage/DPAPI, update manager).
 - `HomePage.xaml` / `MainWindow.xaml` — WinUI 3 UI.
+- `SupportReportDialog.*` — C++-constructed report-a-problem dialog and build metadata; `SupportReportClient.*` posts the reviewed payload directly to the Cloudflare Worker (no engine dependency for submission).
 - `buildquick.ps1` — Fast local build (builds BOTH vcxprojs + copies models/resources).
 - `build.ps1` — Full release build (MSIX packaging; much slower). With `-SelfRelease` it builds the Velopack channel instead (no MSIX). Both channels generate and package `THIRD_PARTY_NOTICES.txt` from `scripts/package_third_party_notices.py`, using the exact ONNX Runtime NuGet notices and restored Microsoft package notices. Keep the ONNX overlay's license/notice copying intact.
 - `build-selfrelease.ps1` — Self-release wrapper: reads `version.txt`, calls `build.ps1 -SelfRelease`, then runs `vpk pack`.
@@ -402,7 +403,7 @@ Key pieces of the self-release channel:
 | Settings / start-on-boot | `SettingsPage.xaml`, `SettingsPage.cpp`, `AppState.cpp` |
 | Proxy engine | `../core/src/proxy_engine.cpp`, `../core/src/http_server.cpp` |
 | Settings persistence | `../core/src/settings_manager.cpp`, `../core/src/migrations/settings_migrator.cpp` |
-| Per-user config dir | `%APPDATA%\AgentRedactor` — `settings.json` plus per-user state files such as `redaction_state.json` (placeholder label counters, no PII). Keep any new per-user state file in this dir so clean/uninstall flows and the GUI-test `%APPDATA%` backup cover it automatically. |
+| Per-user config dir | `%APPDATA%\AgentRedactor` — `settings.json` plus per-user state files such as `redaction_state.json` (placeholder label counters, no PII). Opt-in support diagnostics use `support_diagnostics.json` and `support_diagnostics.previous.json` for the current/previous session and contain only explicitly shareable operational events; existing traffic logs remain sensitive/local-only. Delete-all-logs clears them through `DELETE /logs`; report preview uses `GET /support/diagnostics`. Keep any new per-user state file in this dir so clean/uninstall flows and the GUI-test `%APPDATA%` backup cover it automatically. |
 
 ## Changing the settings schema
 

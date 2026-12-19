@@ -9,7 +9,10 @@ This folder builds the engine/CLI (`macos/engine/`, CMake — see
   output lands in `macos/build/engine/agentredactor`.
 - `gui/` — SwiftUI thin client over the engine's loopback control API (zero
   C++; HTTP+JSON only). Project is generated with XcodeGen from
-  `gui/project.yml`; sources live in `gui/AgentRedactor/`.
+  `gui/project.yml`; sources live in `gui/AgentRedactor/`. The report-a-problem
+  sheet is `UI/Support/SupportReportView.swift`, with models/submission in
+  `Core/SupportReport*`; it reads only `GET /support/diagnostics` and submits
+  directly with URLSession.
 - `build-app.sh` — xcodegen + xcodebuild Release build, then assembles
   `macos/build/AgentRedactor.app` with the engine copied to
   `Contents/Resources/agentredactor` and ad-hoc signed (no sandbox; hardened
@@ -43,7 +46,10 @@ open macos/build/AgentRedactor.app
   `core/src/engine_app.cpp` exactly.
 - Localization: `gui/AgentRedactor/Localizable.xcstrings` plus
   `strings-manifest.json`; regenerate both with
-  `python3 macos/tools/resw_to_xcstrings.py` after changing `.resw` sources.
+  `python3 macos/tools/resw_to_xcstrings.py` for complete localization updates.
+  For an explicitly English-first change such as problem reporting, append the
+  English entries to both files and preserve all existing translations and
+  catalog formatting rather than committing unrelated generator normalization.
   Mac-only strings use the `Mac*` prefix and live in `macos/strings/`.
   The 53-language list in `Localization/Languages.swift` stays in sync with
   `SUPPORTED_LANGUAGES` in `core/include/constants.h`.

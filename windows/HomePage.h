@@ -84,6 +84,8 @@ namespace winrt::AgentRedactor::implementation
         void ProfileList_SelectionChanged(IInspectable const&, Microsoft::UI::Xaml::Controls::SelectionChangedEventArgs const&);
         void AddProfile_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void RemoveProfile_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+        void ReportProblem_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+        winrt::fire_and_forget ShowSupportReportAsync();
         void SaveProfile_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void ShowKey_Toggled(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void AddRegex_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);

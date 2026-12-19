@@ -65,6 +65,7 @@ private slots:
     void onProfileSelectionChanged();
     void onAddProfile();
     void onRemoveProfile();
+    void onReportProblem();
     void onSaveProfile();
     void onCopyUrl();
     void onToggleApiKeyVisible(bool visible);
@@ -149,6 +150,7 @@ private:
     QListWidget* profileList_ = nullptr;
     QPushButton* addProfileBtn_ = nullptr;
     QPushButton* removeProfileBtn_ = nullptr;
+    QPushButton* reportProblemBtn_ = nullptr;
 
     // Quick start card
     QLabel* quickStep1Label_ = nullptr;

@@ -26,6 +26,13 @@ VERSION="$(tr -d '[:space:]' < "${ROOT}/../windows/version.txt")"
 ONNX_INCLUDE="${ONNXRUNTIME_INCLUDE_DIR:-$HOME/onnxruntime/include}"
 ONNX_LIB="${ONNXRUNTIME_LIB:-$HOME/onnxruntime/lib/libonnxruntime.so}"
 ONNX_ROOT="$(cd "$(dirname "${ONNX_LIB}")/.." && pwd)"
+current_phase="Setup"
+phase_start=$SECONDS
+mark_phase() {
+    echo "CI_TIMING phase=${current_phase} elapsedSeconds=$((SECONDS - phase_start))"
+    current_phase="$1"
+    phase_start=$SECONDS
+}
 
 # Arch-aware: mirrors the Windows win / win-arm64 channel split. The x64
 # channel keeps the original 'linux' name; ARM64 uses 'linux-arm64'.
@@ -44,9 +51,11 @@ fi
 
 VP_QT_PLUGIN_DIR="${QT6_PLUGIN_DIR:-${LIB_DIR}/qt6/plugins}"
 
+mark_phase "Fetch dependencies"
 echo "==> Fetching Velopack lib"
 bash "${ROOT}/fetch-velopack.sh"
 
+mark_phase "Compile"
 echo "==> Building (Release, AR_SELFRELEASE=ON, version ${VERSION})"
 cmake -S "${ROOT}" -B "${BUILD}" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
@@ -55,6 +64,7 @@ cmake -S "${ROOT}" -B "${BUILD}" -G Ninja \
     -DONNXRUNTIME_LIB="${ONNX_LIB}"
 cmake --build "${BUILD}"
 
+mark_phase "Stage AppDir"
 echo "==> Staging AppDir at ${STAGE}"
 rm -rf "${STAGE}" "${OUT}"
 mkdir -p "${STAGE}/plugins"
@@ -157,6 +167,7 @@ python3 "${ROOT}/../scripts/package_third_party_notices.py" \
 #
 # Qt plugins live under plugins/<group>/ (and deeper), so their RUNPATH must
 # point back to the main AppDir root where the bundled Qt libs live.
+mark_phase "Patch RUNPATH"
 echo "==> Setting RUNPATH on bundled binaries, libraries and Qt plugins"
 command -v patchelf >/dev/null 2>&1 || { echo "ERROR: patchelf is required; install it with 'sudo apt-get install patchelf'" >&2; exit 1; }
 find "${STAGE}" -maxdepth 1 -type f \( -name '*.so' -o -name '*.so.*' \) -print0 | while IFS= read -r -d '' so; do
@@ -265,6 +276,7 @@ exec -a agentredactor-gui "${HERE}/agentredactor-gui.real" "$@"
 EOF
 chmod +x "${STAGE}/agentredactor-gui"
 
+mark_phase "Velopack pack"
 echo "==> Packing Velopack release"
 vpk pack \
     --packId AgentRedactor \
@@ -291,5 +303,6 @@ if [ "${CHANNEL}" = "linux-arm64" ]; then
     fi
 fi
 
+mark_phase "Complete"
 echo "==> Done. Artifacts in ${OUT}:"
 ls -la "${OUT}"

@@ -118,7 +118,7 @@ void LogTrafficMessage(const std::wstring& direction, const std::wstring& messag
             auto now = std::chrono::system_clock::now();
             auto time = std::chrono::system_clock::to_time_t(now);
             std::wstring timeStr = FormatLocalizedDateTime(time);
-            logFile << WideToUtf8(L"[" + timeStr + L"] [" + direction + L"] " + message + L"\n");
+            logFile << WideToUtf8(L"[" + timeStr + L"] [" + direction + L"] [sensitive] " + message + L"\n");
             logFile.flush();
         }
     } catch (...) {}
@@ -128,7 +128,7 @@ void LogShutdown() {
     LogLifecycleMessage(L"=== Agent Redactor Shutdown ===");
 }
 
-static void WriteLogLine(const std::wstring& message) {
+static void WriteLogLine(const std::wstring& message, const wchar_t* classification) {
     if (g_logFilePath.empty()) InitializeLogging();
     std::lock_guard<std::mutex> lock(g_logMutex);
     try {
@@ -146,7 +146,7 @@ static void WriteLogLine(const std::wstring& message) {
             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
             OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
         if (h != INVALID_HANDLE_VALUE) {
-            const std::string utf8 = WideToUtf8(L"[" + timeStr + L"] " + message + L"\r\n");
+            const std::string utf8 = WideToUtf8(L"[" + timeStr + L"] [" + classification + L"] " + message + L"\r\n");
             DWORD written = 0;
             WriteFile(h, utf8.data(), static_cast<DWORD>(utf8.size()), &written, nullptr);
             CloseHandle(h);
@@ -156,7 +156,7 @@ static void WriteLogLine(const std::wstring& message) {
         // content is not silently dropped in the C locale.
         std::ofstream logFile(g_logFilePath, std::ios::app);
         if (logFile) {
-            logFile << WideToUtf8(L"[" + timeStr + L"] " + message + L"\n");
+            logFile << WideToUtf8(L"[" + timeStr + L"] [" + classification + L"] " + message + L"\n");
             logFile.flush();
         }
 #endif
@@ -166,12 +166,16 @@ static void WriteLogLine(const std::wstring& message) {
 
 void LogMessage(const std::wstring& message) {
     if (!IsFileLoggingEnabled()) return;
-    WriteLogLine(message);
+    WriteLogLine(message, L"sensitive");
 }
 
 void LogLifecycleMessage(const std::wstring& message) {
     // Always written: app-lifecycle diagnostics only, never user content.
-    WriteLogLine(message);
+    WriteLogLine(message, L"local-only");
+}
+
+void LogShareableMessage(const std::wstring& message) {
+    WriteLogLine(message, L"shareable");
 }
 
 std::wstring Utf8ToWide(const std::string& utf8) {

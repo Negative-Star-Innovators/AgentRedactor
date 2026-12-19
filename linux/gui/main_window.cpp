@@ -44,6 +44,7 @@
 #include "constants.h"
 #include "http_server.h"
 #include "password_dialog.h"
+#include "support_report_dialog.h"
 #include "tray_icon.h"
 #include "translator_loader.h"
 #include "update_manager.h"
@@ -243,6 +244,11 @@ void MainWindow::buildUi() {
     connect(profileList_, &QListWidget::currentRowChanged,
         this, &MainWindow::onProfileSelectionChanged);
     sidebarLayout->addWidget(profileList_);
+    reportProblemBtn_ = new QPushButton(sidebar);
+    reportProblemBtn_->setObjectName(QStringLiteral("reportProblemButton"));
+    reportProblemBtn_->setFlat(true);
+    connect(reportProblemBtn_, &QPushButton::clicked, this, &MainWindow::onReportProblem);
+    sidebarLayout->addWidget(reportProblemBtn_);
     auto* sideBtns = new QHBoxLayout;
     addProfileBtn_ = new QPushButton(sidebar);
     removeProfileBtn_ = new QPushButton(sidebar);
@@ -667,6 +673,7 @@ void MainWindow::retranslateUi() {
 
     addProfileBtn_->setText(tr("Add"));
     removeProfileBtn_->setText(tr("Remove"));
+    reportProblemBtn_->setText(tr("Report a problem"));
     showKeyCheck_->setText(tr("Show API key"));
     copyUrlBtn_->setText(tr("Copy"));
     saveBtn_->setText(tr("Save"));
@@ -1376,6 +1383,11 @@ void MainWindow::onRemoveProfile() {
     }
 }
 
+void MainWindow::onReportProblem() {
+    SupportReportDialog dialog(appState_, this);
+    dialog.exec();
+}
+
 void MainWindow::onCopyUrl() {
     QGuiApplication::clipboard()->setText(
         QStringLiteral("http://localhost:%1/").arg(portBox_->text()));
@@ -1656,8 +1668,11 @@ void MainWindow::onClearLogs() {
     if (answer != QMessageBox::Yes) return;
 
     // Same files the Windows GUI deletes directly on disk.
+    appState_->client().DeleteLogs();
     std::error_code ec;
     std::filesystem::remove(appState_->configDir() / "agent_redactor.log", ec);
+    std::filesystem::remove(appState_->configDir() / "support_diagnostics.json", ec);
+    std::filesystem::remove(appState_->configDir() / "support_diagnostics.previous.json", ec);
     const auto sessions = appState_->configDir() / "sessions";
     if (std::filesystem::exists(sessions)) {
         for (const auto& entry : std::filesystem::directory_iterator(sessions)) {
