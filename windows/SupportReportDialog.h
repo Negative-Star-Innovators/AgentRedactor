@@ -34,6 +34,7 @@ namespace AgentRedactor
         winrt::Microsoft::UI::Xaml::Controls::TextBlock sendingText_;
         winrt::Microsoft::UI::Xaml::Controls::StackPanel confirmationPanel_;
         winrt::Microsoft::UI::Xaml::Controls::TextBlock confirmationText_;
+        winrt::Microsoft::UI::Xaml::Controls::TextBlock referenceText_;
         winrt::Microsoft::UI::Xaml::Controls::Button copyReferenceButton_;
 
         nlohmann::json build_;

@@ -7,6 +7,7 @@
 #include "utils.h"
 #include <wil/cppwinrt_helpers.h>
 #include <regex>
+#include <winrt/Windows.UI.h>
 #include <winrt/Microsoft.UI.Xaml.Automation.h>
 #include <winrt/Windows.ApplicationModel.DataTransfer.h>
 
@@ -113,6 +114,7 @@ SupportReportDialog::SupportReportDialog() {
     content.Children().Append(descriptionBox_);
 
     includeLogsCheck_.Content(MakeText(LocString(L"SupportReport_IncludeLogs/Content")));
+    includeLogsCheck_.IsChecked(true);
     SetAutomationId(includeLogsCheck_, L"SupportReportIncludeLogs");
     includeLogsCheck_.Click([this](winrt::Windows::Foundation::IInspectable const&, RoutedEventArgs const&) { IncludeLogs_Click(); });
     content.Children().Append(includeLogsCheck_);
@@ -121,7 +123,7 @@ SupportReportDialog::SupportReportDialog() {
     hint.Opacity(0.7);
     content.Children().Append(hint);
 
-    logsPanel_.Visibility(Visibility::Collapsed);
+    logsPanel_.Visibility(Visibility::Visible);
     logsStatusText_.TextWrapping(TextWrapping::Wrap);
     logsPanel_.Children().Append(logsStatusText_);
     logsList_.MaxHeight(220);
@@ -147,20 +149,54 @@ SupportReportDialog::SupportReportDialog() {
     sendingText_.Visibility(Visibility::Collapsed);
     SetAutomationId(sendingText_, L"SupportReportSending");
 
-    confirmationPanel_.Spacing(16);
+    confirmationPanel_.Spacing(20);
     confirmationPanel_.HorizontalAlignment(HorizontalAlignment::Center);
     confirmationPanel_.VerticalAlignment(VerticalAlignment::Center);
+    confirmationPanel_.MaxWidth(540);
     confirmationPanel_.Visibility(Visibility::Collapsed);
     confirmationText_ = MakeText(L"");
     confirmationText_.FontSize(16);
-    confirmationText_.HorizontalAlignment(HorizontalAlignment::Center);
+    confirmationText_.TextAlignment(TextAlignment::Center);
+    confirmationText_.HorizontalAlignment(HorizontalAlignment::Stretch);
     SetAutomationId(confirmationText_, L"SupportReportConfirmation");
     confirmationPanel_.Children().Append(confirmationText_);
+
+    Border referenceCard;
+    referenceCard.CornerRadius(CornerRadius{8});
+    referenceCard.BorderThickness(Thickness{1});
+    referenceCard.Padding(Thickness{18, 12, 18, 12});
+    referenceCard.HorizontalAlignment(HorizontalAlignment::Center);
+    referenceCard.Background(Media::SolidColorBrush(Windows::UI::Color{ 24, 128, 128, 128 }));
+    referenceCard.BorderBrush(Media::SolidColorBrush(Windows::UI::Color{ 90, 128, 128, 128 }));
+    try {
+        auto resources = Application::Current().Resources();
+        if (auto value = resources.Lookup(box_value(L"CardBackgroundFillColorDefaultBrush"))) {
+            if (auto brush = value.try_as<Media::Brush>()) referenceCard.Background(brush);
+        }
+        if (auto value = resources.Lookup(box_value(L"CardStrokeColorDefaultBrush"))) {
+            if (auto brush = value.try_as<Media::Brush>()) referenceCard.BorderBrush(brush);
+        }
+    } catch (...) {
+    }
+    StackPanel referenceRow;
+    referenceRow.Orientation(Orientation::Horizontal);
+    referenceRow.Spacing(14);
+    referenceRow.HorizontalAlignment(HorizontalAlignment::Center);
+    referenceText_.FontFamily(Media::FontFamily(L"Consolas"));
+    referenceText_.FontSize(15);
+    referenceText_.TextWrapping(TextWrapping::Wrap);
+    referenceText_.IsTextSelectionEnabled(true);
+    referenceText_.VerticalAlignment(VerticalAlignment::Center);
+    SetAutomationId(referenceText_, L"SupportReportReference");
+    referenceRow.Children().Append(referenceText_);
     copyReferenceButton_.Content(box_value(LocString(L"SupportReport_CopyReference/Content")));
-    copyReferenceButton_.HorizontalAlignment(HorizontalAlignment::Center);
+    copyReferenceButton_.VerticalAlignment(VerticalAlignment::Center);
+    copyReferenceButton_.MinWidth(120);
     SetAutomationId(copyReferenceButton_, L"SupportReportCopyReference");
     copyReferenceButton_.Click([this](winrt::Windows::Foundation::IInspectable const&, RoutedEventArgs const&) { CopyReference_Click(); });
-    confirmationPanel_.Children().Append(copyReferenceButton_);
+    referenceRow.Children().Append(copyReferenceButton_);
+    referenceCard.Child(referenceRow);
+    confirmationPanel_.Children().Append(referenceCard);
 
     Grid stateRoot;
     stateRoot.MaxWidth(640);
@@ -208,6 +244,7 @@ SupportReportDialog::SupportReportDialog() {
     }));
 
     descriptionBox_.TextChanged([this](winrt::Windows::Foundation::IInspectable const&, TextChangedEventArgs const&) { UpdateSendState(); });
+    LoadDiagnostics();
     UpdateSendState();
 }
 
@@ -334,8 +371,9 @@ winrt::fire_and_forget SupportReportDialog::SendReportAsync() {
     lifetime->formScroll_.Visibility(Visibility::Collapsed);
     lifetime->sendingText_.Visibility(Visibility::Collapsed);
     lifetime->confirmationText_.Text(email.empty()
-        ? LocFormat(L"SupportReport_SuccessWithoutEmail/Text", { result.reference })
-        : LocFormat(L"SupportReport_SuccessWithEmail/Text", { result.reference, email }));
+        ? LocString(L"SupportReport_SuccessWithoutEmail/Text")
+        : LocFormat(L"SupportReport_SuccessWithEmail/Text", { email }));
+    lifetime->referenceText_.Text(LocFormat(L"SupportReport_ReferenceFormat/Text", { result.reference }));
     lifetime->confirmationPanel_.Visibility(Visibility::Visible);
     lifetime->dialog_.Title(box_value(L""));
     lifetime->dialog_.PrimaryButtonText(L"");

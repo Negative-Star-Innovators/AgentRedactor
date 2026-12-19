@@ -7,6 +7,8 @@
 #include <QClipboard>
 #include <QDesktopServices>
 #include <QFormLayout>
+#include <QFrame>
+#include <QFontDatabase>
 #include <QGuiApplication>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -104,19 +106,20 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     form->addRow(tr("What went wrong? Required if you do not include diagnostics."), descriptionEdit_);
     layout->addLayout(form);
 
-    includeLogsCheck_ = new QCheckBox(tr("Include up to 100 shareable diagnostic entries"), this);
+    includeLogsCheck_ = new QCheckBox(tr("Include logs"), this);
     includeLogsCheck_->setObjectName(QStringLiteral("supportReportIncludeLogs"));
+    includeLogsCheck_->setChecked(true);
     layout->addWidget(includeLogsCheck_);
-    auto* hint = new QLabel(tr("Only explicitly shareable operational diagnostics from the current and previous sessions are eligible. Sensitive traffic logs are never included. Review every entry and uncheck anything you do not want to send."), this);
+    auto* hint = new QLabel(tr("Logs may contain sensitive data. Remove any entry you don't want to send."), this);
     hint->setWordWrap(true);
     layout->addWidget(hint);
     logsStatus_ = new QLabel(this);
     logsStatus_->setWordWrap(true);
-    logsStatus_->setVisible(false);
+    logsStatus_->setVisible(true);
     layout->addWidget(logsStatus_);
     logsList_ = new QListWidget(this);
     logsList_->setObjectName(QStringLiteral("supportReportLogs"));
-    logsList_->setVisible(false);
+    logsList_->setVisible(true);
     logsList_->setMaximumHeight(220);
     layout->addWidget(logsList_);
 
@@ -149,26 +152,49 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
 
     confirmationPage_ = new QWidget(this);
     auto* confirmationLayout = new QVBoxLayout(confirmationPage_);
-    confirmationLayout->addStretch();
+    confirmationLayout->setSpacing(20);
+    confirmationLayout->addStretch(1);
     confirmationLabel_ = new QLabel(confirmationPage_);
     confirmationLabel_->setObjectName(QStringLiteral("supportReportConfirmation"));
     confirmationLabel_->setAlignment(Qt::AlignCenter);
     confirmationLabel_->setWordWrap(true);
     confirmationLayout->addWidget(confirmationLabel_);
-    referenceLabel_ = new QLabel(confirmationPage_);
+
+    auto* referenceCard = new QFrame(confirmationPage_);
+    referenceCard->setObjectName(QStringLiteral("supportReportReferenceCard"));
+    referenceCard->setStyleSheet(QStringLiteral(
+        "QFrame#supportReportReferenceCard { border: 1px solid rgba(128, 128, 128, 90); border-radius: 8px; }"));
+    auto* cardLayout = new QHBoxLayout(referenceCard);
+    cardLayout->setContentsMargins(16, 12, 16, 12);
+    cardLayout->setSpacing(14);
+    referenceLabel_ = new QLabel(referenceCard);
     referenceLabel_->setObjectName(QStringLiteral("supportReportReference"));
     referenceLabel_->setAlignment(Qt::AlignCenter);
     referenceLabel_->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
-    confirmationLayout->addWidget(referenceLabel_);
-    confirmationLayout->addStretch();
-    copyReferenceButton_ = new QPushButton(tr("Copy reference"), confirmationPage_);
+    referenceLabel_->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+    copyReferenceButton_ = new QPushButton(tr("Copy reference"), referenceCard);
     copyReferenceButton_->setObjectName(QStringLiteral("supportReportCopyReference"));
+    copyReferenceButton_->setMinimumWidth(120);
     connect(copyReferenceButton_, &QPushButton::clicked, this, &SupportReportDialog::copyReference);
-    confirmationLayout->addWidget(copyReferenceButton_, 0, Qt::AlignCenter);
+    cardLayout->addWidget(referenceLabel_);
+    cardLayout->addWidget(copyReferenceButton_);
+    auto* cardRow = new QHBoxLayout;
+    cardRow->addStretch(1);
+    cardRow->addWidget(referenceCard);
+    cardRow->addStretch(1);
+    confirmationLayout->addLayout(cardRow);
+
     auto* doneButton = new QPushButton(tr("Done"), confirmationPage_);
     doneButton->setObjectName(QStringLiteral("supportReportDone"));
+    doneButton->setMinimumWidth(120);
+    doneButton->setDefault(true);
     connect(doneButton, &QPushButton::clicked, this, &QDialog::accept);
-    confirmationLayout->addWidget(doneButton, 0, Qt::AlignCenter);
+    auto* doneRow = new QHBoxLayout;
+    doneRow->addStretch(1);
+    doneRow->addWidget(doneButton);
+    doneRow->addStretch(1);
+    confirmationLayout->addLayout(doneRow);
+    confirmationLayout->addStretch(1);
     stateStack_->addWidget(confirmationPage_);
     stateStack_->setCurrentWidget(formPage_);
 
@@ -182,6 +208,7 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     connect(descriptionEdit_, &QPlainTextEdit::textChanged, this, &SupportReportDialog::updateSendState);
     connect(sendButton_, &QPushButton::clicked, this, &SupportReportDialog::sendReport);
     connect(closeButton_, &QPushButton::clicked, this, &QDialog::accept);
+    loadDiagnostics();
     updateSendState();
 }
 
@@ -293,8 +320,8 @@ void SupportReportDialog::finishReply(QNetworkReply* reply) {
         reference_ = object.value(QStringLiteral("reference")).toString();
         referenceLabel_->setText(tr("Reference: %1").arg(reference_));
         confirmationLabel_->setText(emailEdit_->text().trimmed().isEmpty()
-            ? tr("Report submitted successfully. Reference: %1. For follow-up, email support@negativestarinnovators.com and include this reference.").arg(reference_)
-            : tr("Report submitted successfully. Reference: %1. We may reply to you at %2.").arg(reference_, emailEdit_->text().trimmed()));
+            ? tr("Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.")
+            : tr("Report submitted successfully. We may reply to you at %1.").arg(emailEdit_->text().trimmed()));
         stateStack_->setCurrentWidget(confirmationPage_);
         return;
     }

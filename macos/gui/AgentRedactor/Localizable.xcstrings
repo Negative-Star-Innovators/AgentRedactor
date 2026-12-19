@@ -70872,7 +70872,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Include up to 100 shareable diagnostic entries"
+            "value" : "Include logs"
           }
         }
       }
@@ -70902,7 +70902,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only explicitly shareable operational diagnostics from the current and previous sessions are eligible. Sensitive traffic logs are never included. Review every entry and uncheck anything you do not want to send."
+            "value" : "Logs may contain sensitive data. Remove any entry you don't want to send."
           }
         }
       }
@@ -70972,7 +70972,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Report submitted successfully. Reference: {0}. We may reply to you at {1}."
+            "value" : "Report submitted successfully. We may reply to you at {0}."
           }
         }
       }
@@ -70982,7 +70982,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Report submitted successfully. Reference: {0}. For follow-up, email support@negativestarinnovators.com and include this reference."
+            "value" : "Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number."
           }
         }
       }

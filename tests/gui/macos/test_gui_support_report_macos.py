@@ -23,7 +23,7 @@ def test_support_report_preview_and_cancel(app: MacAppProcess) -> None:
         lambda: gui_driver.exists(app.pid, "supportReport.description"),
         lambda exists: exists,
     )
-    gui_driver.click(app.pid, "supportReport.includeLogs")
+    assert gui_driver.exists(app.pid, "supportReport.includeLogs")
     from conftest import SOURCE_APP
     is_selfrelease = (SOURCE_APP / "Contents" / "Frameworks" / "velopack_libc_osx.dylib").is_file()
     channel = os.environ.get("AGENTREDACTOR_TEST_CHANNEL", "self-release" if is_selfrelease else "development")

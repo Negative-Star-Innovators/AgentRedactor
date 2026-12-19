@@ -6,7 +6,7 @@ struct SupportReportView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var email = ""
     @State private var problemDescription = ""
-    @State private var includeLogs = false
+    @State private var includeLogs = true
     @State private var diagnostics: [SupportLogEntry] = []
     @State private var selectedIDs: Set<String> = []
     @State private var diagnosticsLoaded = false
@@ -160,6 +160,9 @@ struct SupportReportView: View {
         }
         .padding(22)
         .frame(width: 700, height: 740)
+        .onAppear {
+            if includeLogs && !diagnosticsLoaded { loadDiagnostics() }
+        }
         .onChange(of: problemDescription) { _, newValue in
             if newValue.count > 8000 { problemDescription = String(newValue.prefix(8000)) }
         }
@@ -178,19 +181,19 @@ struct SupportReportView: View {
     }
 
     private var confirmationView: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 20) {
             Spacer()
             Text(statusMessage)
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: 540)
                 .accessibilityIdentifier("supportReport.status")
-            Text(LocFormat("SupportReport_ReferenceFormat.Text", reference))
-                .font(.system(.body, design: .monospaced))
-                .bold()
-                .textSelection(.enabled)
-                .accessibilityIdentifier("supportReport.reference")
-            Spacer()
-            HStack {
-                Spacer()
+            HStack(spacing: 14) {
+                Text(LocFormat("SupportReport_ReferenceFormat.Text", reference))
+                    .font(.system(.body, design: .monospaced))
+                    .bold()
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("supportReport.reference")
                 Button {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(reference, forType: .string)
@@ -198,10 +201,15 @@ struct SupportReportView: View {
                     LocString("SupportReport_CopyReference.Content")
                 }
                 .accessibilityIdentifier("supportReport.copyReference")
-                Button(LocString("SupportReport_DoneButton.Content")) { dismiss() }
-                    .accessibilityIdentifier("supportReport.cancel")
-                Spacer()
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+            Button(LocString("SupportReport_DoneButton.Content")) { dismiss() }
+                .keyboardShortcut(.defaultAction)
+                .frame(minWidth: 100)
+                .accessibilityIdentifier("supportReport.cancel")
+            Spacer()
         }
         .frame(maxWidth: .infinity)
     }
@@ -244,8 +252,8 @@ struct SupportReportView: View {
             let receivedReference = try await SupportReportClient().submit(report)
             reference = receivedReference
             statusMessage = trimmedEmail.isEmpty
-                ? LocFormat("SupportReport_SuccessWithoutEmail.Text", receivedReference)
-                : LocFormat("SupportReport_SuccessWithEmail.Text", receivedReference, trimmedEmail)
+                ? LocString("SupportReport_SuccessWithoutEmail.Text")
+                : LocFormat("SupportReport_SuccessWithEmail.Text", trimmedEmail)
             statusIsError = false
         } catch {
             statusMessage = LocFormat("SupportReport_Error.Text", error.localizedDescription)

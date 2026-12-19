@@ -848,7 +848,7 @@ async def test_support_report_preview_and_cancel(gui: GuiContext) -> None:
     app = gui.app
     app.press_named("Report a problem")
     app.find(name="Information that will be sent")
-    app.press_named("Include up to 100 shareable diagnostic entries", role="check box")
+    assert app.checked(app.checkbox("Include logs")) is True
 
     def preview_text() -> str:
         values = []

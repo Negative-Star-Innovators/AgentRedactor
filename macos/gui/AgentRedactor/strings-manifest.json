@@ -10984,7 +10984,7 @@
     "en": "Report not sent: {0}"
   },
   "SupportReport_IncludeLogs.Content": {
-    "en": "Include up to 100 shareable diagnostic entries"
+    "en": "Include logs"
   },
   "SupportReport_Intro.Text": {
     "en": "Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report."
@@ -10993,7 +10993,7 @@
     "en": "Review {0} entries. Uncheck an entry to exclude it."
   },
   "SupportReport_LogsHint.Text": {
-    "en": "Only explicitly shareable operational diagnostics from the current and previous sessions are eligible. Sensitive traffic logs are never included. Review every entry and uncheck anything you do not want to send."
+    "en": "Logs may contain sensitive data. Remove any entry you don't want to send."
   },
   "SupportReport_NoLogs.Text": {
     "en": "No shareable diagnostics are available. You can still send a description and build information."
@@ -11014,10 +11014,10 @@
     "en": "Sending your report…"
   },
   "SupportReport_SuccessWithEmail.Text": {
-    "en": "Report submitted successfully. Reference: {0}. We may reply to you at {1}."
+    "en": "Report submitted successfully. We may reply to you at {0}."
   },
   "SupportReport_SuccessWithoutEmail.Text": {
-    "en": "Report submitted successfully. Reference: {0}. For follow-up, email support@negativestarinnovators.com and include this reference."
+    "en": "Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number."
   },
   "SupportReport_Title.Text": {
     "en": "Report a problem"

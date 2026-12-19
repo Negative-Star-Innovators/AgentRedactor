@@ -5,6 +5,8 @@ import asyncio
 import json
 import os
 from pathlib import Path
+import re
+import subprocess
 import time
 
 import pytest
@@ -134,14 +136,36 @@ def dialog_text() -> str:
     return "\n".join(get_content_dialog_text())
 
 
+def read_clipboard() -> str:
+    return subprocess.check_output(
+        ["powershell.exe", "-NoProfile", "-Command", "Get-Clipboard"],
+        text=True,
+    ).strip()
+
+
 @pytest.mark.asyncio
 async def test_support_report_cancel_then_send_with_selected_diagnostics(
     support_gui_app: GuiAppProcess,
     support_server: MockSupportServer,
 ) -> None:
     click("ReportProblemButton")
-    wait_until("support report dialog", dialog_text, lambda text: "Information that will be sent" in text)
+    wait_until(
+        "support report dialog with default logs",
+        dialog_text,
+        lambda text: "Information that will be sent" in text and "Review " in text,
+    )
+    assert "Include logs" in dialog_text()
+    assert "Logs may contain sensitive data. Remove any entry you don't want to send." in dialog_text()
+    assert get_is_checked("SupportReportIncludeLogs") is True
+    assert get_is_enabled("PrimaryButton") is True
+
+    click("SupportReportIncludeLogs")
+    assert get_is_checked("SupportReportIncludeLogs") is False
     assert get_is_enabled("PrimaryButton") is False
+    click("SupportReportIncludeLogs")
+    wait_until("logs re-included", dialog_text, lambda text: "Review " in text)
+    assert get_is_checked("SupportReportIncludeLogs") is True
+    assert get_is_enabled("PrimaryButton") is True
 
     set_text("SupportReportDescription", "Invalid email must not submit anything")
     set_text("SupportReportEmail", "not-an-email")
@@ -159,9 +183,12 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
     assert support_server.reports == []
 
     click("ReportProblemButton")
-    click("SupportReportIncludeLogs")
-    wait_until("shareable diagnostics", dialog_text, lambda text: "Review " in text)
-    assert "Sensitive traffic logs are never included" in dialog_text()
+    wait_until("logs loaded by default", dialog_text, lambda text: "Review " in text)
+    assert get_is_checked("SupportReportIncludeLogs") is True
+    match = re.search(r"Review (\d+) entries", dialog_text())
+    assert match is not None
+    total_diagnostics = int(match.group(1))
+    assert total_diagnostics >= 2
     assert get_is_checked("SupportReportLog_0") is True
     click("SupportReportLog_0")
     assert get_is_checked("SupportReportLog_0") is False
@@ -178,11 +205,13 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
         "sending-only view",
     )
     await wait_for_report(support_server)
-    wait_until("reference confirmation", dialog_text, lambda text: "AR-0123456789ABCDEF" in text)
+    wait_until("reference confirmation", dialog_text, lambda text: "Reference: AR-0123456789ABCDEF" in text)
     assert not dialog_text().startswith("Report a problem")
     assert "Information that will be sent" not in dialog_text()
     assert get_is_enabled("SupportReportCopyReference") is True
     assert get_is_enabled("CloseButton") is True
+    click("SupportReportCopyReference")
+    assert read_clipboard() == "AR-0123456789ABCDEF"
 
     report = support_server.reports[0]
     assert report["schemaVersion"] == 1
@@ -192,12 +221,12 @@ async def test_support_report_cancel_then_send_with_selected_diagnostics(
     assert report["build"]["arch"] == "x64"
     assert report["build"]["channel"] == os.environ.get("AGENTREDACTOR_TEST_CHANNEL", "development")
     assert report["build"]["package"] == os.environ.get("AGENTREDACTOR_TEST_PACKAGE", "development")
-    assert report["logs"]
+    assert len(report["logs"]) == total_diagnostics - 1
     assert all(entry["sensitivity"] == "shareable" for entry in report["logs"])
     assert all(set(entry) == {"id", "timestamp", "session", "summary", "details", "sensitivity"} for entry in report["logs"])
     assert all("profileAlias" not in entry and "body" not in entry for entry in report["logs"])
-    assert report["logs"][0]["summary"] != "Engine started"
-    dismiss_content_dialog()
+    click("CloseButton")
+    wait_until("done closes confirmation", dialog_text, lambda text: "Information that will be sent" not in text)
     click("ReportProblemButton")
     wait_until("new report form", dialog_text, lambda text: "Information that will be sent" in text)
     assert dialog_text().startswith("Report a problem")
@@ -211,10 +240,17 @@ async def test_support_report_logs_without_description_or_email(
     support_server: MockSupportServer,
 ) -> None:
     click("ReportProblemButton")
-    wait_until("support report dialog", dialog_text, lambda text: "Information that will be sent" in text)
+    wait_until(
+        "support report dialog with default logs",
+        dialog_text,
+        lambda text: "Information that will be sent" in text and "Review " in text,
+    )
+    assert get_is_checked("SupportReportIncludeLogs") is True
+    assert get_is_enabled("PrimaryButton") is True
+    click("SupportReportIncludeLogs")
     assert get_is_enabled("PrimaryButton") is False
     click("SupportReportIncludeLogs")
-    wait_until("shareable diagnostics", dialog_text, lambda text: "Review " in text)
+    wait_until("logs re-included", dialog_text, lambda text: "Review " in text)
     assert get_is_enabled("PrimaryButton") is True
     support_server.fail_next = True
     click("PrimaryButton")
@@ -228,13 +264,15 @@ async def test_support_report_logs_without_description_or_email(
     wait_until(
         "support contact confirmation",
         dialog_text,
-        lambda text: "support@negativestarinnovators.com" in text and "AR-0123456789ABCDEF" in text,
+        lambda text: "support@negativestarinnovators.com" in text and "Reference: AR-0123456789ABCDEF" in text,
     )
 
     assert not dialog_text().startswith("Report a problem")
     assert "Information that will be sent" not in dialog_text()
     assert get_is_enabled("SupportReportCopyReference") is True
     assert get_is_enabled("CloseButton") is True
+    click("SupportReportCopyReference")
+    assert read_clipboard() == "AR-0123456789ABCDEF"
     report = support_server.reports[-1]
     assert report["description"] == ""
     assert "email" not in report
