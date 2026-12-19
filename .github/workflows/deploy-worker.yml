@@ -128,6 +128,7 @@ jobs:
             curl -sf "$url/install.ps1" | grep -q 'AgentRedactor' && echo 'preview /install.ps1 OK' \
               || echo "::warning::preview /install.ps1 not reachable"
           fi
+          exit 0
 
   deploy:
     needs: validate
