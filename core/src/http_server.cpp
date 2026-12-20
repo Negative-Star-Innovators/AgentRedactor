@@ -181,16 +181,17 @@ void HttpServer::HandleClient(SOCKET clientSocket) {
         bool showSensitive = logManager_ && logManager_->IsShowSensitive();
         if (!quiet_) {
             LOGF(L"[HTTP] Parsed request: %ls %ls %ls, headers=%zu, body=%zu",
-                request.method.c_str(), request.path.c_str(), request.version.c_str(),
+                request.method.c_str(), Utils::MaskUrlQueryValues(request.path).c_str(), request.version.c_str(),
                 request.headers.size(), request.body.size());
-        }
-        if (showSensitive && !quiet_) {
             std::wstring headerLog;
             for (const auto& [name, value] : request.headers) {
                 headerLog += name + L": " + value + L"\r\n";
             }
-            LOGF(L"[HTTP] Request headers from client:\n%ls", headerLog.c_str());
-            LOGF(L"[HTTP] Request body from client (%zu bytes):\n%ls", request.body.size(), Utils::Utf8ToWide(request.body).c_str());
+            LOGF(L"[HTTP] Request headers from client:\n%ls", Utils::MaskHeadersForLog(headerLog).c_str());
+            if (showSensitive) {
+                LOG_SENSITIVEF(L"[HTTP] Request headers from client (sensitive):\n%ls", headerLog.c_str());
+                LOG_SENSITIVEF(L"[HTTP] Request body from client (%zu bytes):\n%ls", request.body.size(), Utils::Utf8ToWide(request.body).c_str());
+            }
         }
         if (quiet_) {
             // Control API: no per-request traffic logging (see SetQuiet).
@@ -323,7 +324,7 @@ bool HttpServer::ParseRequest(SOCKET clientSocket, HttpRequest& request) {
             }
             request.body.append(temp, received);
             totalRead += received;
-            if (!quiet_) LOGF(L"[HTTP] Body recv chunk: received=%d, totalBody=%zu", received, request.body.size());
+            if (!quiet_) LOG_LOCALF(L"[HTTP] Body recv chunk: received=%d, totalBody=%zu", received, request.body.size());
         }
         if (!quiet_) LOGF(L"[HTTP] Body read complete: finalBodySize=%zu, expected=%d, recvCalls=%d", request.body.size(), contentLength, recvCount);
     }
@@ -404,8 +405,8 @@ bool HttpServer::SendResponse(SOCKET clientSocket, const HttpResponse& response)
     if (showSensitive && !quiet_) {
         std::string headerSection = data.substr(0, data.find("\r\n\r\n") + 4);
         std::wstring wHeaderSection = Utils::Utf8ToWide(headerSection);
-        LOGF(L"[HTTP] Sending raw response headers:\n%ls", wHeaderSection.c_str());
-        LOGF(L"[HTTP] Response body (%zu bytes):\n%ls",
+        LOG_SENSITIVEF(L"[HTTP] Sending raw response headers:\n%ls", wHeaderSection.c_str());
+        LOG_SENSITIVEF(L"[HTTP] Response body (%zu bytes):\n%ls",
             response.body.size(),
             Utils::Utf8ToWide(response.body).c_str());
     }

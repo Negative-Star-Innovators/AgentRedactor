@@ -80,6 +80,7 @@ void LogManager::SetLoggingEnabled(bool enabled) {
     loggingEnabled_ = enabled;
     if (!enabled) showSensitive_ = false;
     Utils::SetFileLoggingEnabled(enabled);
+    Utils::SetSensitiveLoggingEnabled(loggingEnabled_ && showSensitive_);
 }
 
 bool LogManager::IsLoggingEnabled() const {
@@ -89,7 +90,8 @@ bool LogManager::IsLoggingEnabled() const {
 
 void LogManager::SetShowSensitive(bool show) {
     std::lock_guard<std::mutex> lock(mutex_);
-    showSensitive_ = show;
+    showSensitive_ = show && loggingEnabled_;
+    Utils::SetSensitiveLoggingEnabled(showSensitive_);
 }
 
 bool LogManager::IsShowSensitive() const {

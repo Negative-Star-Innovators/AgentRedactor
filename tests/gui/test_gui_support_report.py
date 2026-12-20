@@ -174,7 +174,7 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
     assert "What went wrong? (required)" in dialog_text()
     assert "Review the logs below. If anything looks sensitive, deselect Include logs." in dialog_text()
     assert "Uncheck an entry" not in dialog_text()
-    assert "Upstream request:" in dialog_text()
+    assert "[Upstream] Request:" in dialog_text()
     assert get_is_checked("SupportReportIncludeLogs") is True
     assert get_is_enabled("PrimaryButton") is False
 

@@ -79,7 +79,7 @@ namespace {
             // Raw values only when show-sensitive is on.
             if (showSensitive) {
                 for (const auto& [label, original] : state.keywordMap) {
-                    LOGF(L"[StreamingSSEUnredactor] keyword map: [%ls] -> [%ls]",
+                    LOG_SENSITIVEF(L"[StreamingSSEUnredactor] keyword map: [%ls] -> [%ls]",
                         label.c_str(), original.c_str());
                 }
             }
@@ -90,7 +90,7 @@ namespace {
             std::string leftover;
             if (!ParseCompleteEvents(rawBuffer_, events_, leftover)) return false;
             rawBuffer_ = std::move(leftover);
-            LOGF(L"[StreamingSSEUnredactor] OnChunk: parsed %zu events, %zu leftover bytes", events_.size(), rawBuffer_.size());
+            LOG_LOCALF(L"[StreamingSSEUnredactor] OnChunk: parsed %zu events, %zu leftover bytes", events_.size(), rawBuffer_.size());
             return MaybeProcess();
         }
 
@@ -269,14 +269,14 @@ namespace {
             // replace the full label when the remainder arrives.
             std::string fullText = BuildFullText();
             if (HasIncompleteLabel(fullText)) {
-                LOGF(L"[StreamingSSEUnredactor] MaybeProcess: buffering %zu events, incomplete label present", events_.size());
+                LOG_LOCALF(L"[StreamingSSEUnredactor] MaybeProcess: buffering %zu events, incomplete label present", events_.size());
                 return true;
             }
 
             // All labels in the buffered window are complete; safe to emit.
             std::string sse = SerializeEventsVec({events_.begin(), events_.end()});
             std::string rebuilt = engine_->RebuildSSE(sse, state_);
-            LOGF(L"[StreamingSSEUnredactor] MaybeProcess: emitting %zu events (%zu bytes)", events_.size(), rebuilt.size());
+            LOG_LOCALF(L"[StreamingSSEUnredactor] MaybeProcess: emitting %zu events (%zu bytes)", events_.size(), rebuilt.size());
             events_.clear();
             return emitChunk_(rebuilt);
         }
@@ -643,7 +643,7 @@ HttpResponse EngineApp::HandleProxyRequest(int port, const std::string& method, 
     bool isSSE = false;
 
     if (canStream) {
-        LOGF(L"[EngineApp] Using chunked streaming proxy on port %d for %ls", port, upstreamPath.c_str());
+        LOGF(L"[EngineApp] Using chunked streaming proxy on port %d for %ls", port, Utils::MaskUrlQueryValues(upstreamPath).c_str());
         clientResp.isStreaming = true;
         clientResp.streamWriterOwnsHeaders = true;
         clientResp.streamWriter = [this, profile, method, path, upstreamPath, headerVec, requestBody, state, requestStart, port](SOCKET clientSocket) {
@@ -809,12 +809,11 @@ HttpResponse EngineApp::HandleProxyRequest(int port, const std::string& method, 
             const int streamReportStatus = upstreamStatus != 0 ? upstreamStatus : (ok ? 200 : 502);
             const auto streamElapsedMs = std::chrono::duration_cast<std::chrono::milliseconds>(
                 std::chrono::high_resolution_clock::now() - requestStart).count();
-            Utils::LogStandardMessage(
-                L"Proxy request completed: " + Utils::Utf8ToWide(method) + L" status=" + std::to_wstring(streamReportStatus),
-                L"port=" + std::to_wstring(port) + L" durationMs=" + std::to_wstring(streamElapsedMs)
-                    + L" requestBytes=" + std::to_wstring(requestBody.size())
-                    + L" pii=" + std::to_wstring(state.piiMap.size()) + L" regex=" + std::to_wstring(state.regexMap.size())
-                    + L" keywords=" + std::to_wstring(state.keywordMap.size()) + L" streaming=1");
+            LOG(L"Proxy request completed: " + Utils::Utf8ToWide(method) + L" status=" + std::to_wstring(streamReportStatus)
+                + L"\nport=" + std::to_wstring(port) + L" durationMs=" + std::to_wstring(streamElapsedMs)
+                + L" requestBytes=" + std::to_wstring(requestBody.size())
+                + L" pii=" + std::to_wstring(state.piiMap.size()) + L" regex=" + std::to_wstring(state.regexMap.size())
+                + L" keywords=" + std::to_wstring(state.keywordMap.size()) + L" streaming=1");
 
             if (isError) {
                 // For error responses, send the raw upstream error body with the
@@ -946,12 +945,11 @@ HttpResponse EngineApp::HandleProxyRequest(int port, const std::string& method, 
     LOGF(L"[EngineApp] Request timing: total=%lld ms, port=%d, status=%d, bodyIn=%zu, bodyOut=%zu",
         requestElapsedMs, port, statusCode, body.size(), finalBody.size());
     if (!canStream) {
-        Utils::LogStandardMessage(
-            L"Proxy request completed: " + Utils::Utf8ToWide(method) + L" status=" + std::to_wstring(statusCode),
-            L"port=" + std::to_wstring(port) + L" durationMs=" + std::to_wstring(requestElapsedMs)
-                + L" requestBytes=" + std::to_wstring(body.size()) + L" responseBytes=" + std::to_wstring(finalBody.size())
-                + L" pii=" + std::to_wstring(state.piiMap.size()) + L" regex=" + std::to_wstring(state.regexMap.size())
-                + L" keywords=" + std::to_wstring(state.keywordMap.size()));
+        LOG(L"Proxy request completed: " + Utils::Utf8ToWide(method) + L" status=" + std::to_wstring(statusCode)
+            + L"\nport=" + std::to_wstring(port) + L" durationMs=" + std::to_wstring(requestElapsedMs)
+            + L" requestBytes=" + std::to_wstring(body.size()) + L" responseBytes=" + std::to_wstring(finalBody.size())
+            + L" pii=" + std::to_wstring(state.piiMap.size()) + L" regex=" + std::to_wstring(state.regexMap.size())
+            + L" keywords=" + std::to_wstring(state.keywordMap.size()));
     }
 
     return clientResp;
@@ -1128,12 +1126,21 @@ HttpResponse EngineApp::ApiPutSetting(const std::wstring& key, [[maybe_unused]] 
     // the "value" field of the ordinary keys is ever logged.
     json j = json::parse(body);
     std::wstring logLine = L"[EngineApp] Setting change: " + key;
+    std::wstring stdLine = logLine;
     if (j.contains("value")) {
         const auto& v = j["value"];
-        if (v.is_boolean()) logLine += v.get<bool>() ? L" -> true" : L" -> false";
-        else if (v.is_string()) logLine += L" -> " + Utils::Utf8ToWide(v.get<std::string>());
+        if (v.is_boolean()) {
+            const std::wstring b = v.get<bool>() ? L" -> true" : L" -> false";
+            logLine += b;
+            stdLine += b;
+        } else if (v.is_string()) {
+            const std::wstring sval = Utils::Utf8ToWide(v.get<std::string>());
+            logLine += L" -> " + sval;
+            if (key == L"appLanguage" || key == L"onnxProvider") stdLine += L" -> " + sval;
+        }
     }
-    LOGF(L"%ls", logLine.c_str());
+    LOGF(L"%ls", stdLine.c_str());
+    if (logLine != stdLine) LOG_SENSITIVEF(L"%ls", logLine.c_str());
     if (key == L"startOnBoot") {
         settings_->SetStartOnBoot(j.at("value").get<bool>());
     } else if (key == L"onnxProvider") {

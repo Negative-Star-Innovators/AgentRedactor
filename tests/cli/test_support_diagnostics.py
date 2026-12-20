@@ -87,6 +87,8 @@ async def test_standard_logs_exclude_sensitive_twins_and_survive_restart(
         log_text = (config_dir / "agent_redactor.log").read_text(encoding="utf-8", errors="replace")
         assert RAW_SENTINEL in log_text
         assert STORED_API_KEY in log_text
+        assert "[standard]" in log_text
+        assert "[sensitive]" in log_text
 
         initial = control_request(eng, "GET", "/support/diagnostics")
         assert initial
@@ -96,9 +98,9 @@ async def test_standard_logs_exclude_sensitive_twins_and_survive_restart(
         assert "<REDACTED>" in blob
         assert "Bearer <REDACTED>" in blob
         assert "api_key=<REDACTED>" in blob
-        assert "Upstream request:" in blob
-        assert "Upstream response:" in blob
+        assert "[Upstream] Request:" in blob
         assert "Proxy request completed:" in blob
+        assert any("[HttpServer]" in entry["summary"] for entry in initial)
 
         assert not (config_dir / "support_diagnostics.json").exists()
         assert not (config_dir / "support_diagnostics.previous.json").exists()
@@ -147,6 +149,6 @@ async def test_standard_traffic_logs_not_recorded_when_logging_disabled(
         entries = control_request(eng, "GET", "/support/diagnostics")
         assert entries
         blob = assert_clean_and_shareable(entries)
-        assert "Upstream request:" in blob
+        assert "[Upstream] Request:" in blob
     finally:
         eng.stop()

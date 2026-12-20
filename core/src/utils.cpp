@@ -42,13 +42,23 @@ static std::mutex g_debugTrafficLogMutex;
 // Runtime gate for LOG/LOGF/LOG_TRAFFIC. LogManager is the single source of
 // truth and pushes changes here via SetFileLoggingEnabled.
 static std::atomic<bool> g_fileLoggingEnabled{ false };
+static std::atomic<bool> g_sensitiveLoggingEnabled{ false };
 
 void SetFileLoggingEnabled(bool enabled) {
     g_fileLoggingEnabled.store(enabled, std::memory_order_relaxed);
+    if (!enabled) g_sensitiveLoggingEnabled.store(false, std::memory_order_relaxed);
 }
 
 bool IsFileLoggingEnabled() {
     return g_fileLoggingEnabled.load(std::memory_order_relaxed);
+}
+
+void SetSensitiveLoggingEnabled(bool enabled) {
+    g_sensitiveLoggingEnabled.store(enabled && IsFileLoggingEnabled(), std::memory_order_relaxed);
+}
+
+bool IsSensitiveLoggingEnabled() {
+    return g_sensitiveLoggingEnabled.load(std::memory_order_relaxed);
 }
 
 void InitializeLogging(const std::filesystem::path& logDirOverride, bool rotatePrevious) {
@@ -190,7 +200,17 @@ static void WriteLogLine(const std::wstring& message, const wchar_t* classificat
 
 void LogMessage(const std::wstring& message) {
     if (!IsFileLoggingEnabled()) return;
+    WriteLogLine(message, L"standard");
+}
+
+void LogSensitiveMessage(const std::wstring& message) {
+    if (!IsFileLoggingEnabled() || !IsSensitiveLoggingEnabled()) return;
     WriteLogLine(message, L"sensitive");
+}
+
+void LogLocalMessage(const std::wstring& message) {
+    if (!IsFileLoggingEnabled()) return;
+    WriteLogLine(message, L"local-only");
 }
 
 void LogLifecycleMessage(const std::wstring& message) {
@@ -198,8 +218,28 @@ void LogLifecycleMessage(const std::wstring& message) {
     WriteLogLine(message, L"local-only");
 }
 
-void LogShareableMessage(const std::wstring& message) {
-    WriteLogLine(message, L"shareable");
+std::wstring MaskHeadersForLog(const std::wstring& rawHeaders) {
+    std::wstring out;
+    for (auto line : Split(rawHeaders, L'\n')) {
+        if (!line.empty() && line.back() == L'\r') line.pop_back();
+        if (line.empty()) continue;
+        const size_t colon = line.find(L':');
+        if (colon == std::wstring::npos) continue;
+        const std::wstring name = line.substr(0, colon);
+        const std::wstring lower = ToLower(name);
+        const std::wstring val = Trim(line.substr(colon + 1));
+        if (lower == L"authorization" || lower == L"x-api-key" || lower == L"api-key" ||
+            lower == L"cookie" || lower == L"set-cookie" || lower == L"proxy-authorization") {
+            if (lower == L"authorization" && val.find(L' ') != std::wstring::npos) {
+                out += name + L": " + val.substr(0, val.find(L' ')) + L" <REDACTED>\r\n";
+            } else {
+                out += name + L": <REDACTED>\r\n";
+            }
+        } else {
+            out += name + L": " + val + L"\r\n";
+        }
+    }
+    return out;
 }
 
 static std::wstring TruncateUtf8(const std::wstring& value, size_t maxBytes, const std::wstring& suffix) {
@@ -222,17 +262,6 @@ static std::wstring TruncateUtf8(const std::wstring& value, size_t maxBytes, con
     }
     utf8.resize(valid);
     return Utf8ToWide(utf8) + suffix;
-}
-
-void LogStandardMessage(const std::wstring& summary, const std::wstring& details) {
-    if (!IsFileLoggingEnabled()) return;
-    std::wstring cleanSummary = summary;
-    for (auto& ch : cleanSummary) {
-        if (ch == L'\r' || ch == L'\n') ch = L' ';
-    }
-    cleanSummary = TruncateUtf8(cleanSummary, 256, L"...");
-    const std::wstring cleanDetails = TruncateUtf8(details, 8000, L"\n...[truncated]");
-    WriteLogLine(cleanDetails.empty() ? cleanSummary : cleanSummary + L"\n" + cleanDetails, L"standard");
 }
 
 std::wstring MaskUrlQueryValues(const std::wstring& value) {

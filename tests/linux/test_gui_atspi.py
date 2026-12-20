@@ -862,7 +862,7 @@ async def test_support_report_preview_and_cancel(gui: GuiContext, client: aiohtt
     wait_until(
         "standard logs preview",
         preview_text,
-        lambda text: "Upstream request:" in text and "Channel: development" in text,
+        lambda text: "[Upstream] Request:" in text and "Channel: development" in text,
     )
     app.press_named("Cancel")
     wait_until(

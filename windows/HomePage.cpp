@@ -949,7 +949,8 @@ namespace winrt::AgentRedactor::implementation
                 // treat the GUI's own row edit as an external change and
                 // reload the form, wiping pending profile-field text.
                 profiles_ = app->Settings()->GetProfiles();
-                LOG(L"RegexLostFocus idx=" + std::to_wstring(idx) + L" pattern='" + newPattern + L"'");
+                LOG(L"RegexLostFocus idx=" + std::to_wstring(idx));
+                LOG_LOCAL(L"RegexLostFocus idx=" + std::to_wstring(idx) + L" pattern='" + newPattern + L"'");
             });
 
             auto delBtn = Button();
@@ -1090,7 +1091,8 @@ namespace winrt::AgentRedactor::implementation
                 auto p = *opt;
                 if (idx < p.keywords.size()) {
                     auto newText = std::wstring(kwBox.Text());
-                    LOG(L"KeywordLostFocus idx=" + std::to_wstring(idx) + L" oldProfileText='" + p.keywords[idx].text + L"' textBoxText='" + newText + L"'");
+                    LOG(L"KeywordLostFocus idx=" + std::to_wstring(idx));
+                    LOG_LOCAL(L"KeywordLostFocus idx=" + std::to_wstring(idx) + L" oldProfileText='" + p.keywords[idx].text + L"' textBoxText='" + newText + L"'");
                     p.keywords[idx].text = newText;
                     app->Settings()->UpdateProfile(p);
                     // Keep the cached snapshot in sync so the 1s poll does
