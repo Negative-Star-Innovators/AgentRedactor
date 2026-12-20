@@ -19,20 +19,6 @@ struct RootView: View {
     var body: some View {
         NavigationSplitView {
             VStack(spacing: 0) {
-                Button {
-                    showSupportReport = true
-                } label: {
-                    Label {
-                        LocText("SupportReport_Button.Content")
-                    } icon: {
-                        Image(systemName: "exclamationmark.bubble")
-                    }
-                }
-                .buttonStyle(.borderless)
-                .padding(.horizontal)
-                .padding(.top, 12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityIdentifier("support.report")
                 HStack {
                     LocText("HomePage_ProfilesHeader.Text")
                     Spacer()
@@ -71,6 +57,20 @@ struct RootView: View {
                 List {
                     SidebarProfileList(profilePendingRemoval: $profilePendingRemoval)
                 }
+                Divider()
+                Button {
+                    showSupportReport = true
+                } label: {
+                    Label {
+                        LocText("SupportReport_Button.Content")
+                    } icon: {
+                        Image(systemName: "exclamationmark.bubble")
+                    }
+                }
+                .buttonStyle(.borderless)
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("support.report")
             }
             .navigationSplitViewColumnWidth(min: 200, ideal: 220)
         } detail: {

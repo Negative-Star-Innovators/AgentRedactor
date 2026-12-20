@@ -22,6 +22,11 @@ struct SupportReportView: View {
         !sending && !problemDescription.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    private var sheetHeight: CGFloat {
+        let visibleHeight = NSScreen.main?.visibleFrame.height ?? 720
+        return min(660, max(440, visibleHeight - 120))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             if sending {
@@ -29,9 +34,22 @@ struct SupportReportView: View {
             } else if !reference.isEmpty {
                 confirmationView
             } else {
-            LocText("SupportReport_Title.Text")
-                .font(.title2)
-                .bold()
+            HStack(alignment: .firstTextBaseline) {
+                LocText("SupportReport_Title.Text")
+                    .font(.title2)
+                    .bold()
+                Spacer()
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.borderless)
+                .keyboardShortcut(.cancelAction)
+                .accessibilityIdentifier("supportReport.close")
+            }
             LocText("SupportReport_Intro.Text")
                 .font(.callout)
                 .fixedSize(horizontal: false, vertical: true)
@@ -44,28 +62,41 @@ struct SupportReportView: View {
             .font(.callout)
 
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 12) {
                     GroupBox {
-                        Text(build.displayText)
-                            .accessibilityLabel(build.displayText)
-                            .font(.system(.caption, design: .monospaced))
-                            .textSelection(.enabled)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 2) {
+                            GridRow {
+                                Text("App version: \(build.appVersion)")
+                                Text("Channel: \(build.channel)")
+                            }
+                            GridRow {
+                                Text("Engine version: \(build.engineVersion)")
+                                Text("Package: \(build.package)")
+                            }
+                            GridRow {
+                                Text("OS: macOS \(build.osVersion)")
+                                Text("Architecture: \(build.arch)")
+                            }
+                        }
+                        .accessibilityLabel(build.displayText)
+                        .font(.system(.caption, design: .monospaced))
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     } label: {
                         LocText("SupportReport_BuildHeader.Text")
                     }
 
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 4) {
                         LocText("SupportReport_EmailLabel.Text")
                         TextField("you@example.com", text: $email)
                             .textFieldStyle(.roundedBorder)
                             .accessibilityIdentifier("supportReport.email")
                     }
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 4) {
                         LocText("SupportReport_DescriptionLabel.Text")
                         TextEditor(text: $problemDescription)
                             .font(.body)
-                            .frame(height: 88)
+                            .frame(height: 72)
                             .border(Color.secondary.opacity(0.35))
                             .accessibilityIdentifier("supportReport.description")
                     }
@@ -114,6 +145,18 @@ struct SupportReportView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .scrollIndicators(.visible)
+            .mask(
+                LinearGradient(
+                    stops: [
+                        .init(color: .black, location: 0),
+                        .init(color: .black, location: 0.94),
+                        .init(color: .black.opacity(0.25), location: 1),
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
 
             if !statusMessage.isEmpty {
                 Text(statusMessage)
@@ -123,24 +166,27 @@ struct SupportReportView: View {
                     .accessibilityIdentifier("supportReport.status")
             }
 
+            Divider()
             HStack {
                 Spacer()
+                Button(LocString("SupportReport_CancelButton.Content")) {
+                    dismiss()
+                }
+                .keyboardShortcut(.cancelAction)
+                .accessibilityIdentifier("supportReport.cancel")
                 Button {
                     Task { await sendReport() }
                 } label: {
                     LocText("SupportReport_SendButton.Content")
                 }
                 .disabled(!canSend)
+                .keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("supportReport.send")
-                Button(LocString("SupportReport_CancelButton.Content")) {
-                    dismiss()
-                }
-                .accessibilityIdentifier("supportReport.cancel")
             }
             }
         }
         .padding(22)
-        .frame(width: 700, height: 740)
+        .frame(width: 680, height: sheetHeight)
         .onAppear {
             if includeLogs && !diagnosticsLoaded { loadDiagnostics() }
             Task { await SupportReportClient().warmUp() }
