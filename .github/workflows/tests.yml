@@ -61,6 +61,8 @@ jobs:
     with:
       arch: x64
       artifact: AgentRedactor-release-bin
+      test-channel: microsoft-store
+      test-package: msix
       run-id: ${{ needs.resolve-msix-run.outputs.run_id }}
       run-migration: true
 
@@ -70,6 +72,8 @@ jobs:
     with:
       arch: arm64
       artifact: AgentRedactor-release-bin-arm64
+      test-channel: microsoft-store
+      test-package: msix
       run-id: ${{ needs.resolve-msix-run.outputs.run_id }}
 
   gui-tests:
