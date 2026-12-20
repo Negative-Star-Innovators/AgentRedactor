@@ -188,7 +188,126 @@ function emailText(report, reference, logText, attached, logBytes) {
   return lines.join('\n');
 }
 
-export default async function supportReport(request, env) {
+const OUTBOX_MIN_AGE_MS = 3 * 60 * 1000;
+const OUTBOX_CRON_BATCH = 20;
+const OUTBOX_CRON_CONCURRENCY = 4;
+
+function buildEmailPayload(env, reference, report) {
+  const logText = report.logs.length ? formatLogsText(report.logs) : '';
+  const encodedLogs = logText ? new TextEncoder().encode(logText) : new Uint8Array(0);
+  const attached = encodedLogs.byteLength > INLINE_LOGS_MAX_BYTES;
+  const message = {
+    from: SUPPORT_ADDRESS,
+    to: SUPPORT_ADDRESS,
+    subject: `${env.SUPPORT_REPORT_SUBJECT_PREFIX || '[Agent Redactor]'} ${reference}`,
+    text: emailText(report, reference, logText, attached, encodedLogs.byteLength),
+  };
+  if (attached) {
+    message.attachments = [{
+      content: toBase64(encodedLogs),
+      filename: `${reference}.log`,
+      type: 'text/plain; charset=utf-8',
+      disposition: 'attachment',
+    }];
+  }
+  if (report.email) message.replyTo = report.email;
+  return { message, logBytes: encodedLogs.byteLength, attached };
+}
+
+function writeOutbox(env, key, rawBody) {
+  return env.SUPPORT_OUTBOX.put(key, rawBody, { httpMetadata: { contentType: 'application/json' } });
+}
+
+async function deliverImmediate(env, key, message, logCount, logBytes) {
+  const started = Date.now();
+  try {
+    await env.EMAIL.send(message);
+    try { await env.SUPPORT_OUTBOX.delete(key); } catch {}
+    try {
+      console.log(JSON.stringify({
+        event: 'support_outbox_delivery',
+        phase: 'immediate',
+        outcome: 'sent',
+        msEmail: Date.now() - started,
+        logCount,
+        logBytes,
+      }));
+    } catch {}
+  } catch {
+    try {
+      console.log(JSON.stringify({
+        event: 'support_outbox_delivery',
+        phase: 'immediate',
+        outcome: 'email_failed',
+        msEmail: Date.now() - started,
+        logCount,
+        logBytes,
+      }));
+    } catch {}
+  }
+}
+
+export async function processSupportOutbox(env, { maxBatch = OUTBOX_CRON_BATCH, now = Date.now() } = {}) {
+  const started = Date.now();
+  const bucket = env.SUPPORT_OUTBOX;
+  const listed = await bucket.list({ limit: 1000 });
+  const objects = listed && Array.isArray(listed.objects) ? listed.objects : [];
+  const due = objects
+    .filter((item) => item && item.key && now - new Date(item.uploaded).getTime() >= OUTBOX_MIN_AGE_MS)
+    .sort((a, b) => new Date(a.uploaded).getTime() - new Date(b.uploaded).getTime())
+    .slice(0, maxBatch);
+
+  let sent = 0;
+  let failed = 0;
+  for (let i = 0; i < due.length; i += OUTBOX_CRON_CONCURRENCY) {
+    const chunk = due.slice(i, i + OUTBOX_CRON_CONCURRENCY);
+    const results = await Promise.all(chunk.map(async (item) => {
+      let rawBody = null;
+      let message;
+      try {
+        const obj = await bucket.get(item.key);
+        if (!obj) return 'gone';
+        rawBody = await obj.text();
+        const parsed = JSON.parse(rawBody);
+        if (!parsed || typeof parsed.reference !== 'string' || !parsed.report || !Array.isArray(parsed.report.logs)) {
+          return 'invalid';
+        }
+        ({ message } = buildEmailPayload(env, parsed.reference, parsed.report));
+      } catch {
+        return 'read_failed';
+      }
+
+      try {
+        await env.EMAIL.send(message);
+      } catch {
+        if (rawBody !== null) {
+          try { await writeOutbox(env, item.key, rawBody); } catch {}
+        }
+        return 'failed';
+      }
+      try { await bucket.delete(item.key); } catch {}
+      return 'sent';
+    }));
+    for (const result of results) {
+      if (result === 'sent') sent += 1;
+      else if (result === 'failed') failed += 1;
+    }
+  }
+
+  try {
+    console.log(JSON.stringify({
+      event: 'support_outbox_cron',
+      listedCount: objects.length,
+      dueCount: due.length,
+      sent,
+      failed,
+      totalMs: Date.now() - started,
+    }));
+  } catch {}
+  return { listedCount: objects.length, dueCount: due.length, sent, failed };
+}
+
+export default async function supportReport(request, env, ctx) {
   const startedAt = Date.now();
   let logCount = 0;
   let logBytes = 0;
@@ -234,35 +353,24 @@ export default async function supportReport(request, env) {
     }
 
     const reference = referenceNumber();
-    const encoder = new TextEncoder();
-    const logText = report.logs.length ? formatLogsText(report.logs) : '';
-    const encodedLogs = logText ? encoder.encode(logText) : new Uint8Array(0);
-    logBytes = encodedLogs.byteLength;
-    const attached = logBytes > INLINE_LOGS_MAX_BYTES;
-    const message = {
-      from: SUPPORT_ADDRESS,
-      to: SUPPORT_ADDRESS,
-      subject: `${env.SUPPORT_REPORT_SUBJECT_PREFIX || '[Agent Redactor]'} ${reference}`,
-      text: emailText(report, reference, logText, attached, logBytes),
-    };
-    if (attached) {
-      message.attachments = [{
-        content: toBase64(encodedLogs),
-        filename: `${reference}.log`,
-        type: 'text/plain; charset=utf-8',
-        disposition: 'attachment',
-      }];
-    }
-    if (report.email) message.replyTo = report.email;
+    const key = `${reference}.json`;
+    const built = buildEmailPayload(env, reference, report);
+    logBytes = built.logBytes;
+    const beforeOutbox = Date.now();
     try {
-      await env.EMAIL.send(message);
-      timings.msEmail = Date.now() - rateLimitAt;
-      logTiming('sent', 201);
+      await writeOutbox(env, key, JSON.stringify({ reference, report }));
     } catch {
-      timings.msEmail = Date.now() - rateLimitAt;
-      logTiming('email_failed', 502);
-      return json({ error: 'The report could not be sent. Please try again later.' }, 502);
+      timings.msOutbox = Date.now() - beforeOutbox;
+      logTiming('outbox_failed', 503);
+      return json({ error: 'The report could not be saved. Please try again later.' }, 503);
     }
+    timings.msOutbox = Date.now() - beforeOutbox;
+
+    const task = deliverImmediate(env, key, built.message, report.logs.length, logBytes);
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(task);
+    else await task;
+
+    logTiming('queued', 201);
     return json({ reference }, 201);
   } catch (error) {
     logTiming('error', error instanceof ReportError ? error.status : 500);

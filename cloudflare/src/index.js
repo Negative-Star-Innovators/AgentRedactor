@@ -1,6 +1,6 @@
 import updates from './routes/updates.js';
 import models from './routes/models.js';
-import supportReport from './routes/support-report.js';
+import supportReport, { processSupportOutbox } from './routes/support-report.js';
 import { INSTALL_PS1 } from './static/install.ps1.js';
 import { INSTALL_SH } from './static/install.sh.js';
 
@@ -83,5 +83,9 @@ export default {
       }
     }
     return json({ error: 'not found' }, 404);
+  },
+
+  async scheduled(event, env) {
+    await processSupportOutbox(env);
   },
 };

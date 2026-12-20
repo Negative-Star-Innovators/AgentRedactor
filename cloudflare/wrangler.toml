@@ -8,6 +8,9 @@ SUPPORT_REPORT_SUBJECT_PREFIX = "[Agent Redactor]"
 [observability]
 enabled = true
 
+[triggers]
+crons = ["*/5 * * * *"]
+
 [[send_email]]
 name = "EMAIL"
 destination_address = "support@negativestarinnovators.com"
@@ -40,3 +43,10 @@ bucket_name = "agentredactor-models"
 [[r2_buckets]]
 binding = "RELEASES_BUCKET"
 bucket_name = "agentredactor-releases"
+
+# Transient support-report outbox: objects deleted as soon as EMAIL.send succeeds;
+# Cron retries leftovers; bucket lifecycle expires anything left after 7 days.
+# Private bucket with no public download route.
+[[r2_buckets]]
+binding = "SUPPORT_OUTBOX"
+bucket_name = "agentredactor-support-outbox"
