@@ -28,7 +28,7 @@ namespace AgentRedactor
         winrt::Microsoft::UI::Xaml::Controls::CheckBox includeLogsCheck_;
         winrt::Microsoft::UI::Xaml::Controls::StackPanel logsPanel_;
         winrt::Microsoft::UI::Xaml::Controls::TextBlock logsStatusText_;
-        winrt::Microsoft::UI::Xaml::Controls::ListView logsList_;
+        winrt::Microsoft::UI::Xaml::Controls::StackPanel logsItemsPanel_;
         winrt::Microsoft::UI::Xaml::Controls::TextBlock statusText_;
         winrt::Microsoft::UI::Xaml::Controls::ScrollViewer formScroll_;
         winrt::Microsoft::UI::Xaml::Controls::TextBlock sendingText_;

@@ -8,12 +8,12 @@ class AppState;
 class QCheckBox;
 class QLabel;
 class QLineEdit;
-class QListWidget;
 class QNetworkAccessManager;
 class QNetworkReply;
 class QPlainTextEdit;
 class QPushButton;
 class QStackedLayout;
+class QVBoxLayout;
 
 class SupportReportDialog : public QDialog {
     Q_OBJECT
@@ -38,7 +38,8 @@ private:
     QLineEdit* emailEdit_ = nullptr;
     QPlainTextEdit* descriptionEdit_ = nullptr;
     QCheckBox* includeLogsCheck_ = nullptr;
-    QListWidget* logsList_ = nullptr;
+    QWidget* logsContainer_ = nullptr;
+    QVBoxLayout* logsItemsLayout_ = nullptr;
     QLabel* logsStatus_ = nullptr;
     QLabel* statusLabel_ = nullptr;
     QLabel* referenceLabel_ = nullptr;

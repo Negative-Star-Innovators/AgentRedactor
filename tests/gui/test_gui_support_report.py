@@ -202,6 +202,10 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
     assert match is not None
     total_diagnostics = int(match.group(1))
     assert total_diagnostics >= 2
+    assert (
+        dialog_text().count("] [current] ") + dialog_text().count("] [previous] ")
+        == total_diagnostics
+    )
 
     set_text("SupportReportEmail", "person@example.com")
     set_text("SupportReportDescription", "The proxy listener failed during this test.")

@@ -15,13 +15,13 @@
 #include <QJsonDocument>
 #include <QLabel>
 #include <QLineEdit>
-#include <QListWidget>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QScrollArea>
 #include <QStackedLayout>
 #include <QSysInfo>
 #include <QTimer>
@@ -36,17 +36,24 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     resize(680, 720);
 
     formPage_ = new QWidget(this);
-    auto* layout = new QVBoxLayout(formPage_);
-    auto* intro = new QLabel(tr("Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report."), formPage_);
+    auto* formPageLayout = new QVBoxLayout(formPage_);
+    formPageLayout->setContentsMargins(0, 0, 0, 0);
+    auto* formScroll = new QScrollArea(formPage_);
+    formScroll->setObjectName(QStringLiteral("supportReportScroll"));
+    formScroll->setWidgetResizable(true);
+    formScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    auto* formContent = new QWidget(formScroll);
+    auto* layout = new QVBoxLayout(formContent);
+    auto* intro = new QLabel(tr("Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report."), formContent);
     intro->setWordWrap(true);
     layout->addWidget(intro);
     auto* links = new QHBoxLayout;
-    auto* privacy = new QPushButton(tr("Privacy policy"), this);
+    auto* privacy = new QPushButton(tr("Privacy policy"), formContent);
     privacy->setFlat(true);
     connect(privacy, &QPushButton::clicked, this, [] {
         QDesktopServices::openUrl(QUrl(QStringLiteral("https://agentredactor.negativestarinnovators.com/privacy")));
     });
-    auto* support = new QPushButton(QStringLiteral("support@negativestarinnovators.com"), this);
+    auto* support = new QPushButton(QStringLiteral("support@negativestarinnovators.com"), formContent);
     support->setFlat(true);
     connect(support, &QPushButton::clicked, this, [] {
         QDesktopServices::openUrl(QUrl(QStringLiteral("mailto:support@negativestarinnovators.com")));
@@ -83,7 +90,7 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
         {QStringLiteral("channel"), channel},
         {QStringLiteral("package"), package},
     };
-    auto* buildGroup = new QGroupBox(tr("Information that will be sent"), this);
+    auto* buildGroup = new QGroupBox(tr("Information that will be sent"), formContent);
     auto* buildLayout = new QVBoxLayout(buildGroup);
     auto* buildText = new QPlainTextEdit(buildGroup);
     buildText->setReadOnly(true);
@@ -94,49 +101,54 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     layout->addWidget(buildGroup);
 
     auto* form = new QFormLayout;
-    emailEdit_ = new QLineEdit(this);
+    emailEdit_ = new QLineEdit(formContent);
     emailEdit_->setObjectName(QStringLiteral("supportReportEmail"));
     emailEdit_->setMaxLength(254);
     emailEdit_->setPlaceholderText(QStringLiteral("you@example.com"));
     form->addRow(tr("Email address (optional, only for replies about this report)"), emailEdit_);
-    descriptionEdit_ = new QPlainTextEdit(this);
+    descriptionEdit_ = new QPlainTextEdit(formContent);
     descriptionEdit_->setObjectName(QStringLiteral("supportReportDescription"));
     descriptionEdit_->setPlaceholderText(tr("Describe the problem, what you expected, and steps to reproduce it."));
     descriptionEdit_->setMaximumHeight(110);
     form->addRow(tr("What went wrong? (required)"), descriptionEdit_);
     layout->addLayout(form);
 
-    includeLogsCheck_ = new QCheckBox(tr("Include logs"), this);
+    includeLogsCheck_ = new QCheckBox(tr("Include logs"), formContent);
     includeLogsCheck_->setObjectName(QStringLiteral("supportReportIncludeLogs"));
     includeLogsCheck_->setChecked(true);
     layout->addWidget(includeLogsCheck_);
-    auto* hint = new QLabel(tr("Review the logs below. If anything looks sensitive, deselect Include logs."), this);
+    auto* hint = new QLabel(tr("Review the logs below. If anything looks sensitive, deselect Include logs."), formContent);
     hint->setWordWrap(true);
     layout->addWidget(hint);
-    logsStatus_ = new QLabel(this);
+    logsStatus_ = new QLabel(formContent);
     logsStatus_->setWordWrap(true);
     logsStatus_->setVisible(true);
     layout->addWidget(logsStatus_);
-    logsList_ = new QListWidget(this);
-    logsList_->setObjectName(QStringLiteral("supportReportLogs"));
-    logsList_->setVisible(true);
-    logsList_->setMaximumHeight(220);
-    layout->addWidget(logsList_);
+    logsContainer_ = new QWidget(formContent);
+    logsContainer_->setObjectName(QStringLiteral("supportReportLogs"));
+    logsItemsLayout_ = new QVBoxLayout(logsContainer_);
+    logsItemsLayout_->setContentsMargins(0, 0, 0, 0);
+    logsItemsLayout_->setSpacing(8);
+    logsContainer_->setVisible(true);
+    layout->addWidget(logsContainer_);
 
     statusLabel_ = new QLabel(formPage_);
     statusLabel_->setObjectName(QStringLiteral("supportReportStatus"));
     statusLabel_->setWordWrap(true);
-    layout->addWidget(statusLabel_);
+    formPageLayout->addWidget(statusLabel_);
 
     auto* buttons = new QHBoxLayout;
     buttons->addStretch();
-    sendButton_ = new QPushButton(tr("Send report"), this);
+    sendButton_ = new QPushButton(tr("Send report"), formPage_);
     sendButton_->setObjectName(QStringLiteral("supportReportSend"));
-    closeButton_ = new QPushButton(tr("Cancel"), this);
+    closeButton_ = new QPushButton(tr("Cancel"), formPage_);
     closeButton_->setObjectName(QStringLiteral("supportReportCancel"));
     buttons->addWidget(sendButton_);
     buttons->addWidget(closeButton_);
-    layout->addLayout(buttons);
+    formPageLayout->addLayout(buttons);
+
+    formScroll->setWidget(formContent);
+    formPageLayout->addWidget(formScroll, 1);
 
     stateStack_ = new QStackedLayout(this);
     stateStack_->addWidget(formPage_);
@@ -199,7 +211,7 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     stateStack_->setCurrentWidget(formPage_);
 
     connect(includeLogsCheck_, &QCheckBox::toggled, this, [this](bool checked) {
-        logsList_->setVisible(checked);
+        logsContainer_->setVisible(checked);
         logsStatus_->setVisible(checked);
         if (checked && !diagnosticsLoaded_) loadDiagnostics();
         updateSendState();
@@ -214,7 +226,10 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
 void SupportReportDialog::loadDiagnostics() {
     diagnosticsLoaded_ = true;
     diagnostics_ = QJsonArray();
-    logsList_->clear();
+    while (QLayoutItem* item = logsItemsLayout_->takeAt(0)) {
+        delete item->widget();
+        delete item;
+    }
     if (appState_) {
         json entries;
         if (appState_->client().GetSupportDiagnostics(entries) && entries.is_array()) {
@@ -234,8 +249,12 @@ void SupportReportDialog::loadDiagnostics() {
                  entry.value(QStringLiteral("summary")).toString());
         const QString details = entry.value(QStringLiteral("details")).toString();
         if (!details.isEmpty()) text += QStringLiteral("\n") + details;
-        auto* item = new QListWidgetItem(text, logsList_);
-        item->setFlags(Qt::ItemIsEnabled);
+        auto* label = new QLabel(text, logsContainer_);
+        label->setObjectName(QStringLiteral("supportReportLogEntry"));
+        label->setTextFormat(Qt::PlainText);
+        label->setWordWrap(true);
+        label->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
+        logsItemsLayout_->addWidget(label);
     }
     logsStatus_->setText(diagnostics_.isEmpty()
         ? tr("No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.")
@@ -269,7 +288,7 @@ void SupportReportDialog::setSending(bool sending) {
     emailEdit_->setEnabled(!sending);
     descriptionEdit_->setEnabled(!sending);
     includeLogsCheck_->setEnabled(!sending);
-    logsList_->setEnabled(!sending);
+    logsContainer_->setEnabled(!sending);
     closeButton_->setEnabled(!sending);
     updateSendState();
 }

@@ -92,26 +92,23 @@ struct SupportReportView: View {
                         } else {
                             Text(LocFormat("SupportReport_LogCount.Text", String(diagnostics.count)))
                                 .font(.callout)
-                            ScrollView {
-                                LazyVStack(alignment: .leading, spacing: 10) {
-                                    ForEach(diagnostics) { entry in
-                                        VStack(alignment: .leading, spacing: 3) {
-                                            Text("[\(entry.timestamp)] [\(entry.session)] \(entry.summary)")
+                            VStack(alignment: .leading, spacing: 10) {
+                                ForEach(diagnostics) { entry in
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("[\(entry.timestamp)] [\(entry.session)] \(entry.summary)")
+                                            .font(.system(.caption, design: .monospaced))
+                                            .textSelection(.enabled)
+                                        if !entry.details.isEmpty {
+                                            Text(entry.details)
                                                 .font(.system(.caption, design: .monospaced))
+                                                .foregroundStyle(.secondary)
                                                 .textSelection(.enabled)
-                                            if !entry.details.isEmpty {
-                                                Text(entry.details)
-                                                    .font(.system(.caption, design: .monospaced))
-                                                    .foregroundStyle(.secondary)
-                                                    .textSelection(.enabled)
-                                            }
                                         }
-                                        .accessibilityIdentifier("supportReport.log.\(entry.id)")
                                     }
+                                    .accessibilityIdentifier("supportReport.log.\(entry.id)")
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
                             }
-                            .frame(maxHeight: 220)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
                 }

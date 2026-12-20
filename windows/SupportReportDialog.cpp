@@ -124,23 +124,24 @@ SupportReportDialog::SupportReportDialog() {
     content.Children().Append(hint);
 
     logsPanel_.Visibility(Visibility::Visible);
+    logsPanel_.Spacing(6);
     logsStatusText_.TextWrapping(TextWrapping::Wrap);
     logsPanel_.Children().Append(logsStatusText_);
-    logsList_.MaxHeight(220);
-    logsList_.SelectionMode(ListViewSelectionMode::None);
-    logsList_.IsItemClickEnabled(false);
-    logsPanel_.Children().Append(logsList_);
+    logsItemsPanel_.Spacing(8);
+    logsItemsPanel_.HorizontalAlignment(HorizontalAlignment::Stretch);
+    SetAutomationId(logsItemsPanel_, L"SupportReportLogs");
+    logsPanel_.Children().Append(logsItemsPanel_);
     content.Children().Append(logsPanel_);
 
 
     statusText_.TextWrapping(TextWrapping::Wrap);
     SetAutomationId(statusText_, L"SupportReportStatus");
-    content.Children().Append(statusText_);
 
     formScroll_.VerticalScrollBarVisibility(ScrollBarVisibility::Auto);
     formScroll_.HorizontalScrollBarVisibility(ScrollBarVisibility::Disabled);
     formScroll_.HorizontalScrollMode(ScrollMode::Disabled);
-    formScroll_.MaxHeight(680);
+    formScroll_.IsVerticalScrollChainingEnabled(false);
+    formScroll_.MaxHeight(520);
     formScroll_.Content(content);
 
     sendingText_ = MakeText(LocString(L"SupportReport_Sending/Text"));
@@ -199,9 +200,11 @@ SupportReportDialog::SupportReportDialog() {
     referenceCard.Child(referenceRow);
     confirmationPanel_.Children().Append(referenceCard);
 
-    Grid stateRoot;
+    StackPanel stateRoot;
+    stateRoot.Spacing(8);
     stateRoot.MaxWidth(640);
     stateRoot.Children().Append(formScroll_);
+    stateRoot.Children().Append(statusText_);
     stateRoot.Children().Append(sendingText_);
     stateRoot.Children().Append(confirmationPanel_);
     dialog_.Content(stateRoot);
@@ -259,7 +262,7 @@ void SupportReportDialog::IncludeLogs_Click() {
 void SupportReportDialog::LoadDiagnostics() {
     diagnosticsLoaded_ = true;
     diagnostics_ = nlohmann::json::array();
-    logsList_.Items().Clear();
+    logsItemsPanel_.Children().Clear();
     if (auto app = AppState::Instance(); app && app->Engine()) {
         nlohmann::json entries;
         if (app->Engine()->Get(L"/support/diagnostics", entries) && entries.is_array()) {
@@ -280,7 +283,8 @@ void SupportReportDialog::LoadDiagnostics() {
         if (!details.empty()) text += L"\n" + Utils::Utf8ToWide(details);
         auto block = MakeText(text);
         block.FontSize(12);
-        logsList_.Items().Append(block);
+        block.HorizontalAlignment(HorizontalAlignment::Stretch);
+        logsItemsPanel_.Children().Append(block);
     }
     logsStatusText_.Text(diagnostics_.empty()
         ? LocString(L"SupportReport_NoLogs/Text")
@@ -311,6 +315,7 @@ nlohmann::json SupportReportDialog::BuildReport() {
 void SupportReportDialog::SetSending(bool sending) {
     sending_ = sending;
     formScroll_.Visibility(sending ? Visibility::Collapsed : Visibility::Visible);
+    statusText_.Visibility(sending ? Visibility::Collapsed : Visibility::Visible);
     sendingText_.Visibility(sending ? Visibility::Visible : Visibility::Collapsed);
     confirmationPanel_.Visibility(Visibility::Collapsed);
     dialog_.Title(sending ? box_value(L"") : box_value(LocString(L"SupportReport_Title/Text")));
@@ -319,7 +324,7 @@ void SupportReportDialog::SetSending(bool sending) {
     emailBox_.IsEnabled(!sending);
     descriptionBox_.IsEnabled(!sending);
     includeLogsCheck_.IsEnabled(!sending);
-    logsList_.IsEnabled(!sending);
+    logsItemsPanel_.IsHitTestVisible(!sending);
     UpdateSendState();
 }
 
@@ -352,6 +357,7 @@ winrt::fire_and_forget SupportReportDialog::SendReportAsync() {
     lifetime->sending_ = false;
     lifetime->reference_ = result.reference;
     lifetime->formScroll_.Visibility(Visibility::Collapsed);
+    lifetime->statusText_.Visibility(Visibility::Collapsed);
     lifetime->sendingText_.Visibility(Visibility::Collapsed);
     lifetime->confirmationText_.Text(email.empty()
         ? LocString(L"SupportReport_SuccessWithoutEmail/Text")
