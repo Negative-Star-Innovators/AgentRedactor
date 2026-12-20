@@ -690,7 +690,7 @@
   <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</value></data>
   <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Privacy policy</value></data>
   <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Information that will be sent</value></data>
-  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App version: {0}&#xA;Engine version: {1}&#xA;OS: {2} {3}&#xA;Architecture: {4}&#xA;Channel: {5}&#xA;Package: {6}</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App: {0} (engine {1})&#xA;OS: {2} {3} | Arch: {4}&#xA;Channel: {5} | Package: {6}</value></data>
   <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Email address (optional, only for replies about this report)</value></data>
   <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
   <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>What went wrong? (required)</value></data>

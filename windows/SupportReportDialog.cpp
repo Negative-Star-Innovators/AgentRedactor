@@ -55,9 +55,46 @@ template<typename T>
 void SetAutomationId(const T& control, const std::wstring& id) {
     AutomationProperties::SetAutomationId(control, id);
 }
+
+bool IsDarkMode() {
+    HKEY hKey;
+    DWORD value = 1;
+    DWORD size = sizeof(value);
+    if (RegOpenKeyExW(HKEY_CURRENT_USER,
+        L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        0, KEY_READ, &hKey) == ERROR_SUCCESS) {
+        RegQueryValueExW(hKey, L"AppsUseLightTheme", nullptr, nullptr,
+            reinterpret_cast<LPBYTE>(&value), &size);
+        RegCloseKey(hKey);
+    }
+    return value == 0;
+}
+
+void ThemeTextBoxLikeHomePage(const TextBox& box, bool dark) {
+    auto resources = box.Resources();
+    if (dark) {
+        auto darkBg = Media::SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, 45, 45, 45));
+        auto whiteFg = Media::SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, 255, 255, 255));
+        auto placeholderFg = Media::SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, 150, 150, 150));
+        resources.Insert(box_value(L"TextControlBackgroundFocused"), darkBg);
+        resources.Insert(box_value(L"TextControlBackgroundPointerOver"), darkBg);
+        resources.Insert(box_value(L"TextControlForegroundFocused"), whiteFg);
+        resources.Insert(box_value(L"TextControlForegroundPointerOver"), whiteFg);
+        box.PlaceholderForeground(placeholderFg);
+        box.Foreground(whiteFg);
+    }
+}
 }
 
 SupportReportDialog::SupportReportDialog() {
+    const bool dark = IsDarkMode();
+    if (dark) {
+        dialog_.Background(Media::SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, 30, 30, 30)));
+        dialog_.Foreground(Media::SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, 255, 255, 255)));
+        dialog_.BorderBrush(Media::SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, 68, 68, 68)));
+    }
+    ThemeTextBoxLikeHomePage(emailBox_, dark);
+    ThemeTextBoxLikeHomePage(descriptionBox_, dark);
     dialog_.Title(box_value(LocString(L"SupportReport_Title/Text")));
     dialog_.PrimaryButtonText(LocString(L"SupportReport_SendButton/Content"));
     dialog_.CloseButtonText(LocString(L"SupportReport_CancelButton/Content"));
@@ -68,23 +105,25 @@ SupportReportDialog::SupportReportDialog() {
     });
 
     StackPanel content;
-    content.Spacing(12);
+    content.Spacing(8);
     content.MaxWidth(640);
     content.HorizontalAlignment(HorizontalAlignment::Stretch);
     content.Children().Append(MakeText(LocString(L"SupportReport_Intro/Text")));
 
     StackPanel links;
-    links.Orientation(Orientation::Vertical);
-    links.Spacing(4);
+    links.Orientation(Orientation::Horizontal);
+    links.Spacing(16);
     HyperlinkButton privacy;
     privacy.Content(box_value(LocString(L"SupportReport_Privacy/Content")));
     privacy.NavigateUri(Windows::Foundation::Uri(L"https://agentredactor.negativestarinnovators.com/privacy"));
     privacy.Padding(Thickness{0});
+    privacy.MinHeight(28);
     links.Children().Append(privacy);
     HyperlinkButton support;
     support.Content(box_value(L"support@negativestarinnovators.com"));
     support.NavigateUri(Windows::Foundation::Uri(L"mailto:support@negativestarinnovators.com"));
     support.Padding(Thickness{0});
+    support.MinHeight(28);
     links.Children().Append(support);
     content.Children().Append(links);
 
@@ -95,7 +134,7 @@ SupportReportDialog::SupportReportDialog() {
     Border buildBorder;
     buildBorder.CornerRadius(CornerRadius{6});
     buildBorder.BorderThickness(Thickness{1});
-    buildBorder.Padding(Thickness{12});
+    buildBorder.Padding(Thickness{10, 8, 10, 8});
     buildBorder.Child(buildInfoText_);
     content.Children().Append(buildBorder);
 
@@ -106,7 +145,7 @@ SupportReportDialog::SupportReportDialog() {
     content.Children().Append(emailBox_);
     content.Children().Append(MakeText(LocString(L"SupportReport_DescriptionLabel/Text")));
     descriptionBox_.PlaceholderText(LocString(L"SupportReport_DescriptionPlaceholder/PlaceholderText"));
-    descriptionBox_.Height(110);
+    descriptionBox_.Height(80);
     descriptionBox_.MaxLength(8000);
     descriptionBox_.AcceptsReturn(true);
     descriptionBox_.TextWrapping(TextWrapping::Wrap);
@@ -124,10 +163,10 @@ SupportReportDialog::SupportReportDialog() {
     content.Children().Append(hint);
 
     logsPanel_.Visibility(Visibility::Visible);
-    logsPanel_.Spacing(6);
+    logsPanel_.Spacing(4);
     logsStatusText_.TextWrapping(TextWrapping::Wrap);
     logsPanel_.Children().Append(logsStatusText_);
-    logsItemsPanel_.Spacing(8);
+    logsItemsPanel_.Spacing(6);
     logsItemsPanel_.HorizontalAlignment(HorizontalAlignment::Stretch);
     SetAutomationId(logsItemsPanel_, L"SupportReportLogs");
     logsPanel_.Children().Append(logsItemsPanel_);
@@ -141,7 +180,7 @@ SupportReportDialog::SupportReportDialog() {
     formScroll_.HorizontalScrollBarVisibility(ScrollBarVisibility::Disabled);
     formScroll_.HorizontalScrollMode(ScrollMode::Disabled);
     formScroll_.IsVerticalScrollChainingEnabled(false);
-    formScroll_.MaxHeight(520);
+    formScroll_.MaxHeight(544);
     formScroll_.Content(content);
 
     sendingText_ = MakeText(LocString(L"SupportReport_Sending/Text"));

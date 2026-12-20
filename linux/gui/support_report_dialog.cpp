@@ -109,7 +109,7 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     descriptionEdit_ = new QPlainTextEdit(formContent);
     descriptionEdit_->setObjectName(QStringLiteral("supportReportDescription"));
     descriptionEdit_->setPlaceholderText(tr("Describe the problem, what you expected, and steps to reproduce it."));
-    descriptionEdit_->setMaximumHeight(110);
+    descriptionEdit_->setMaximumHeight(90);
     form->addRow(tr("What went wrong? (required)"), descriptionEdit_);
     layout->addLayout(form);
 

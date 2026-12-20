@@ -65,7 +65,7 @@ struct SupportReportView: View {
                         LocText("SupportReport_DescriptionLabel.Text")
                         TextEditor(text: $problemDescription)
                             .font(.body)
-                            .frame(height: 110)
+                            .frame(height: 88)
                             .border(Color.secondary.opacity(0.35))
                             .accessibilityIdentifier("supportReport.description")
                     }
