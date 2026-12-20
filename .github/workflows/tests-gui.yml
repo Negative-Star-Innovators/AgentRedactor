@@ -35,6 +35,16 @@ on:
         required: false
         type: boolean
         default: false
+      test-channel:
+        description: 'Expected support report channel (self-release or microsoft-store; empty = test default)'
+        required: false
+        type: string
+        default: ''
+      test-package:
+        description: 'Expected support report package kind (velopack or msix; empty = test default)'
+        required: false
+        type: string
+        default: ''
 
 jobs:
   gui:
@@ -42,6 +52,8 @@ jobs:
     timeout-minutes: 60
     env:
       RELEASE_DIR: repo/windows/build/${{ inputs.arch == 'x64' && 'x64' || 'ARM64' }}/Release
+      AGENTREDACTOR_TEST_CHANNEL: ${{ inputs.test-channel }}
+      AGENTREDACTOR_TEST_PACKAGE: ${{ inputs.test-package }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4

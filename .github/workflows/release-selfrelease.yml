@@ -363,6 +363,8 @@ jobs:
     with:
       arch: x64
       artifact: AgentRedactor-selfrelease-bin
+      test-channel: self-release
+      test-package: velopack
 
   gui-tests-arm64:
     needs: [changes, build]
@@ -371,6 +373,8 @@ jobs:
     with:
       arch: arm64
       artifact: AgentRedactor-selfrelease-bin-arm64
+      test-channel: self-release
+      test-package: velopack
 
   # One job promotes both channels from a successful two-arch main candidate.
   # R2 is the ONLY update source — the api worker

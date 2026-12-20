@@ -39,6 +39,7 @@ struct LockOverlayView: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .disabled(authenticating)
+                .accessibilityIdentifier("settings.master-password.unlock")
                 if showFailure {
                     LocText("MacLock_AuthenticateFailed")
                         .foregroundStyle(.red)

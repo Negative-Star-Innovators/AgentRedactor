@@ -4,6 +4,8 @@ from collections.abc import AsyncIterator
 import asyncio
 import json
 import os
+import platform
+import shutil
 from pathlib import Path
 import re
 import subprocess
@@ -26,6 +28,13 @@ from windows.gui_driver import (
     quit_app,
     set_text,
     wait_until,
+)
+
+
+EXPECTED_CHANNEL = os.environ.get("AGENTREDACTOR_TEST_CHANNEL") or "development"
+EXPECTED_PACKAGE = os.environ.get("AGENTREDACTOR_TEST_PACKAGE") or "development"
+EXPECTED_ARCH = os.environ.get("AGENTREDACTOR_TEST_ARCH") or (
+    "arm64" if platform.machine().upper() in ("ARM64", "AARCH64") else "x64"
 )
 
 
@@ -103,7 +112,11 @@ async def support_gui_app(
             pytest.skip("Self-release GUI test requires existing local model weights")
         destination = local_data / "models" / "onnx" / source.name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        os.link(source, destination)
+        if not destination.exists():
+            try:
+                os.link(source, destination)
+            except OSError:
+                shutil.copyfile(source, destination)
 
     app = GuiAppProcess(proxy_port=proxy_port, support_url=support_server.url)
     app.start()
@@ -231,9 +244,9 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
     assert report["description"] == "The proxy listener failed during this test."
     assert report["email"] == "person@example.com"
     assert report["build"]["os"] == "windows"
-    assert report["build"]["arch"] == "x64"
-    assert report["build"]["channel"] == os.environ.get("AGENTREDACTOR_TEST_CHANNEL", "development")
-    assert report["build"]["package"] == os.environ.get("AGENTREDACTOR_TEST_PACKAGE", "development")
+    assert report["build"]["arch"] == EXPECTED_ARCH
+    assert report["build"]["channel"] == EXPECTED_CHANNEL
+    assert report["build"]["package"] == EXPECTED_PACKAGE
     assert len(report["logs"]) == total_diagnostics
     assert all(entry["sensitivity"] == "shareable" for entry in report["logs"])
     assert all(set(entry) == {"id", "timestamp", "session", "summary", "details", "sensitivity"} for entry in report["logs"])
