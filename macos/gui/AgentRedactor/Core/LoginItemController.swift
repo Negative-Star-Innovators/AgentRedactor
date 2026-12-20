@@ -21,7 +21,8 @@ struct LoginItemReconciliation {
             return .persistDisabled
         }
         if settingEnabled {
-            guard !storeBuild, serviceStatus == .notRegistered else { return .none }
+            guard !storeBuild,
+                  serviceStatus == .notRegistered || serviceStatus == .notFound else { return .none }
             return .register
         }
         return serviceStatus == .enabled ? .unregister : .none
