@@ -93,7 +93,7 @@ struct SupportReportView: View {
                             Text(LocFormat("SupportReport_LogCount.Text", String(diagnostics.count)))
                                 .font(.callout)
                             ScrollView {
-                                VStack(alignment: .leading, spacing: 10) {
+                                LazyVStack(alignment: .leading, spacing: 10) {
                                     ForEach(diagnostics) { entry in
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text("[\(entry.timestamp)] [\(entry.session)] \(entry.summary)")
@@ -182,7 +182,7 @@ struct SupportReportView: View {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(reference, forType: .string)
                 } label: {
-                    LocString("SupportReport_CopyReference.Content")
+                    LocText("SupportReport_CopyReference.Content")
                 }
                 .accessibilityIdentifier("supportReport.copyReference")
             }

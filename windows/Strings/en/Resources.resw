@@ -697,7 +697,7 @@
   <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Describe the problem, what you expected, and steps to reproduce it.</value></data>
   <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Include logs</value></data>
   <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Review the logs below. If anything looks sensitive, deselect Include logs.</value></data>
-  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>No shareable diagnostics are available. You can still send a description and build information.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</value></data>
   <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} log entries shown below.</value></data>
   <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Send report</value></data>
   <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Cancel</value></data>

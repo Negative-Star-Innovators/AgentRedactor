@@ -844,8 +844,9 @@ async def test_language_switch_retranslates_ui(gui: GuiContext) -> None:
 
 
 @pytest.mark.asyncio
-async def test_support_report_preview_and_cancel(gui: GuiContext) -> None:
+async def test_support_report_preview_and_cancel(gui: GuiContext, client: aiohttp.ClientSession) -> None:
     app = gui.app
+    await _send_chat(gui, client, "support report preview standard log")
     app.press_named("Report a problem")
     app.find(name="Information that will be sent")
     assert app.checked(app.checkbox("Include logs")) is True
@@ -859,9 +860,9 @@ async def test_support_report_preview_and_cancel(gui: GuiContext) -> None:
         return "\n".join(values)
 
     wait_until(
-        "shareable diagnostics",
+        "standard logs preview",
         preview_text,
-        lambda text: "Engine started" in text and "Channel: development" in text,
+        lambda text: "Upstream request:" in text and "Channel: development" in text,
     )
     app.press_named("Cancel")
     wait_until(

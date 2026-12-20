@@ -70912,7 +70912,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No shareable diagnostics are available. You can still send a description and build information."
+            "value" : "No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs."
           }
         }
       }

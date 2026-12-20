@@ -9,6 +9,7 @@ import re
 import subprocess
 import time
 
+import aiohttp
 import pytest
 import pytest_asyncio
 from aiohttp import web
@@ -143,11 +144,26 @@ def read_clipboard() -> str:
     ).strip()
 
 
+async def send_proxy_traffic(client: aiohttp.ClientSession, proxy_port: int, count: int) -> None:
+    for _ in range(count):
+        async with client.post(
+            f"http://127.0.0.1:{proxy_port}/v1/chat/completions",
+            json={"model": "test-model", "messages": [{"role": "user", "content": "report log probe"}]},
+            headers={"Authorization": "Bearer client-test-key"},
+            timeout=aiohttp.ClientTimeout(total=60),
+        ) as response:
+            assert response.status == 200
+            await response.read()
+
+
 @pytest.mark.asyncio
 async def test_support_report_requires_description_and_sends_reviewed_logs(
     support_gui_app: GuiAppProcess,
     support_server: MockSupportServer,
+    client: aiohttp.ClientSession,
+    proxy_port: int,
 ) -> None:
+    await send_proxy_traffic(client, proxy_port, count=2)
     click("ReportProblemButton")
     wait_until(
         "support report dialog with default logs",
@@ -158,7 +174,7 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
     assert "What went wrong? (required)" in dialog_text()
     assert "Review the logs below. If anything looks sensitive, deselect Include logs." in dialog_text()
     assert "Uncheck an entry" not in dialog_text()
-    assert "Engine started" in dialog_text()
+    assert "Upstream request:" in dialog_text()
     assert get_is_checked("SupportReportIncludeLogs") is True
     assert get_is_enabled("PrimaryButton") is False
 
@@ -218,6 +234,8 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
     assert all(entry["sensitivity"] == "shareable" for entry in report["logs"])
     assert all(set(entry) == {"id", "timestamp", "session", "summary", "details", "sensitivity"} for entry in report["logs"])
     assert all("profileAlias" not in entry and "body" not in entry for entry in report["logs"])
+    assert "Bearer <REDACTED>" in json.dumps(report["logs"])
+    assert "test-api-key" not in json.dumps(report["logs"])
     click("CloseButton")
     wait_until("done closes confirmation", dialog_text, lambda text: "Information that will be sent" not in text)
     click("ReportProblemButton")
@@ -231,7 +249,10 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
 async def test_support_report_deselect_logs_sends_description_only(
     support_gui_app: GuiAppProcess,
     support_server: MockSupportServer,
+    client: aiohttp.ClientSession,
+    proxy_port: int,
 ) -> None:
+    await send_proxy_traffic(client, proxy_port, count=1)
     click("ReportProblemButton")
     wait_until(
         "support report dialog with default logs",

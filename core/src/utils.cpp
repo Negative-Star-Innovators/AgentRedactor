@@ -21,6 +21,8 @@
 #include <fstream>
 #include <set>
 #include <chrono>
+#include <iterator>
+#include <system_error>
 #include <cstdlib>
 #include <mutex>
 #include <atomic>
@@ -49,7 +51,7 @@ bool IsFileLoggingEnabled() {
     return g_fileLoggingEnabled.load(std::memory_order_relaxed);
 }
 
-void InitializeLogging(const std::filesystem::path& logDirOverride) {
+void InitializeLogging(const std::filesystem::path& logDirOverride, bool rotatePrevious) {
     // Logs live in Roaming AppData (with settings), NOT in LocalAppData:
     // the Velopack install root is %LocalAppData%\AgentRedactor, and keeping
     // app data out of it lets uninstalls/reinstalls behave correctly.
@@ -60,42 +62,49 @@ void InitializeLogging(const std::filesystem::path& logDirOverride) {
     CreateDirectoryRecursive(logDir);
     CreateDirectoryRecursive(sessionsDir);
 
-    // Rotate previous session log if it exists and has content
-    try {
-        if (std::filesystem::exists(g_logFilePath) && std::filesystem::file_size(g_logFilePath) > 0) {
-            auto now = std::chrono::system_clock::now();
-            auto time = std::chrono::system_clock::to_time_t(now);
-            struct tm timeinfo;
-            localtime_s(&timeinfo, &time);
+    // Only the engine rotates the shared log so GUI startup never splits the
+    // current engine session into extra fragments under sessions/.
+    if (rotatePrevious) {
+        try {
+            std::lock_guard<std::mutex> lock(g_logMutex);
+            std::error_code existsEc;
+            if (std::filesystem::exists(g_logFilePath, existsEc) && std::filesystem::file_size(g_logFilePath) > 0) {
+                auto now = std::chrono::system_clock::now();
+                auto time = std::chrono::system_clock::to_time_t(now);
+                struct tm timeinfo;
+                localtime_s(&timeinfo, &time);
 
-            std::wostringstream oss;
-            oss << std::setfill(L'0')
-                << std::setw(4) << (timeinfo.tm_year + 1900)
-                << std::setw(2) << (timeinfo.tm_mon + 1)
-                << std::setw(2) << timeinfo.tm_mday << L"_"
-                << std::setw(2) << timeinfo.tm_hour
-                << std::setw(2) << timeinfo.tm_min
-                << std::setw(2) << timeinfo.tm_sec;
-
-            auto archivePath = sessionsDir / (oss.str() + L".log");
-            int counter = 1;
-            while (std::filesystem::exists(archivePath)) {
-                std::wostringstream oss2;
-                oss2 << std::setfill(L'0')
+                std::wostringstream oss;
+                oss << std::setfill(L'0')
                     << std::setw(4) << (timeinfo.tm_year + 1900)
                     << std::setw(2) << (timeinfo.tm_mon + 1)
                     << std::setw(2) << timeinfo.tm_mday << L"_"
                     << std::setw(2) << timeinfo.tm_hour
                     << std::setw(2) << timeinfo.tm_min
-                    << std::setw(2) << timeinfo.tm_sec
-                    << L"_" << counter++;
-                archivePath = sessionsDir / (oss2.str() + L".log");
-            }
-            std::filesystem::rename(g_logFilePath, archivePath);
-        }
-    } catch (...) {}
+                    << std::setw(2) << timeinfo.tm_sec;
 
-    LogLifecycleMessage(L"=== Agent Redactor Started ===");
+                auto archivePath = sessionsDir / (oss.str() + L".log");
+                int counter = 1;
+                while (std::filesystem::exists(archivePath)) {
+                    std::wostringstream oss2;
+                    oss2 << std::setfill(L'0')
+                        << std::setw(4) << (timeinfo.tm_year + 1900)
+                        << std::setw(2) << (timeinfo.tm_mon + 1)
+                        << std::setw(2) << timeinfo.tm_mday << L"_"
+                        << std::setw(2) << timeinfo.tm_hour
+                        << std::setw(2) << timeinfo.tm_min
+                        << std::setw(2) << timeinfo.tm_sec
+                        << L"_" << counter++;
+                    archivePath = sessionsDir / (oss2.str() + L".log");
+                }
+                std::filesystem::rename(g_logFilePath, archivePath);
+            }
+        } catch (...) {}
+
+        LogLifecycleMessage(L"=== Agent Redactor Started ===");
+    } else {
+        LogLifecycleMessage(L"=== Agent Redactor UI Started ===");
+    }
     InitializeDebugTrafficLogging(logDirOverride);
 }
 
@@ -130,11 +139,20 @@ void LogShutdown() {
 
 static void WriteLogLine(const std::wstring& message, const wchar_t* classification) {
     if (g_logFilePath.empty()) InitializeLogging();
+    std::wstring body;
+    body.reserve(message.size() + 32);
+    for (wchar_t ch : message) {
+        if (ch == L'\r') continue;
+        if (ch == L'\n') body += L"\n  ";
+        else body += ch;
+    }
+    while (!body.empty() && (body.back() == L' ' || body.back() == L'\n')) body.pop_back();
     std::lock_guard<std::mutex> lock(g_logMutex);
     try {
         auto now = std::chrono::system_clock::now();
         auto time = std::chrono::system_clock::to_time_t(now);
         std::wstring timeStr = FormatLocalizedDateTime(time);
+        const std::wstring formatted = L"[" + timeStr + L"] [" + classification + L"] " + body + L"\r\n";
 #ifdef _WIN32
         // The engine and the UI both append to this file. A CRT append stream
         // seeks to EOF and then writes, so two processes racing that pattern
@@ -146,17 +164,23 @@ static void WriteLogLine(const std::wstring& message, const wchar_t* classificat
             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
             OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
         if (h != INVALID_HANDLE_VALUE) {
-            const std::string utf8 = WideToUtf8(L"[" + timeStr + L"] [" + classification + L"] " + message + L"\r\n");
+            const std::string utf8 = WideToUtf8(formatted);
             DWORD written = 0;
             WriteFile(h, utf8.data(), static_cast<DWORD>(utf8.size()), &written, nullptr);
             CloseHandle(h);
         }
 #else
-        // See LogTrafficMessage: narrow stream + explicit UTF-8 so non-ASCII
-        // content is not silently dropped in the C locale.
+        // Narrow stream + explicit UTF-8 so non-ASCII content is not dropped
+        // in the C locale; flatten CRLF to LF in the POSIX output.
+        std::wstring posixLine;
+        posixLine.reserve(formatted.size());
+        for (size_t i = 0; i < formatted.size(); ++i) {
+            if (formatted[i] == L'\r' && i + 1 < formatted.size() && formatted[i + 1] == L'\n') continue;
+            posixLine += formatted[i];
+        }
         std::ofstream logFile(g_logFilePath, std::ios::app);
         if (logFile) {
-            logFile << WideToUtf8(L"[" + timeStr + L"] [" + classification + L"] " + message + L"\n");
+            logFile << WideToUtf8(posixLine);
             logFile.flush();
         }
 #endif
@@ -176,6 +200,212 @@ void LogLifecycleMessage(const std::wstring& message) {
 
 void LogShareableMessage(const std::wstring& message) {
     WriteLogLine(message, L"shareable");
+}
+
+static std::wstring TruncateUtf8(const std::wstring& value, size_t maxBytes, const std::wstring& suffix) {
+    std::string utf8 = WideToUtf8(value);
+    if (utf8.size() <= maxBytes) return value;
+    const std::string suffixUtf8 = WideToUtf8(suffix);
+    const size_t budget = maxBytes > suffixUtf8.size() ? maxBytes - suffixUtf8.size() : 0;
+    utf8.resize(budget);
+    size_t i = 0, valid = 0;
+    while (i < utf8.size()) {
+        const unsigned char c = static_cast<unsigned char>(utf8[i]);
+        size_t len = 1;
+        if (c < 0x80) len = 1;
+        else if ((c & 0xE0) == 0xC0) len = 2;
+        else if ((c & 0xF0) == 0xE0) len = 3;
+        else if ((c & 0xF8) == 0xF0) len = 4;
+        if (i + len > utf8.size()) break;
+        i += len;
+        valid = i;
+    }
+    utf8.resize(valid);
+    return Utf8ToWide(utf8) + suffix;
+}
+
+void LogStandardMessage(const std::wstring& summary, const std::wstring& details) {
+    if (!IsFileLoggingEnabled()) return;
+    std::wstring cleanSummary = summary;
+    for (auto& ch : cleanSummary) {
+        if (ch == L'\r' || ch == L'\n') ch = L' ';
+    }
+    cleanSummary = TruncateUtf8(cleanSummary, 256, L"...");
+    const std::wstring cleanDetails = TruncateUtf8(details, 8000, L"\n...[truncated]");
+    WriteLogLine(cleanDetails.empty() ? cleanSummary : cleanSummary + L"\n" + cleanDetails, L"standard");
+}
+
+std::wstring MaskUrlQueryValues(const std::wstring& value) {
+    const size_t q = value.find(L'?');
+    if (q == std::wstring::npos) return value;
+    std::wstring result = value.substr(0, q + 1);
+    size_t pos = q + 1;
+    bool first = true;
+    while (pos <= value.size()) {
+        size_t amp = value.find(L'&', pos);
+        std::wstring part = value.substr(pos, amp == std::wstring::npos ? std::wstring::npos : amp - pos);
+        if (!part.empty()) {
+            if (!first) result += L'&';
+            first = false;
+            const size_t eq = part.find(L'=');
+            result += eq == std::wstring::npos ? part : part.substr(0, eq) + L"=<REDACTED>";
+        }
+        if (amp == std::wstring::npos) break;
+        pos = amp + 1;
+    }
+    return result;
+}
+
+void ClearLogFiles() {
+    if (g_logFilePath.empty()) InitializeLogging();
+    std::lock_guard<std::mutex> lock(g_logMutex);
+    std::error_code ec;
+    std::filesystem::remove(g_logFilePath, ec);
+    ec.clear();
+    const auto dir = g_logFilePath.parent_path();
+    std::filesystem::remove(dir / L"support_diagnostics.json", ec);
+    ec.clear();
+    std::filesystem::remove(dir / L"support_diagnostics.previous.json", ec);
+    ec.clear();
+    const auto sessionsDir = dir / L"sessions";
+    if (std::filesystem::exists(sessionsDir, ec)) {
+        std::filesystem::directory_iterator it(sessionsDir, ec), end;
+        while (!ec && it != end) {
+            std::error_code remEc;
+            std::filesystem::remove(it->path(), remEc);
+            it.increment(ec);
+        }
+    }
+}
+
+static bool ParseLogHeader(const std::wstring& line, std::wstring& timestamp, std::wstring& tag, std::wstring& content) {
+    if (line.size() < 10 || line[0] != L'[') return false;
+    const size_t close1 = line.find(L']');
+    if (close1 == std::wstring::npos || close1 + 3 >= line.size()) return false;
+    if (line[close1 + 1] != L' ' || line[close1 + 2] != L'[') return false;
+    timestamp = line.substr(1, close1 - 1);
+    bool hasDigit = false;
+    for (const wchar_t ch : timestamp) {
+        if (ch >= L'0' && ch <= L'9') { hasDigit = true; break; }
+    }
+    if (!hasDigit) return false;
+    const size_t close2 = line.find(L']', close1 + 3);
+    if (close2 == std::wstring::npos) return false;
+    if (close2 + 1 < line.size() && line[close2 + 1] != L' ') return false;
+    tag = line.substr(close1 + 3, close2 - close1 - 3);
+    if (tag != L"standard" && tag != L"sensitive" && tag != L"local-only" && tag != L"shareable") return false;
+    content = close2 + 2 < line.size() ? line.substr(close2 + 2) : L"";
+    return true;
+}
+
+static std::vector<StandardLogRecord> ParseStandardRecords(const std::filesystem::path& path, const std::wstring& session) {
+    std::vector<StandardLogRecord> result;
+    std::ifstream input(path, std::ios::binary);
+    if (!input) return result;
+    try {
+        input.seekg(0, std::ios::end);
+        const auto endPos = input.tellg();
+        if (endPos <= 0) return result;
+        const std::streamoff fileSize = static_cast<std::streamoff>(endPos);
+        constexpr std::streamoff kMaxReadBytes = 8 * 1024 * 1024;
+        std::string raw;
+        if (fileSize > kMaxReadBytes) {
+            input.seekg(fileSize - kMaxReadBytes, std::ios::beg);
+            raw.resize(static_cast<size_t>(kMaxReadBytes));
+            input.read(raw.data(), static_cast<std::streamsize>(kMaxReadBytes));
+            raw.resize(static_cast<size_t>(input.gcount()));
+            const size_t firstNewline = raw.find('\n');
+            if (firstNewline != std::string::npos) raw.erase(0, firstNewline + 1);
+        } else {
+            input.seekg(0, std::ios::beg);
+            raw.resize(static_cast<size_t>(fileSize));
+            input.read(raw.data(), static_cast<std::streamsize>(fileSize));
+            raw.resize(static_cast<size_t>(input.gcount()));
+        }
+
+        const std::wstring text = Utf8ToWide(raw);
+        bool collecting = false;
+        StandardLogRecord current;
+        std::wstring details;
+        auto flush = [&]() {
+            if (collecting) {
+                current.details = TruncateUtf8(details, 8000, L"\n...[truncated]");
+                result.push_back(current);
+            }
+        };
+        size_t pos = 0;
+        while (pos <= text.size()) {
+            size_t nl = text.find(L'\n', pos);
+            std::wstring line = text.substr(pos, nl == std::wstring::npos ? std::wstring::npos : nl - pos);
+            if (!line.empty() && line.back() == L'\r') line.pop_back();
+
+            std::wstring ts, tag, content;
+            if (ParseLogHeader(line, ts, tag, content)) {
+                flush();
+                collecting = (tag == L"standard");
+                current = StandardLogRecord{};
+                details.clear();
+                if (collecting) {
+                    current.timestamp = ts;
+                    current.session = session;
+                    current.summary = TruncateUtf8(content, 256, L"...");
+                    if (current.summary.empty()) current.summary = L"(empty summary)";
+                }
+            } else if (collecting) {
+                if (line.rfind(L"  ", 0) == 0) line.erase(0, 2);
+                if (details.size() < 20000) {
+                    if (!details.empty()) details += L'\n';
+                    details += line;
+                }
+            }
+
+            if (nl == std::wstring::npos) break;
+            pos = nl + 1;
+        }
+        flush();
+    } catch (...) {
+        result.clear();
+    }
+    return result;
+}
+
+std::vector<StandardLogRecord> ReadStandardLogs(size_t maxCount) {
+    std::filesystem::path logPath;
+    {
+        std::lock_guard<std::mutex> lock(g_logMutex);
+        logPath = g_logFilePath.empty() ? (GetAppDataPath() / L"agent_redactor.log") : g_logFilePath;
+    }
+    const auto logDir = logPath.parent_path();
+    const auto sessionsDir = logDir / L"sessions";
+
+    std::vector<std::pair<std::filesystem::file_time_type, std::filesystem::path>> archives;
+    std::error_code ec;
+    if (std::filesystem::exists(sessionsDir, ec)) {
+        std::filesystem::directory_iterator it(sessionsDir, ec), end;
+        while (!ec && it != end) {
+            std::error_code fileEc;
+            if (it->is_regular_file(fileEc) && it->path().extension() == L".log") {
+                auto mtime = std::filesystem::last_write_time(it->path(), fileEc);
+                if (!fileEc) archives.emplace_back(mtime, it->path());
+            }
+            it.increment(ec);
+        }
+    }
+    std::sort(archives.begin(), archives.end(), [](const auto& a, const auto& b) {
+        if (a.first != b.first) return a.first > b.first;
+        return a.second.filename().wstring() > b.second.filename().wstring();
+    });
+
+    std::vector<StandardLogRecord> combined;
+    if (!archives.empty()) {
+        combined = ParseStandardRecords(archives.front().second, L"previous");
+    }
+    auto current = ParseStandardRecords(logPath, L"current");
+    combined.insert(combined.end(), std::make_move_iterator(current.begin()), std::make_move_iterator(current.end()));
+    if (combined.size() > maxCount) {
+        combined.erase(combined.begin(), combined.end() - static_cast<std::ptrdiff_t>(maxCount));
+    }
+    return combined;
 }
 
 std::wstring Utf8ToWide(const std::string& utf8) {

@@ -29,10 +29,10 @@ def test_support_report_preview_and_cancel(app: MacAppProcess) -> None:
     channel = os.environ.get("AGENTREDACTOR_TEST_CHANNEL", "self-release" if is_selfrelease else "development")
     package = os.environ.get("AGENTREDACTOR_TEST_PACKAGE", "dmg" if is_selfrelease else "development")
     gui_driver.wait_until(
-        "shareable diagnostics",
+        "report form preview",
         lambda: gui_driver.dump(app.pid),
         lambda text: (
-            "Engine started" in text
+            "Review the logs below" in text
             and f"Channel: {channel}" in text
             and f"Package: {package}" in text
         ),

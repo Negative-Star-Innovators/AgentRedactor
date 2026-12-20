@@ -32,6 +32,37 @@ using json = nlohmann::json;
 #endif
 
 namespace AgentRedactor {
+namespace {
+std::wstring MaskHeadersForStandard(const std::wstring& rawHeaders) {
+    std::wstring out;
+    for (auto line : Utils::Split(rawHeaders, L'\n')) {
+        if (!line.empty() && line.back() == L'\r') line.pop_back();
+        if (line.empty()) continue;
+        const size_t colon = line.find(L':');
+        if (colon == std::wstring::npos) continue;
+        const std::wstring name = line.substr(0, colon);
+        const std::wstring lower = Utils::ToLower(name);
+        const std::wstring val = Utils::Trim(line.substr(colon + 1));
+        if (lower == L"authorization" || lower == L"x-api-key" || lower == L"api-key" ||
+            lower == L"cookie" || lower == L"set-cookie" || lower == L"proxy-authorization") {
+            if (lower == L"authorization" && val.find(L' ') != std::wstring::npos) {
+                out += name + L": " + val.substr(0, val.find(L' ')) + L" <REDACTED>\r\n";
+            } else {
+                out += name + L": <REDACTED>\r\n";
+            }
+        } else {
+            out += name + L": " + val + L"\r\n";
+        }
+    }
+    return out;
+}
+
+std::wstring StandardResponseHeaders(const std::vector<std::pair<std::wstring, std::wstring>>& headers) {
+    std::wstring raw;
+    for (const auto& [name, value] : headers) raw += name + L": " + value + L"\r\n";
+    return MaskHeadersForStandard(raw);
+}
+}
 
 ProxyEngine::ProxyEngine(PIIDetector* detector, LogManager* logManager, std::function<void()> onUpdate)
     : detector_(detector), logManager_(logManager), onUpdate_(std::move(onUpdate)) {
@@ -1249,6 +1280,10 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
         wMethod + L" " + fullPath + L"\r\n" +
         headersForLog + L"\r\n" +
         Utils::Utf8ToWide(body));
+    Utils::LogStandardMessage(
+        L"Upstream request: " + wMethod + L" " + Utils::MaskUrlQueryValues(fullPath),
+        L"=== HEADERS (STANDARD) ===\n" + MaskHeadersForStandard(headerString) +
+        L"\n=== BODY (STANDARD, REDACTED) ===\n" + upstreamBodyPreview);
     logManager_->AddLog(profileAlias, LogDirection::ProxyToLLM,
         L"Upstream request: " + wMethod + L" " + fullPath,
         L"=== HEADERS SENT TO UPSTREAM ===\n" + headersForLog +
@@ -1256,6 +1291,7 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
 
     BOOL sent = WinHttpSendRequest(hRequest, headerString.c_str(), (DWORD)-1, (void*)body.c_str(), (DWORD)body.size(), (DWORD)body.size(), 0);
     if (!sent) {
+        Utils::LogStandardMessage(L"Upstream request FAILED", L"WinHttpSendRequest failed for " + wMethod + L" " + Utils::MaskUrlQueryValues(fullPath));
         logManager_->AddLog(profileAlias, LogDirection::ProxyToLLM,
             L"Upstream request FAILED", L"WinHttpSendRequest failed");
         WinHttpCloseHandle(hRequest);
@@ -1266,6 +1302,7 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
 
     BOOL received = WinHttpReceiveResponse(hRequest, nullptr);
     if (!received) {
+        Utils::LogStandardMessage(L"Upstream response FAILED", L"WinHttpReceiveResponse failed for " + wMethod + L" " + Utils::MaskUrlQueryValues(fullPath));
         logManager_->AddLog(profileAlias, LogDirection::LLMToProxy,
             L"Upstream response FAILED", L"WinHttpReceiveResponse failed");
         WinHttpCloseHandle(hRequest);
@@ -1328,6 +1365,9 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
     }
 
     LOG(L"[Upstream] Streamed response: " + std::to_wstring(statusCode) + L" | " + std::to_wstring(totalBytes) + L" bytes");
+    Utils::LogStandardMessage(
+        L"Upstream response: " + std::to_wstring(statusCode) + L" | " + std::to_wstring(totalBytes) + L" bytes",
+        L"=== RESPONSE HEADERS (STANDARD) ===\n" + StandardResponseHeaders(responseHeaders));
     logManager_->AddLog(profileAlias, LogDirection::LLMToProxy,
         L"Upstream streaming response: " + std::to_wstring(statusCode) + L" | " + std::to_wstring(totalBytes) + L" bytes",
         L"=== HEADERS FROM UPSTREAM ===\n" + headerSummary);
@@ -1458,6 +1498,10 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
         wMethod + L" " + fullPath + L"\r\n" +
         headersForLog + L"\r\n" +
         Utils::Utf8ToWide(body));
+    Utils::LogStandardMessage(
+        L"Upstream request: " + wMethod + L" " + Utils::MaskUrlQueryValues(fullPath),
+        L"=== HEADERS (STANDARD) ===\n" + MaskHeadersForStandard(headerString) +
+        L"\n=== BODY (STANDARD, REDACTED) ===\n" + upstreamBodyPreview);
     logManager_->AddLog(profileAlias, LogDirection::ProxyToLLM,
         L"Upstream request: " + wMethod + L" " + fullPath,
         L"=== HEADERS SENT TO UPSTREAM ===\n" + headersForLog +
@@ -1559,6 +1603,9 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
     curl_easy_cleanup(curl);
 
     if (res != CURLE_OK && !ctx.abortedByConsumer) {
+        Utils::LogStandardMessage(
+            L"Upstream response FAILED",
+            L"curl_easy_perform failed: " + Utils::Utf8ToWide(curl_easy_strerror(res)));
         logManager_->AddLog(profileAlias, LogDirection::LLMToProxy,
             L"Upstream response FAILED",
             L"curl_easy_perform failed: " + Utils::Utf8ToWide(curl_easy_strerror(res)));
@@ -1574,6 +1621,10 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
     }
     LOG(L"[Upstream] Response headers: " + headerSummary);
     LOG(L"[Upstream] Streamed response: " + std::to_wstring(statusCode) + L" | " + std::to_wstring(ctx.totalBytes) + L" bytes");
+    Utils::LogStandardMessage(
+        L"Upstream response: " + std::to_wstring(statusCode) + L" | " + std::to_wstring(totalBytes) + L" bytes",
+        L"=== RESPONSE HEADERS (STANDARD) ===
+" + StandardResponseHeaders(responseHeaders));
     logManager_->AddLog(profileAlias, LogDirection::LLMToProxy,
         L"Upstream streaming response: " + std::to_wstring(statusCode) + L" | " + std::to_wstring(ctx.totalBytes) + L" bytes",
         L"=== HEADERS FROM UPSTREAM ===\n" + headerSummary);

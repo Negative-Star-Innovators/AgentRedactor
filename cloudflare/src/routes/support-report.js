@@ -1,5 +1,7 @@
-const MAX_BODY_BYTES = 64 * 1024;
+const MAX_BODY_BYTES = 2 * 1024 * 1024;
 const MAX_DESCRIPTION = 8000;
+const MAX_LOG_DETAILS = 8000;
+const INLINE_LOGS_MAX_BYTES = 32 * 1024;
 const SUPPORT_ADDRESS = 'support@negativestarinnovators.com';
 const BUILD_KEYS = ['appVersion', 'engineVersion', 'os', 'osVersion', 'arch', 'channel', 'package'];
 const LOG_KEYS = ['id', 'timestamp', 'session', 'summary', 'details', 'sensitivity'];
@@ -101,7 +103,7 @@ export function validateReport(report) {
       timestamp: text(entry.timestamp, 'logs.timestamp', 40, { required: true }),
       session: text(entry.session, 'logs.session', 16, { required: true }),
       summary: text(entry.summary, 'logs.summary', 256, { required: true }),
-      details: text(entry.details, 'logs.details', 512),
+      details: text(entry.details, 'logs.details', MAX_LOG_DETAILS),
       sensitivity: text(entry.sensitivity, 'logs.sensitivity', 16, { required: true }),
     };
     if (!['current', 'previous'].includes(clean.session)) throw new ReportError(400, 'logs.session is invalid.');
@@ -141,7 +143,25 @@ async function checkRateLimit(env, request) {
   };
 }
 
-function emailText(report, reference) {
+function formatLogsText(logs) {
+  const lines = [`STANDARD LOGS (${logs.length} entries)`];
+  for (const entry of logs) {
+    lines.push('', `[${entry.timestamp}] [${entry.session}] ${entry.summary}`);
+    if (entry.details) lines.push(entry.details);
+  }
+  return lines.join('\n');
+}
+
+function toBase64(bytes) {
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+function emailText(report, reference, logText, attached, logBytes) {
   const lines = [
     `Agent Redactor problem report ${reference}`,
     '',
@@ -153,12 +173,12 @@ function emailText(report, reference) {
     'DESCRIPTION',
     report.description,
   ];
-  if (report.logs.length) {
-    lines.push('', `SHAREABLE DIAGNOSTICS (${report.logs.length} entries)`);
-    for (const entry of report.logs) {
-      lines.push('', `[${entry.timestamp}] [${entry.session}] ${entry.summary}`);
-      if (entry.details) lines.push(entry.details);
-    }
+  if (attached) {
+    lines.push('', `LOGS: ${report.logs.length} standard log entries attached as ${reference}.log (${logBytes} bytes).`);
+  } else if (logText) {
+    lines.push('', logText);
+  } else {
+    lines.push('', 'LOGS: none included.');
   }
   return lines.join('\n');
 }
@@ -181,12 +201,24 @@ export default async function supportReport(request, env) {
     }
 
     const reference = referenceNumber();
+    const encoder = new TextEncoder();
+    const logText = report.logs.length ? formatLogsText(report.logs) : '';
+    const logBytes = logText ? encoder.encode(logText) : new Uint8Array(0);
+    const attached = logBytes.byteLength > INLINE_LOGS_MAX_BYTES;
     const message = {
       from: SUPPORT_ADDRESS,
       to: SUPPORT_ADDRESS,
       subject: `${env.SUPPORT_REPORT_SUBJECT_PREFIX || '[Agent Redactor]'} ${reference}`,
-      text: emailText(report, reference),
+      text: emailText(report, reference, logText, attached, logBytes.byteLength),
     };
+    if (attached) {
+      message.attachments = [{
+        content: toBase64(logBytes),
+        filename: `${reference}.log`,
+        type: 'text/plain; charset=utf-8',
+        disposition: 'attachment',
+      }];
+    }
     if (report.email) message.replyTo = report.email;
     try {
       await env.EMAIL.send(message);

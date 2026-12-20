@@ -238,7 +238,7 @@ void SupportReportDialog::loadDiagnostics() {
         item->setFlags(Qt::ItemIsEnabled);
     }
     logsStatus_->setText(diagnostics_.isEmpty()
-        ? tr("No shareable diagnostics are available. You can still send a description and build information.")
+        ? tr("No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.")
         : tr("%1 log entries shown below.").arg(diagnostics_.size()));
 }
 

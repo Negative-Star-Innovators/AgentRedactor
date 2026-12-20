@@ -10996,7 +10996,7 @@
     "en": "Review the logs below. If anything looks sensitive, deselect Include logs."
   },
   "SupportReport_NoLogs.Text": {
-    "en": "No shareable diagnostics are available. You can still send a description and build information."
+    "en": "No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs."
   },
   "SupportReport_Privacy.Content": {
     "en": "Privacy policy"

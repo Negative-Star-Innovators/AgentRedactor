@@ -70,6 +70,7 @@ test('accepts a report and sends only to support', async () => {
   assert.equal(env.sent[0].replyTo, 'person@example.com');
   assert.match(env.sent[0].subject, /\[Agent Redactor\] AR-/);
   assert.match(env.sent[0].text, /Proxy listener failed to start/);
+  assert.equal(env.sent[0].attachments, undefined);
 });
 
 test('accepts macOS App Store metadata', () => {
@@ -118,7 +119,7 @@ test('rejects an oversized streamed body without relying on Content-Length', asy
   const env = makeEnv();
   const body = new ReadableStream({
     start(controller) {
-      controller.enqueue(new TextEncoder().encode(JSON.stringify({ value: 'x'.repeat(65 * 1024) })));
+      controller.enqueue(new TextEncoder().encode('x'.repeat(2 * 1024 * 1024 + 256)));
       controller.close();
     },
   });
@@ -132,6 +133,63 @@ test('rejects an oversized streamed body without relying on Content-Length', asy
   const response = await supportReport(streamedRequest, env);
   assert.equal(response.status, 413);
   assert.equal(env.sent.length, 0);
+});
+
+test('allows 8000-char log details and rejects details above 8000 chars', async () => {
+  const ok = makeReport();
+  ok.logs[0].details = 'x'.repeat(8000);
+  const env = makeEnv();
+  const response = await supportReport(request(ok), env);
+  assert.equal(response.status, 201);
+  assert.equal(env.sent[0].attachments, undefined);
+
+  const tooLong = makeReport();
+  tooLong.logs[0].details = 'x'.repeat(8001);
+  assert.throws(() => validateReport(tooLong), /logs.details is too long/);
+});
+
+test('attaches logs over 32 KiB as a base64 .log file and keeps body concise', async () => {
+  const report = makeReport();
+  report.logs = Array.from({ length: 6 }, (_, index) => ({
+    ...report.logs[0],
+    id: `entry-${index}`,
+    details: `${index}-marker-` + 'x'.repeat(7950),
+  }));
+  const env = makeEnv();
+  const response = await supportReport(request(report), env);
+  assert.equal(response.status, 201);
+  const body = await response.json();
+  assert.equal(env.sent.length, 1);
+  const message = env.sent[0];
+  assert.equal(message.attachments.length, 1);
+  const attachment = message.attachments[0];
+  assert.equal(attachment.filename, `${body.reference}.log`);
+  assert.equal(attachment.disposition, 'attachment');
+  assert.match(attachment.type, /^text\/plain/);
+  assert.equal(typeof attachment.content, 'string');
+  const decoded = Buffer.from(attachment.content, 'base64').toString('utf8');
+  assert.match(decoded, /STANDARD LOGS \(6 entries\)/);
+  for (let i = 0; i < 6; i += 1) assert.ok(decoded.includes(`${i}-marker-`));
+  assert.ok(!message.text.includes('x'.repeat(200)));
+  assert.ok(message.text.includes(report.description));
+  assert.ok(message.text.includes('appVersion: 1.2.25'));
+  assert.ok(message.text.includes(`${body.reference}.log`));
+});
+
+test('accepts 100 maximum-size entries under the 2 MiB POST cap and attaches them', async () => {
+  const report = makeReport();
+  report.logs = Array.from({ length: 100 }, (_, index) => ({
+    ...report.logs[0],
+    id: `entry-${index}`,
+    details: 'y'.repeat(8000),
+  }));
+  const env = makeEnv();
+  const response = await supportReport(request(report), env);
+  assert.equal(response.status, 201);
+  assert.equal(env.sent.length, 1);
+  assert.equal(env.sent[0].attachments.length, 1);
+  const decoded = Buffer.from(env.sent[0].attachments[0].content, 'base64').toString('utf8');
+  assert.ok(decoded.includes('y'.repeat(8000)));
 });
 
 test('returns 429 with Retry-After and does not send when limited', async () => {

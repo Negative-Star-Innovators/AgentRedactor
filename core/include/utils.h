@@ -11,12 +11,23 @@
 namespace AgentRedactor {
 namespace Utils {
 
-void InitializeLogging(const std::filesystem::path& logDir = L"");
+void InitializeLogging(const std::filesystem::path& logDir = L"", bool rotatePrevious = true);
 void LogMessage(const std::wstring& message);
 // Always-written lifecycle diagnostics (no user content allowed).
 void LogLifecycleMessage(const std::wstring& message);
-// Explicitly approved operational diagnostics eligible for an opt-in report.
 void LogShareableMessage(const std::wstring& message);
+// Redacted/standard log record tagged [standard]; written only when logging is enabled.
+void LogStandardMessage(const std::wstring& summary, const std::wstring& details = L"");
+void ClearLogFiles();
+
+struct StandardLogRecord {
+    std::wstring timestamp;
+    std::wstring session;
+    std::wstring summary;
+    std::wstring details;
+};
+std::vector<StandardLogRecord> ReadStandardLogs(size_t maxCount = 100);
+std::wstring MaskUrlQueryValues(const std::wstring& value);
 
 // Runtime flag backing LOG/LOGF/LOG_TRAFFIC. LogManager is the single
 // source of truth and pushes changes here via SetFileLoggingEnabled.
