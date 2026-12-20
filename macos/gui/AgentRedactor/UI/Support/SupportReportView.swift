@@ -143,6 +143,7 @@ struct SupportReportView: View {
         .frame(width: 700, height: 740)
         .onAppear {
             if includeLogs && !diagnosticsLoaded { loadDiagnostics() }
+            Task { await SupportReportClient().warmUp() }
         }
         .onChange(of: problemDescription) { _, newValue in
             if newValue.count > 8000 { problemDescription = String(newValue.prefix(8000)) }

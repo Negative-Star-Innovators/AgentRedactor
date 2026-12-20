@@ -250,6 +250,7 @@ SupportReportDialog::SupportReportDialog() {
     descriptionBox_.TextChanged([this](winrt::Windows::Foundation::IInspectable const&, TextChangedEventArgs const&) { UpdateSendState(); });
     LoadDiagnostics();
     UpdateSendState();
+    SupportReportClient::WarmUp();
 }
 
 void SupportReportDialog::IncludeLogs_Click() {

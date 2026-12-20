@@ -123,23 +123,28 @@ async function ipKey(ip) {
   return Array.from(new Uint8Array(digest), (value) => value.toString(16).padStart(2, '0')).join('');
 }
 
+async function fetchLimiter(namespace, id, scope) {
+  try {
+    const response = await namespace.get(id).fetch(`https://rate-limit/${scope}`, { method: 'POST' });
+    if (!response.ok) throw new Error(`rate limiter status ${response.status}`);
+    return await response.json();
+  } catch {
+    throw new ReportError(503, 'The support service is temporarily busy. Please try again shortly.');
+  }
+}
+
 async function checkRateLimit(env, request) {
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   const namespace = env.SUPPORT_RATE_LIMITER;
   const key = await ipKey(ip);
-  const response = await namespace.get(namespace.idFromName(key)).fetch('https://rate-limit/', {
-    method: 'POST',
-    body: JSON.stringify({ scope: 'ip' }),
-  });
-  const ipResult = await response.json();
-  const globalResponse = await namespace.get(namespace.idFromName('global')).fetch('https://rate-limit/', {
-    method: 'POST',
-    body: JSON.stringify({ scope: 'global' }),
-  });
-  const globalResult = await globalResponse.json();
+  const ipResult = await fetchLimiter(namespace, namespace.idFromName(key), 'ip');
+  if (!ipResult.allowed) {
+    return { allowed: false, retryAfter: Math.max(1, ipResult.retryAfter || 60) };
+  }
+  const globalResult = await fetchLimiter(namespace, namespace.idFromName('global'), 'global');
   return {
-    allowed: ipResult.allowed && globalResult.allowed,
-    retryAfter: Math.max(ipResult.retryAfter || 0, globalResult.retryAfter || 0),
+    allowed: Boolean(globalResult.allowed),
+    retryAfter: globalResult.retryAfter || 0,
   };
 }
 
@@ -184,8 +189,27 @@ function emailText(report, reference, logText, attached, logBytes) {
 }
 
 export default async function supportReport(request, env) {
+  const startedAt = Date.now();
+  let logCount = 0;
+  let logBytes = 0;
+  let timings = null;
+  const logTiming = (outcome, status) => {
+    if (!timings) return;
+    try {
+      console.log(JSON.stringify({
+        event: 'support_report_timing',
+        outcome,
+        status,
+        totalMs: Date.now() - startedAt,
+        logCount,
+        logBytes,
+        ...timings,
+      }));
+    } catch {}
+  };
   try {
     const raw = await readBody(request);
+    const bodyReadAt = Date.now();
     let parsed;
     try {
       parsed = JSON.parse(raw);
@@ -193,8 +217,17 @@ export default async function supportReport(request, env) {
       throw new ReportError(400, 'Malformed JSON.');
     }
     const report = validateReport(parsed);
+    const validatedAt = Date.now();
+    logCount = report.logs.length;
+    timings = {
+      msBodyRead: bodyReadAt - startedAt,
+      msValidate: validatedAt - bodyReadAt,
+    };
     const limit = await checkRateLimit(env, request);
+    const rateLimitAt = Date.now();
+    timings.msRateLimit = rateLimitAt - validatedAt;
     if (!limit.allowed) {
+      logTiming('rate_limited', 429);
       return json({ error: 'Too many reports. Please try again later.' }, 429, {
         'Retry-After': String(limit.retryAfter),
       });
@@ -203,17 +236,18 @@ export default async function supportReport(request, env) {
     const reference = referenceNumber();
     const encoder = new TextEncoder();
     const logText = report.logs.length ? formatLogsText(report.logs) : '';
-    const logBytes = logText ? encoder.encode(logText) : new Uint8Array(0);
-    const attached = logBytes.byteLength > INLINE_LOGS_MAX_BYTES;
+    const encodedLogs = logText ? encoder.encode(logText) : new Uint8Array(0);
+    logBytes = encodedLogs.byteLength;
+    const attached = logBytes > INLINE_LOGS_MAX_BYTES;
     const message = {
       from: SUPPORT_ADDRESS,
       to: SUPPORT_ADDRESS,
       subject: `${env.SUPPORT_REPORT_SUBJECT_PREFIX || '[Agent Redactor]'} ${reference}`,
-      text: emailText(report, reference, logText, attached, logBytes.byteLength),
+      text: emailText(report, reference, logText, attached, logBytes),
     };
     if (attached) {
       message.attachments = [{
-        content: toBase64(logBytes),
+        content: toBase64(encodedLogs),
         filename: `${reference}.log`,
         type: 'text/plain; charset=utf-8',
         disposition: 'attachment',
@@ -222,11 +256,16 @@ export default async function supportReport(request, env) {
     if (report.email) message.replyTo = report.email;
     try {
       await env.EMAIL.send(message);
+      timings.msEmail = Date.now() - rateLimitAt;
+      logTiming('sent', 201);
     } catch {
+      timings.msEmail = Date.now() - rateLimitAt;
+      logTiming('email_failed', 502);
       return json({ error: 'The report could not be sent. Please try again later.' }, 502);
     }
     return json({ reference }, 201);
   } catch (error) {
+    logTiming('error', error instanceof ReportError ? error.status : 500);
     if (error instanceof ReportError) {
       const headers = error.status === 405 ? { Allow: 'POST' } : {};
       return json({ error: error.message }, error.status, headers);

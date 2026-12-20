@@ -5,6 +5,9 @@ compatibility_date = "2026-12-01"
 [vars]
 SUPPORT_REPORT_SUBJECT_PREFIX = "[Agent Redactor]"
 
+[observability]
+enabled = true
+
 [[send_email]]
 name = "EMAIL"
 destination_address = "support@negativestarinnovators.com"

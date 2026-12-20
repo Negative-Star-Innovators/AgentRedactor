@@ -221,6 +221,19 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     connect(closeButton_, &QPushButton::clicked, this, &QDialog::accept);
     loadDiagnostics();
     updateSendState();
+
+    QString warmEndpoint = qEnvironmentVariable("AGENTREDACTOR_SUPPORT_URL",
+        QStringLiteral("https://api.agentredactor.negativestarinnovators.com/support/report"));
+    if (warmEndpoint.endsWith(QStringLiteral("/support/report"))) {
+        warmEndpoint.chop(QStringLiteral("/support/report").size());
+        warmEndpoint += QStringLiteral("/health");
+    }
+    auto* warmReply = network_->get(QNetworkRequest{QUrl(warmEndpoint)});
+    QTimer::singleShot(15000, warmReply, &QNetworkReply::abort);
+    connect(warmReply, &QNetworkReply::finished, warmReply, [warmReply]() {
+        warmReply->readAll();
+        warmReply->deleteLater();
+    });
 }
 
 void SupportReportDialog::loadDiagnostics() {
@@ -312,7 +325,7 @@ void SupportReportDialog::sendReport() {
     QNetworkRequest request{QUrl(endpoint)};
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json; charset=utf-8"));
     auto* reply = network_->post(request, QJsonDocument(report).toJson(QJsonDocument::Compact));
-    QTimer::singleShot(15000, reply, &QNetworkReply::abort);
+    QTimer::singleShot(30000, reply, &QNetworkReply::abort);
     connect(reply, &QNetworkReply::finished, this, [this, reply] { finishReply(reply); });
 }
 

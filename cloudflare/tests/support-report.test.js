@@ -27,16 +27,22 @@ function makeReport() {
   };
 }
 
-function makeEnv({ limited = false, sendError = false } = {}) {
+function makeEnv({ limited = false, ipLimited = false, globalLimited = false, limiterHttpError = false, sendError = false } = {}) {
   const sent = [];
+  const limiterUrls = [];
   return {
     sent,
+    limiterUrls,
     SUPPORT_RATE_LIMITER: {
       idFromName(name) { return name; },
-      get() {
+      get(id) {
         return {
-          async fetch() {
-            return Response.json({ allowed: !limited, retryAfter: limited ? 60 : 0 });
+          async fetch(url) {
+            limiterUrls.push(String(url));
+            if (limiterHttpError) return new Response('boom', { status: 500 });
+            const isGlobal = String(url).endsWith('/global');
+            const blocked = limited || (isGlobal ? globalLimited : ipLimited);
+            return Response.json({ allowed: !blocked, retryAfter: blocked ? 60 : 0 });
           },
         };
       },
@@ -197,6 +203,35 @@ test('returns 429 with Retry-After and does not send when limited', async () => 
   const response = await supportReport(request(makeReport()), env);
   assert.equal(response.status, 429);
   assert.equal(response.headers.get('Retry-After'), '60');
+  assert.equal(env.sent.length, 0);
+  assert.equal(env.limiterUrls.length, 1);
+  assert.ok(env.limiterUrls[0].endsWith('/ip'));
+});
+
+test('IP-limited requests never touch or increment the global limiter', async () => {
+  const env = makeEnv({ ipLimited: true });
+  const response = await supportReport(request(makeReport()), env);
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get('Retry-After'), '60');
+  assert.equal(env.limiterUrls.length, 1);
+  assert.ok(env.limiterUrls[0].endsWith('/ip'));
+  assert.equal(env.sent.length, 0);
+});
+
+test('allowed IP checks global limiter second and blocks when global is full', async () => {
+  const env = makeEnv({ globalLimited: true });
+  const response = await supportReport(request(makeReport()), env);
+  assert.equal(response.status, 429);
+  assert.equal(env.limiterUrls.length, 2);
+  assert.ok(env.limiterUrls[0].endsWith('/ip'));
+  assert.ok(env.limiterUrls[1].endsWith('/global'));
+  assert.equal(env.sent.length, 0);
+});
+
+test('returns retryable 503 without sending email when the limiter errors', async () => {
+  const env = makeEnv({ limiterHttpError: true });
+  const response = await supportReport(request(makeReport()), env);
+  assert.equal(response.status, 503);
   assert.equal(env.sent.length, 0);
 });
 

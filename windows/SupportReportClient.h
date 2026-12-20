@@ -14,6 +14,7 @@ struct SupportReportResult {
 class SupportReportClient {
 public:
     static SupportReportResult Submit(const nlohmann::json& report);
+    static void WarmUp();
     static std::wstring Endpoint();
 };
 }
