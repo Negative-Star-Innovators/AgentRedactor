@@ -74,7 +74,8 @@ def test_signed_password_lifecycle(tmp_path: Path) -> None:
         app.start()
         app.wait_for_engine()
         gui_driver.wait_window(app.pid)
-        dismiss_first_launch_login_prompt(app)
+        if "No, Don’t Ask Again" in gui_driver.dump(app.pid):
+            dismiss_first_launch_login_prompt(app)
         gui_driver.click(app.pid, "settings.master-password.enable")
         try:
             gui_driver.wait_until(
