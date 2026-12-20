@@ -32,6 +32,13 @@ using json = nlohmann::json;
 #endif
 
 namespace AgentRedactor {
+namespace {
+std::wstring StandardResponseHeaders(const std::vector<std::pair<std::wstring, std::wstring>>& headers) {
+    std::wstring raw;
+    for (const auto& [name, value] : headers) raw += name + L": " + value + L"\r\n";
+    return Utils::MaskHeadersForLog(raw);
+}
+}
 
 ProxyEngine::ProxyEngine(PIIDetector* detector, LogManager* logManager, std::function<void()> onUpdate)
     : detector_(detector), logManager_(logManager), onUpdate_(std::move(onUpdate)) {
@@ -278,7 +285,7 @@ std::wstring ProxyEngine::RedactWithPIIModel(const std::wstring& text,
                 + L" end=" + std::to_wstring(entity.end) + L" text=[" + entity.text + L"]"
                 + L" confidence=" + std::to_wstring(entity.confidence) + L"\n";
         }
-        LOG(entityDebug);
+        LOG_SENSITIVE(entityDebug);
     }
 
     auto replacementStart = std::chrono::high_resolution_clock::now();
@@ -477,8 +484,8 @@ std::string ProxyEngine::RebuildSSE(const std::string& sseBody, const RedactionS
             // Content (and especially the unredacted form with raw values) is
             // logged only when show-sensitive is on.
             if (logManager_->IsShowSensitive()) {
-                LOGF(L"[RebuildSSE] fullReasoning=[%ls]", fullReasoning.c_str());
-                LOGF(L"[RebuildSSE] unredacted reasoning=[%ls]", unredacted.c_str());
+                LOG_SENSITIVEF(L"[RebuildSSE] fullReasoning=[%ls]", fullReasoning.c_str());
+                LOG_SENSITIVEF(L"[RebuildSSE] unredacted reasoning=[%ls]", unredacted.c_str());
             }
             std::vector<std::wstring> chunks;
             redistribute(unredacted, reasoningOriginals, chunks);
@@ -589,8 +596,8 @@ std::string ProxyEngine::RebuildSSE(const std::string& sseBody, const RedactionS
             // Content (and especially the unredacted form with raw values) is
             // logged only when show-sensitive is on.
             if (logManager_->IsShowSensitive()) {
-                LOGF(L"[RebuildSSE] fullText=[%ls]", anthropicFull.c_str());
-                LOGF(L"[RebuildSSE] unredacted anthropic text=[%ls]", unredacted.c_str());
+                LOG_SENSITIVEF(L"[RebuildSSE] fullText=[%ls]", anthropicFull.c_str());
+                LOG_SENSITIVEF(L"[RebuildSSE] unredacted anthropic text=[%ls]", unredacted.c_str());
             }
             std::vector<std::string> originals;
             originals.reserve(anthropicFields.size());
@@ -733,10 +740,11 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
         auto fragmentStart = std::chrono::high_resolution_clock::now();
 
         auto logPipelineStage = [&](const std::wstring& stage, const std::wstring& stageText) {
+            const bool textSafe = stage.find(L"final redacted text") != std::wstring::npos ||
+                stage.rfind(L"FINAL (text after AI/PII model", 0) == 0 || stage.rfind(L"CACHE_HIT", 0) == 0;
+            LOG(textSafe ? L"[RedactionPipeline] " + stage + L": " + stageText : L"[RedactionPipeline] " + stage);
             if (logManager_->IsShowSensitive()) {
-                LOG(L"[RedactionPipeline] " + stage + L": " + stageText);
-            } else {
-                LOG(L"[RedactionPipeline] " + stage);
+                LOG_SENSITIVE(L"[RedactionPipeline] " + stage + L": " + stageText);
             }
         };
 
@@ -752,14 +760,13 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
             for (const auto& pair : cached.regexMap) state.regexMap[pair.first] = pair.second;
             for (const auto& pair : cached.keywordMap) state.keywordMap[pair.first] = pair.second;
             if (logManager_->IsShowSensitive()) {
-                LOG(L"[RedactionPipeline] CACHE_HIT original: " + text);
-                LOG(L"[RedactionPipeline] CACHE_HIT redacted: " + cached.redactedText);
+                LOG_SENSITIVE(L"[RedactionPipeline] CACHE_HIT original: " + text);
                 std::wstring cachedEntities;
                 for (const auto& pair : cached.piiMap) {
                     cachedEntities += L"  label=" + pair.first + L" text=[" + pair.second + L"]\n";
                 }
                 if (!cachedEntities.empty()) {
-                    LOG(L"[RedactionPipeline] CACHE_HIT cached entities:\n" + cachedEntities);
+                    LOG_SENSITIVE(L"[RedactionPipeline] CACHE_HIT cached entities:\n" + cachedEntities);
                 }
             }
             logPipelineStage(L"CACHE_HIT (skipping redaction engines)", cached.redactedText);
@@ -855,10 +862,11 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
     // Fallback: redact the entire body as plain text
     if (!parsedJson) {
         auto logFallbackStage = [&](const std::wstring& stage, const std::wstring& stageText) {
+            const bool textSafe = stage.find(L"final redacted text") != std::wstring::npos ||
+                stage.rfind(L"FINAL (text after AI/PII model", 0) == 0 || stage.rfind(L"CACHE_HIT", 0) == 0;
+            LOG(textSafe ? L"[RedactionPipeline] " + stage + L": " + stageText : L"[RedactionPipeline] " + stage);
             if (logManager_->IsShowSensitive()) {
-                LOG(L"[RedactionPipeline] " + stage + L": " + stageText);
-            } else {
-                LOG(L"[RedactionPipeline] " + stage);
+                LOG_SENSITIVE(L"[RedactionPipeline] " + stage + L": " + stageText);
             }
         };
 
@@ -954,13 +962,13 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
         for (const auto& [label, original] : state.piiMap) {
             auto itType = session.piiTypeMap.find(original);
             std::wstring type = (itType != session.piiTypeMap.end()) ? itType->second : L"unknown";
-            LOG(L"[REDACTED: " + type + L"] raw=\"" + original + L"\"");
+            LOG_SENSITIVE(L"[REDACTED: " + type + L"] raw=\"" + original + L"\"");
         }
         for (const auto& [label, original] : state.regexMap) {
-            LOG(L"[REDACTED: regex] raw=\"" + original + L"\"");
+            LOG_SENSITIVE(L"[REDACTED: regex] raw=\"" + original + L"\"");
         }
         for (const auto& [label, original] : state.keywordMap) {
-            LOG(L"[REDACTED: keyword] raw=\"" + original + L"\"");
+            LOG_SENSITIVE(L"[REDACTED: keyword] raw=\"" + original + L"\"");
         }
     }
 
@@ -1090,7 +1098,10 @@ bool ProxyEngine::ForwardToUpstream(const std::wstring& upstreamUrl, const std::
     }
 
     LOG(L"[Upstream] Response: " + std::to_wstring(statusCode) + L" | " + std::to_wstring(responseBody.size()) + L" bytes");
-    LOG(L"[Upstream] Response headers: " + headerSummary);
+    LOG(L"[Upstream] Response headers:\n" + StandardResponseHeaders(responseHeaders));
+    if (logManager_->IsShowSensitive()) {
+        LOG_SENSITIVE(L"[Upstream] Response headers (sensitive):\n" + headerSummary);
+    }
     LOG(L"[Upstream] Response body:\n" + upstreamResponsePreview);
     LOG_TRAFFIC(L"UPSTREAM_IN",
         std::to_wstring(statusCode) + L"\r\n" +
@@ -1242,9 +1253,12 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
     // Log what we're about to send upstream
     std::wstring upstreamBodyPreview = Utils::Utf8ToWide(body);
     if (upstreamBodyPreview.length() > 50000) upstreamBodyPreview = upstreamBodyPreview.substr(0, 50000) + L"...[truncated]";
-    LOG(L"[Upstream] Request: " + wMethod + L" " + fullPath);
-    LOG(L"[Upstream] Request headers:\n" + headersForLog);
+    LOG(L"[Upstream] Request: " + wMethod + L" " + Utils::MaskUrlQueryValues(fullPath));
+    LOG(L"[Upstream] Request headers:\n" + Utils::MaskHeadersForLog(headerString));
     LOG(L"[Upstream] Request body:\n" + upstreamBodyPreview);
+    if (logManager_->IsShowSensitive()) {
+        LOG_SENSITIVE(L"[Upstream] Request headers (sensitive):\n" + headerString);
+    }
     LOG_TRAFFIC(L"UPSTREAM_OUT",
         wMethod + L" " + fullPath + L"\r\n" +
         headersForLog + L"\r\n" +
@@ -1256,6 +1270,7 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
 
     BOOL sent = WinHttpSendRequest(hRequest, headerString.c_str(), (DWORD)-1, (void*)body.c_str(), (DWORD)body.size(), (DWORD)body.size(), 0);
     if (!sent) {
+    LOG(L"[Upstream] Request FAILED: WinHttpSendRequest failed");
         logManager_->AddLog(profileAlias, LogDirection::ProxyToLLM,
             L"Upstream request FAILED", L"WinHttpSendRequest failed");
         WinHttpCloseHandle(hRequest);
@@ -1266,6 +1281,7 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
 
     BOOL received = WinHttpReceiveResponse(hRequest, nullptr);
     if (!received) {
+    LOG(L"[Upstream] Response FAILED: WinHttpReceiveResponse failed");
         logManager_->AddLog(profileAlias, LogDirection::LLMToProxy,
             L"Upstream response FAILED", L"WinHttpReceiveResponse failed");
         WinHttpCloseHandle(hRequest);
@@ -1304,7 +1320,10 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
     for (const auto& [name, value] : responseHeaders) {
         headerSummary += name + L": " + value + L"; ";
     }
-    LOG(L"[Upstream] Response headers: " + headerSummary);
+    LOG(L"[Upstream] Response headers:\n" + StandardResponseHeaders(responseHeaders));
+    if (logManager_->IsShowSensitive()) {
+        LOG_SENSITIVE(L"[Upstream] Response headers (sensitive):\n" + headerSummary);
+    }
 
     if (onHeaders) {
         onHeaders(statusCode, responseHeaders);
@@ -1451,9 +1470,12 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
     // Log what we're about to send upstream
     std::wstring upstreamBodyPreview = Utils::Utf8ToWide(body);
     if (upstreamBodyPreview.length() > 50000) upstreamBodyPreview = upstreamBodyPreview.substr(0, 50000) + L"...[truncated]";
-    LOG(L"[Upstream] Request: " + wMethod + L" " + fullPath);
-    LOG(L"[Upstream] Request headers:\n" + headersForLog);
+    LOG(L"[Upstream] Request: " + wMethod + L" " + Utils::MaskUrlQueryValues(fullPath));
+    LOG(L"[Upstream] Request headers:\n" + Utils::MaskHeadersForLog(headerString));
     LOG(L"[Upstream] Request body:\n" + upstreamBodyPreview);
+    if (logManager_->IsShowSensitive()) {
+        LOG_SENSITIVE(L"[Upstream] Request headers (sensitive):\n" + headerString);
+    }
     LOG_TRAFFIC(L"UPSTREAM_OUT",
         wMethod + L" " + fullPath + L"\r\n" +
         headersForLog + L"\r\n" +
@@ -1559,6 +1581,7 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
     curl_easy_cleanup(curl);
 
     if (res != CURLE_OK && !ctx.abortedByConsumer) {
+    LOG(L"[Upstream] Response FAILED: curl_easy_perform failed: " + Utils::Utf8ToWide(curl_easy_strerror(res)));
         logManager_->AddLog(profileAlias, LogDirection::LLMToProxy,
             L"Upstream response FAILED",
             L"curl_easy_perform failed: " + Utils::Utf8ToWide(curl_easy_strerror(res)));
@@ -1572,7 +1595,10 @@ bool ProxyEngine::ForwardToUpstreamStreaming(const std::wstring& upstreamUrl, co
     for (const auto& [name, value] : responseHeaders) {
         headerSummary += name + L": " + value + L"; ";
     }
-    LOG(L"[Upstream] Response headers: " + headerSummary);
+    LOG(L"[Upstream] Response headers:\n" + StandardResponseHeaders(responseHeaders));
+    if (logManager_->IsShowSensitive()) {
+        LOG_SENSITIVE(L"[Upstream] Response headers (sensitive):\n" + headerSummary);
+    }
     LOG(L"[Upstream] Streamed response: " + std::to_wstring(statusCode) + L" | " + std::to_wstring(ctx.totalBytes) + L" bytes");
     logManager_->AddLog(profileAlias, LogDirection::LLMToProxy,
         L"Upstream streaming response: " + std::to_wstring(statusCode) + L" | " + std::to_wstring(ctx.totalBytes) + L" bytes",

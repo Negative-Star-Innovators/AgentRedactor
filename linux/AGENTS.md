@@ -39,7 +39,7 @@ The ONNX Runtime directory must contain `LICENSE` and
 
 ## Key files and concepts
 
-- `linux/gui/` — Qt6 GUI (`agentredactor-gui`)
+- `linux/gui/` — Qt6 GUI (`agentredactor-gui`); `support_report_dialog.*` implements the opt-in report-a-problem flow and uses `GET /support/diagnostics` plus direct Qt Network submission to the Cloudflare Worker.
 - `linux/engine/` — dual-mode engine/CLI binary (`agentredactor`)
 - `core/` — proxy, redaction, settings, and model-download code
 - `linux/build-release.sh` — release build producing the Velopack AppImage

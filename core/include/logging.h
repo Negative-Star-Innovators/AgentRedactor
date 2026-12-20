@@ -3,15 +3,22 @@
 #include <string>
 #include "platform_compat.h"
 
-// Runtime-gated logging (controlled by the app's logging options, not
-// compile-time flags):
-//   LOG / LOGF     - written only when "Enable logging" is on.
-//   LOG_TRAFFIC    - HTTP boundary log, written only when "Enable logging" is on.
-//   LOG_LIFECYCLE  - always written; reserved for app-lifecycle diagnostics
-//                    (startup, shutdown, model load, proxy listen errors) that
-//                    must never contain user request/response content.
+// Runtime-gated logging (controlled by the app's logging options):
+//   LOG / LOGF               - tagged [standard]; written when "Enable logging" is on.
+//                              Default for non-sensitive / redacted diagnostics; eligible
+//                              for problem reports.
+//   LOG_SENSITIVE / ...F     - tagged [sensitive]; written only when BOTH "Enable logging"
+//                              and "Show sensitive" are on. Never included in reports.
+//   LOG_LOCAL / LOG_LOCALF   - tagged [local-only]; written when "Enable logging" is on,
+//                              but excluded from reports (verbose token/label dumps).
+//   LOG_LIFECYCLE / LOGF_... - tagged [local-only]; always written; reserved for
+//                              app-lifecycle diagnostics (no user request content).
 #define LOG(msg) ::AgentRedactor::Utils::LogMessage(msg)
 #define LOGF(fmt, ...) ::AgentRedactor::Utils::LogMessage(::AgentRedactor::Utils::FormatString(fmt, __VA_ARGS__))
+#define LOG_SENSITIVE(msg) ::AgentRedactor::Utils::LogSensitiveMessage(msg)
+#define LOG_SENSITIVEF(fmt, ...) ::AgentRedactor::Utils::LogSensitiveMessage(::AgentRedactor::Utils::FormatString(fmt, __VA_ARGS__))
+#define LOG_LOCAL(msg) ::AgentRedactor::Utils::LogLocalMessage(msg)
+#define LOG_LOCALF(fmt, ...) ::AgentRedactor::Utils::LogLocalMessage(::AgentRedactor::Utils::FormatString(fmt, __VA_ARGS__))
 #define LOG_LIFECYCLE(msg) ::AgentRedactor::Utils::LogLifecycleMessage(msg)
 #define LOGF_LIFECYCLE(fmt, ...) ::AgentRedactor::Utils::LogLifecycleMessage(::AgentRedactor::Utils::FormatString(fmt, __VA_ARGS__))
 #define LOG_TRAFFIC(direction, data) ::AgentRedactor::Utils::LogTrafficMessage(direction, data)
@@ -41,7 +48,7 @@ namespace Utils {
                 return result;
             }
         }
-        // swprintf kept failing (bad specifier / invalid conversion). Return a
+        // swprintf kept failing (bad specifier / invalid multibyte). Return a
         // fixed placeholder rather than allocate without bound.
         return L"[format error]";
 #endif

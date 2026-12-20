@@ -70746,6 +70746,256 @@
           }
         }
       }
+    },
+    "SupportReport_BuildFormat.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App version: {0}\nEngine version: {1}\nOS: {2} {3}\nArchitecture: {4}\nChannel: {5}\nPackage: {6}"
+          }
+        }
+      }
+    },
+    "SupportReport_BuildHeader.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Information that will be sent"
+          }
+        }
+      }
+    },
+    "SupportReport_Button.Content" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a problem"
+          }
+        }
+      }
+    },
+    "SupportReport_CancelButton.Content" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "SupportReport_CopyReference.Content" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy reference"
+          }
+        }
+      }
+    },
+    "SupportReport_DescriptionLabel.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What went wrong? (required)"
+          }
+        }
+      }
+    },
+    "SupportReport_DescriptionPlaceholder.PlaceholderText" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Describe the problem, what you expected, and steps to reproduce it."
+          }
+        }
+      }
+    },
+    "SupportReport_DoneButton.Content" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "SupportReport_EmailInvalid.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a valid email address or leave it empty."
+          }
+        }
+      }
+    },
+    "SupportReport_EmailLabel.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email address (optional, only for replies about this report)"
+          }
+        }
+      }
+    },
+    "SupportReport_EmailPlaceholder.PlaceholderText" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "you@example.com"
+          }
+        }
+      }
+    },
+    "SupportReport_Error.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report not sent: {0}"
+          }
+        }
+      }
+    },
+    "SupportReport_IncludeLogs.Content" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include logs"
+          }
+        }
+      }
+    },
+    "SupportReport_Intro.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report."
+          }
+        }
+      }
+    },
+    "SupportReport_LogCount.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{0} log entries shown below."
+          }
+        }
+      }
+    },
+    "SupportReport_LogsHint.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the logs below. If anything looks sensitive, deselect Include logs."
+          }
+        }
+      }
+    },
+    "SupportReport_NoLogs.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs."
+          }
+        }
+      }
+    },
+    "SupportReport_Privacy.Content" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        }
+      }
+    },
+    "SupportReport_ReferenceFormat.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reference: {0}"
+          }
+        }
+      }
+    },
+    "SupportReport_SendButton.Content" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send report"
+          }
+        }
+      }
+    },
+    "SupportReport_SendValidation.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a description before sending your report."
+          }
+        }
+      }
+    },
+    "SupportReport_Sending.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending your report…"
+          }
+        }
+      }
+    },
+    "SupportReport_SuccessWithEmail.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report submitted successfully. We may reply to you at {0}."
+          }
+        }
+      }
+    },
+    "SupportReport_SuccessWithoutEmail.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number."
+          }
+        }
+      }
+    },
+    "SupportReport_Title.Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a problem"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

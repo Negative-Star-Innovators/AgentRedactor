@@ -64,6 +64,8 @@ public:
     bool DeleteMatches(const std::wstring& profileId) {
         return client_.Delete(L"/profiles/" + profileId + L"/matches");
     }
+    bool GetSupportDiagnostics(json& out) { return client_.Get(L"/support/diagnostics", out); }
+    bool DeleteLogs() { return client_.Delete(L"/logs"); }
 
     bool RestartListeners() { return client_.Post(L"/engine/restart-listeners", json::object(), nullptr); }
     bool DownloadModel() { return client_.Post(L"/engine/download-model", json::object(), nullptr); }

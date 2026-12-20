@@ -121,9 +121,11 @@ class GuiAppProcess:
         self,
         proxy_port: int,
         exe_path: Path | None = None,
+        support_url: str | None = None,
     ) -> None:
         self.proxy_port = proxy_port
         self.exe_path = exe_path or DEFAULT_EXE
+        self.support_url = support_url
         self.process: subprocess.Popen[Any] | None = None
         self._stdout_file: Any | None = None
         self._stderr_file: Any | None = None
@@ -146,11 +148,15 @@ class GuiAppProcess:
         stderr_path = log_dir / "gui_test_stderr.txt"
         self._stdout_file = open(stdout_path, "w", encoding="utf-8")
         self._stderr_file = open(stderr_path, "w", encoding="utf-8")
+        env = dict(os.environ)
+        if self.support_url:
+            env["AGENTREDACTOR_SUPPORT_URL"] = self.support_url
         self.process = subprocess.Popen(
             cmd,
             stdout=self._stdout_file,
             stderr=self._stderr_file,
             creationflags=creationflags,
+            env=env,
         )
 
         if not _wait_for_port(self.proxy_port, timeout=90.0):

@@ -4,6 +4,7 @@
 #include <vector>
 #include <mutex>
 #include <deque>
+#include <filesystem>
 // On Windows this must come before the class: windows.h (via winevent.h)
 // defines IsLoggingEnabled -> IsLoggingEnabledW under UNICODE, and the
 // declaration, definition and every call site must all see the macro.
@@ -15,20 +16,29 @@ enum class LogDirection {
     UserToProxy,
     ProxyToLLM,
     LLMToProxy,
-    ProxyToUser
+    ProxyToUser,
+    Diagnostic
+};
+
+enum class LogSensitivity {
+    Shareable,
+    Sensitive
 };
 
 struct LogEntry {
+    std::wstring id;
     std::wstring timestamp;
+    std::wstring session;
     std::wstring profileAlias;
     LogDirection direction;
     std::wstring summary;
     std::wstring details;
+    LogSensitivity sensitivity = LogSensitivity::Sensitive;
 };
 
 class LogManager {
 public:
-    LogManager();
+    explicit LogManager(const std::filesystem::path& diagnosticsDir = L"");
     void AddLog(const std::wstring& profileAlias, LogDirection direction, const std::wstring& summary, const std::wstring& details = L"");
     std::vector<LogEntry> GetRecentLogs(size_t count = 100) const;
     std::vector<LogEntry> GetLogsForProfile(const std::wstring& alias, size_t count = 100) const;

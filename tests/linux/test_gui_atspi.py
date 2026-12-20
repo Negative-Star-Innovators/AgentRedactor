@@ -841,3 +841,32 @@ async def test_language_switch_retranslates_ui(gui: GuiContext) -> None:
     wait_until("English UI restored", lambda: app.find_all("panel", "API Proxy"),
                lambda nodes: len(nodes) > 0, timeout=20)
     assert "test-profile" in app.profiles()
+
+
+@pytest.mark.asyncio
+async def test_support_report_preview_and_cancel(gui: GuiContext, client: aiohttp.ClientSession) -> None:
+    app = gui.app
+    await _send_chat(gui, client, "support report preview standard log")
+    app.press_named("Report a problem")
+    app.find(name="Information that will be sent")
+    assert app.checked(app.checkbox("Include logs")) is True
+
+    def preview_text() -> str:
+        values = []
+        for node in app.find_all():
+            value = app.text_of(node) or node.get_name()
+            if value:
+                values.append(value)
+        return "\n".join(values)
+
+    wait_until(
+        "standard logs preview",
+        preview_text,
+        lambda text: "[Upstream] Request:" in text and "Channel: development" in text,
+    )
+    app.press_named("Cancel")
+    wait_until(
+        "support report closed",
+        lambda: app.find_all(name="Information that will be sent"),
+        lambda nodes: len(nodes) == 0,
+    )

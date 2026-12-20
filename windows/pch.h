@@ -27,6 +27,7 @@
 #include "App.h"
 #include "MainWindow.h"
 #include "HomePage.h"
+#include "SupportReportDialog.h"
 #include "RegexPage.h"
 #include "KeywordsPage.h"
 #include "SettingsPage.h"

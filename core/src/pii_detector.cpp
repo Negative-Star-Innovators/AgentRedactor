@@ -529,7 +529,7 @@ std::vector<PIIEntity> PIIDetector::LabelsToEntities(
             labelDebug += L"  [" + std::to_wstring(i) + L"] label=" + labelStr + L" (id=" + std::to_wstring(labels[i]) + L")\n";
         }
         labelDebug += L"[LabelsToEntities] Raw entities: " + std::to_wstring(entities.size());
-        LOG(labelDebug);
+        LOG_LOCAL(labelDebug);
     }
     return entities;
 }
@@ -566,7 +566,7 @@ std::vector<PIIEntity> PIIDetector::DetectPII(
                 + L" byteEnd=" + std::to_wstring(tokenPieces[i].byteEnd)
                 + L" decoded=[" + decoded + L"]\n";
         }
-        LOG(tokenDebug);
+        LOG_SENSITIVE(tokenDebug);
     }
 
     {
@@ -757,7 +757,7 @@ std::vector<PIIEntity> PIIDetector::DetectPII(
                 + L" end=" + std::to_wstring(ent.end)
                 + L" text=[" + ent.text + L"]"
                 + L" confidence=" + std::to_wstring(ent.confidence);
-            LOG(logMsg);
+            LOG_SENSITIVE(logMsg);
         }
     }
     return merged;

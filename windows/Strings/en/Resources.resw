@@ -684,4 +684,30 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>This entry already exists.</value>
   </data>
+
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Information that will be sent</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App: {0} (engine {1})&#xA;OS: {2} {3} | Arch: {4}&#xA;Channel: {5} | Package: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Email address (optional, only for replies about this report)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>What went wrong? (required)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Describe the problem, what you expected, and steps to reproduce it.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Include logs</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Review the logs below. If anything looks sensitive, deselect Include logs.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} log entries shown below.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Send report</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Done</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Enter a description before sending your report.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Enter a valid email address or leave it empty.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Sending your report…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Report submitted successfully. We may reply to you at {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Reference: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Copy reference</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Report not sent: {0}</value></data>
 </root>

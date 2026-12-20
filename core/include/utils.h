@@ -11,10 +11,27 @@
 namespace AgentRedactor {
 namespace Utils {
 
-void InitializeLogging(const std::filesystem::path& logDir = L"");
+void InitializeLogging(const std::filesystem::path& logDir = L"", bool rotatePrevious = true);
 void LogMessage(const std::wstring& message);
 // Always-written lifecycle diagnostics (no user content allowed).
 void LogLifecycleMessage(const std::wstring& message);
+// Raw/unredacted values: tagged [sensitive], written only when both Enable logging and Show sensitive are on.
+void LogSensitiveMessage(const std::wstring& message);
+// Verbose non-report diagnostics: tagged [local-only], written only when Enable logging is on.
+void LogLocalMessage(const std::wstring& message);
+void SetSensitiveLoggingEnabled(bool enabled);
+bool IsSensitiveLoggingEnabled();
+void ClearLogFiles();
+
+struct StandardLogRecord {
+    std::wstring timestamp;
+    std::wstring session;
+    std::wstring summary;
+    std::wstring details;
+};
+std::vector<StandardLogRecord> ReadStandardLogs(size_t maxCount = 100);
+std::wstring MaskUrlQueryValues(const std::wstring& value);
+std::wstring MaskHeadersForLog(const std::wstring& rawHeaders);
 
 // Runtime flag backing LOG/LOGF/LOG_TRAFFIC. LogManager is the single
 // source of truth and pushes changes here via SetFileLoggingEnabled.

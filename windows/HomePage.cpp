@@ -2,6 +2,7 @@
 #include "HomePage.h"
 #include "HomePage.xaml.g.hpp"
 #include "AppState.h"
+#include "SupportReportDialog.h"
 #include "settings_manager.h"
 #include "localization.h"
 #include "api_key_profile.h"
@@ -9,6 +10,7 @@
 #include "utils.h"
 #include "http_server.h"
 #include "engine/hello_unlock.h"
+#include <wil/cppwinrt_helpers.h>
 #include <winhttp.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include <winrt/Microsoft.UI.Xaml.Input.h>
@@ -88,6 +90,7 @@ namespace winrt::AgentRedactor::implementation
         });
         AddProfileBtn().Click({ this, &HomePage::AddProfile_Click });
         RemoveProfileBtn().Click({ this, &HomePage::RemoveProfile_Click });
+        ReportProblemBtn().Click({ this, &HomePage::ReportProblem_Click });
         ProfileList().SelectionChanged({ this, &HomePage::ProfileList_SelectionChanged });
         RequirePasswordCheck().Click({ this, &HomePage::RequirePassword_Click });
         EnableLoggingCheck().Click({ this, &HomePage::EnableLogging_Click });
@@ -148,6 +151,7 @@ namespace winrt::AgentRedactor::implementation
         ProfilesHeader().Text(::AgentRedactor::LocString(L"HomePage_ProfilesHeader/Text").c_str());
         AddProfileBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_AddButton/Content")));
         RemoveProfileBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_RemoveButton/Content")));
+        ReportProblemBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"SupportReport_Button/Content")));
         QuickStartTitle().Text(::AgentRedactor::LocString(L"HomePage_QuickStart_Title/Text").c_str());
         QuickStartStep1().Text(::AgentRedactor::LocString(L"HomePage_QuickStart_Step1/Text").c_str());
         QuickStartStep2().Text(::AgentRedactor::LocString(L"HomePage_QuickStart_Step2/Text").c_str());
@@ -556,6 +560,35 @@ namespace winrt::AgentRedactor::implementation
         UpdateStats();
     }
 
+    void HomePage::ReportProblem_Click(IInspectable const&, RoutedEventArgs const&)
+    {
+        ShowSupportReportAsync();
+    }
+
+    winrt::fire_and_forget HomePage::ShowSupportReportAsync()
+    {
+        auto lifetime = get_strong();
+        if (lifetime->activeDialog_) co_return;
+        co_await wil::resume_foreground(lifetime->DispatcherQueue());
+        try {
+            auto report = std::make_shared<::AgentRedactor::SupportReportDialog>();
+            auto dialog = report->Dialog();
+            dialog.XamlRoot(lifetime->XamlRoot());
+            lifetime->activeDialog_ = dialog;
+            co_await dialog.ShowAsync();
+            lifetime->activeDialog_ = nullptr;
+        } catch (const winrt::hresult_error& e) {
+            LOGF(L"[HomePage] Support report dialog error: %ls (0x%08X)", e.message().c_str(), e.code());
+            lifetime->activeDialog_ = nullptr;
+        } catch (const std::exception& e) {
+            LOGF(L"[HomePage] Support report dialog std exception: %ls", ::AgentRedactor::Utils::Utf8ToWide(e.what()).c_str());
+            lifetime->activeDialog_ = nullptr;
+        } catch (...) {
+            LOG(L"[HomePage] Support report dialog unknown exception");
+            lifetime->activeDialog_ = nullptr;
+        }
+    }
+
     void HomePage::AddProfile_Click(IInspectable const&, RoutedEventArgs const&)
     {
         auto app = ::AgentRedactor::AppState::Instance();
@@ -916,7 +949,8 @@ namespace winrt::AgentRedactor::implementation
                 // treat the GUI's own row edit as an external change and
                 // reload the form, wiping pending profile-field text.
                 profiles_ = app->Settings()->GetProfiles();
-                LOG(L"RegexLostFocus idx=" + std::to_wstring(idx) + L" pattern='" + newPattern + L"'");
+                LOG(L"RegexLostFocus idx=" + std::to_wstring(idx));
+                LOG_LOCAL(L"RegexLostFocus idx=" + std::to_wstring(idx) + L" pattern='" + newPattern + L"'");
             });
 
             auto delBtn = Button();
@@ -1057,7 +1091,8 @@ namespace winrt::AgentRedactor::implementation
                 auto p = *opt;
                 if (idx < p.keywords.size()) {
                     auto newText = std::wstring(kwBox.Text());
-                    LOG(L"KeywordLostFocus idx=" + std::to_wstring(idx) + L" oldProfileText='" + p.keywords[idx].text + L"' textBoxText='" + newText + L"'");
+                    LOG(L"KeywordLostFocus idx=" + std::to_wstring(idx));
+                    LOG_LOCAL(L"KeywordLostFocus idx=" + std::to_wstring(idx) + L" oldProfileText='" + p.keywords[idx].text + L"' textBoxText='" + newText + L"'");
                     p.keywords[idx].text = newText;
                     app->Settings()->UpdateProfile(p);
                     // Keep the cached snapshot in sync so the 1s poll does
@@ -1593,8 +1628,14 @@ namespace winrt::AgentRedactor::implementation
             lifetime->activeDialog_ = nullptr;
 
             if (result == ContentDialogResult::Primary) {
+                if (auto app = ::AgentRedactor::AppState::Instance(); app && app->Engine()) {
+                    app->Engine()->Delete(L"/logs");
+                }
                 auto logDir = ::AgentRedactor::Utils::GetAppDataPath();
                 auto logFile = logDir / L"agent_redactor.log";
+                std::error_code ec;
+                std::filesystem::remove(logDir / L"support_diagnostics.json", ec);
+                std::filesystem::remove(logDir / L"support_diagnostics.previous.json", ec);
                 auto sessionsDir = logDir / L"sessions";
                 try {
                     std::filesystem::remove(logFile);

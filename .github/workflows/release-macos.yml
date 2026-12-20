@@ -1,5 +1,8 @@
 name: Release macOS
 
+env:
+  PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+
 # Reusable macOS self-release CI: unsigned on PRs, signed/notarized only when
 # called by release-macos-signed.yml with sign=true. The protected caller owns
 # approval and R2 publication; this workflow never publishes directly.
@@ -65,6 +68,11 @@ jobs:
             BASE="${{ github.event.pull_request.base.sha }}"
           fi
           python3 scripts/ci_platform_changes.py --base "$BASE"
+
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py
 
   build:
     needs: changes

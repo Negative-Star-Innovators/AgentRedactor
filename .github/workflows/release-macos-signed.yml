@@ -1,5 +1,8 @@
 name: Release macOS Self-Distribution
 
+env:
+  PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+
 on:
   push:
     branches: [main]
@@ -39,6 +42,11 @@ jobs:
           fetch-depth: 0
       - id: diff
         run: python3 scripts/ci_platform_changes.py --base "${{ github.event.before }}"
+
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py
 
   candidate:
     needs: changes

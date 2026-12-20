@@ -41,6 +41,10 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Run Worker unit tests
+        working-directory: cloudflare
+        run: npm test
+
       # Compiles/bundles the Worker without uploading — catches syntax and
       # wrangler.toml errors on PRs (no credentials needed).
       - name: Validate Worker build (wrangler deploy --dry-run)
@@ -107,9 +111,16 @@ jobs:
             echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set; skipping version upload (the plain dry-run above already validated the build)."
             exit 0
           fi
-          out=$(npx wrangler@latest versions upload 2>&1) || { echo "$out"; exit 1; }
+          out=$(npx wrangler@latest versions upload 2>&1) || {
+            echo "$out"
+            if [[ "$out" == *"pending Durable Object migration"* ]]; then
+              echo "::warning::Inactive version not uploaded: Cloudflare requires the initial Durable Object migration to be applied by an approved 'wrangler deploy'. No deployment was performed. Unit tests and the no-credentials dry-run passed."
+              exit 0
+            fi
+            exit 1
+          }
           echo "$out"
-          url=$(echo "$out" | grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' | head -1)
+          url=$(echo "$out" | grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' | head -1 || true)
           if [ -n "$url" ]; then
             echo "Preview URL: $url — smoke-testing (best effort)"
             curl -sf "$url/health" | grep -q '"ok":true' && echo 'preview /health OK' \
@@ -117,6 +128,7 @@ jobs:
             curl -sf "$url/install.ps1" | grep -q 'AgentRedactor' && echo 'preview /install.ps1 OK' \
               || echo "::warning::preview /install.ps1 not reachable"
           fi
+          exit 0
 
   deploy:
     needs: validate

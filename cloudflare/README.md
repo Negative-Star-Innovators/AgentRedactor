@@ -8,6 +8,7 @@ Worker that fronts update checks and the install bootstrapper for AgentRedactor 
 - `GET /install.ps1` — PowerShell one-line installer (`iex "& { $(irm https://api.agentredactor.negativestarinnovators.com/install.ps1) }"`). Detects CPU architecture (`AMD64` vs `ARM64`) and downloads the matching `*-Setup.exe`; on ARM64 it falls back to the x64 installer (runs under emulation) if no ARM64 build is published yet.
 - `GET /install.sh` — bash one-line installer (`curl -fsSL https://api.agentredactor.negativestarinnovators.com/install.sh | bash`). Detects CPU architecture (`x86_64` vs `aarch64`) and installs the matching AppImage to `~/Applications`; there is no cross-arch fallback, so a missing build is a hard error. Symlinks `agentredactor` (the engine/CLI) into `~/.local/bin` and prints a PATH note when that directory is not on PATH. On first launch it retries with `--appimage-extract-and-run` when the FUSE mount fails. Headless machines (no `DISPLAY`/`WAYLAND_DISPLAY`, e.g. WSL without WSLg, SSH, servers) get a fully automated install: systemd user service + linger when systemd is present (engine starts on boot, survives logout; opt out with `AGENTREDACTOR_NO_SERVICE=1`), a direct engine start otherwise, then the first-run model download with progress and a live `agentredactor status`. The AppImage entrypoint itself dispatches to the engine/CLI when there is no display, and falls back the same way when the xcb platform plugin's host libraries are missing (printing the `apt install` fix).
 - `GET /models/:file` — serves the app's AI model weights from the `MODELS_BUCKET` R2 bucket with HTTP Range support (segmented/resumable downloads) and conditional requests (ETag / 304). Allowlisted files: `model_quantized.onnx_data`. Cached immutably (`Cache-Control: public, max-age=31536000, immutable`) since the model is content-versioned.
+- `POST /support/report` — accepts a versioned, size-limited problem report containing an optional reply email, required non-empty description, build metadata, and up to 100 standard log entries (client reads only `[standard]` records from `agent_redactor.log` and the newest `sessions/*.log`, so redacted headers/bodies only; sensitive traffic records are never included). Logs are included by default in the app with a read-only preview and can be omitted by deselecting Include logs. When formatted log text is 32 KiB or smaller it is inlined in the plain-text email; above 32 KiB it is sent as a base64 `<reference>.log` attachment on the same email. Reports are sent only to the fixed `support@negativestarinnovators.com` recipient through Cloudflare Email Sending. After synchronous rate limiting passes, the validated report is written to the private transient R2 outbox (`SUPPORT_OUTBOX`) before returning `201` + reference; email delivery then runs in the background via `ctx.waitUntil`, deleting the outbox object on email send success. A Cron Trigger every 5 minutes retries leftover outbox objects older than 3 minutes (batch 20, max 4 concurrent sends); the bucket lifecycle rule expires any remaining objects after 7 days. Per-IP and global Durable Object rate limits apply (checked before R2/email).
 - `GET /health` — `{"ok":true,"service":"agentredactor-api"}`.
 - Everything else — 404 JSON.
 
@@ -167,6 +168,14 @@ curl -H "Range: bytes=0-99" https://api.agentredactor.negativestarinnovators.com
 
 Expect `HTTP 206` with a `Content-Range: bytes 0-99/<size>` header and exactly 100 bytes in `range.bin`.
 
+## Support reports
+
+The support-report route uses the native `EMAIL` binding in `wrangler.toml`, restricted to the verified `support@negativestarinnovators.com` sender and destination. Onboard `negativestarinnovators.com` under Cloudflare **Email Service → Email Sending** before deploying the route. `SUPPORT_REPORT_SUBJECT_PREFIX` can be set to `[TEST] Agent Redactor` for a manually verified test submission; automated tests mock the binding and do not send email.
+
+Requests are capped at 2 MiB (enforced both on Content-Length and on streamed bytes), 100 log entries (summary <= 256 characters, details <= 8,000 characters each), and an 8,000-character description. Limits are 5 reports per IP in 10 minutes, 20 per IP per day, and 1,000 globally per day (only IP-allowed requests consume the global budget; requests rejected within one IP window do not increment the other). Durable Objects are SQLite-backed and use synchronous `storage.kv` writes inside `transactionSync` (no `blockConcurrencyWhile`) and hold only hashed-IP/global counters and window reset times. Timing-only metrics (`msBodyRead`, `msValidate`, `msRateLimit`, `msOutbox`, `totalMs`, `logCount`, `logBytes`, status/outcome) plus background delivery timings and Cron count summaries are logged to Workers Logs for latency tuning; report contents, user emails, IPs, and references are never written to Worker logs, D1, KV, or the public model/release buckets. The only R2 copy is the transient outbox object in the dedicated private `agentredactor-support-outbox` bucket (no public download route, bound only as `SUPPORT_OUTBOX`): deleted on email send success and expired by bucket lifecycle after 7 days, so durable long-term storage is the support email inbox. A `201` response means the report was durably stored in the outbox (not that the email has finished delivery yet); delivery is retried automatically until it succeeds or hits the 7-day expiry. Cron retries use at-least-once semantics, so a rare duplicate report email with the same `AR-` reference can only ever arrive internally at `support@` (never to the user). For the later one-off manual email check, use the normal support recipient and set `AGENTREDACTOR_SUPPORT_URL` in the app process to the approved test Worker URL; no separate recipient or CI inbox check is needed.
+
+Run the Worker tests with `cd cloudflare && npm test` (Node 22, no third-party test dependencies). `npx wrangler deploy --dry-run` validates the Email Sending and Durable Object bindings without deploying them.
+
 ## Deploy
 
 Deploys run from CI (`.github/workflows/deploy-worker.yml`): PRs touching
@@ -174,7 +183,11 @@ Deploys run from CI (`.github/workflows/deploy-worker.yml`): PRs touching
 `install.ps1` PowerShell parse check; if the secrets below are configured, PRs
 also upload an **inactive** Worker version (`wrangler versions upload`) — it
 proves credentials + bundle work without touching what production serves.
-Pushes to `main` (and manual dispatches) deploy for real and then smoke-test
+Cloudflare rejects that upload when a new Durable Object class needs its first
+migration. In that case validation reports the limitation without deploying;
+an approved `wrangler deploy` must apply the initial migration before inactive
+version uploads can resume. Pushes to `main` (and manual dispatches) deploy
+for real and then smoke-test
 the live endpoints (`/health`, `/install.ps1`, a `/models` Range request, the
 update feeds).
 

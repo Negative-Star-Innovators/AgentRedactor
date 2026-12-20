@@ -187,7 +187,7 @@
        configurations. ResourceCompile uses the quote-free VersionRcDefines (see above). -->
   <ItemDefinitionGroup>
     <ClCompile>
-      <PreprocessorDefinitions>$(SelfReleaseDefines);$(VersionDefines);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>$(SelfReleaseDefines);$(DevelopmentDefines);$(VersionDefines);%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>$(SelfReleaseRcDefines);$(VersionRcDefines);%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -233,6 +233,8 @@
     <ClCompile Include="App.cpp" />
     <ClCompile Include="MainWindow.cpp" />
     <ClCompile Include="HomePage.cpp" />
+    <ClCompile Include="SupportReportDialog.cpp" />
+    <ClCompile Include="SupportReportClient.cpp" />
     <ClCompile Include="engine\hello_unlock.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
     <ClCompile Include="RegexPage.cpp" />
     <ClCompile Include="KeywordsPage.cpp" />

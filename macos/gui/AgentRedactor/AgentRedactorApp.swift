@@ -11,6 +11,6 @@ struct AgentRedactorApp: App {
                 .frame(minWidth: 780, minHeight: 560)
         }
         .windowStyle(.titleBar)
-        .defaultSize(width: 1000, height: 820)
+        .defaultSize(width: 1000, height: 680)
     }
 }

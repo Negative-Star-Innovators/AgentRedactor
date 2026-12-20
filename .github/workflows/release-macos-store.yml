@@ -1,5 +1,8 @@
 name: Release macOS App Store
 
+env:
+  PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+
 on:
   pull_request:
   # Store releases promote the tested main candidate through manual App Store
@@ -38,6 +41,11 @@ jobs:
             BASE="${{ github.event.before }}"
           fi
           python3 scripts/ci_platform_changes.py --base "$BASE"
+
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py
 
   pr-build:
     needs: changes

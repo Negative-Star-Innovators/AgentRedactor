@@ -358,7 +358,7 @@ int __stdcall wWinMain(HINSTANCE, HINSTANCE, PWSTR lpCmdLine, int)
     SetCurrentDirectoryW(exePath.c_str());
     DbgLog(L"wWinMain: cwd set");
 
-    ::AgentRedactor::Utils::InitializeLogging({});
+    ::AgentRedactor::Utils::InitializeLogging({}, false);
     DbgLog(L"wWinMain: logging initialized");
 
     winrt::init_apartment(winrt::apartment_type::single_threaded);

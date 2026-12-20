@@ -1,5 +1,6 @@
 import updates from './routes/updates.js';
 import models from './routes/models.js';
+import supportReport, { processSupportOutbox } from './routes/support-report.js';
 import { INSTALL_PS1 } from './static/install.ps1.js';
 import { INSTALL_SH } from './static/install.sh.js';
 
@@ -12,6 +13,7 @@ const routes = [
   { pattern: '/install.ps1', handler: installPs1 },
   { pattern: '/install.sh', handler: installSh },
   { pattern: '/models/:file', handler: models },
+  { pattern: '/support/report', handler: supportReport },
   { pattern: '/health', handler: health },
 ];
 
@@ -64,11 +66,13 @@ function installSh() {
   });
 }
 
+export { SupportRateLimiter } from './rate_limiter.js';
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
+    if (url.pathname !== '/support/report' && request.method !== 'GET' && request.method !== 'HEAD') {
       return json({ error: 'not found' }, 404);
     }
 
@@ -79,5 +83,9 @@ export default {
       }
     }
     return json({ error: 'not found' }, 404);
+  },
+
+  async scheduled(event, env) {
+    await processSupportOutbox(env);
   },
 };

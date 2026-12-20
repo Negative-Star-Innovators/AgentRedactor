@@ -1,5 +1,8 @@
 name: Self-Release (Velopack)
 
+env:
+  PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+
 # Main builds final-version candidates with the full test gates. Version tags
 # and publish dispatches promote the existing successful main candidate without
 # rebuilding; PRs and non-publish dispatches are dry-runs. The changes job
@@ -62,6 +65,11 @@ jobs:
             BASE="${{ github.event.before }}"
           fi
           python3 scripts/ci_platform_changes.py --base "$BASE"
+
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py
 
   build:
     needs: changes

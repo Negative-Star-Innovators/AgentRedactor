@@ -73,6 +73,7 @@ public:
 
     // Services (engine-backed facades; tray remains in-process)
     SettingsFacade* Settings() { return &settingsFacade_; }
+    EngineClient* Engine() { return &engineClient_; }
     LogsFacade* Logs() { return &logsFacade_; }
     ProxyFacade* Proxy() { return &proxyFacade_; }
     SystemTray* Tray() { return systemTray_.get(); }
