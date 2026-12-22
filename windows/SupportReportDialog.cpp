@@ -385,7 +385,9 @@ winrt::fire_and_forget SupportReportDialog::SendReportAsync() {
 
     lifetime->statusText_.Text(LocString(L"SupportReport_Sending/Text"));
     lifetime->SetSending(true);
+    const auto tSend = GetTickCount64();
     co_await resume_background();
+    LOGF(L"[SupportReport] background thread acquired after %llums", GetTickCount64() - tSend);
     const auto result = SupportReportClient::Submit(report);
     co_await wil::resume_foreground(lifetime->dialog_.DispatcherQueue());
     if (!result.success) {
