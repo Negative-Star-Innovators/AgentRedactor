@@ -121,8 +121,30 @@ jobs:
 
       # The 1.6 GB model weights are not in the repo; they are served from the
       # Cloudflare R2 bucket via the api worker (see cloudflare/README.md).
-      - name: Download ONNX model weights
+      # Cached across runs: the key carries the model's ETag so a new model
+      # version re-downloads automatically, and the entry is shared with the
+      # test workflows (same key + path).
+      - name: Resolve model version (ETag)
         if: env.RUN_BUILD == 'true'
+        shell: pwsh
+        run: |
+          $etag = 'unavailable'
+          try {
+            $h = (Invoke-WebRequest -Method Head -UseBasicParsing 'https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data' -TimeoutSec 15).Headers.ETag
+            if ($h) { $etag = (($h -replace 'W/', '') -replace '"', '') }
+          } catch {}
+          "MODEL_ETAG=$etag" | Out-File -Append $env:GITHUB_ENV
+
+      - name: Cache ONNX model weights
+        if: env.RUN_BUILD == 'true'
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: repo/windows/models/onnx
+          key: onnx-models-win-${{ env.MODEL_ETAG }}
+
+      - name: Download ONNX model weights
+        if: env.RUN_BUILD == 'true' && steps.model-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: curl.exe -L --fail -A "AgentRedactor/1.0 (CI)" -o repo/windows/models/onnx/model_quantized.onnx_data https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data
 
