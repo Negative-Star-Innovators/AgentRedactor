@@ -179,6 +179,10 @@
       <translation>წაშლა</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>პრობლემის ანგარიში</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>API გასაღების ჩვენება</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>საიდუმლო</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>მოთხოვნები: %1 PII: %2 რეგექსი: %3 საკვანძო სიტყვები: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>ძრავა არ მუშაობს — ხელახლა ცდა…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>არასწორი regex სინტაქსი.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>ეს ჩანაწერი უკვე არსებობს.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>პორტი %1 უკვე გამოიყენება</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>ეს ჩანაწერი უკვე არსებობს.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>არასწორი პაროლი.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>ეს მიმდინარე ჟურნალის ფაილს და ყველა არქივირებულ სეანსის ჟურნალს სამუდამოდ წაშლის. ეს ვერ მოხერხდება.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>მოთხოვნები: %1 PII: %2 რეგექსი: %3 საკვანძო სიტყვები: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>შეიყვანეთ თქვენი ძირითადი პაროლი განბლოკვისთვის.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>პრობლემის ანგარიში</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>გაუგზავნეთ ანგარიში Negative Star Innovators-ს. არაფერი გაიგზავნება, სანამ არ გადახედავთ ქვემოთ მოცემულ ინფორმაციას და არ აირჩევთ ანგარიშის გაგზავნას.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>კონფიდენციალურობის პოლიტიკა</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>ინფორმაცია, რომელიც გაიგზავნება</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>ელფოსტის მისამართი (არასავალდებულო, მხოლოდ ამ ანგარიშზე პასუხებისთვის)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>აღწერეთ პრობლემა, რას ელოდით და მისი გამეორების ნაბიჯები.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>რა შეფერხება მოხდა? (სავალდებულო)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>ჟურნალების ჩართვა</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>გადახედეთ ქვემოთ მოცემულ ჟურნალებს. თუ რამე სენსიტიურად გეჩვენებათ, მოხსენით მონიშვნა ჟურნალების ჩართვას.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>ანგარიშის გაგზავნა</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>გაუქმება</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>მიმდინარეობს ანგარიშის გაგზავნა…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>ნომრის კოპირება</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>დასრულებულია</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>სტანდარტული ჟურნალები არ არის ჩაწერილი. ტრაფიკის ჟურნალების ჩასართავად მონიშნეთ პარამეტრი ჩართეთ ჟურნალი და გაიმეორეთ პრობლემა, ან გაგზავნეთ აღწერა ჟურნალების გარეშე.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>ქვემოთ ნაჩვენებია ჟურნალის %1 ჩანაწერი.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>შეიყვანეთ სწორი ელფოსტის მისამართი ან დატოვეთ ცარიელი.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>ანგარიშის გაგზავნამდე შეიყვანეთ აღწერა.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>საცნობარო ნომერი: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>ანგარიში წარმატებით გაიგზავნა. შემდგომი კავშირისთვის მისწერეთ support@negativestarinnovators.com-ზე და მიუთითეთ თქვენი საცნობარო ნომერი.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>ანგარიში წარმატებით გაიგზავნა. შესაძლოა გიპასუხოთ მისამართზე %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>მხარდაჭერის სერვისმა მოულოდნელი პასუხი დააბრუნა.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>ანგარიში ვერ გაიგზავნა: %1</translation>
     </message>
   </context>
 </TS>

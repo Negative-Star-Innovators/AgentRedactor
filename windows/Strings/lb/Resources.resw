@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Dësen Eintrag existéiert schonn.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Problem mellen</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Problem mellen</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Schéckt e Rapport un Negative Star Innovators. Näischt gëtt geschéckt, bis Dir d'Informatiounen hei ënnendrënner iwwerpréift an Rapport schécken auswielt.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Dateschutzpolitik</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informatiounen, déi geschéckt ginn</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App: {0} (Engine {1})
+OS: {2} {3} | Arch: {4}
+Kanal: {5} | Pak: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-Mail-Adress (optional, nëmme fir Äntwerten zu dësem Rapport)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Wat ass schifgaangen? (erfuerderlech)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Beschreift de Problem, wat Dir erwaart hutt an d'Schrëtt fir en ze reproduzéieren.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Protokoller abannen</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Iwwerpréift d'Protokoller hei ënnendrënner. Wann eppes sensibel ausgesäit, wielt Protokoller abannen of.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Keng Standardprotokoller opgezeechent. Maacht Logbuch aktivéieren un a reproduzéiert de Problem fir Trafic-Protokoller anzebannen, oder schéckt Är Beschreiwung ouni Protokoller.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} Protokoll-Entréeën hei ënnendrënner gewisen.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Rapport schécken</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Ofbriechen</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Fäerdeg</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Gitt eng Beschreiwung an, ier Dir Äre Rapport schéckt.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Gitt eng gülteg E-Mail-Adress an oder loosst d'Feld eidel.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Äre Rapport gëtt geschéckt…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Rapport erfollegräich agereecht. Mir kënnen Iech op {0} äntweren.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Rapport erfollegräich agereecht. Fir weider Ufroen, schéckt eng E-Mail un support@negativestarinnovators.com a gitt Är Referenznummer un.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenz: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Referenz kopéieren</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Rapport net geschéckt: {0}</value></data>
 </root>

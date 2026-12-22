@@ -179,6 +179,10 @@
       <translation>Fjern</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Rapporter et problem</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Vis API-nøkkel</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Hemmelighet</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Forespørsler: %1 PII: %2 Regex: %3 Nøkkelord: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Motoren går ikke – prøver på nytt...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Ugyldig regex-syntaks.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Denne oppføringen finnes allerede.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Port %1 er allerede i bruk</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Denne oppføringen finnes allerede.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Feil passord.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Dette sletter gjeldende loggfil og alle arkiverte øktlogger permanent. Dette kan ikke angres.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Forespørsler: %1 PII: %2 Regex: %3 Nøkkelord: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Skriv inn hovedpassordet ditt for å låse opp.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Rapporter et problem</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Send en rapport til Negative Star Innovators. Ingenting sendes før du har sett gjennom informasjonen nedenfor og valgt Send rapport.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Personvernerklæring</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informasjon som blir sendt</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-postadresse (valgfritt, kun for svar om denne rapporten)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Beskriv problemet, hva du forventet og trinnene for å gjenskape det.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Hva gikk galt? (påkrevd)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Ta med logger</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Se gjennom loggene nedenfor. Hvis noe virker sensitivt, fjern avmerkingen for Ta med logger.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Send rapport</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Avbryt</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Sender rapporten din…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kopier referanse</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Ferdig</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Ingen standardlogger registrert. Slå på Aktiver logging og gjenskap problemet for å ta med trafikklogger, eller send beskrivelsen uten logger.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 loggoppføringer vises nedenfor.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Skriv inn en gyldig e-postadresse eller la feltet stå tomt.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Skriv inn en beskrivelse før du sender rapporten.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Referanse: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Rapporten ble sendt. For oppfølging, send e-post til support@negativestarinnovators.com og ta med referansenummeret ditt.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Rapporten ble sendt. Vi kan svare deg på %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Støttetjenesten returnerte et uventet svar.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Rapporten ble ikke sendt: %1</translation>
     </message>
   </context>
 </TS>

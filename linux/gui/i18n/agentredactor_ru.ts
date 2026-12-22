@@ -179,6 +179,10 @@
       <translation>Удалить</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Сообщить о проблеме</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Показать ключ API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Секрет</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Запросы: %1 Персональные данные: %2 Регулярное выражение: %3 Ключевые слова: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Двигатель не работает — повторная попытка…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Неверный синтаксис регулярного выражения.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Такая запись уже существует.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Порт %1 уже используется</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Такая запись уже существует.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Неправильный пароль.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Будут безвозвратно удалены текущий файл журнала и все архивированные журналы сеансов. Это нельзя отменить.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Запросы: %1 Персональные данные: %2 Регулярное выражение: %3 Ключевые слова: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Введите свой мастер-пароль для разблокировки.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Сообщить о проблеме</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Отправьте отчёт в Negative Star Innovators. Ничего не будет отправлено, пока вы не проверите приведённые ниже сведения и не выберете Отправить отчёт.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Политика конфиденциальности</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Информация, которая будет отправлена</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Адрес эл. почты (необязательно, только для ответов по этому отчёту)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Опишите проблему, ожидаемое поведение и шаги для её воспроизведения.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Что пошло не так? (обязательно)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Включить журналы</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Проверьте журналы ниже. Если что-то выглядит конфиденциальным, снимите флажок Включить журналы.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Отправить отчёт</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Отмена</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Отправка отчёта…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Копировать номер</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Готово</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Стандартные журналы не записаны. Включите параметр Включить ведение журнала и воспроизведите проблему, чтобы приложить журналы трафика, или отправьте описание без журналов.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Ниже показано записей журнала: %1.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Введите действительный адрес эл. почты или оставьте поле пустым.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Введите описание перед отправкой отчёта.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Номер обращения: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Отчёт успешно отправлен. Для дальнейшей связи напишите на support@negativestarinnovators.com и укажите номер обращения.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Отчёт успешно отправлен. Мы можем ответить вам по адресу %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Служба поддержки вернула неожиданный ответ.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Отчёт не отправлен: %1</translation>
     </message>
   </context>
 </TS>

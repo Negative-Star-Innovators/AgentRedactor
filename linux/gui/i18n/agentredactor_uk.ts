@@ -179,6 +179,10 @@
       <translation>Видалити</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Повідомити про проблему</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Показати ключ API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Секрет</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Запити: %1 ідентифікаційна інформація: %2 Регулярний вираз: %3 Ключові слова: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Двигун не працює — повторна спроба…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Неправильний синтаксис регулярного виразу.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Цей елемент вже існує.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Порт %1 уже використовується</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Цей елемент вже існує.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Неправильний пароль.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Це назавжди видалить поточний файл журналу та всі архівовані журнали сеансів. Це не можна скасувати.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Запити: %1 ідентифікаційна інформація: %2 Регулярний вираз: %3 Ключові слова: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Введіть головний пароль, щоб розблокувати.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Повідомити про проблему</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Надішліть звіт до Negative Star Innovators. Нічого не буде надіслано, доки ви не переглянете наведену нижче інформацію та не виберете Надіслати звіт.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Політика конфіденційності</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Інформація, яка буде надіслана</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Електронна адреса (необов'язково, лише для відповідей щодо цього звіту)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Опишіть проблему, очікувану поведінку та кроки для її відтворення.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Що пішло не так? (обов'язково)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Додати журнали</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Перегляньте журнали нижче. Якщо щось виглядає конфіденційним, зніміть прапорець Додати журнали.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Надіслати звіт</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Скасувати</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Надсилання звіту…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Копіювати номер</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Готово</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Стандартні журнали не записано. Увімкніть параметр Увімкнути журналювання та відтворіть проблему, щоб додати журнали трафіку, або надішліть опис без журналів.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Нижче показано записів журналу: %1.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Введіть дійсну електронну адресу або залиште поле порожнім.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Введіть опис перед надсиланням звіту.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Номер звернення: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Звіт успішно надіслано. Для подальшого зв'язку напишіть на support@negativestarinnovators.com і вкажіть номер звернення.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Звіт успішно надіслано. Ми можемо відповісти вам на %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Служба підтримки повернула неочікувану відповідь.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Звіт не надіслано: %1</translation>
     </message>
   </context>
 </TS>

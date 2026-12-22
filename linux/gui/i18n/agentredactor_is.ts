@@ -179,6 +179,10 @@
       <translation>Fjarlægja</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Tilkynna vandamál</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Sýna API lykil</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Leyndarmál</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Beiðnir: %1 PII: %2 Regex: %3 Leitarorð: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Vél er ekki í gangi — reynir aftur...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Ógild regex setningafræði.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Þessi færsla er þegar til.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Port %1 er þegar í notkun</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Þessi færsla er þegar til.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Rangt lykilorð.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Þetta eyðir fyrirvaralaust núverandi skráarskrá og öllum vistuðu lotuskrám. Ekki er hægt að afturkalla þetta.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Beiðnir: %1 PII: %2 Regex: %3 Leitarorð: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Sláðu inn aðal lykilorðið þitt til að opna.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Tilkynna vandamál</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Sendu skýrslu til Negative Star Innovators. Ekkert er sent fyrr en þú hefur farið yfir upplýsingarnar hér að neðan og valið Senda skýrslu.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Persónuverndarstefna</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Upplýsingar sem verða sendar</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Netfang (valfrjálst, aðeins fyrir svör við þessari skýrslu)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Lýstu vandamálinu, því sem þú bjóst við og skrefunum til að endurskapa það.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Hvað fór úrskeiðis? (áskilið)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Hafa annála með</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Farðu yfir annálana hér að neðan. Ef eitthvað virðist viðkvæmt skaltu afhaka Hafa annála með.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Senda skýrslu</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Hætta við</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Sendi skýrsluna þína…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Afrita tilvísun</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Lokið</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Engir hefðbundnir annálar skráðir. Kveiktu á Virkja skráningu og endurskapaðu vandamálið til að hafa umferðarannála með, eða sendu lýsinguna þína án annála.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 annálafærslur sýndar hér að neðan.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Sláðu inn gilt netfang eða skildu reitinn eftir auðan.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Sláðu inn lýsingu áður en þú sendir skýrsluna þína.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Tilvísun: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Skýrslan var send. Fyrir eftirfylgni skaltu senda tölvupóst á support@negativestarinnovators.com og láta tilvísunarnúmerið þitt fylgja með.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Skýrslan var send. Við gætum svarað þér á %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Þjónustuverið skilaði óvæntu svari.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Skýrslan var ekki send: %1</translation>
     </message>
   </context>
 </TS>

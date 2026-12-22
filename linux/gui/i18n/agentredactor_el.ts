@@ -179,6 +179,10 @@
       <translation>Αφαίρεση</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Αναφορά προβλήματος</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Εμφάνιση κλειδιού API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Μυστικό</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Αιτήματα: %1 PII: %2 Regex: %3 Λέξεις-κλειδιά: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Ο κινητήρας δεν λειτουργεί — επανάληψη…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Μη έγκυρη σύνταξη regex.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Αυτή η καταχώρηση υπάρχει ήδη.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Η θύρα %1 χρησιμοποιείται ήδη</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Αυτή η καταχώρηση υπάρχει ήδη.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Λάθος κωδικός πρόσβασης.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Αυτό θα διαγράψει μόνιμα το τρέχον αρχείο καταγραφής και όλα τα αρχειοθετημένα αρχεία συνεδριών. Δεν μπορεί να αναιρεθεί.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Αιτήματα: %1 PII: %2 Regex: %3 Λέξεις-κλειδιά: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Εισαγάγετε τον κύριο κωδικό πρόσβασης για ξεκλείδωμα.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Αναφορά προβλήματος</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Στείλτε μια αναφορά στην Negative Star Innovators. Δεν αποστέλλεται τίποτα μέχρι να ελέγξετε τις παρακάτω πληροφορίες και να επιλέξετε Αποστολή αναφοράς.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Πολιτική απορρήτου</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Πληροφορίες που θα αποσταλούν</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Διεύθυνση email (προαιρετικό, μόνο για απαντήσεις σχετικά με αυτήν την αναφορά)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Περιγράψτε το πρόβλημα, τι περιμένατε και τα βήματα για την αναπαραγωγή του.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Τι πήγε στραβά; (απαιτείται)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Συμπερίληψη αρχείων καταγραφής</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Ελέγξτε τα παρακάτω αρχεία καταγραφής. Εάν κάτι φαίνεται ευαίσθητο, αποεπιλέξτε το Συμπερίληψη αρχείων καταγραφής.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Αποστολή αναφοράς</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Ακύρωση</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Αποστολή της αναφοράς σας…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Αντιγραφή κωδικού</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Τέλος</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Δεν καταγράφηκαν τυπικά αρχεία καταγραφής. Ενεργοποιήστε την επιλογή Ενεργοποίηση καταγραφής και αναπαραγάγετε το πρόβλημα για να συμπεριλάβετε αρχεία καταγραφής κίνησης ή στείλτε την περιγραφή σας χωρίς αρχεία καταγραφής.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Παρακάτω εμφανίζονται %1 καταχωρίσεις αρχείου καταγραφής.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Εισαγάγετε μια έγκυρη διεύθυνση email ή αφήστε το πεδίο κενό.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Εισαγάγετε μια περιγραφή πριν στείλετε την αναφορά σας.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Κωδικός αναφοράς: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Η αναφορά υποβλήθηκε με επιτυχία. Για συνέχεια, στείλτε email στο support@negativestarinnovators.com και συμπεριλάβετε τον κωδικό αναφοράς σας.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Η αναφορά υποβλήθηκε με επιτυχία. Ενδέχεται να σας απαντήσουμε στο %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Η υπηρεσία υποστήριξης επέστρεψε μια μη αναμενόμενη απόκριση.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Η αναφορά δεν στάλθηκε: %1</translation>
     </message>
   </context>
 </TS>

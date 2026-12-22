@@ -179,6 +179,10 @@
       <translation>يزيل</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>الإبلاغ عن مشكلة</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>إظهار مفتاح API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>سر</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>الطلبات: %1 معلومات تحديد الهوية الشخصية: %2 التعبير العادي: %3 الكلمات الأساسية: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>المحرك لا يعمل — جارٍ إعادة المحاولة...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>بناء جملة التعبير العادي غير صالح.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>هذه المدخلة موجودة مسبقًا.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>المنفذ %1 قيد الاستخدام بالفعل</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>هذه المدخلة موجودة مسبقًا.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>كلمة مرور خاطئة.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>سيؤدي هذا إلى حذف ملف السجل الحالي وجميع سجلات الجلسة المؤرشفة نهائيًا. لا يمكن التراجع عن هذا.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>الطلبات: %1 معلومات تحديد الهوية الشخصية: %2 التعبير العادي: %3 الكلمات الأساسية: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>أدخل كلمة المرور الرئيسية لفتح القفل.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>الإبلاغ عن مشكلة</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>أرسل تقريراً إلى Negative Star Innovators. لن يتم إرسال أي شيء حتى تراجع المعلومات أدناه وتختار إرسال التقرير.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>سياسة الخصوصية</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>المعلومات التي سيتم إرسالها</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>عنوان البريد الإلكتروني (اختياري، للردود على هذا التقرير فقط)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>صِف المشكلة، وما كنت تتوقعه، وخطوات إعادة إنتاجها.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>ما الخطأ الذي حدث؟ (مطلوب)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>تضمين السجلات</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>راجع السجلات أدناه. إذا بدا أي شيء حساساً، فألغِ تحديد تضمين السجلات.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>إرسال التقرير</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>يلغي</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>جارٍ إرسال تقريرك…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>نسخ المرجع</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>تم</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>لم يتم تسجيل أي سجلات قياسية. شغّل تمكين التسجيل وأعِد إنتاج المشكلة لتضمين سجلات حركة المرور، أو أرسل وصفك بدون سجلات.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>يتم عرض %1 إدخالات سجل أدناه.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>أدخل عنوان بريد إلكتروني صالحاً أو اتركه فارغاً.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>أدخل وصفاً قبل إرسال تقريرك.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>المرجع: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>تم إرسال التقرير بنجاح. للمتابعة، راسل support@negativestarinnovators.com وأرفق الرقم المرجعي الخاص بك.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>تم إرسال التقرير بنجاح. قد نرد عليك عبر %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>أرجعت خدمة الدعم استجابة غير متوقعة.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>لم يتم إرسال التقرير: %1</translation>
     </message>
   </context>
 </TS>

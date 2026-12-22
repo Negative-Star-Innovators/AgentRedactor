@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Mayroon nang ganitong entry.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Mag-ulat ng problema</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Mag-ulat ng problema</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Magpadala ng ulat sa Negative Star Innovators. Walang ipapadala hangga't hindi mo nasusuri ang impormasyon sa ibaba at napipili ang Ipadala ang ulat.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Patakaran sa privacy</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Impormasyong ipapadala</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App: {0} (engine {1})
+OS: {2} {3} | Arch: {4}
+Channel: {5} | Package: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Email address (opsyonal, para lamang sa mga tugon tungkol sa ulat na ito)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Ano ang naging mali? (kinakailangan)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Ilarawan ang problema, ang inaasahan mo, at mga hakbang upang maulit ito.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Isama ang mga log</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Suriin ang mga log sa ibaba. Kung may mukhang sensitibo, alisin sa pagkakapili ang Isama ang mga log.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Walang naitalang karaniwang log. I-on ang Paganahin ang pag-log at ulitin ang isyu upang maisama ang mga log ng trapiko, o ipadala ang iyong paglalarawan nang walang mga log.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} entry ng log ang ipinapakita sa ibaba.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Ipadala ang ulat</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Kanselahin</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Tapos na</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Maglagay ng paglalarawan bago ipadala ang iyong ulat.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Maglagay ng wastong email address o iwanang walang laman.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Ipinapadala ang iyong ulat…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Matagumpay na naisumite ang ulat. Maaari kaming sumagot sa iyo sa {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Matagumpay na naisumite ang ulat. Para sa follow-up, mag-email sa support@negativestarinnovators.com at isama ang iyong reference number.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Reference: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopyahin ang reference</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Hindi naipadala ang ulat: {0}</value></data>
 </root>

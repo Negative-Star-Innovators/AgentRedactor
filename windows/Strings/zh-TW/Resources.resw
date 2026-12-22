@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>此條目已存在。</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>報告問題</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>報告問題</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>向 Negative Star Innovators 傳送報告。在您檢視以下資訊並選取傳送報告之前，不會傳送任何內容。</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>隱私權政策</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>將傳送的資訊</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>應用程式：{0}（引擎 {1}）
+系統：{2} {3} | 架構：{4}
+通道：{5} | 套件：{6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>電子郵件地址（選填，僅用於回覆此報告）</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>發生了什麼問題？（必填）</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>請描述問題、您的預期結果以及重現步驟。</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>包含記錄</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>請檢視下方的記錄。若有任何敏感資訊，請取消勾選包含記錄。</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>未錄得標準記錄。請開啟啟用日誌記錄並重現問題以包含流量記錄，或在不包含記錄的情況下傳送您的描述。</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>下方顯示 {0} 筆記錄項目。</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>傳送報告</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>取消</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>完成</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>傳送報告前請先輸入描述。</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>請輸入有效的電子郵件地址或留空。</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>正在傳送您的報告…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>報告已成功提交。我們可能會透過 {0} 回覆您。</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>報告已成功提交。如需後續追蹤，請寄信至 support@negativestarinnovators.com 並附上您的參考編號。</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>參考編號：{0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>複製編號</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>報告未傳送：{0}</value></data>
 </root>

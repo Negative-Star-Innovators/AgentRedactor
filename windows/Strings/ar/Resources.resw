@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>هذه المدخلة موجودة مسبقًا.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>الإبلاغ عن مشكلة</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>الإبلاغ عن مشكلة</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>أرسل تقريراً إلى Negative Star Innovators. لن يتم إرسال أي شيء حتى تراجع المعلومات أدناه وتختار إرسال التقرير.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>سياسة الخصوصية</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>المعلومات التي سيتم إرسالها</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>التطبيق: {0} (المحرك {1})
+نظام التشغيل: {2} {3} | البنية: {4}
+القناة: {5} | الحزمة: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>عنوان البريد الإلكتروني (اختياري، للردود على هذا التقرير فقط)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>ما الخطأ الذي حدث؟ (مطلوب)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>صِف المشكلة، وما كنت تتوقعه، وخطوات إعادة إنتاجها.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>تضمين السجلات</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>راجع السجلات أدناه. إذا بدا أي شيء حساساً، فألغِ تحديد تضمين السجلات.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>لم يتم تسجيل أي سجلات قياسية. شغّل تمكين التسجيل وأعِد إنتاج المشكلة لتضمين سجلات حركة المرور، أو أرسل وصفك بدون سجلات.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>يتم عرض {0} إدخالات سجل أدناه.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>إرسال التقرير</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>يلغي</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>تم</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>أدخل وصفاً قبل إرسال تقريرك.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>أدخل عنوان بريد إلكتروني صالحاً أو اتركه فارغاً.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>جارٍ إرسال تقريرك…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>تم إرسال التقرير بنجاح. قد نرد عليك عبر {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>تم إرسال التقرير بنجاح. للمتابعة، راسل support@negativestarinnovators.com وأرفق الرقم المرجعي الخاص بك.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>المرجع: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>نسخ المرجع</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>لم يتم إرسال التقرير: {0}</value></data>
 </root>

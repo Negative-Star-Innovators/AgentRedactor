@@ -179,6 +179,10 @@
       <translation>Ondoa</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Ripoti tatizo</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Onyesha ufunguo wa API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Siri</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Maombi: %1 PII: %2 Regex: %3 Maneno Muhimu: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Injini haifanyi kazi - inajaribu tena...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Mtiririko wa regex usiosahihi.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Kiingilio hiki tayari kipo.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Bandari %1 tayari inatumika</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Kiingilio hiki tayari kipo.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Nenosiri si sahihi.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Hii itafuta faili la kumbukumbu la sasa na kumbukumbu zote za vikao vilivyohifadhiwa kwa kudumu. Haiwezi kufutwa.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Maombi: %1 PII: %2 Regex: %3 Maneno Muhimu: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Weka nenosiri lako kuu ili kufungua.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Ripoti tatizo</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Tuma ripoti kwa Negative Star Innovators. Hakuna kinachotumwa hadi utakapokagua maelezo yaliyo hapa chini na kuchagua Tuma ripoti.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Sera ya faragha</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Maelezo yatakayotumwa</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Anwani ya barua pepe (si lazima, kwa majibu kuhusu ripoti hii pekee)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Eleza tatizo, ulichotarajia na hatua za kulirudia.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Nini kimeharibika? (inahitajika)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Jumuisha kumbukumbu</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Kagua kumbukumbu zilizo hapa chini. Ikiwa chochote kinaonekana kuwa nyeti, ondoa tiki kwenye Jumuisha kumbukumbu.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Tuma ripoti</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Ghairi</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Inatuma ripoti yako…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Nakili marejeleo</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Imekamilika</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Hakuna kumbukumbu za kawaida zilizorekodiwa. Washa chaguo la Washa kumbukumbu kisha urudie tatizo ili kujumuisha kumbukumbu za trafiki, au tuma maelezo yako bila kumbukumbu.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Maingizo %1 ya kumbukumbu yanaonyeshwa hapa chini.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Weka anwani sahihi ya barua pepe au uache tupu.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Weka maelezo kabla ya kutuma ripoti yako.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Marejeleo: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Ripoti imewasilishwa kikamilifu. Kwa ufuatiliaji, tuma barua pepe kwa support@negativestarinnovators.com na ujumuishe nambari yako ya marejeleo.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Ripoti imewasilishwa kikamilifu. Tunaweza kukujibu kupitia %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Huduma ya usaidizi imerudisha jibu lisilotarajiwa.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Ripoti haijatumwa: %1</translation>
     </message>
   </context>
 </TS>

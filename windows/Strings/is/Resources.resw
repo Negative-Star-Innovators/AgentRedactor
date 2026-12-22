@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Þessi færsla er þegar til.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Tilkynna vandamál</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Tilkynna vandamál</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Sendu skýrslu til Negative Star Innovators. Ekkert er sent fyrr en þú hefur farið yfir upplýsingarnar hér að neðan og valið Senda skýrslu.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Persónuverndarstefna</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Upplýsingar sem verða sendar</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Forrit: {0} (vél {1})
+Stýrikerfi: {2} {3} | Arkitektúr: {4}
+Rás: {5} | Pakki: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Netfang (valfrjálst, aðeins fyrir svör við þessari skýrslu)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Hvað fór úrskeiðis? (áskilið)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Lýstu vandamálinu, því sem þú bjóst við og skrefunum til að endurskapa það.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Hafa annála með</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Farðu yfir annálana hér að neðan. Ef eitthvað virðist viðkvæmt skaltu afhaka Hafa annála með.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Engir hefðbundnir annálar skráðir. Kveiktu á Virkja skráningu og endurskapaðu vandamálið til að hafa umferðarannála með, eða sendu lýsinguna þína án annála.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} annálafærslur sýndar hér að neðan.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Senda skýrslu</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Hætta við</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Lokið</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Sláðu inn lýsingu áður en þú sendir skýrsluna þína.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Sláðu inn gilt netfang eða skildu reitinn eftir auðan.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Sendi skýrsluna þína…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Skýrslan var send. Við gætum svarað þér á {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Skýrslan var send. Fyrir eftirfylgni skaltu senda tölvupóst á support@negativestarinnovators.com og láta tilvísunarnúmerið þitt fylgja með.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Tilvísun: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Afrita tilvísun</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Skýrslan var ekki send: {0}</value></data>
 </root>

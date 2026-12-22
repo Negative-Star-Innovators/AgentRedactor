@@ -179,6 +179,10 @@
       <translation>Poista</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Ilmoita ongelmasta</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Näytä API-avain</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Salaisuus</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Pyynnöt: %1 PII: %2 Regex: %3 Avainsanat: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Moottori ei käy – yritetään uudelleen…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Virheellinen regex-syntaksi.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Tämä merkintä on jo olemassa.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Portti %1 on jo käytössä</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Tämä merkintä on jo olemassa.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Väärä salasana.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Tämä poistaa nykyisen lokitiedoston ja kaikki arkistoidut istuntolokit pysyvästi. Tätä ei voi perua.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Pyynnöt: %1 PII: %2 Regex: %3 Avainsanat: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Avaa lukitus antamalla pääsalasanasi.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Ilmoita ongelmasta</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Lähetä raportti yritykselle Negative Star Innovators. Mitään ei lähetetä ennen kuin olet tarkistanut alla olevat tiedot ja valinnut Lähetä raportti.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Tietosuojakäytäntö</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Lähetettävät tiedot</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Sähköpostiosoite (valinnainen, vain tähän raporttiin liittyviä vastauksia varten)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Kuvaa ongelma, odotettu toiminta ja vaiheet sen toistamiseksi.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Mikä meni pieleen? (pakollinen)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Sisällytä lokit</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Tarkista alla olevat lokit. Jos jokin näyttää arkaluontoiselta, poista valinta Sisällytä lokit.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Lähetä raportti</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Peruuta</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Lähetetään raporttia…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kopioi viite</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Valmis</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Peruslokeja ei ole tallennettu. Kytke Ota kirjaus käyttöön päälle ja toista ongelma liikennelokien sisällyttämiseksi tai lähetä kuvaus ilman lokeja.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Alla näytetään %1 lokimerkintää.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Anna kelvollinen sähköpostiosoite tai jätä kenttä tyhjäksi.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Kirjoita kuvaus ennen raportin lähettämistä.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Viite: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Raportti lähetetty onnistuneesti. Jatkotoimia varten lähetä sähköpostia osoitteeseen support@negativestarinnovators.com ja liitä mukaan viitenumerosi.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Raportti lähetetty onnistuneesti. Saatamme vastata sinulle osoitteeseen %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Tukipalvelu palautti odottamattoman vastauksen.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Raporttia ei lähetetty: %1</translation>
     </message>
   </context>
 </TS>

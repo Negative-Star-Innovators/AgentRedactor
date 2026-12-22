@@ -179,6 +179,10 @@
       <translation>Verwijderen</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Probleem melden</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Toon API-sleutel</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Geheim</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Verzoeken: %1 PII: %2 Regex: %3 Trefwoorden: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>De motor draait niet. Opnieuw proberen...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Ongeldige regex-syntaxis.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Dit item bestaat reeds.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Poort %1 is al in gebruik</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Dit item bestaat reeds.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Verkeerd wachtwoord.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Dit verwijdert het huidige logbestand en alle gearchiveerde sessielogboeken permanent. Dit kan niet ongedaan worden gemaakt.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Verzoeken: %1 PII: %2 Regex: %3 Trefwoorden: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Voer uw hoofdwachtwoord in om te ontgrendelen.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Probleem melden</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Stuur een melding naar Negative Star Innovators. Er wordt niets verzonden totdat u de onderstaande informatie hebt gecontroleerd en Melding verzenden hebt geselecteerd.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Privacybeleid</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informatie die wordt verzonden</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-mailadres (optioneel, alleen voor antwoorden over deze melding)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Beschrijf het probleem, wat u verwachtte en de stappen om het te reproduceren.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Wat ging er mis? (vereist)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Logboeken opnemen</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Controleer de onderstaande logboeken. Als iets gevoelig lijkt, vinkt u Logboeken opnemen uit.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Melding verzenden</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Annuleren</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Uw melding verzenden…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Referentie kopiëren</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Gereed</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Geen standaardlogboeken vastgelegd. Schakel Logboekregistratie inschakelen in en reproduceer het probleem om verkeerslogboeken op te nemen, of verzend uw beschrijving zonder logboeken.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Hieronder worden %1 logboekvermeldingen weergegeven.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Voer een geldig e-mailadres in of laat dit veld leeg.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Voer een beschrijving in voordat u uw melding verzendt.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Referentie: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Melding verzonden. Voor opvolging kunt u een e-mail sturen naar support@negativestarinnovators.com onder vermelding van uw referentienummer.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Melding verzonden. We kunnen u antwoorden op %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>De ondersteuningsservice heeft een onverwacht antwoord geretourneerd.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Melding niet verzonden: %1</translation>
     </message>
   </context>
 </TS>

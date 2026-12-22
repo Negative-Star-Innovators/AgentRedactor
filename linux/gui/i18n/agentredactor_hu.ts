@@ -179,6 +179,10 @@
       <translation>Eltávolítás</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Probléma jelentése</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>API-kulcs megjelenítése</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Titok</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Kérések: %1 PII: %2 Regex: %3 Kulcsszavak: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>A motor nem jár – újrapróbálkozás…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Érvénytelen regex szintaxis.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Ilyen bejegyzés már létezik.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>A(z) %1 port már használatban van</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Ilyen bejegyzés már létezik.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Hibás jelszó.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Ez véglegesen törli az aktuális naplófájlt és az összes archivált munkamenet-naplót. Ez nem vonható vissza.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Kérések: %1 PII: %2 Regex: %3 Kulcsszavak: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>A feloldáshoz adja meg fő jelszavát.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Probléma jelentése</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Küldjön jelentést a Negative Star Innovators részére. Semmi sem kerül elküldésre, amíg át nem tekinti az alábbi adatokat és ki nem választja a Jelentés küldése gombot.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Adatvédelmi irányelvek</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Elküldésre kerülő adatok</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-mail-cím (nem kötelező, csak erre a jelentésre adott válaszokhoz)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Írja le a problémát, mit várt, és a reprodukálás lépéseit.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Mi romlott el? (kötelező)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Naplók mellékelése</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Tekintse át az alábbi naplókat. Ha bármi bizalmasnak tűnik, törölje a Naplók mellékelése jelölést.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Jelentés küldése</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Mégse</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Jelentés küldése…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Hivatkozás másolása</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Kész</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Nincsenek rögzített normál naplók. Kapcsolja be a Naplózás engedélyezése beállítást, és reprodukálja a problémát a forgalmi naplók mellékeléséhez, vagy küldje el a leírást naplók nélkül.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Alább %1 naplóbejegyzés látható.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Adjon meg egy érvényes e-mail-címet, vagy hagyja üresen.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>A jelentés elküldése előtt adjon meg egy leírást.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Hivatkozás: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>A jelentés sikeresen elküldve. További egyeztetéshez írjon a support@negativestarinnovators.com címre, és tüntesse fel a hivatkozási számát.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>A jelentés sikeresen elküldve. Válaszolhatunk Önnek a(z) %1 címen.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>A támogatási szolgáltatás váratlan választ adott vissza.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>A jelentés nem lett elküldve: %1</translation>
     </message>
   </context>
 </TS>

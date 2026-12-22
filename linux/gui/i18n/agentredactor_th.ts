@@ -179,6 +179,10 @@
       <translation>ลบ</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>รายงานปัญหา</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>แสดงคีย์ API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>ความลับ</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>คำขอ: %1 PII: %2 Regex: %3 คำสำคัญ: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>เครื่องยนต์ไม่ทำงาน — กำลังลองอีกครั้ง...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>รูปแบบ Regex ไม่ถูกต้อง</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>มีรายการนี้อยู่แล้ว</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>พอร์ต %1 ถูกใช้งานแล้ว</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>มีรายการนี้อยู่แล้ว</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>รหัสผ่านผิด</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>การดำเนินการนี้จะลบไฟล์บันทึกปัจจุบันและบันทึกเซสชันที่เก็บถาวรทั้งหมดอย่างถาวร ไม่สามารถย้อนกลับได้</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>คำขอ: %1 PII: %2 Regex: %3 คำสำคัญ: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>ป้อนรหัสผ่านหลักของคุณเพื่อปลดล็อค</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>รายงานปัญหา</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>ส่งรายงานไปยัง Negative Star Innovators จะไม่มีการส่งข้อมูลใดๆ จนกว่าคุณจะตรวจสอบข้อมูลด้านล่างและเลือก ส่งรายงาน</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>นโยบายความเป็นส่วนตัว</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>ข้อมูลที่จะถูกส่ง</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>ที่อยู่อีเมล (ไม่บังคับ สำหรับการตอบกลับเกี่ยวกับรายงานนี้เท่านั้น)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>อธิบายปัญหา สิ่งที่คุณคาดหวัง และขั้นตอนการทำซ้ำปัญหา</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>เกิดข้อผิดพลาดอะไรขึ้น? (จำเป็น)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>แนบบันทึก</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>ตรวจสอบบันทึกด้านล่าง หากพบข้อมูลที่ละเอียดอ่อน ให้ยกเลิกการเลือก แนบบันทึก</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>ส่งรายงาน</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>ยกเลิก</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>กำลังส่งรายงานของคุณ…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>คัดลอกหมายเลขอ้างอิง</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>เสร็จสิ้น</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>ไม่มีการบันทึกมาตรฐานไว้ เปิดใช้ เปิดใช้งานการบันทึก แล้วทำซ้ำปัญหาเพื่อแนบบันทึกทราฟฟิก หรือส่งคำอธิบายของคุณโดยไม่มีบันทึก</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>แสดงรายการบันทึก %1 รายการด้านล่าง</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>ป้อนที่อยู่อีเมลที่ถูกต้องหรือเว้นว่างไว้</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>ป้อนคำอธิบายก่อนส่งรายงานของคุณ</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>หมายเลขอ้างอิง: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>ส่งรายงานเรียบร้อยแล้ว หากต้องการติดตามผล โปรดส่งอีเมลไปที่ support@negativestarinnovators.com พร้อมระบุหมายเลขอ้างอิงของคุณ</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>ส่งรายงานเรียบร้อยแล้ว เราอาจตอบกลับคุณที่ %1</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>บริการสนับสนุนส่งการตอบกลับที่ไม่คาดคิดกลับมา</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>ส่งรายงานไม่สำเร็จ: %1</translation>
     </message>
   </context>
 </TS>

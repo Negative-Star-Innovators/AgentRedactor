@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Այս գրառումն արդեն գոյություն ունի։</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Զեկուցել խնդրի մասին</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Զեկուցել խնդրի մասին</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Ուղարկեք զեկույց Negative Star Innovators-ին։ Ոչինչ չի ուղարկվի, քանի դեռ չեք դիտել ստորև ներկայացված տեղեկությունը և ընտրել Ուղարկել զեկույցը։</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Գաղտնիության քաղաքականություն</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Տեղեկություն, որը կուղարկվի</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Հավելված՝ {0} (շարժիչ {1})
+ՕՀ՝ {2} {3} | Ճարտարապետություն՝ {4}
+Ալիք՝ {5} | Փաթեթ՝ {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Էլ. փոստի հասցե (ոչ պարտադիր, միայն այս զեկույցի վերաբերյալ պատասխանների համար)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Ի՞նչն է սխալ ընթացել (պարտադիր)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Նկարագրեք խնդիրը, ձեր ակնկալիքը և այն վերարտադրելու քայլերը։</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Ներառել մատյանները</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Դիտեք ստորև բերված մատյանները։ Եթե որևէ բան զգայուն է թվում, ապաընտրեք Ներառել մատյանները։</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Ստանդարտ մատյաններ չեն գրանցվել։ Միացրեք Միացնել գրանցումը և վերարտադրեք խնդիրը՝ թրաֆիկի մատյանները ներառելու համար, կամ ուղարկեք ձեր նկարագրությունը առանց մատյանների։</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Ստորև ցուցադրվում է մատյանի {0} գրառումը։</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Ուղարկել զեկույցը</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Չեղարկել</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Պատրաստ է</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Ձեր զեկույցն ուղարկելուց առաջ մուտքագրեք նկարագրություն։</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Մուտքագրեք վավեր էլ. փոստի հասցե կամ թողեք դատարկ։</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Ուղարկվում է ձեր զեկույցը…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Զեկույցը հաջողությամբ ուղարկվեց։ Մենք կարող ենք պատասխանել ձեզ {0} հասցեով։</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Զեկույցը հաջողությամբ ուղարկվեց։ Հետագա կապի համար գրեք support@negativestarinnovators.com հասցեին և նշեք ձեր հղման համարը։</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Հղման համար՝ {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Պատճենել համարը</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Զեկույցը չուղարկվեց՝ {0}</value></data>
 </root>

@@ -179,6 +179,10 @@
       <translation>Жою</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Мәселе туралы есеп беру</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>API кілтін көрсету</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Құпия</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Сұраныс: %1 PII: %2 Регекс: %3 Түйін сөздер: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Қозғалтқыш жұмыс істемейді — әрекет қайталануда…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Жарамсыз регекс синтаксисі.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Бұл жазба әлдеқашан бар.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>%1 порты әлдеқашан қолданыста</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Бұл жазба әлдеқашан бар.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Құпия сөз қате.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Бұл ағымдағы журнал файлын және барлық мұрағатталған сеанс журналдарын біржола жояды. Бұл әрекетті қайтару мүмкін емес.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Сұраныс: %1 PII: %2 Регекс: %3 Түйін сөздер: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Құлыпты ашу үшін негізгі құпия сөзіңізді енгізіңіз.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Мәселе туралы есеп беру</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Negative Star Innovators компаниясына есеп жіберіңіз. Төмендегі ақпаратты қарап шығып, Есепті жіберу пәрменін таңдамайынша ештеңе жіберілмейді.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Құпиялылық саясаты</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Жіберілетін ақпарат</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Электрондық пошта мекенжайы (міндетті емес, тек осы есеп бойынша жауаптар үшін)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Мәселені, не күткеніңізді және оны қайталау қадамдарын сипаттаңыз.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Не дұрыс болмады? (міндетті)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Журналдарды қосу</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Төмендегі журналдарды қарап шығыңыз. Егер бірдеңе құпия болып көрінсе, Журналдарды қосу құсбелгісін алып тастаңыз.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Есепті жіберу</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Болдырмау</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Есеп жіберілуде…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Нөмірді көшіру</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Дайын</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Стандартты журналдар жазылмаған. Трафик журналдарын қосу үшін Тіркеуді қосу опциясын қосып, мәселені қайталаңыз немесе сипаттаманы журналдарсыз жіберіңіз.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Төменде %1 журнал жазбасы көрсетілген.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Жарамды электрондық пошта мекенжайын енгізіңіз немесе бос қалдырыңыз.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Есепті жібермес бұрын сипаттаманы енгізіңіз.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Анықтама нөмірі: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Есеп сәтті жіберілді. Қосымша ақпарат алу үшін support@negativestarinnovators.com мекенжайына жазып, анықтама нөміріңізді көрсетіңіз.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Есеп сәтті жіберілді. Сізге %1 мекенжайы бойынша жауап беруіміз мүмкін.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Қолдау қызметі күтпеген жауап қайтарды.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Есеп жіберілмеді: %1</translation>
     </message>
   </context>
 </TS>

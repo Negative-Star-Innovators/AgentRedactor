@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Bu giriş artıq mövcuddur.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Problem barədə hesabat ver</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Problem barədə hesabat ver</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Negative Star Innovators şirkətinə hesabat göndərin. Aşağıdakı məlumatları nəzərdən keçirib Hesabat göndər seçimini etməyənə qədər heç nə göndərilmir.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Məxfilik siyasəti</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Göndəriləcək məlumatlar</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Tətbiq: {0} (mühərrik {1})
+ƏS: {2} {3} | Arxitektura: {4}
+Kanal: {5} | Paket: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-poçt ünvanı (istəyə bağlı, yalnız bu hesabatla bağlı cavablar üçün)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Nə səhv getdi? (tələb olunur)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Problemi, nə gözlədiyinizi və onu təkrarlamaq üçün addımları təsvir edin.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Jurnalları daxil et</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Aşağıdakı jurnalları nəzərdən keçirin. Hər hansı həssas məlumat görünürsə, Jurnalları daxil et seçimini ləğv edin.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Standart jurnal qeyd olunmayıb. Trafik jurnallarını daxil etmək üçün Girişi aktivləşdirin seçimini yandırın və problemi təkrarlayın, ya da təsvirinizi jurnalsız göndərin.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Aşağıda {0} jurnal qeydi göstərilir.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Hesabat göndər</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Ləğv et</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Hazırdır</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Hesabatınızı göndərməzdən əvvəl təsvir daxil edin.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Etibarlı e-poçt ünvanı daxil edin və ya boş buraxın.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Hesabatınız göndərilir…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Hesabat uğurla göndərildi. Sizə {0} ünvanına cavab verə bilərik.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Hesabat uğurla göndərildi. Əlavə məlumat üçün support@negativestarinnovators.com ünvanına yazın və istinad nömrənizi qeyd edin.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>İstinad: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>İstinadı kopyala</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Hesabat göndərilmədi: {0}</value></data>
 </root>

@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Dan l-element diġà jeżisti.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Irrapporta problema</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Irrapporta problema</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Ibgħat rapport lil Negative Star Innovators. Xejn ma jintbagħat sakemm tirrevedi l-informazzjoni hawn taħt u tagħżel Ibgħat rapport.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Politika tal-privatezza</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informazzjoni li se tintbagħat</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App: {0} (magna {1})
+OS: {2} {3} | Arkitettura: {4}
+Kanal: {5} | Pakkett: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Indirizz tal-email (mhux obbligatorju, għal tweġibiet dwar dan ir-rapport biss)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>X'mar ħażin? (meħtieġ)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Iddeskrivi l-problema, x'kont qed tistenna u l-passi biex tirriproduċiha.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Inkludi r-reġistri</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Irrevedi r-reġistri hawn taħt. Jekk xi ħaġa tidher sensittiva, neħħi l-għażla ta' Inkludi r-reġistri.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>L-ebda reġistru standard ma ġie rreġistrat. Ixgħel Ippermetti l-illoggjar u rriproduċi l-problema biex tinkludi r-reġistri tat-traffiku, jew ibgħat id-deskrizzjoni tiegħek mingħajr reġistri.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} entrati tar-reġistru murija hawn taħt.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Ibgħat rapport</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Ikkanċella</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Lest</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Daħħal deskrizzjoni qabel tibgħat ir-rapport tiegħek.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Daħħal indirizz tal-email validu jew ħallih vojt.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Qed jintbagħat ir-rapport tiegħek…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Ir-rapport intbagħat b'suċċess. Nistgħu nwieġbuk fuq {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Ir-rapport intbagħat b'suċċess. Għal segwitu, ibgħat email lil support@negativestarinnovators.com u inkludi n-numru ta' referenza tiegħek.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenza: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Ikkopja r-referenza</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Ir-rapport ma ntbagħatx: {0}</value></data>
 </root>

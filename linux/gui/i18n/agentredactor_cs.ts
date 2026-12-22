@@ -179,6 +179,10 @@
       <translation>Odebrat</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Nahlásit problém</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Zobrazit klíč API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Tajemství</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Požadavky: %1 PII: %2 Regex: %3 Klíčová slova: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Motor neběží – opakování…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Neplatná regex syntaxe.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Tato položka již existuje.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Port %1 je již používán</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Tato položka již existuje.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Nesprávné heslo.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Toto trvale smaže aktuální soubor logu a všechny archivované relační logy. Toto nelze vrátit zpět.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Požadavky: %1 PII: %2 Regex: %3 Klíčová slova: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Pro odemknutí zadejte své hlavní heslo.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Nahlásit problém</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Odešlete hlášení společnosti Negative Star Innovators. Nic se neodešle, dokud si nezkontrolujete níže uvedené informace a nezvolíte Odeslat hlášení.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Zásady ochrany osobních údajů</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informace, které budou odeslány</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-mailová adresa (volitelné, pouze pro odpovědi k tomuto hlášení)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Popište problém, co jste očekávali a kroky k jeho reprodukci.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Co se pokazilo? (povinné)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Zahrnout protokoly</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Zkontrolujte protokoly níže. Pokud cokoli vypadá citlivě, zrušte zaškrtnutí políčka Zahrnout protokoly.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Odeslat hlášení</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Zrušit</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Odesílání hlášení…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kopírovat referenci</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Hotovo</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Nejsou zaznamenány žádné standardní protokoly. Zapněte možnost Povolit protokolování a reprodukujte problém, abyste zahrnuli protokoly provozu, nebo odešlete popis bez protokolů.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Níže je zobrazeno %1 záznamů protokolu.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Zadejte platnou e-mailovou adresu, nebo pole ponechte prázdné.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Před odesláním hlášení zadejte popis.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Referenční číslo: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Hlášení bylo úspěšně odesláno. Pro další komunikaci napište na support@negativestarinnovators.com a uveďte své referenční číslo.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Hlášení bylo úspěšně odesláno. Můžeme vám odpovědět na adresu %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Služba podpory vrátila neočekávanou odpověď.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Hlášení nebylo odesláno: %1</translation>
     </message>
   </context>
 </TS>

@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Ky element ekziston tashmë.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Raporto një problem</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Raporto një problem</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Dërgo një raport te Negative Star Innovators. Asgjë nuk dërgohet derisa të rishikosh informacionin më poshtë dhe të zgjedhësh Dërgo raportin.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Politika e privatësisë</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informacioni që do të dërgohet</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Aplikacioni: {0} (motori {1})
+SO: {2} {3} | Arkitektura: {4}
+Kanali: {5} | Paketa: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Adresa e email-it (opsionale, vetëm për përgjigjet rreth këtij raporti)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Çfarë shkoi keq? (e detyrueshme)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Përshkruaj problemin, çfarë prisje të ndodhte dhe hapat për ta riprodhuar atë.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Përfshi regjistrat</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Rishiko regjistrat më poshtë. Nëse diçka duket e ndjeshme, hiq zgjedhjen nga Përfshi regjistrat.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Nuk u regjistruan regjistra standardë. Ndiz Aktivizo regjistrimin dhe riprodho problemin për të përfshirë regjistrat e trafikut, ose dërgo përshkrimin pa regjistra.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} hyrje regjistri të shfaqura më poshtë.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Dërgo raportin</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Anulo</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>U krye</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Vendos një përshkrim përpara se të dërgosh raportin.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Vendos një adresë të vlefshme email-i ose lëre bosh.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Duke dërguar raportin tënd…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Raporti u dërgua me sukses. Mund të të përgjigjemi në {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Raporti u dërgua me sukses. Për ndjekje të mëtejshme, dërgo email te support@negativestarinnovators.com dhe përfshi numrin tënd të referencës.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenca: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopjo referencën</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Raporti nuk u dërgua: {0}</value></data>
 </root>

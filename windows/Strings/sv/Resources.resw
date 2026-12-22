@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Den här posten finns redan.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Rapportera ett problem</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Rapportera ett problem</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Skicka en rapport till Negative Star Innovators. Ingenting skickas förrän du granskat informationen nedan och valt Skicka rapport.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Integritetspolicy</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Information som kommer att skickas</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App: {0} (motor {1})
+OS: {2} {3} | Arkitektur: {4}
+Kanal: {5} | Paket: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-postadress (valfritt, endast för svar om den här rapporten)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Vad gick fel? (obligatoriskt)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Beskriv problemet, vad du förväntade dig och stegen för att återskapa det.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Inkludera loggar</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Granska loggarna nedan. Om något verkar känsligt avmarkerar du Inkludera loggar.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Inga standardloggar registrerade. Slå på Aktivera loggning och återskapa problemet för att inkludera trafikloggar, eller skicka din beskrivning utan loggar.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} loggposter visas nedan.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Skicka rapport</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Klar</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Ange en beskrivning innan du skickar din rapport.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Ange en giltig e-postadress eller lämna fältet tomt.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Skickar din rapport…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Rapporten har skickats. Vi kan svara dig på {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Rapporten har skickats. För uppföljning, skicka e-post till support@negativestarinnovators.com och ange ditt referensnummer.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referens: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopiera referens</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Rapporten skickades inte: {0}</value></data>
 </root>

@@ -179,6 +179,10 @@
       <translation>Eemalda</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Teata probleemist</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Kuva API võti</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Saladus</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Taotlused: %1 PII: %2 Regex: %3 Märksõnad: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Mootor ei tööta – proovitakse uuesti…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Sobimatu regex süntaks.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>See kirje on juba olemas.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Port %1 on juba kasutusel</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>See kirje on juba olemas.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Vale parool.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>See kustutab jäädavalt praeguse logifaili ja kõik arhiveeritud seansilogid. Seda ei saa tagasi võtta.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Taotlused: %1 PII: %2 Regex: %3 Märksõnad: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Avamiseks sisestage oma põhiparool.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Teata probleemist</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Saada raport ettevõttele Negative Star Innovators. Midagi ei saadeta enne, kui oled alloleva teabe üle vaadanud ja valinud Saada raport.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Privaatsuspoliitika</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Saadetav teave</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-posti aadress (valikuline, ainult selle raporti vastuste jaoks)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Kirjelda probleemi, oodatud tulemust ja samme selle taasesitamiseks.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Mis läks valesti? (nõutav)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Kaasa logid</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Vaata allolevad logid üle. Kui midagi tundub tundlik, tühjenda valik Kaasa logid.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Saada raport</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Tühista</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Raporti saatmine…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kopeeri viide</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Valmis</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Tavapäraseid logisid pole salvestatud. Lülita sisse Luba logimine ja taasesita probleem liikluslogide kaasamiseks või saada kirjeldus ilma logideta.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Allpool on kuvatud %1 logikirjet.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Sisesta kehtiv e-posti aadress või jäta väli tühjaks.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Sisesta enne raporti saatmist kirjeldus.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Viide: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Raport edukalt saadetud. Järelpärimiseks saada e-kiri aadressile support@negativestarinnovators.com ja lisa oma viitenumber.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Raport edukalt saadetud. Võime sulle vastata aadressil %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Tugiteenus tagastas ootamatu vastuse.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Raportit ei saadetud: %1</translation>
     </message>
   </context>
 </TS>

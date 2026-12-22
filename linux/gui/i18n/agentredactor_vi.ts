@@ -179,6 +179,10 @@
       <translation>Xóa</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Báo cáo sự cố</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Hiển thị khóa API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Bí mật</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Yêu cầu: %1 PII: %2 Regex: %3 Từ khóa: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Động cơ không chạy — đang thử lại…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Cú pháp regex không hợp lệ.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Mục nhập này đã tồn tại.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Cổng %1 đã được sử dụng</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Mục nhập này đã tồn tại.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Mật khẩu sai.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Thao tác này sẽ xóa vĩnh viễn tệp nhật ký hiện tại và tất cả nhật ký phiên đã lưu trữ. Không thể hoàn tác.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Yêu cầu: %1 PII: %2 Regex: %3 Từ khóa: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Nhập mật khẩu chính của bạn để mở khóa.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Báo cáo sự cố</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Gửi báo cáo cho Negative Star Innovators. Không có dữ liệu nào được gửi đi cho đến khi bạn xem lại thông tin bên dưới và chọn Gửi báo cáo.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Chính sách quyền riêng tư</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Thông tin sẽ được gửi</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Địa chỉ email (tùy chọn, chỉ dùng để trả lờI về báo cáo này)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Mô tả sự cố, kết quả bạn mong đợi và các bước tái hiện sự cố.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Đã xảy ra lỗi gì? (bắt buộc)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Bao gồm nhật ký</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Xem lại nhật ký bên dưới. Nếu có thông tin nhạy cảm, hãy bỏ chọn Bao gồm nhật ký.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Gửi báo cáo</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Hủy</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Đang gửi báo cáo của bạn…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Sao chép mã</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Xong</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Không có nhật ký chuẩn nào được ghi lại. Hãy kích hoạt Bật ghi nhật ký và tái hiện sự cố để bao gồm nhật ký lưu lượng, hoặc gửi mô tả của bạn mà không kèm nhật ký.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Hiển thị %1 mục nhật ký bên dưới.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Nhập địa chỉ email hợp lệ hoặc để trống.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Nhập mô tả trước khi gửi báo cáo của bạn.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Mã tham chiếu: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Đã gửi báo cáo thành công. Để theo dõi thêm, hãy gửi email tới support@negativestarinnovators.com và kèm theo mã tham chiếu của bạn.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Đã gửi báo cáo thành công. Chúng tôi có thể trả lờI bạn qua %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Dịch vụ hỗ trợ đã trả về phản hồi không mong đợi.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Chưa gửi được báo cáo: %1</translation>
     </message>
   </context>
 </TS>

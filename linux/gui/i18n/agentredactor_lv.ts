@@ -179,6 +179,10 @@
       <translation>Noņemt</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Ziņot par problēmu</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Rādīt API atslēgu</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Noslēpums</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Pieprasījumi: %1 PII: %2 Regex: %3 Atslēgvārdi: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Dzinējs nedarbojas — notiek atkārtots mēģinājums…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Nederīga regex sintakse.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Šis ieraksts jau eksistē.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Ports %1 jau tiek izmantots</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Šis ieraksts jau eksistē.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Nepareiza parole.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Tas neatgriezeniski izdzēsīs pašreizējo žurnāla failu un visus arhivētos sesiju žurnālus. To nevar atsaukt.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Pieprasījumi: %1 PII: %2 Regex: %3 Atslēgvārdi: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Ievadiet savu galveno paroli, lai atbloķētu.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Ziņot par problēmu</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Nosūtiet ziņojumu uzņēmumam Negative Star Innovators. Nekas netiek nosūtīts, kamēr neesat pārskatījis tālāk norādīto informāciju un izvēlējies Nosūtīt ziņojumu.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Privātuma politika</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informācija, kas tiks nosūtīta</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-pasta adrese (neobligāti, tikai atbildēm par šo ziņojumu)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Aprakstiet problēmu, gaidīto rezultātu un darbības tās atkārtošanai.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Kas nogāja greizi? (obligāti)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Iekļaut žurnālus</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Pārskatiet tālāk redzamos žurnālus. Ja kaut kas šķiet sensitīvs, noņemiet atzīmi no Iekļaut žurnālus.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Nosūtīt ziņojumu</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Atcelt</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Notiek ziņojuma nosūtīšana…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kopēt atsauci</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Gatavs</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Nav ierakstīti standarta žurnāli. Ieslēdziet Iespējot reģistrēšanu un atkārtojiet problēmu, lai iekļautu datplūsmas žurnālus, vai nosūtiet aprakstu bez žurnāliem.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Tālāk parādīti %1 žurnāla ieraksti.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Ievadiet derīgu e-pasta adresi vai atstājiet lauku tukšu.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Pirms ziņojuma nosūtīšanas ievadiet aprakstu.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Atsauce: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Ziņojums veiksmīgi iesniegts. Lai sazinātos par turpmāko gaitu, rakstiet uz support@negativestarinnovators.com un norādiet savu atsauces numuru.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Ziņojums veiksmīgi iesniegts. Mēs varam jums atbildēt uz %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Atbalsta dienests atgrieza neparedzētu atbildi.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Ziņojums netika nosūtīts: %1</translation>
     </message>
   </context>
 </TS>

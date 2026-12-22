@@ -179,6 +179,10 @@
       <translation>அகற்று</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>சிக்கல் அறிக்கை அனுப்பு</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>API விசையைக் காட்டு</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>ரகசியம்</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>கோரிக்கைகள்: %1 PII:%2 Regex:%3 முக்கிய வார்த்தைகள்:%4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>எஞ்சின் இயங்கவில்லை - மீண்டும் முயற்சிக்கிறது...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>தவறான regex தொடரமைப்பு.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>இந்த பதிவு ஏற்கனவே உள்ளது.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>போர்ட் %1 ஏற்கனவே பயன்பாட்டில் உள்ளது</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>இந்த பதிவு ஏற்கனவே உள்ளது.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>தவறான கடவுச்சொல்.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>இது தற்போதைய பதிவு கோப்பு மற்றும் அனைத்து காப்பகப்படுத்தப்பட்ட அமர்வு பதிவுகளையும் நிரந்தரமாக நீக்கும். இதை செயல்தவிர்க்க முடியாது.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>கோரிக்கைகள்: %1 PII:%2 Regex:%3 முக்கிய வார்த்தைகள்:%4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>திறக்க உங்கள் முதன்மை கடவுச்சொல்லை உள்ளிடவும்.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>சிக்கல் அறிக்கை அனுப்பு</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Negative Star Innovators நிறுவனத்திற்கு அறிக்கை அனுப்பவும். கீழே உள்ள தகவலை மதிப்பாய்வு செய்து அறிக்கை அனுப்பு என்பதைத் தேர்ந்தெடுக்கும் வரை எதுவும் அனுப்பப்படாது.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>தனியுரிமைக் கொள்கை</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>அனுப்பப்படும் தகவல்</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>மின்னஞ்சல் முகவரி (விருப்பமானது, இந்த அறிக்கை குறித்த பதில்களுக்கு மட்டும்)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>சிக்கல், நீங்கள் எதிர்பார்த்தது மற்றும் அதை மீண்டும் உருவாக்கும் படிகளை விவரிக்கவும்.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>என்ன தவறு நடந்தது? (தேவை)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>பதிவுகளைச் சேர்</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>கீழே உள்ள பதிவுகளை மதிப்பாய்வு செய்யவும். ஏதேனும் முக்கியத் தகவலாகத் தெரிந்தால், பதிவுகளைச் சேர் என்பதைத் தேர்வுநீக்கவும்.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>அறிக்கை அனுப்பு</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>ரத்து செய்</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>உங்கள் அறிக்கை அனுப்பப்படுகிறது…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>குறிப்பை நகலெடு</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>முடிந்தது</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>நிலையான பதிவுகள் எதுவும் பதிவு செய்யப்படவில்லை. போக்குவரத்துப் பதிவுகளைச் சேர்க்க பதிவு செய்வதை இயக்கு என்பதை இயக்கி சிக்கலை மீண்டும் உருவாக்கவும், அல்லது பதிவுகள் இல்லாமல் உங்கள் விளக்கத்தை அனுப்பவும்.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 பதிவு உள்ளீடுகள் கீழே காட்டப்பட்டுள்ளன.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும் அல்லது காலியாக விடவும்.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>உங்கள் அறிக்கையை அனுப்புவதற்கு முன் விளக்கத்தை உள்ளிடவும்.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>குறிப்பு எண்: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>அறிக்கை வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது. தொடர் நடவடிக்கைக்கு, support@negativestarinnovators.com என்ற முகவரிக்கு மின்னஞ்சல் அனுப்பி உங்கள் குறிப்பு எண்ணைச் சேர்க்கவும்.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>அறிக்கை வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது. நாங்கள் உங்களுக்கு %1 முகவரியில் பதிலளிக்கக்கூடும்.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>ஆதரவுச் சேவை எதிர்பாராத பதிலை வழங்கியது.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>அறிக்கை அனுப்பப்படவில்லை: %1</translation>
     </message>
   </context>
 </TS>

@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>มีรายการนี้อยู่แล้ว</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>รายงานปัญหา</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>รายงานปัญหา</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>ส่งรายงานไปยัง Negative Star Innovators จะไม่มีการส่งข้อมูลใดๆ จนกว่าคุณจะตรวจสอบข้อมูลด้านล่างและเลือก ส่งรายงาน</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>นโยบายความเป็นส่วนตัว</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>ข้อมูลที่จะถูกส่ง</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>แอป: {0} (เอนจิน {1})
+OS: {2} {3} | สถาปัตยกรรม: {4}
+แชนเนล: {5} | แพ็กเกจ: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>ที่อยู่อีเมล (ไม่บังคับ สำหรับการตอบกลับเกี่ยวกับรายงานนี้เท่านั้น)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>เกิดข้อผิดพลาดอะไรขึ้น? (จำเป็น)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>อธิบายปัญหา สิ่งที่คุณคาดหวัง และขั้นตอนการทำซ้ำปัญหา</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>แนบบันทึก</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>ตรวจสอบบันทึกด้านล่าง หากพบข้อมูลที่ละเอียดอ่อน ให้ยกเลิกการเลือก แนบบันทึก</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>ไม่มีการบันทึกมาตรฐานไว้ เปิดใช้ เปิดใช้งานการบันทึก แล้วทำซ้ำปัญหาเพื่อแนบบันทึกทราฟฟิก หรือส่งคำอธิบายของคุณโดยไม่มีบันทึก</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>แสดงรายการบันทึก {0} รายการด้านล่าง</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>ส่งรายงาน</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>เสร็จสิ้น</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>ป้อนคำอธิบายก่อนส่งรายงานของคุณ</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>ป้อนที่อยู่อีเมลที่ถูกต้องหรือเว้นว่างไว้</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>กำลังส่งรายงานของคุณ…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>ส่งรายงานเรียบร้อยแล้ว เราอาจตอบกลับคุณที่ {0}</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>ส่งรายงานเรียบร้อยแล้ว หากต้องการติดตามผล โปรดส่งอีเมลไปที่ support@negativestarinnovators.com พร้อมระบุหมายเลขอ้างอิงของคุณ</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>หมายเลขอ้างอิง: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>คัดลอกหมายเลขอ้างอิง</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>ส่งรายงานไม่สำเร็จ: {0}</value></data>
 </root>
