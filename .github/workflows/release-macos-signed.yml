@@ -2,6 +2,10 @@ name: Release macOS Self-Distribution
 
 env:
   PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+  # Marks every run of these workflows as CI/test traffic: the app, the
+  # install scripts, and the workflow curl/irm calls send a CI User-Agent
+  # that the analytics pipeline excludes from download/model statistics.
+  AGENTREDACTOR_CI: '1'
 
 on:
   push:
@@ -227,7 +231,7 @@ jobs:
           live_dmg="$PWD/live-AgentRedactor-osx-arm64.dmg"
 
           for attempt in {1..30}; do
-            if curl -fsSL "$base/releases.osx-arm64.json" -o live-feed.json; then
+            if curl -fsSL -A "AgentRedactor/1.0 (CI)" "$base/releases.osx-arm64.json" -o live-feed.json; then
               if python3 - "$expected" <<'PY'
           import json
           import sys
@@ -252,9 +256,24 @@ jobs:
             sleep 5
           done
 
-          curl -fSL --retry 3 "$base/AgentRedactor-osx-arm64.dmg" -o "$live_dmg"
+          curl -fSL --retry 3 -A "AgentRedactor/1.0 (CI)" "$base/AgentRedactor-osx-arm64.dmg" -o "$live_dmg"
           cmp "$PWD/velopack-osx/AgentRedactor-osx-arm64.dmg" "$live_dmg"
           codesign --verify --strict "$live_dmg"
           xcrun stapler validate "$live_dmg"
           spctl -a -t open --context context:primary-signature -v "$live_dmg"
           echo "Verified live macOS $expected DMG is identical to the tested candidate."
+
+  timing:
+    # Post-run report: queue time plus per-job/per-step durations for every
+    # job in this workflow (reads the Checks API for the current run).
+    # Runs even when the other jobs fail or are skipped.
+    if: always()
+    needs: [changes, candidate, publish]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py

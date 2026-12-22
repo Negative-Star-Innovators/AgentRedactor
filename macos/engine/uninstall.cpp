@@ -8,9 +8,13 @@
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <libproc.h>
+#include <optional>
 #include <string>
+#include <sys/proc_info.h>
 #include <sys/types.h>
 #include <thread>
+#include <utility>
 #include <vector>
 
 namespace fs = std::filesystem;
@@ -51,11 +55,52 @@ std::vector<pid_t> PidsOfEngine() {
     return result;
 }
 
+// Executable path of a running process (libproc resolves it for processes
+// owned by the same user; empty when not resolvable).
+std::optional<fs::path> ExePathOf(pid_t pid) {
+    char buf[PROC_PIDPATHINFO_MAXSIZE] = {};
+    if (proc_pidpath(pid, buf, sizeof(buf)) <= 0) return std::nullopt;
+    std::error_code ec;
+    fs::path path(buf);
+    fs::path canonical = fs::weakly_canonical(path, ec);
+    return ec ? path : canonical;
+}
+
+// kill(pid, 0) still succeeds on a zombie whose parent has not reaped it, so
+// a process that already exited could look alive for seconds. Ask libproc
+// for the BSD process state; when it cannot say, fall back to kill(pid, 0).
+bool IsAlive(pid_t pid) {
+    if (::kill(pid, 0) != 0) return false;
+    struct proc_bsdinfo info;
+    if (proc_pidinfo(pid, PROC_PIDTBSDINFO, 0, &info, sizeof(info)) != sizeof(info)) {
+        return true;
+    }
+    constexpr int kProcessStateZombie = 5; // SZOMB (<sys/proc.h>)
+    return info.pbi_status != kProcessStateZombie;
+}
+
 void StopOtherInstances() {
     const pid_t self = getpid();
+    const auto selfExe = ExePathOf(self);
     std::vector<pid_t> targets;
+    std::vector<std::pair<pid_t, std::string>> skipped;
     for (pid_t pid : PidsOfEngine()) {
-        if (pid != self && pid > 0) targets.push_back(pid);
+        if (pid == self || pid <= 1) continue;
+        const auto exe = ExePathOf(pid);
+        // Only stop the engine from THIS installation: the same executable
+        // file we are running from. A same-named binary from a dev tree or
+        // another copy of the app is left alone.
+        if (selfExe && exe && *exe == *selfExe) {
+            targets.push_back(pid);
+        } else {
+            skipped.emplace_back(pid, exe ? exe->string() : "unknown executable");
+        }
+    }
+    for (const auto& [pid, exe] : skipped) {
+        std::fprintf(stderr,
+            "Skipping pid %d (%s): it is not this Agent Redactor installation.\n"
+            "Stop it manually if it should be removed.\n",
+            pid, exe.c_str());
     }
     if (targets.empty()) return;
 
@@ -66,14 +111,14 @@ void StopOtherInstances() {
     for (int i = 0; i < 20; ++i) {
         bool anyAlive = false;
         for (pid_t pid : targets) {
-            if (::kill(pid, 0) == 0) anyAlive = true;
+            if (IsAlive(pid)) anyAlive = true;
         }
         if (!anyAlive) return;
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
 
     for (pid_t pid : targets) {
-        if (::kill(pid, 0) == 0) ::kill(pid, SIGKILL);
+        if (IsAlive(pid)) ::kill(pid, SIGKILL);
     }
 }
 

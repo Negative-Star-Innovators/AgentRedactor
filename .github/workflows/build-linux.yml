@@ -2,6 +2,10 @@ name: Build Linux
 
 env:
   PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+  # Marks every run of these workflows as CI/test traffic: the app, the
+  # install scripts, and the workflow curl/irm calls send a CI User-Agent
+  # that the analytics pipeline excludes from download/model statistics.
+  AGENTREDACTOR_CI: '1'
 
 # Linux CI builds the core + engine + Qt GUI on Ubuntu (x64 and arm64), runs
 # the cross-platform and Linux suites, and packs final-version candidates on
@@ -171,7 +175,7 @@ jobs:
           cp windows/models/config.json windows/models/tokenizer.json \
             windows/models/viterbi_calibration.json "$dest/"
           cp windows/models/onnx/model_quantized.onnx "$dest/onnx/"
-          curl -fL --retry 3 -o "$dest/onnx/model_quantized.onnx_data" \
+          curl -fL --retry 3 -A "AgentRedactor/1.0 (CI)" -o "$dest/onnx/model_quantized.onnx_data" \
             https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data
 
       - name: Build (dev config, updater off)
@@ -305,7 +309,7 @@ jobs:
           base="https://api.agentredactor.negativestarinnovators.com/updates/$channel"
           expected="${{ env.VERSION_FROM_VERSION_TXT }}"
 
-          feed=$(curl -fsSL "$base/releases.$channel.json" 2>/dev/null || true)
+          feed=$(curl -fsSL -A "AgentRedactor/1.0 (CI)" "$base/releases.$channel.json" 2>/dev/null || true)
           if [ -z "$feed" ]; then
             echo "::warning::No live release on channel '$channel' yet; skipping upgrade E2E"
             echo "found=false" >> "$GITHUB_OUTPUT"
@@ -352,7 +356,7 @@ jobs:
           esac
           echo "Latest live version on '$channel': $latest (this build: $expected)"
           mkdir -p prev-appimage
-          curl -fL --fail -o "prev-appimage/$appimage" "$base/$appimage"
+          curl -fL --fail -A "AgentRedactor/1.0 (CI)" -o "prev-appimage/$appimage" "$base/$appimage"
           echo "found=true" >> "$GITHUB_OUTPUT"
           echo "appimage_path=$(pwd)/prev-appimage/$appimage" >> "$GITHUB_OUTPUT"
 
@@ -478,3 +482,18 @@ jobs:
               --endpoint-url https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com \
               --region auto --recursive --exclude "*" --include "assets.*.json" --include "RELEASES*"
           done
+
+  timing:
+    # Post-run report: queue time plus per-job/per-step durations for every
+    # job in this workflow (reads the Checks API for the current run).
+    # Runs even when the other jobs fail or are skipped.
+    if: always()
+    needs: [changes, build, publish]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py

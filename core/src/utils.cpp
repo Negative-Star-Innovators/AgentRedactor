@@ -24,6 +24,7 @@
 #include <iterator>
 #include <system_error>
 #include <cstdlib>
+#include <cstring>
 #include <mutex>
 #include <atomic>
 #include <thread>
@@ -995,6 +996,36 @@ std::wstring FormatLocalizedDateTime(const std::time_t& time) {
     return buffer + L" " + timeStr;
 }
 
+namespace {
+
+// CI/test runs (workflows set AGENTREDACTOR_CI=1) identify themselves in the
+// User-Agent so the analytics pipeline can exclude their traffic from
+// download/model statistics. Read once per process; picked up by every Utils
+// HTTP helper (update feed, model weights, packages).
+bool IsCiMarkedRun() {
+    static const bool marked = [] {
+#ifdef _WIN32
+        wchar_t value[8] = {};
+        const DWORD n = GetEnvironmentVariableW(L"AGENTREDACTOR_CI", value, 8);
+        return n > 0 && value[0] != L'0';
+#else
+        const char* value = std::getenv("AGENTREDACTOR_CI");
+        return value != nullptr && value[0] != '\0' && std::strcmp(value, "0") != 0;
+#endif
+    }();
+    return marked;
+}
+
+} // namespace
+
+const wchar_t* HttpUserAgentW() {
+    return IsCiMarkedRun() ? L"AgentRedactor/1.0 (CI)" : L"AgentRedactor/1.0";
+}
+
+const char* HttpUserAgentA() {
+    return IsCiMarkedRun() ? "AgentRedactor/1.0 (CI)" : "AgentRedactor/1.0";
+}
+
 #ifdef _WIN32
 namespace {
 
@@ -1046,7 +1077,7 @@ bool HttpGetInternal(const std::wstring& url,
 
         // NO_PROXY avoids WPAD auto-detection hangs in CI and is correct for
         // our direct HTTPS downloads (model weights, update feed, packages).
-        WinHttpHandle session{ WinHttpOpen(L"AgentRedactor/1.0", WINHTTP_ACCESS_TYPE_NO_PROXY,
+        WinHttpHandle session{ WinHttpOpen(HttpUserAgentW(), WINHTTP_ACCESS_TYPE_NO_PROXY,
             WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0) };
         if (!session.h) return false;
         WinHttpHandle connect{ WinHttpConnect(session.h, host.c_str(), uc.nPort, 0) };
@@ -1382,7 +1413,7 @@ bool CurlGet(const std::wstring& url, const std::wstring& extraHeaders,
         ctx.onHeaders = onHeaders;
         ctx.onData = onData;
         curl_easy_setopt(curl, CURLOPT_URL, current.c_str());
-        curl_easy_setopt(curl, CURLOPT_USERAGENT, "AgentRedactor/1.0");
+        curl_easy_setopt(curl, CURLOPT_USERAGENT, HttpUserAgentA());
         curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 0L);
         curl_easy_setopt(curl, CURLOPT_NOPROGRESS, 1L);
         // Abort a stalled transfer after 30 s so the model-download retry loop

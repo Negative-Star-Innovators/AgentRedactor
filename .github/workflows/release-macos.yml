@@ -2,6 +2,10 @@ name: Release macOS
 
 env:
   PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+  # Marks every run of these workflows as CI/test traffic: the app, the
+  # install scripts, and the workflow curl/irm calls send a CI User-Agent
+  # that the analytics pipeline excludes from download/model statistics.
+  AGENTREDACTOR_CI: '1'
 
 # Reusable macOS self-release CI: unsigned on PRs, signed/notarized only when
 # called by release-macos-signed.yml with sign=true. The protected caller owns
@@ -113,7 +117,7 @@ jobs:
           # candidates keep version.txt unchanged, including workflow-only
           # merges after that version has already been published.
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            feed=$(curl -fsSL 'https://api.agentredactor.negativestarinnovators.com/updates/osx-arm64/releases.osx-arm64.json' 2>/dev/null || true)
+            feed=$(curl -fsSL -A "AgentRedactor/1.0 (CI)" 'https://api.agentredactor.negativestarinnovators.com/updates/osx-arm64/releases.osx-arm64.json' 2>/dev/null || true)
             if [ -n "$feed" ]; then
               cat > /tmp/resolve_live.py <<'PY'
           import json, sys
@@ -220,7 +224,7 @@ jobs:
           cp windows/models/config.json windows/models/tokenizer.json \
             windows/models/viterbi_calibration.json "$dest/"
           cp windows/models/onnx/model_quantized.onnx "$dest/onnx/"
-          curl -fL --retry 3 -o "$dest/onnx/model_quantized.onnx_data" \
+          curl -fL --retry 3 -A "AgentRedactor/1.0 (CI)" -o "$dest/onnx/model_quantized.onnx_data" \
             https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data
 
       # Release build into the canonical macos/build tree (build-app.sh expects
@@ -369,7 +373,7 @@ jobs:
         run: |
           set -euo pipefail
           base="https://api.agentredactor.negativestarinnovators.com/updates/osx-arm64"
-          feed=$(curl -fsSL "$base/releases.osx-arm64.json" 2>/dev/null || true)
+          feed=$(curl -fsSL -A "AgentRedactor/1.0 (CI)" "$base/releases.osx-arm64.json" 2>/dev/null || true)
           if [ -z "$feed" ]; then
             echo "::warning::No live macOS release yet; skipping previous-release upgrade E2E"
             echo "found=false" >> "$GITHUB_OUTPUT"
@@ -408,7 +412,7 @@ jobs:
               echo "Previous live macOS version: $previous; candidate: $EXPECTED_VERSION"
               mkdir -p previous-release
               dmg="$PWD/previous-release/AgentRedactor-osx-arm64.dmg"
-              curl -fSL --retry 3 "$base/AgentRedactor-osx-arm64.dmg" -o "$dmg"
+              curl -fSL --retry 3 -A "AgentRedactor/1.0 (CI)" "$base/AgentRedactor-osx-arm64.dmg" -o "$dmg"
               echo "found=true" >> "$GITHUB_OUTPUT"
               echo "dmg_path=$dmg" >> "$GITHUB_OUTPUT"
               ;;
@@ -461,3 +465,18 @@ jobs:
           name: AgentRedactor-velopack-osx-arm64
           path: macos/build-release/velopack
           retention-days: 30
+
+  timing:
+    # Post-run report: queue time plus per-job/per-step durations for every
+    # job in this workflow (reads the Checks API for the current run).
+    # Runs even when the other jobs fail or are skipped.
+    if: always()
+    needs: [changes, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py

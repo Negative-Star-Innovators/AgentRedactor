@@ -38,15 +38,22 @@ install_dir="$HOME/Applications"
 target="$install_dir/$appimage"
 tmp="$target.download"
 
+# CI/test runs set AGENTREDACTOR_CI; mark downloads so the analytics
+# pipeline can exclude them (same User-Agent marker the app itself sends).
+ua='AgentRedactor/1.0'
+if [ -n "\${AGENTREDACTOR_CI:-}" ] && [ "\${AGENTREDACTOR_CI}" != '0' ]; then
+    ua='AgentRedactor/1.0 (CI)'
+fi
+
 echo "Downloading AgentRedactor ($channel)..."
 mkdir -p "$install_dir"
 # Remove the partial download if the script dies mid-transfer.
 trap 'rm -f "$tmp"' EXIT
 
 if command -v curl >/dev/null 2>&1; then
-    curl -fSL --retry 3 -o "$tmp" "$base/$channel/$appimage"
+    curl -fSL --retry 3 -A "$ua" -o "$tmp" "$base/$channel/$appimage"
 elif command -v wget >/dev/null 2>&1; then
-    wget -O "$tmp" "$base/$channel/$appimage"
+    wget --user-agent="$ua" -O "$tmp" "$base/$channel/$appimage"
 else
     echo 'Neither curl nor wget is installed; install one and retry.' >&2
     exit 1

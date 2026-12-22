@@ -2,6 +2,10 @@ name: GUI Tests (reusable)
 
 env:
   PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+  # Marks every run of these workflows as CI/test traffic: the app, the
+  # install scripts, and the workflow curl/irm calls send a CI User-Agent
+  # that the analytics pipeline excludes from download/model statistics.
+  AGENTREDACTOR_CI: '1'
 
 # Reusable FlaUI GUI-test job, called by:
 #   - tests.yml               (manual dispatch; tests the Store-channel
@@ -94,7 +98,7 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path repo/windows/models/onnx/model_quantized.onnx_data)) {
-            curl.exe -L --fail -o repo/windows/models/onnx/model_quantized.onnx_data https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data
+            curl.exe -L --fail -A "AgentRedactor/1.0 (CI)" -o repo/windows/models/onnx/model_quantized.onnx_data https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data
           }
 
       # The binaries artifact excludes models/; copy the cached model in.
@@ -218,3 +222,18 @@ jobs:
           path: C:\dumps
           if-no-files-found: ignore
           retention-days: 7
+
+  timing:
+    # Post-run report: queue time plus per-job/per-step durations for every
+    # job in this workflow (reads the Checks API for the current run).
+    # Runs even when the other jobs fail or are skipped.
+    if: always()
+    needs: [gui]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py
