@@ -184,11 +184,6 @@ if ($SelfRelease) {
     # Stamps AGENTREDACTOR_SELFRELEASE (update manager + Velo lifecycle)
     $msbuildArgs += "-p:SelfRelease=true"
 }
-# Multi-core compile: the vcxproj leaves MultiProcessorCompilation off, so
-# without these MSBuild compiles roughly one file at a time. -m parallelizes
-# the build nodes and the property adds cl /MP (per-project file parallelism).
-$msbuildArgs += "-m"
-$msbuildArgs += "-p:MultiProcessorCompilation=true"
 & $msbuild @msbuildArgs
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 Mark-BuildPhase "Engine compile"
@@ -211,8 +206,6 @@ if ($Platform -eq "ARM64") {
 if ($SelfRelease) {
     $engineBuildArgs += "-p:SelfRelease=true"
 }
-$engineBuildArgs += "-m"
-$engineBuildArgs += "-p:MultiProcessorCompilation=true"
 & $msbuild @engineBuildArgs
 if ($LASTEXITCODE -ne 0) { throw "Engine build failed" }
 Mark-BuildPhase "Notices and model staging"
