@@ -248,6 +248,13 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
         "sending-only view",
     )
     await wait_for_report(support_server)
+    # Print the app's [SupportReport] stage timings on success too: they show
+    # where the seconds go on the slow ARM64 runner and bound the stall
+    # hypotheses (thread-pool wait vs WinHTTP stages) even in passing runs.
+    print("[SupportReport stage timings]")
+    for line in get_debug_log_text().splitlines():
+        if "[SupportReport]" in line:
+            print("  " + line)
     wait_until("reference confirmation", dialog_text, lambda text: "Reference: AR-0123456789ABCDEF" in text)
     assert not dialog_text().startswith("Report a problem")
     assert "Information that will be sent" not in dialog_text()
