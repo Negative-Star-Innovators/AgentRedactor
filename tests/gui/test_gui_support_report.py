@@ -23,6 +23,7 @@ from windows.gui_driver import (
     click,
     dismiss_content_dialog,
     get_content_dialog_text,
+    get_debug_log_text,
     get_is_checked,
     get_is_enabled,
     quit_app,
@@ -140,7 +141,17 @@ async def wait_for_report(server: MockSupportServer, timeout: float = 300.0, cou
     deadline = time.monotonic() + timeout
     while server.responses < count:
         if time.monotonic() >= deadline:
-            raise AssertionError("timed out waiting for support response")
+            # Diagnostics for the ARM64 stall: what the dialog still shows,
+            # and the app's [SupportReport] stage timings (Submit logs each
+            # WinHTTP stage with elapsed ms).
+            log_tail = "\n".join(
+                line for line in get_debug_log_text().splitlines() if "[SupportReport]" in line
+            )[-3000:]
+            raise AssertionError(
+                "timed out waiting for support response; "
+                f"dialog now shows: {dialog_text()!r}; "
+                f"support log tail:\n{log_tail}"
+            )
         await asyncio.sleep(0.25)
 
 
