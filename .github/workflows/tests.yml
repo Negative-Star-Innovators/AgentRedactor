@@ -2,6 +2,10 @@ name: Tests
 
 env:
   PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+  # Marks every run of these workflows as CI/test traffic: the app, the
+  # install scripts, and the workflow curl/irm calls send a CI User-Agent
+  # that the analytics pipeline excludes from download/model statistics.
+  AGENTREDACTOR_CI: '1'
 
 # The tests drive the real application UI with FlaUI, so they need an
 # interactive Windows desktop session. The hosted jobs call the reusable

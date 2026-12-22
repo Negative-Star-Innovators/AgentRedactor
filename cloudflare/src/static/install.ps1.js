@@ -21,11 +21,18 @@ if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') {
 }
 $setupPath = Join-Path $env:TEMP 'AgentRedactor-Setup.exe'
 
+# CI/test runs set AGENTREDACTOR_CI; mark downloads so the analytics
+# pipeline can exclude them (same User-Agent marker the app itself sends).
+$userAgent = 'AgentRedactor/1.0'
+if ($env:AGENTREDACTOR_CI -and $env:AGENTREDACTOR_CI -ne '0') {
+    $userAgent = 'AgentRedactor/1.0 (CI)'
+}
+
 try {
     # The updates endpoint serves the installer directly from R2.
     Write-Host "Downloading AgentRedactor setup ($channel)..."
     try {
-        Invoke-WebRequest -Uri "$baseUrl/$channel/$setupName" -OutFile $setupPath -UseBasicParsing
+        Invoke-WebRequest -Uri "$baseUrl/$channel/$setupName" -OutFile $setupPath -UseBasicParsing -UserAgent $userAgent
     }
     catch {
         # Extract the HTTP status (PS5.1 WebException vs PS7 HttpResponseException).
@@ -40,7 +47,7 @@ try {
         # it runs fine under emulation on Windows on ARM.
         if ($channel -eq 'win-arm64' -and ($status -eq 404 -or $status -eq 502)) {
             Write-Warning 'No ARM64 build available yet; installing the x64 build instead (runs under emulation).'
-            Invoke-WebRequest -Uri "$baseUrl/win/AgentRedactor-win-Setup.exe" -OutFile $setupPath -UseBasicParsing
+            Invoke-WebRequest -Uri "$baseUrl/win/AgentRedactor-win-Setup.exe" -OutFile $setupPath -UseBasicParsing -UserAgent $userAgent
         } else {
             throw
         }

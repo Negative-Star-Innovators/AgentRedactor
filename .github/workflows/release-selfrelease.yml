@@ -2,6 +2,10 @@ name: Self-Release (Velopack)
 
 env:
   PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+  # Marks every run of these workflows as CI/test traffic: the app, the
+  # install scripts, and the workflow curl/irm calls send a CI User-Agent
+  # that the analytics pipeline excludes from download/model statistics.
+  AGENTREDACTOR_CI: '1'
 
 # Main builds final-version candidates with the full test gates. Version tags
 # and publish dispatches promote the existing successful main candidate without
@@ -118,7 +122,7 @@ jobs:
           if (-not $expected) {
             $expected = $fileVersion
             if ('${{ github.event_name }}' -eq 'pull_request') {
-              $feed = try { Invoke-RestMethod -Uri 'https://api.agentredactor.negativestarinnovators.com/updates/win/releases.win.json' } catch { $null }
+              $feed = try { Invoke-RestMethod -Uri 'https://api.agentredactor.negativestarinnovators.com/updates/win/releases.win.json' -UserAgent 'AgentRedactor/1.0 (CI)' } catch { $null }
               $live = $feed.Assets | Where-Object { $_.Version -and ("$($_.Type)" -in '1', 'Full') } |
                 ForEach-Object { $_.Version.TrimStart('v','V') } |
                 Sort-Object { [version]$_ } | Select-Object -Last 1
@@ -288,7 +292,7 @@ jobs:
           $base = "https://api.agentredactor.negativestarinnovators.com/updates/$channel"
           $expected = $env:EXPECTED_VERSION.Trim().TrimStart('v', 'V')
 
-          $feed = try { Invoke-RestMethod -Uri "$base/releases.$channel.json" } catch { $null }
+          $feed = try { Invoke-RestMethod -Uri "$base/releases.$channel.json" -UserAgent 'AgentRedactor/1.0 (CI)' } catch { $null }
           $latest = $feed.Assets | Where-Object { $_.Version -and ("$($_.Type)" -in '1', 'Full') } |
             ForEach-Object { $_.Version } |
             Sort-Object { [version]($_.TrimStart('v','V')) } |
@@ -307,7 +311,7 @@ jobs:
 
           New-Item -ItemType Directory -Force -Path prev-setup | Out-Null
           $setupName = "AgentRedactor-$channel-Setup.exe"
-          curl.exe -L --fail -o "prev-setup/$setupName" "$base/$setupName"
+          curl.exe -L --fail -A "AgentRedactor/1.0 (CI)" -o "prev-setup/$setupName" "$base/$setupName"
           if ($LASTEXITCODE -ne 0) { throw "Failed to download $base/$setupName" }
           $setup = (Get-ChildItem prev-setup -Filter $setupName | Select-Object -First 1).FullName
           if (-not $setup) { throw "No $setupName found after download" }
@@ -513,7 +517,7 @@ jobs:
         id: live
         shell: pwsh
         run: |
-          $code = curl.exe -s -o NUL -w '%{http_code}' https://api.agentredactor.negativestarinnovators.com/updates/win/releases.win.json
+          $code = curl.exe -s -A "AgentRedactor/1.0 (CI)" -o NUL -w '%{http_code}' https://api.agentredactor.negativestarinnovators.com/updates/win/releases.win.json
           if ($code -ne '200') {
             Write-Host "::warning::No live release published yet (feed returned $code); skipping live-install verification."
             echo "live=false" >> $env:GITHUB_OUTPUT
@@ -525,7 +529,7 @@ jobs:
         if: steps.live.outputs.live == 'true'
         shell: pwsh
         timeout-minutes: 15
-        run: iex "& { $(irm https://api.agentredactor.negativestarinnovators.com/install.ps1) }"
+        run: iex "& { $(irm -UserAgent 'AgentRedactor/1.0 (CI)' https://api.agentredactor.negativestarinnovators.com/install.ps1) }"
 
       - name: Verify installed app matches the live feed
         if: steps.live.outputs.live == 'true'
@@ -555,7 +559,7 @@ jobs:
           }
 
           $channel = if ($machineName -eq 'ARM64') { 'win-arm64' } else { 'win' }
-          $feed = Invoke-RestMethod "https://api.agentredactor.negativestarinnovators.com/updates/$channel/releases.$channel.json"
+          $feed = Invoke-RestMethod "https://api.agentredactor.negativestarinnovators.com/updates/$channel/releases.$channel.json" -UserAgent 'AgentRedactor/1.0 (CI)'
           $latest = $feed.Assets | Where-Object { $_.Version -and ("$($_.Type)" -in '1', 'Full') } | ForEach-Object { $_.Version.TrimStart('v','V') } | Sort-Object { [version]$_ } | Select-Object -Last 1
           $installed = (Get-Item $exe).VersionInfo.FileVersion
           $installedCore = (($installed -split '\.')[0..2]) -join '.'

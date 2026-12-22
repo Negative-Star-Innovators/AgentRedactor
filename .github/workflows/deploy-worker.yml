@@ -1,5 +1,10 @@
 name: Deploy Worker
 
+env:
+  # Marks the workflow's smoke-test calls as CI/test traffic; the analytics
+  # pipeline excludes the CI User-Agent from download/model statistics.
+  AGENTREDACTOR_CI: '1'
+
 # CI/CD for the Cloudflare Worker in cloudflare/ (the service behind
 # api.agentredactor.negativestarinnovators.com: /install.ps1, /updates,
 # /models). Replaces the manual `npx wrangler deploy` documented in
@@ -158,23 +163,23 @@ jobs:
           base=https://api.agentredactor.negativestarinnovators.com
 
           echo '== /health =='
-          curl -sf "$base/health" | grep -q '"ok":true' && echo OK
+          curl -sf -A "AgentRedactor/1.0 (CI)" "$base/health" | grep -q '"ok":true' && echo OK
 
           echo '== /install.ps1 =='
-          curl -sf "$base/install.ps1" -o /tmp/install.ps1
+          curl -sf -A "AgentRedactor/1.0 (CI)" "$base/install.ps1" -o /tmp/install.ps1
           grep -q 'AgentRedactor' /tmp/install.ps1 && echo OK
 
           echo '== /install.sh =='
-          curl -sf "$base/install.sh" | bash -n && echo OK
+          curl -sf -A "AgentRedactor/1.0 (CI)" "$base/install.sh" | bash -n && echo OK
 
           echo '== /models range request (expect 206) =='
-          code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-99' "$base/models/model_quantized.onnx_data")
+          code=$(curl -s -A "AgentRedactor/1.0 (CI)" -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-99' "$base/models/model_quantized.onnx_data")
           [ "$code" = "206" ] || { echo "expected 206, got $code"; exit 1; }
           echo OK
 
           echo '== update feeds =='
           for ch in win win-arm64 linux linux-arm64 osx-arm64; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$base/updates/$ch/releases.$ch.json")
+            code=$(curl -s -A "AgentRedactor/1.0 (CI)" -o /dev/null -w '%{http_code}' "$base/updates/$ch/releases.$ch.json")
             if [ "$code" = "404" ]; then
               echo "::warning::channel $ch has no release yet (404) — fine before its first publish"
             elif [ "$code" != "200" ]; then
@@ -187,7 +192,7 @@ jobs:
       - name: Validate served install.ps1 parses as PowerShell
         shell: pwsh
         run: |
-          $script = (Invoke-WebRequest -UseBasicParsing 'https://api.agentredactor.negativestarinnovators.com/install.ps1').Content
+          $script = (Invoke-WebRequest -UseBasicParsing -UserAgent 'AgentRedactor/1.0 (CI)' 'https://api.agentredactor.negativestarinnovators.com/install.ps1').Content
           try {
             $null = [scriptblock]::Create($script)
           } catch {

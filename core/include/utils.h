@@ -113,6 +113,12 @@ double ParseLocalizedFloat(const std::wstring& text);
 std::wstring FormatLocalizedTime(const std::time_t& time);
 std::wstring FormatLocalizedDateTime(const std::time_t& time);
 
+// User-Agent sent on app-originated HTTP. When AGENTREDACTOR_CI is set (CI
+// and test runs), the "(CI)" suffix marks the traffic so the analytics
+// pipeline can exclude it from download/model statistics.
+const wchar_t* HttpUserAgentW();
+const char* HttpUserAgentA();
+
 // Simple synchronous HTTP(S) GET helpers, shared by the update
 // manager and the first-run model downloader. Follow redirects across hosts
 // (the update feed and GitHub release assets both 302). Never throw.

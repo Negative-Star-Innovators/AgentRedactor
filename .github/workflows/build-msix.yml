@@ -2,6 +2,10 @@ name: Build MSIX
 
 env:
   PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+  # Marks every run of these workflows as CI/test traffic: the app, the
+  # install scripts, and the workflow curl/irm calls send a CI User-Agent
+  # that the analytics pipeline excludes from download/model statistics.
+  AGENTREDACTOR_CI: '1'
 
 on:
   push:
@@ -120,7 +124,7 @@ jobs:
       - name: Download ONNX model weights
         if: env.RUN_BUILD == 'true'
         shell: pwsh
-        run: curl.exe -L --fail -o repo/windows/models/onnx/model_quantized.onnx_data https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data
+        run: curl.exe -L --fail -A "AgentRedactor/1.0 (CI)" -o repo/windows/models/onnx/model_quantized.onnx_data https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data
 
       - name: Install Rust tokenizer toolchain
         if: env.RUN_BUILD == 'true'
