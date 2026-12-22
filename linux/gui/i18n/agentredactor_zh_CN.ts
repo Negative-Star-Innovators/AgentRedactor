@@ -179,6 +179,10 @@
       <translation>移除</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>报告问题</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>显示 API 密钥</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>机密</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>请求：%1 PII：%2 正则表达式：%3 关键字：%4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>引擎未运行 — 正在重试...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>正则表达式语法无效。</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>此条目已存在。</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>端口 %1 已被占用</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>此条目已存在。</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>密码错误。</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>这将永久删除当前日志文件和所有已归档的会话日志。无法撤销。</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>请求：%1 PII：%2 正则表达式：%3 关键字：%4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>输入您的主密码进行解锁。</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>报告问题</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>向 Negative Star Innovators 发送报告。在您查看以下信息并选择发送报告之前，不会发送任何内容。</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>隐私政策</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>将发送的信息</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>电子邮件地址（可选，仅用于回复此报告）</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>请描述问题、您的预期结果以及重现步骤。</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>出了什么问题？（必填）</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>包含日志</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>请查看下方的日志。如有任何敏感信息，请取消勾选包含日志。</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>发送报告</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>正在发送您的报告…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>复制编号</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>完成</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>未记录到标准日志。请开启启用日志记录并重现问题以包含流量日志，或在不包含日志的情况下发送您的描述。</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>下方显示 %1 条日志记录。</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>请输入有效的电子邮件地址或留空。</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>发送报告前请先输入描述。</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>参考编号：%1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>报告已成功提交。如需跟进，请发送邮件至 support@negativestarinnovators.com 并附上您的参考编号。</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>报告已成功提交。我们可能会通过 %1 回复您。</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>支持服务返回了意外响应。</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>报告未发送：%1</translation>
     </message>
   </context>
 </TS>

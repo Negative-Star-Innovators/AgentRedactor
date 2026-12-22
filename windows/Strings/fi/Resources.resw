@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Tämä merkintä on jo olemassa.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Ilmoita ongelmasta</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Ilmoita ongelmasta</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Lähetä raportti yritykselle Negative Star Innovators. Mitään ei lähetetä ennen kuin olet tarkistanut alla olevat tiedot ja valinnut Lähetä raportti.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Tietosuojakäytäntö</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Lähetettävät tiedot</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Sovellus: {0} (moottori {1})
+Käyttöjärjestelmä: {2} {3} | Arkkitehtuuri: {4}
+Kanava: {5} | Paketti: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Sähköpostiosoite (valinnainen, vain tähän raporttiin liittyviä vastauksia varten)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Mikä meni pieleen? (pakollinen)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Kuvaa ongelma, odotettu toiminta ja vaiheet sen toistamiseksi.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Sisällytä lokit</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Tarkista alla olevat lokit. Jos jokin näyttää arkaluontoiselta, poista valinta Sisällytä lokit.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Peruslokeja ei ole tallennettu. Kytke Ota kirjaus käyttöön päälle ja toista ongelma liikennelokien sisällyttämiseksi tai lähetä kuvaus ilman lokeja.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Alla näytetään {0} lokimerkintää.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Lähetä raportti</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Peruuta</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Valmis</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Kirjoita kuvaus ennen raportin lähettämistä.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Anna kelvollinen sähköpostiosoite tai jätä kenttä tyhjäksi.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Lähetetään raporttia…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Raportti lähetetty onnistuneesti. Saatamme vastata sinulle osoitteeseen {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Raportti lähetetty onnistuneesti. Jatkotoimia varten lähetä sähköpostia osoitteeseen support@negativestarinnovators.com ja liitä mukaan viitenumerosi.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Viite: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopioi viite</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Raporttia ei lähetetty: {0}</value></data>
 </root>

@@ -179,6 +179,10 @@
       <translation>Ewechhuelen</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Problem mellen</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Show API Schlëssel</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Geheimnis</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Ufroen: %1 PII: %2 Regex: %3 Schlësselwieder: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>De Motor leeft net - probéiert nach eng Kéier ...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Ongülteg Regex-Syntax.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Dësen Eintrag existéiert schonn.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Port %1 gëtt schonn benotzt</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Dësen Eintrag existéiert schonn.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Falsch Passwuert.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Dëst läscht de aktuelle Logfichier an all archivéiert Sitzungslogfichieren definitiv. Kann net réckgängeg gemaach ginn.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Ufroen: %1 PII: %2 Regex: %3 Schlësselwieder: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Gitt Äert Master-Passwuert fir ze spären.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Problem mellen</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Schéckt e Rapport un Negative Star Innovators. Näischt gëtt geschéckt, bis Dir d'Informatiounen hei ënnendrënner iwwerpréift an Rapport schécken auswielt.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Dateschutzpolitik</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informatiounen, déi geschéckt ginn</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-Mail-Adress (optional, nëmme fir Äntwerten zu dësem Rapport)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Beschreift de Problem, wat Dir erwaart hutt an d'Schrëtt fir en ze reproduzéieren.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Wat ass schifgaangen? (erfuerderlech)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Protokoller abannen</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Iwwerpréift d'Protokoller hei ënnendrënner. Wann eppes sensibel ausgesäit, wielt Protokoller abannen of.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Rapport schécken</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Ofbriechen</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Äre Rapport gëtt geschéckt…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Referenz kopéieren</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Fäerdeg</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Keng Standardprotokoller opgezeechent. Maacht Logbuch aktivéieren un a reproduzéiert de Problem fir Trafic-Protokoller anzebannen, oder schéckt Är Beschreiwung ouni Protokoller.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 Protokoll-Entréeën hei ënnendrënner gewisen.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Gitt eng gülteg E-Mail-Adress an oder loosst d'Feld eidel.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Gitt eng Beschreiwung an, ier Dir Äre Rapport schéckt.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Referenz: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Rapport erfollegräich agereecht. Fir weider Ufroen, schéckt eng E-Mail un support@negativestarinnovators.com a gitt Är Referenznummer un.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Rapport erfollegräich agereecht. Mir kënnen Iech op %1 äntweren.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Den Support-Service huet eng onerwaart Äntwert zréckginn.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Rapport net geschéckt: %1</translation>
     </message>
   </context>
 </TS>

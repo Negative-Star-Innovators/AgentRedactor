@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Esta entrada ya existe.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Informar de un problema</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Informar de un problema</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Envía un informe a Negative Star Innovators. No se enviará nada hasta que revises la información a continuación y selecciones Enviar informe.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Política de privacidad</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Información que se enviará</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Aplicación: {0} (motor {1})
+SO: {2} {3} | Arq.: {4}
+Canal: {5} | Paquete: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Dirección de correo electrónico (opcional, solo para respuestas sobre este informe)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>¿Qué salió mal? (obligatorio)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Describe el problema, lo que esperabas que ocurriera y los pasos para reproducirlo.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Incluir registros</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Revisa los registros a continuación. Si algo parece confidencial, desmarca Incluir registros.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>No hay registros estándar guardados. Activa Habilitar el registro y reproduce el problema para incluir registros de tráfico, o envía tu descripción sin registros.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Se muestran {0} entradas de registro a continuación.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Enviar informe</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Listo</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Introduce una descripción antes de enviar tu informe.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Introduce una dirección de correo electrónico válida o déjala vacía.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Enviando tu informe…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Informe enviado correctamente. Podemos responderte a {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Informe enviado correctamente. Para hacer seguimiento, escribe a support@negativestarinnovators.com e incluye tu número de referencia.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referencia: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Copiar referencia</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>No se envió el informe: {0}</value></data>
 </root>

@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Cette entrée existe déjà.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Signaler un problème</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Signaler un problème</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Envoyer un rapport à Negative Star Innovators. Rien n'est envoyé tant que vous n'avez pas vérifié les informations ci-dessous et sélectionné Envoyer le rapport.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Politique de confidentialité</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informations qui seront envoyées</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Application : {0} (moteur {1})
+SE : {2} {3} | Arch. : {4}
+Canal : {5} | Paquet : {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Adresse e-mail (facultatif, uniquement pour les réponses concernant ce rapport)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Quel est le problème ? (obligatoire)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Décrivez le problème, le comportement attendu et les étapes pour le reproduire.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Inclure les journaux</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Vérifiez les journaux ci-dessous. Si quelque chose semble sensible, décochez Inclure les journaux.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Aucun journal standard enregistré. Activez l'option Activer la journalisation et reproduisez le problème pour inclure les journaux de trafic, ou envoyez votre description sans journaux.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} entrées de journal affichées ci-dessous.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Envoyer le rapport</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Annuler</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Terminé</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Saisissez une description avant d'envoyer votre rapport.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Saisissez une adresse e-mail valide ou laissez le champ vide.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Envoi de votre rapport…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Rapport envoyé avec succès. Nous pouvons vous répondre à l'adresse {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Rapport envoyé avec succès. Pour tout suivi, écrivez à support@negativestarinnovators.com en indiquant votre numéro de référence.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Référence : {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Copier la référence</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Rapport non envoyé : {0}</value></data>
 </root>

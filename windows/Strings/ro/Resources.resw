@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Această înregistrare există deja.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Raportează o problemă</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Raportează o problemă</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Trimite un raport către Negative Star Innovators. Nimic nu este trimis până când nu verifici informațiile de mai jos și nu selectezi Trimite raport.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Politica de confidențialitate</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informații care vor fi trimise</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Aplicație: {0} (motor {1})
+SO: {2} {3} | Arhitectură: {4}
+Canal: {5} | Pachet: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Adresă de e-mail (opțional, doar pentru răspunsuri la acest raport)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Ce nu a mers bine? (obligatoriu)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Descrie problema, ce te așteptai să se întâmple și pașii pentru a o reproduce.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Include jurnalele</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Verifică jurnalele de mai jos. Dacă ceva pare sensibil, debifează Include jurnalele.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Nu există jurnale standard înregistrate. Activează opțiunea Activați înregistrarea în jurnal și reproduce problema pentru a include jurnalele de trafic, sau trimite descrierea fără jurnale.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} intrări de jurnal afișate mai jos.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Trimite raport</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Anulează</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Gata</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Introdu o descriere înainte de a trimite raportul.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Introdu o adresă de e-mail validă sau lasă câmpul gol.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Se trimite raportul…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Raport trimis cu succes. Este posibil să îți răspundem la {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Raport trimis cu succes. Pentru urmărire, trimite un e-mail la support@negativestarinnovators.com și include numărul tău de referință.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referință: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Copiază referința</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Raport netrimis: {0}</value></data>
 </root>

@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Dit item bestaat reeds.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Probleem melden</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Probleem melden</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Stuur een melding naar Negative Star Innovators. Er wordt niets verzonden totdat u de onderstaande informatie hebt gecontroleerd en Melding verzenden hebt geselecteerd.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Privacybeleid</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informatie die wordt verzonden</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App: {0} (engine {1})
+OS: {2} {3} | Architectuur: {4}
+Kanaal: {5} | Pakket: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-mailadres (optioneel, alleen voor antwoorden over deze melding)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Wat ging er mis? (vereist)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Beschrijf het probleem, wat u verwachtte en de stappen om het te reproduceren.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Logboeken opnemen</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Controleer de onderstaande logboeken. Als iets gevoelig lijkt, vinkt u Logboeken opnemen uit.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Geen standaardlogboeken vastgelegd. Schakel Logboekregistratie inschakelen in en reproduceer het probleem om verkeerslogboeken op te nemen, of verzend uw beschrijving zonder logboeken.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Hieronder worden {0} logboekvermeldingen weergegeven.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Melding verzenden</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Gereed</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Voer een beschrijving in voordat u uw melding verzendt.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Voer een geldig e-mailadres in of laat dit veld leeg.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Uw melding verzenden…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Melding verzonden. We kunnen u antwoorden op {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Melding verzonden. Voor opvolging kunt u een e-mail sturen naar support@negativestarinnovators.com onder vermelding van uw referentienummer.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referentie: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Referentie kopiëren</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Melding niet verzonden: {0}</value></data>
 </root>

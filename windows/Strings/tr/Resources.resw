@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Bu girdi zaten var.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Sorun bildir</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Sorun bildir</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Negative Star Innovators'a rapor gönderin. Aşağıdaki bilgileri inceleyip Rapor gönder'i seçmedikçe hiçbir şey gönderilmez.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Gizlilik politikası</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Gönderilecek bilgiler</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Uygulama: {0} (motor {1})
+İS: {2} {3} | Mimari: {4}
+Kanal: {5} | Paket: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-posta adresi (isteğe bağlı, yalnızca bu raporla ilgili yanıtlar için)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Sorun nedir? (gerekli)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Sorunu, beklediğiniz sonucu ve yeniden oluşturma adımlarını açıklayın.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Günlükleri dahil et</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Aşağıdaki günlükleri inceleyin. Hassas görünen bir şey varsa Günlükleri dahil et seçeneğinin işaretini kaldırın.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Standart günlük kaydedilmedi. Trafik günlüklerini dahil etmek için Günlüğe kaydetmeyi etkinleştir ayarını açıp sorunu yeniden oluşturun veya açıklamanızı günlükler olmadan gönderin.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Aşağıda {0} günlük girişi gösteriliyor.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Rapor gönder</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>İptal</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Bitti</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Raporunuzu göndermeden önce bir açıklama girin.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Geçerli bir e-posta adresi girin veya boş bırakın.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Raporunuz gönderiliyor…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Rapor başarıyla gönderildi. Size {0} adresinden yanıt verebiliriz.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Rapor başarıyla gönderildi. Takip için support@negativestarinnovators.com adresine e-posta gönderin ve referans numaranızı ekleyin.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referans: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Referansı kopyala</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Rapor gönderilemedi: {0}</value></data>
 </root>

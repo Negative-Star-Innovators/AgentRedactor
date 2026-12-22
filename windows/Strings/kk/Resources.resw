@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Бұл жазба әлдеқашан бар.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Мәселе туралы есеп беру</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Мәселе туралы есеп беру</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Negative Star Innovators компаниясына есеп жіберіңіз. Төмендегі ақпаратты қарап шығып, Есепті жіберу пәрменін таңдамайынша ештеңе жіберілмейді.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Құпиялылық саясаты</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Жіберілетін ақпарат</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Қолданба: {0} (қозғалтқыш {1})
+ОЖ: {2} {3} | Архитектура: {4}
+Арна: {5} | Бума: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Электрондық пошта мекенжайы (міндетті емес, тек осы есеп бойынша жауаптар үшін)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Не дұрыс болмады? (міндетті)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Мәселені, не күткеніңізді және оны қайталау қадамдарын сипаттаңыз.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Журналдарды қосу</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Төмендегі журналдарды қарап шығыңыз. Егер бірдеңе құпия болып көрінсе, Журналдарды қосу құсбелгісін алып тастаңыз.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Стандартты журналдар жазылмаған. Трафик журналдарын қосу үшін Тіркеуді қосу опциясын қосып, мәселені қайталаңыз немесе сипаттаманы журналдарсыз жіберіңіз.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Төменде {0} журнал жазбасы көрсетілген.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Есепті жіберу</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Болдырмау</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Дайын</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Есепті жібермес бұрын сипаттаманы енгізіңіз.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Жарамды электрондық пошта мекенжайын енгізіңіз немесе бос қалдырыңыз.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Есеп жіберілуде…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Есеп сәтті жіберілді. Сізге {0} мекенжайы бойынша жауап беруіміз мүмкін.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Есеп сәтті жіберілді. Қосымша ақпарат алу үшін support@negativestarinnovators.com мекенжайына жазып, анықтама нөміріңізді көрсетіңіз.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Анықтама нөмірі: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Нөмірді көшіру</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Есеп жіберілмеді: {0}</value></data>
 </root>

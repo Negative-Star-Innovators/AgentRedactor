@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Táto položka už existuje.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Nahlásiť problém</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Nahlásiť problém</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Odošlite hlásenie spoločnosti Negative Star Innovators. Nič sa neodošle, kým si neprezriete nižšie uvedené informácie a nevyberiete Odoslať hlásenie.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Zásady ochrany osobných údajov</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informácie, ktoré sa odošlú</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Aplikácia: {0} (jadro {1})
+OS: {2} {3} | Architektúra: {4}
+Kanál: {5} | Balík: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-mailová adresa (voliteľné, len na odpovede k tomuto hláseniu)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Čo sa pokazilo? (povinné)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Opíšte problém, čo ste očakávali a kroky na jeho reprodukovanie.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Zahrnúť protokoly</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Skontrolujte protokoly nižšie. Ak sa niečo javí ako citlivé, zrušte začiarknutie možnosti Zahrnúť protokoly.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Neboli zaznamenané žiadne štandardné protokoly. Zapnite možnosť Povoliť protokolovanie a reprodukujte problém, aby ste zahrnuli protokoly prevádzky, alebo odošlite opis bez protokolov.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Nižšie je zobrazených {0} záznamov protokolu.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Odoslať hlásenie</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Zrušiť</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Hotovo</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Pred odoslaním hlásenia zadajte opis.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Zadajte platnú e-mailovú adresu alebo pole nechajte prázdne.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Odosielanie hlásenia…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Hlásenie bolo úspešne odoslané. Môžeme vám odpovedať na adresu {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Hlásenie bolo úspešne odoslané. Pre ďalšiu komunikáciu napíšte na support@negativestarinnovators.com a uveďte svoje referenčné číslo.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenčné číslo: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopírovať referenciu</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Hlásenie sa neodoslalo: {0}</value></data>
 </root>

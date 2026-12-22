@@ -179,6 +179,10 @@
       <translation>ہٹائیں</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>مسئلے کی رپورٹ کریں</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>API کلید دکھائیں۔</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>راز</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>درخواستیں: %1 PII: %2 Regex: %3 مطلوبہ الفاظ: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>انجن نہیں چل رہا ہے — دوبارہ کوشش کر رہا ہے…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>غلط regex سنٹیکس۔</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>یہ اندراج پہلے سے موجود ہے۔</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>پورٹ %1 پہلے سے استعمال میں ہے</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>یہ اندراج پہلے سے موجود ہے۔</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>غلط پاس ورڈ۔</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>یہ موجودہ لاگ فائل اور تمام محفوظ کردہ سیشن لاگز کو مستقل طور پر حذف کر دے گا۔ اسے کالعدم نہیں کیا جا سکتا۔</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>درخواستیں: %1 PII: %2 Regex: %3 مطلوبہ الفاظ: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>غیر مقفل کرنے کے لیے اپنا ماسٹر پاس ورڈ درج کریں۔</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>مسئلے کی رپورٹ کریں</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Negative Star Innovators کو رپورٹ بھیجیں۔ جب تک آپ نیچے دی گئی معلومات کا جائزہ لے کر رپورٹ بھیجیں منتخب نہیں کرتے، کچھ نہیں بھیجا جاتا۔</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>رازداری کی پالیسی</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>بھیجی جانے والی معلومات</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>ای میل پتہ (اختیاری، صرف اس رپورٹ کے جوابات کے لیے)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>مسئلہ، آپ کی توقع اور اسے دوبارہ پیش کرنے کے مراحل بیان کریں۔</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>کیا خرابی ہوئی؟ (لازمی)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>لاگز شامل کریں</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>نیچے دیے گئے لاگز کا جائزہ لیں۔ اگر کوئی چیز حساس نظر آئے تو لاگز شامل کریں کا انتخاب ہٹا دیں۔</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>رپورٹ بھیجیں</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>منسوخ کریں</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>آپ کی رپورٹ بھیجی جا رہی ہے…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>حوالہ کاپی کریں</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>مکمل</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>کوئی معیاری لاگز ریکارڈ نہیں ہوئے۔ ٹریفک لاگز شامل کرنے کے لیے لاگنگ کو فعال کریں آن کریں اور مسئلہ دوبارہ پیش کریں، یا لاگز کے بغیر اپنی تفصیل بھیجیں۔</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>نیچے %1 لاگ اندراجات دکھائے گئے ہیں۔</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>درست ای میل پتہ درج کریں یا اسے خالی چھوڑ دیں۔</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>اپنی رپورٹ بھیجنے سے پہلے تفصیل درج کریں۔</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>حوالہ: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>رپورٹ کامیابی سے جمع ہو گئی۔ مزید پیروی کے لیے، support@negativestarinnovators.com پر ای میل کریں اور اپنا حوالہ نمبر شامل کریں۔</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>رپورٹ کامیابی سے جمع ہو گئی۔ ہم آپ کو %1 پر جواب دے سکتے ہیں۔</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>سپورٹ سروس نے غیر متوقع جواب دیا۔</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>رپورٹ نہیں بھیجی گئی: %1</translation>
     </message>
   </context>
 </TS>

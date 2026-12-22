@@ -179,6 +179,10 @@
       <translation>Հեռացնել</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Զեկուցել խնդրի մասին</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Ցույց տալ API ստեղնը</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Գաղտնիք</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Հարցումներ՝ %1 PII՝ %2 Ռեգեքս՝ %3 Հիմնաբառեր՝ %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Շարժիչը չի աշխատում. նորից փորձում է…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Անվավեր regex շարահյուսություն:</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Այս գրառումն արդեն գոյություն ունի։</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Պորտ %1-ն արդեն օգտագործվում է</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Այս գրառումն արդեն գոյություն ունի։</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Սխալ գաղտնաբառը:</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Այն մշտապես կջնջի ընթացիկ մատյանի ֆայլը և բոլոր արխիվացված նստաշրջանների մատյանները: Այն հնարավոր չէ հետարկել:</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Հարցումներ՝ %1 PII՝ %2 Ռեգեքս՝ %3 Հիմնաբառեր՝ %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Մուտքագրեք ձեր հիմնական գաղտնաբառը՝ ապակողպելու համար:</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Զեկուցել խնդրի մասին</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Ուղարկեք զեկույց Negative Star Innovators-ին։ Ոչինչ չի ուղարկվի, քանի դեռ չեք դիտել ստորև ներկայացված տեղեկությունը և ընտրել Ուղարկել զեկույցը։</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Գաղտնիության քաղաքականություն</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Տեղեկություն, որը կուղարկվի</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Էլ. փոստի հասցե (ոչ պարտադիր, միայն այս զեկույցի վերաբերյալ պատասխանների համար)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Նկարագրեք խնդիրը, ձեր ակնկալիքը և այն վերարտադրելու քայլերը։</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Ի՞նչն է սխալ ընթացել (պարտադիր)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Ներառել մատյանները</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Դիտեք ստորև բերված մատյանները։ Եթե որևէ բան զգայուն է թվում, ապաընտրեք Ներառել մատյանները։</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Ուղարկել զեկույցը</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Չեղարկել</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Ուղարկվում է ձեր զեկույցը…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Պատճենել համարը</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Պատրաստ է</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Ստանդարտ մատյաններ չեն գրանցվել։ Միացրեք Միացնել գրանցումը և վերարտադրեք խնդիրը՝ թրաֆիկի մատյանները ներառելու համար, կամ ուղարկեք ձեր նկարագրությունը առանց մատյանների։</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Ստորև ցուցադրվում է մատյանի %1 գրառումը։</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Մուտքագրեք վավեր էլ. փոստի հասցե կամ թողեք դատարկ։</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Ձեր զեկույցն ուղարկելուց առաջ մուտքագրեք նկարագրություն։</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Հղման համար՝ %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Զեկույցը հաջողությամբ ուղարկվեց։ Հետագա կապի համար գրեք support@negativestarinnovators.com հասցեին և նշեք ձեր հղման համարը։</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Զեկույցը հաջողությամբ ուղարկվեց։ Մենք կարող ենք պատասխանել ձեզ %1 հասցեով։</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Աջակցման ծառայությունը վերադարձրեց անսպասելի պատասխան։</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Զեկույցը չուղարկվեց՝ %1</translation>
     </message>
   </context>
 </TS>

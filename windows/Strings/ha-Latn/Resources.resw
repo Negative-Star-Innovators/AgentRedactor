@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Wannan shigarwa ta riga ta wanzu.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Ba da rahoton matsala</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Ba da rahoton matsala</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Aika rahoto zuwa ga Negative Star Innovators. Ba za a aika komai ba har sai ka duba bayanan da ke ƙasa kuma ka zaɓi Aika rahoto.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Manufar sirri</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Bayanan da za a aika</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Manhaja: {0} (injin {1})
+OS: {2} {3} | Tsarin Arch: {4}
+Tasha: {5} | Kunshi: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Adireshin imel (na zaɓi, don amsa game da wannan rahoto kaɗai)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Me ya faru ba daidai ba? (ana buƙata)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Bayyana matsalar, abin da ka yi tsammani, da matakan sake haifar da ita.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Haɗa rajistoci</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Duba rajistocin da ke ƙasa. Idan wani abu ya yi kama da mai mahimmanci, cire zaɓin Haɗa rajistoci.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Ba a adana rajistoci na yau da kullum ba. Kunna zaɓin Kunna shiga sannan ka sake haifar da matsalar don haɗa rajistocin zirga-zirga, ko ka aika bayaninka ba tare da rajistoci ba.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>An nuna shigarwar rajista {0} a ƙasa.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Aika rahoto</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Soke</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>An gama</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Shigar da bayani kafin ka aika rahotonka.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Shigar da adireshin imel mai inganci ko ka bar shi fanko.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Ana aika rahotonka…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>An aika rahoto cikin nasara. Za mu iya amsa maka ta {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>An aika rahoto cikin nasara. Don bibiya, aika imel zuwa support@negativestarinnovators.com kuma ka haɗa lambar shaidarka.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Lambar shaida: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kwafi lambar</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Ba a aika rahoto ba: {0}</value></data>
 </root>

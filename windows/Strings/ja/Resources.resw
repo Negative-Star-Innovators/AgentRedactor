@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>このエントリは既に存在します。</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>問題を報告</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>問題を報告</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Negative Star Innovators に報告を送信します。以下の情報を確認し、報告を送信 を選択するまで何も送信されません。</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>プライバシーポリシー</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>送信される情報</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>アプリ: {0} (エンジン {1})
+OS: {2} {3} | アーキテクチャ: {4}
+チャネル: {5} | パッケージ: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>メールアドレス (任意、この報告への返信専用)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>何が問題でしたか？ (必須)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>問題の内容、期待していた動作、および再現手順を入力してください。</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>ログを含める</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>以下のログを確認してください。機密情報が含まれている場合は、ログを含める の選択を解除してください。</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>標準ログが記録されていません。トラフィックログを含めるには ロギングを有効にする をオンにして問題を再現するか、ログなしで説明を送信してください。</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>以下に {0} 件のログエントリを表示しています。</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>報告を送信</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>完了</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>報告を送信する前に説明を入力してください。</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>有効なメールアドレスを入力するか、空のままにしてください。</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>報告を送信しています…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>報告が正常に送信されました。{0} 宛てに返信する場合があります。</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>報告が正常に送信されました。フォローアップが必要な場合は、照会番号を添えて support@negativestarinnovators.com までメールでお問い合わせください。</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>照会番号: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>番号をコピー</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>報告を送信できませんでした: {0}</value></data>
 </root>

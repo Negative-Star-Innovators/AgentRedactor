@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>רשומה זו כבר קיימת.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>דווח על בעיה</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>דווח על בעיה</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>שלח דיווח אל Negative Star Innovators. דבר לא נשלח עד שתעבור על המידע שלהלן ותבחר שלח דיווח.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>מדיניות פרטיות</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>מידע שיישלח</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>יישום: {0} (מנוע {1})
+מערכת הפעלה: {2} {3} | ארכיטקטורה: {4}
+ערוץ: {5} | חבילה: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>כתובת דוא"ל (אופציונלי, לתגובות על דיווח זה בלבד)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>מה השתבש? (נדרש)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>תאר את הבעיה, את מה שציפית שיקרה ואת השלבים לשחזור הבעיה.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>כלול יומנים</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>סקור את היומנים שלהלן. אם מידע כלשהו נראה רגיש, בטל את הסימון של כלול יומנים.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>לא תועדו יומנים רגילים. הפעל את אפשר רישום ושחזר את הבעיה כדי לכלול יומני תעבורה, או שלח את התיאור ללא יומנים.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} רשומות יומן מוצגות להלן.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>שלח דיווח</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>ביטול</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>סיום</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>הזן תיאור לפני שליחת הדיווח.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>הזן כתובת דוא"ל תקינה או השאר שדה זה ריק.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>שולח את הדיווח…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>הדיווח נשלח בהצלחה. ייתכן שנשיב לך בכתובת {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>הדיווח נשלח בהצלחה. להמשך טיפול, שלח דוא"ל אל support@negativestarinnovators.com וציין את מספר האסמכתא שלך.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>אסמכתא: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>העתק אסמכתא</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>הדיווח לא נשלח: {0}</value></data>
 </root>

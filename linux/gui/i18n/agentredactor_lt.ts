@@ -179,6 +179,10 @@
       <translation>Pašalinti</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Pranešti apie problemą</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Rodyti API raktą</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Paslaptis</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Užklausos: %1 PII: %2 Regex: %3 Raktiniai žodžiai: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Variklis neveikia – bandoma iš naujo…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Neteisinga regex sintaksė.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Toks įrašas jau yra.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Prievadas %1 jau naudojamas</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Toks įrašas jau yra.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Neteisingas slaptažodis.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Tai visam laikui ištrins dabartinį žurnalo failą ir visus archyvuotus sesijų žurnalus. To nebus galima atšaukti.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Užklausos: %1 PII: %2 Regex: %3 Raktiniai žodžiai: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Norėdami atrakinti, įveskite pagrindinį slaptažodį.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Pranešti apie problemą</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Siųskite pranešimą įmonei Negative Star Innovators. Niekas nebus išsiųsta, kol neperžiūrėsite toliau pateiktos informacijos ir nepasirinksite Siųsti pranešimą.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Privatumo politika</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informacija, kuri bus siunčiama</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>El. pašto adresas (neprivaloma, tik atsakymams apie šį pranešimą)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Aprašykite problemą, ko tikėjotės ir veiksmus jai atkurti.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Kas nutiko? (privaloma)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Įtraukti žurnalus</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Peržiūrėkite toliau pateiktus žurnalus. Jei kas nors atrodo neskelbtina, atžymėkite Įtraukti žurnalus.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Siųsti pranešimą</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Atšaukti</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Siunčiamas jūsų pranešimas…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kopijuoti numerį</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Atlikta</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Neįrašyta jokių standartinių žurnalų. Įjunkite parinktį Įjungti registravimą ir atkurkite problemą, kad įtrauktumėte srauto žurnalus, arba siųskite aprašymą be žurnalų.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Toliau rodoma %1 žurnalo įrašų.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Įveskite galiojantį el. pašto adresą arba palikite lauką tuščią.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Prieš siųsdami pranešimą įveskite aprašymą.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Nuorodos numeris: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Pranešimas sėkmingai pateiktas. Dėl tolesnių veiksmų rašykite el. paštu support@negativestarinnovators.com ir nurodykite savo nuorodos numerį.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Pranešimas sėkmingai pateiktas. Galime atsakyti jums adresu %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Palaikymo tarnyba grąžino netikėtą atsakymą.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Pranešimas neišsiųstas: %1</translation>
     </message>
   </context>
 </TS>

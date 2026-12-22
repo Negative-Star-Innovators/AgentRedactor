@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>இந்த பதிவு ஏற்கனவே உள்ளது.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>சிக்கல் அறிக்கை அனுப்பு</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>சிக்கல் அறிக்கை அனுப்பு</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Negative Star Innovators நிறுவனத்திற்கு அறிக்கை அனுப்பவும். கீழே உள்ள தகவலை மதிப்பாய்வு செய்து அறிக்கை அனுப்பு என்பதைத் தேர்ந்தெடுக்கும் வரை எதுவும் அனுப்பப்படாது.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>தனியுரிமைக் கொள்கை</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>அனுப்பப்படும் தகவல்</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>செயலி: {0} (இயந்திரம் {1})
+OS: {2} {3} | கட்டமைப்பு: {4}
+சேனல்: {5} | தொகுப்பு: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>மின்னஞ்சல் முகவரி (விருப்பமானது, இந்த அறிக்கை குறித்த பதில்களுக்கு மட்டும்)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>என்ன தவறு நடந்தது? (தேவை)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>சிக்கல், நீங்கள் எதிர்பார்த்தது மற்றும் அதை மீண்டும் உருவாக்கும் படிகளை விவரிக்கவும்.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>பதிவுகளைச் சேர்</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>கீழே உள்ள பதிவுகளை மதிப்பாய்வு செய்யவும். ஏதேனும் முக்கியத் தகவலாகத் தெரிந்தால், பதிவுகளைச் சேர் என்பதைத் தேர்வுநீக்கவும்.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>நிலையான பதிவுகள் எதுவும் பதிவு செய்யப்படவில்லை. போக்குவரத்துப் பதிவுகளைச் சேர்க்க பதிவு செய்வதை இயக்கு என்பதை இயக்கி சிக்கலை மீண்டும் உருவாக்கவும், அல்லது பதிவுகள் இல்லாமல் உங்கள் விளக்கத்தை அனுப்பவும்.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} பதிவு உள்ளீடுகள் கீழே காட்டப்பட்டுள்ளன.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>அறிக்கை அனுப்பு</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>రத்தు செய్</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>முடிந்தது</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>உங்கள் அறிக்கையை அனுப்புவதற்கு முன் விளக்கத்தை உள்ளிடவும்.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும் அல்லது காலியாக விடவும்.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>உங்கள் அறிக்கை அனுப்பப்படுகிறது…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>அறிக்கை வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது. நாங்கள் உங்களுக்கு {0} முகவரியில் பதிலளிக்கக்கூடும்.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>அறிக்கை வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது. தொடர் நடவடிக்கைக்கு, support@negativestarinnovators.com என்ற முகவரிக்கு மின்னஞ்சல் அனுப்பி உங்கள் குறிப்பு எண்ணைச் சேர்க்கவும்.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>குறிப்பு எண்: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>குறிப்பை நகலெடு</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>அறிக்கை அனுப்பப்படவில்லை: {0}</value></data>
 </root>

@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Ilyen bejegyzés már létezik.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Probléma jelentése</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Probléma jelentése</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Küldjön jelentést a Negative Star Innovators részére. Semmi sem kerül elküldésre, amíg át nem tekinti az alábbi adatokat és ki nem választja a Jelentés küldése gombot.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Adatvédelmi irányelvek</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Elküldésre kerülő adatok</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Alkalmazás: {0} (motor {1})
+OS: {2} {3} | Architektúra: {4}
+Csatorna: {5} | Csomag: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-mail-cím (nem kötelező, csak erre a jelentésre adott válaszokhoz)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Mi romlott el? (kötelező)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Írja le a problémát, mit várt, és a reprodukálás lépéseit.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Naplók mellékelése</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Tekintse át az alábbi naplókat. Ha bármi bizalmasnak tűnik, törölje a Naplók mellékelése jelölést.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Nincsenek rögzített normál naplók. Kapcsolja be a Naplózás engedélyezése beállítást, és reprodukálja a problémát a forgalmi naplók mellékeléséhez, vagy küldje el a leírást naplók nélkül.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Alább {0} naplóbejegyzés látható.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Jelentés küldése</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Mégse</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Kész</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>A jelentés elküldése előtt adjon meg egy leírást.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Adjon meg egy érvényes e-mail-címet, vagy hagyja üresen.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Jelentés küldése…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>A jelentés sikeresen elküldve. Válaszolhatunk Önnek a(z) {0} címen.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>A jelentés sikeresen elküldve. További egyeztetéshez írjon a support@negativestarinnovators.com címre, és tüntesse fel a hivatkozási számát.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Hivatkozás: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Hivatkozás másolása</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>A jelentés nem lett elküldve: {0}</value></data>
 </root>

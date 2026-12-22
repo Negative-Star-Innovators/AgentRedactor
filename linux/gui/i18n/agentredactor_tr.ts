@@ -179,6 +179,10 @@
       <translation>Kaldır</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Sorun bildir</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>API anahtarını göster</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Gizli</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>İstekler: %1 PII: %2 Regex: %3 Anahtar Kelimeler: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Motor çalışmıyor — yeniden deneniyor…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Geçersiz regex sözdizimi.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Bu girdi zaten var.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Port %1 zaten kullanımda</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Bu girdi zaten var.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Yanlış şifre.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Bu işlem mevcut günlük dosyasını ve tüm arşivlenmiş oturum günlüklerini kalıcı olarak silecektir. Bu işlem geri alınamaz.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>İstekler: %1 PII: %2 Regex: %3 Anahtar Kelimeler: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Kilidi açmak için ana şifrenizi girin.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Sorun bildir</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Negative Star Innovators'a rapor gönderin. Aşağıdaki bilgileri inceleyip Rapor gönder'i seçmedikçe hiçbir şey gönderilmez.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Gizlilik politikası</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Gönderilecek bilgiler</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-posta adresi (isteğe bağlı, yalnızca bu raporla ilgili yanıtlar için)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Sorunu, beklediğiniz sonucu ve yeniden oluşturma adımlarını açıklayın.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Sorun nedir? (gerekli)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Günlükleri dahil et</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Aşağıdaki günlükleri inceleyin. Hassas görünen bir şey varsa Günlükleri dahil et seçeneğinin işaretini kaldırın.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Rapor gönder</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>İptal</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Raporunuz gönderiliyor…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Referansı kopyala</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Bitti</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Standart günlük kaydedilmedi. Trafik günlüklerini dahil etmek için Günlüğe kaydetmeyi etkinleştir ayarını açıp sorunu yeniden oluşturun veya açıklamanızı günlükler olmadan gönderin.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Aşağıda %1 günlük girişi gösteriliyor.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Geçerli bir e-posta adresi girin veya boş bırakın.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Raporunuzu göndermeden önce bir açıklama girin.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Referans: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Rapor başarıyla gönderildi. Takip için support@negativestarinnovators.com adresine e-posta gönderin ve referans numaranızı ekleyin.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Rapor başarıyla gönderildi. Size %1 adresinden yanıt verebiliriz.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Destek hizmeti beklenmeyen bir yanıt döndürdü.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Rapor gönderilemedi: %1</translation>
     </message>
   </context>
 </TS>

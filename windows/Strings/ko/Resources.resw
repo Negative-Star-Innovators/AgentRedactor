@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>이미 존재하는 항목입니다.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>문제 보고</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>문제 보고</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Negative Star Innovators에 보고서를 보냅니다. 아래 정보를 검토하고 보고서 보내기를 선택하기 전까지는 아무것도 전송되지 않습니다.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>개인정보 처리방침</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>전송될 정보</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>앱: {0} (엔진 {1})
+OS: {2} {3} | 아키텍처: {4}
+채널: {5} | 패키지: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>이메일 주소 (선택 사항, 이 보고서에 대한 회신 전용)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>어떤 문제가 발생했나요? (필수)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>문제 내용, 예상한 동작 및 재현 단계를 설명하세요.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>로그 포함</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>아래 로그를 검토하세요. 민감한 정보가 보이면 로그 포함 선택을 해제하세요.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>기록된 표준 로그가 없습니다. 트래픽 로그를 포함하려면 로깅 활성화를 켜고 문제를 재현하거나 로그 없이 설명을 보내세요.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>아래에 {0}개의 로그 항목이 표시됩니다.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>보고서 보내기</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>취소</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>완료</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>보고서를 보내기 전에 설명을 입력하세요.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>올바른 이메일 주소를 입력하거나 비워 두세요.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>보고서 보내는 중…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>보고서가 제출되었습니다. {0}(으)로 회신할 수 있습니다.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>보고서가 제출되었습니다. 후속 문의는 참조 번호를 포함하여 support@negativestarinnovators.com으로 이메일을 보내세요.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>참조 번호: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>참조 번호 복사</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>보고서 전송 실패: {0}</value></data>
 </root>

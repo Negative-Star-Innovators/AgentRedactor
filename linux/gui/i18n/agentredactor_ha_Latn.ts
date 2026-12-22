@@ -179,6 +179,10 @@
       <translation>Cire</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Ba da rahoton matsala</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Nuna maɓallin API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Sirrin</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Buƙatun: %1 PII: %2 Regex: %3 Mahimman kalmomi: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Injin baya aiki - sake gwadawa…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Rubutun regex mara inganci.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Wannan shigarwa ta riga ta wanzu.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>An riga an fara amfani da tashar jiragen ruwa %1</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Wannan shigarwa ta riga ta wanzu.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Kalmar sirri mara daidai.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Wannan zai share fayil ɗin log ɗin na yanzu da duk bayanan zaman da aka adana har abada. Ba za a iya soke wannan ba.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Buƙatun: %1 PII: %2 Regex: %3 Mahimman kalmomi: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Shigar da babban kalmar sirri don buɗewa.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Ba da rahoton matsala</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Aika rahoto zuwa ga Negative Star Innovators. Ba za a aika komai ba har sai ka duba bayanan da ke ƙasa kuma ka zaɓi Aika rahoto.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Manufar sirri</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Bayanan da za a aika</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Adireshin imel (na zaɓi, don amsa game da wannan rahoto kaɗai)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Bayyana matsalar, abin da ka yi tsammani, da matakan sake haifar da ita.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Me ya faru ba daidai ba? (ana buƙata)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Haɗa rajistoci</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Duba rajistocin da ke ƙasa. Idan wani abu ya yi kama da mai mahimmanci, cire zaɓin Haɗa rajistoci.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Aika rahoto</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Soke</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Ana aika rahotonka…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kwafi lambar</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>An gama</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Ba a adana rajistoci na yau da kullum ba. Kunna zaɓin Kunna shiga sannan ka sake haifar da matsalar don haɗa rajistocin zirga-zirga, ko ka aika bayaninka ba tare da rajistoci ba.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>An nuna shigarwar rajista %1 a ƙasa.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Shigar da adireshin imel mai inganci ko ka bar shi fanko.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Shigar da bayani kafin ka aika rahotonka.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Lambar shaida: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>An aika rahoto cikin nasara. Don bibiya, aika imel zuwa support@negativestarinnovators.com kuma ka haɗa lambar shaidarka.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>An aika rahoto cikin nasara. Za mu iya amsa maka ta %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Sabis ɗin tallafi ya dawo da amsa da ba a yi tsammani ba.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Ba a aika rahoto ba: %1</translation>
     </message>
   </context>
 </TS>

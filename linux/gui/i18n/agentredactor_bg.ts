@@ -179,6 +179,10 @@
       <translation>Премахване</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Докладване на проблем</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Показване на API ключ</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Тайна</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Заявки: %1 PII: %2 Regex: %3 Ключови думи: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Двигателят не работи — опитвам отново...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Невалиден regex синтаксис.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Вече има такъв елемент.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Порт %1 вече се използва</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Вече има такъв елемент.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Грешна парола.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Това ще изтрие перманентно текущия лог файл и всички архивирани логове от сесии. Не може да бъде отменено.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Заявки: %1 PII: %2 Regex: %3 Ключови думи: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Въведете вашата главна парола, за да отключите.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Докладване на проблем</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Изпратете доклад до Negative Star Innovators. Нищо не се изпраща, докато не прегледате информацията по-долу и не изберете Изпрати доклад.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Политика за поверителност</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Информация, която ще бъде изпратена</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Имейл адрес (незадължително, само за отговори относно този доклад)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Опишете проблема, какво сте очаквали и стъпките за възпроизвеждането му.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Какво се обърка? (задължително)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Включи журнали</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Прегледайте журналите по-долу. Ако нещо изглежда поверително, премахнете отметката от Включи журнали.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Изпрати доклад</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Отказ</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Изпращане на доклада ви…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Копирай номера</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Готово</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Няма записани стандартни журнали. Включете Активиране на регистриране и възпроизведете проблема, за да включите журнали за трафика, или изпратете описанието без журнали.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>По-долу са показани %1 записа в журнала.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Въведете валиден имейл адрес или оставете полето празно.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Въведете описание, преди да изпратите доклада си.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Референтен номер: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Докладът е изпратен успешно. За проследяване пишете на support@negativestarinnovators.com и включете вашия референтен номер.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Докладът е изпратен успешно. Може да ви отговорим на %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Услугата за поддръжка върна неочакван отговор.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Докладът не е изпратен: %1</translation>
     </message>
   </context>
 </TS>

@@ -179,6 +179,10 @@
       <translation>Alisin</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Mag-ulat ng problema</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Ipakita ang API key</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Sekreto</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Mga Kahilingan: %1 PII: %2 Regex: %3 Mga Keyword: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Hindi tumatakbo ang makina — muling sinusubukan...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Di-wastong regex syntax.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Mayroon nang ganitong entry.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Ang port %1 ay ginagamit na</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Mayroon nang ganitong entry.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Maling password.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Permanente nitong buburahin ang kasalukuyang log file at lahat ng naka-archive na session logs. Hindi ito maibabalik.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Mga Kahilingan: %1 PII: %2 Regex: %3 Mga Keyword: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Ilagay ang iyong master password para i-unlock.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Mag-ulat ng problema</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Magpadala ng ulat sa Negative Star Innovators. Walang ipapadala hangga't hindi mo nasusuri ang impormasyon sa ibaba at napipili ang Ipadala ang ulat.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Patakaran sa privacy</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Impormasyong ipapadala</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Email address (opsyonal, para lamang sa mga tugon tungkol sa ulat na ito)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Ilarawan ang problema, ang inaasahan mo, at mga hakbang upang maulit ito.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Ano ang naging mali? (kinakailangan)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Isama ang mga log</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Suriin ang mga log sa ibaba. Kung may mukhang sensitibo, alisin sa pagkakapili ang Isama ang mga log.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Ipadala ang ulat</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Kanselahin</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Ipinapadala ang iyong ulat…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kopyahin ang reference</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Tapos na</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Walang naitalang karaniwang log. I-on ang Paganahin ang pag-log at ulitin ang isyu upang maisama ang mga log ng trapiko, o ipadala ang iyong paglalarawan nang walang mga log.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 entry ng log ang ipinapakita sa ibaba.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Maglagay ng wastong email address o iwanang walang laman.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Maglagay ng paglalarawan bago ipadala ang iyong ulat.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Reference: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Matagumpay na naisumite ang ulat. Para sa follow-up, mag-email sa support@negativestarinnovators.com at isama ang iyong reference number.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Matagumpay na naisumite ang ulat. Maaari kaming sumagot sa iyo sa %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Nagbalik ang serbisyo ng suporta ng hindi inaasahang tugon.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Hindi naipadala ang ulat: %1</translation>
     </message>
   </context>
 </TS>

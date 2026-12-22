@@ -179,6 +179,10 @@
       <translation>移除</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>報告問題</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>顯示 API 金鑰</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>機密</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>請求：%1 PII：%2 正規表示式：%3 關鍵字：%4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>引擎未運作 — 正在重試...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>規則運算式語法無效。</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>此條目已存在。</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>連接埠 %1 已被使用</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>此條目已存在。</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>密碼錯誤。</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>這將永久刪除目前記錄檔和所有已封存的作業記錄。無法復原。</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>請求：%1 PII：%2 正規表示式：%3 關鍵字：%4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>輸入您的主密碼進行解鎖。</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>報告問題</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>向 Negative Star Innovators 傳送報告。在您檢視以下資訊並選取傳送報告之前，不會傳送任何內容。</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>隱私權政策</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>將傳送的資訊</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>電子郵件地址（選填，僅用於回覆此報告）</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>請描述問題、您的預期結果以及重現步驟。</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>發生了什麼問題？（必填）</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>包含記錄</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>請檢視下方的記錄。若有任何敏感資訊，請取消勾選包含記錄。</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>傳送報告</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>正在傳送您的報告…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>複製編號</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>完成</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>未錄得標準記錄。請開啟啟用日誌記錄並重現問題以包含流量記錄，或在不包含記錄的情況下傳送您的描述。</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>下方顯示 %1 筆記錄項目。</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>請輸入有效的電子郵件地址或留空。</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>傳送報告前請先輸入描述。</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>參考編號：%1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>報告已成功提交。如需後續追蹤，請寄信至 support@negativestarinnovators.com 並附上您的參考編號。</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>報告已成功提交。我們可能會透過 %1 回覆您。</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>支援服務傳回了非預期的回應。</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>報告未傳送：%1</translation>
     </message>
   </context>
 </TS>
