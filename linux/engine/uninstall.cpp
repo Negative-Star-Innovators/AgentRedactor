@@ -4,14 +4,18 @@
 
 #include <cerrno>
 #include <csignal>
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <optional>
 #include <signal.h>
+#include <sstream>
 #include <string>
+#include <sys/stat.h>
 #include <sys/types.h>
 #include <thread>
 #include <vector>
@@ -75,15 +79,132 @@ std::vector<pid_t> PidsOf(const char* name) {
     return result;
 }
 
+std::optional<fs::path> ReadExeLink(pid_t pid) {
+    std::error_code ec;
+    fs::path target = fs::read_symlink(fs::path("/proc") / std::to_string(pid) / "exe", ec);
+    if (ec) return std::nullopt;
+    return target;
+}
+
+// For an exe path inside an AppImage FUSE mount (e.g.
+// /tmp/.mount_AgentRkcfEpJ/usr/bin/agentredactor) returns the mount root -
+// the /.mount_* directory itself.
+std::optional<fs::path> AppImageMountRoot(const fs::path& exe) {
+    fs::path root = exe.root_path();
+    const fs::path rel = exe.relative_path();
+    for (const auto& part : rel) {
+        root /= part;
+        const std::string name = part.string();
+        if (name.rfind(".mount_", 0) == 0) return root;
+    }
+    return std::nullopt;
+}
+
+// Basename of the file a process's AppImage FUSE mount was created from, as
+// recorded in its mountinfo (this runtime reports the basename only, e.g.
+// "AgentRedactor.AppImage"). Empty when `root` is not a fuse mount.
+std::optional<std::string> MountSourceBasenameFor(pid_t pid, const fs::path& root) {
+    std::ifstream in("/proc/" + std::to_string(pid) + "/mountinfo");
+    if (!in) return std::nullopt;
+    const std::string rootStr = root.string();
+    std::string line;
+    while (std::getline(in, line)) {
+        const auto sep = line.find(" - ");
+        if (sep == std::string::npos) continue;
+        std::istringstream left(line.substr(0, sep));
+        std::vector<std::string> fields;
+        for (std::string field; left >> field;) fields.push_back(field);
+        // fields: id parent major:minor root mount_point options...
+        if (fields.size() < 5 || fields[4] != rootStr) continue;
+        std::istringstream right(line.substr(sep + 3));
+        std::string fstype, source;
+        right >> fstype >> source;
+        if (fstype.rfind("fuse.", 0) != 0) return std::nullopt;
+        return source;
+    }
+    return std::nullopt;
+}
+
+// True when the process holds an fd open on /dev/fuse - i.e. it is a FUSE
+// daemon (an AppImage runtime). Killing a daemon tears its mount down under
+// every process still running from it (the uninstaller itself runs from such
+// a mount), so daemons are never signaled.
+bool HoldsFuseDevice(pid_t pid) {
+    const fs::path fdDir = fs::path("/proc") / std::to_string(pid) / "fd";
+    std::error_code ec;
+    for (const auto& entry : fs::directory_iterator(fdDir, ec)) {
+        const auto target = fs::read_symlink(entry.path(), ec);
+        if (!ec && target == "/dev/fuse") return true;
+    }
+    return false;
+}
+
+// True when the process belongs to THIS installation: either its executable
+// is the same file we are running from (dev tree, extracted appdir) or it
+// runs from an AppImage FUSE mount of a file with the same basename as ours.
+// Per-invocation mounts make exe paths unique to each run, and this runtime
+// reports only the basename as the mount source, so the basename is the
+// strongest identity available; a same-named copy from another directory can
+// still match, but its daemon is never touched and its files are intact.
+// Foreign installs and unrelated processes are otherwise never matched.
+bool IsSameInstallation(pid_t pid, const fs::path& selfExe, const std::optional<fs::path>& appImage) {
+    const auto exe = ReadExeLink(pid);
+    if (!exe) return false;
+    if (*exe == selfExe) return true;
+    if (!appImage) return false;
+    const auto root = AppImageMountRoot(*exe);
+    if (!root) return false;
+    const auto source = MountSourceBasenameFor(pid, *root);
+    return source && *source == appImage->filename().string();
+}
+
+// kill(pid, 0) still succeeds on a zombie whose parent has not reaped it, so
+// a process that already exited could look alive for seconds. Consult
+// /proc/<pid>/stat for the real state; without /proc fall back to kill(pid, 0).
+bool IsAlive(pid_t pid) {
+    if (::kill(pid, 0) != 0) return false;
+    std::ifstream in("/proc/" + std::to_string(pid) + "/stat");
+    if (!in) return true;
+    const std::string stat((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    const auto close = stat.rfind(')');
+    if (close == std::string::npos || close + 2 >= stat.size()) return true;
+    return stat[close + 2] != 'Z';
+}
+
 void StopOtherInstances() {
     const pid_t self = getpid();
+    const auto selfExe = ReadExeLink(self);
+    const auto appImage = AppImagePath();
+
     std::vector<pid_t> targets;
-    // "agentredactor-gui" is the bash wrapper in the AppImage/appdir layout;
-    // the process it exec's is "agentredactor-gui.real", so match both.
+    std::vector<std::pair<pid_t, std::string>> skipped;
+    // The GUI runs as process name "agentredactor-gui" (the wrapper exec's
+    // agentredactor-gui.real with that argv[0]); the engine/CLI is
+    // "agentredactor". pidof matches comm or the full argv[0].
     for (const char* name : {"agentredactor-gui", "agentredactor-gui.real", "agentredactor"}) {
         for (pid_t pid : PidsOf(name)) {
-            if (pid != self && pid > 0) targets.push_back(pid);
+            if (pid == self || pid <= 1) continue;
+            if (std::find(targets.begin(), targets.end(), pid) != targets.end()) continue;
+            if (HoldsFuseDevice(pid)) {
+                // An AppImage runtime (FUSE daemon). Never signal it: its
+                // death unmounts the squashfs under every process running
+                // from it - including the uninstaller itself (SIGBUS).
+                skipped.emplace_back(pid, "AppImage runtime (FUSE daemon)");
+                continue;
+            }
+            if (selfExe && IsSameInstallation(pid, *selfExe, appImage)) {
+                targets.push_back(pid);
+            } else {
+                const auto exe = ReadExeLink(pid);
+                skipped.emplace_back(pid, exe ? exe->string() : "unknown executable");
+            }
         }
+    }
+    for (const auto& [pid, exe] : skipped) {
+        std::fprintf(stderr,
+            "Skipping pid %d (%s): it is not this Agent Redactor installation.\n"
+            "Stop it manually if it should be removed.\n",
+            pid, exe.c_str());
     }
     if (targets.empty()) return;
 
@@ -94,14 +215,14 @@ void StopOtherInstances() {
     for (int i = 0; i < 20; ++i) {
         bool anyAlive = false;
         for (pid_t pid : targets) {
-            if (::kill(pid, 0) == 0) anyAlive = true;
+            if (IsAlive(pid)) anyAlive = true;
         }
         if (!anyAlive) return;
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
 
     for (pid_t pid : targets) {
-        if (::kill(pid, 0) == 0) ::kill(pid, SIGKILL);
+        if (IsAlive(pid)) ::kill(pid, SIGKILL);
     }
 }
 
