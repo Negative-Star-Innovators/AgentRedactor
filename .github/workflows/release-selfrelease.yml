@@ -89,9 +89,12 @@ jobs:
       fail-fast: false
       matrix:
         arch: [x64, arm64]
-    # Build each architecture natively, same runner pattern as build-msix.yml:
-    # x64 on windows-latest, ARM64 on the free ARM64 hosted runner.
-    runs-on: ${{ matrix.arch == 'x64' && 'windows-latest' || 'windows-11-arm' }}
+    # Both architectures compile on x64 runners: MSVC cross-compiles ARM64
+    # from an x64 host (build.ps1 already forces the 64-bit host tools for
+    # ARM64). The install/upgrade E2Es execute the built binaries, so those
+    # moved to a separate install-e2e job on hardware matching each target
+    # arch (see below).
+    runs-on: windows-latest
     env:
       RUN_BUILD: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch') || (github.event_name == 'workflow_dispatch' && !inputs.publish)) && needs.changes.outputs.windows == 'true' }}
       # Tags and dispatches supply a version; main and PR builds use version.txt.
@@ -232,10 +235,107 @@ jobs:
           if (-not $json.Assets -or $json.Assets.Count -eq 0) { throw "$feed has no assets" }
           Write-Host "Velopack output OK: $($json.Assets.Count) asset(s) in releases.$channel.json"
 
-      # Gate the publish on tests: settings-migration coverage against the
-      # just-built exe (both arches), then the fresh-install E2E and the
-      # upgrade E2E (previous live release -> this build, both arches). All
-      # must pass before anything is uploaded (no continue-on-error).
+      # The settings-migration tests and the install/upgrade E2Es execute the
+      # built binaries, so they run in the install-e2e job below on hardware
+      # matching each target arch — the build itself is cross-compiled here
+      # on an x64 runner.
+
+      # Keep the raw Velopack output around per arch — the publish job below
+      # downloads both, and they help debug failed/odd releases. Runs even
+      # when an earlier test step failed, so failed runs still yield their
+      # packages (needed to re-seed R2 from a PR build).
+      - name: Upload Velopack output artifact
+        if: always() && env.RUN_BUILD == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: AgentRedactor-velopack-${{ env.EXPECTED_VERSION }}-${{ matrix.arch }}
+          path: repo/windows/build/${{ matrix.arch == 'x64' && 'velopack' || 'velopack-arm64' }}
+          retention-days: 30
+
+      # Upload the unpackaged SelfRelease build so the reusable GUI-test jobs
+      # below and the install-e2e job can use it without recompiling. The
+      # install-e2e job runs on PRs too, so this uploads whenever the build
+      # runs. models/, obj/ and the .pdb are excluded, mirroring
+      # the release-bin artifacts in build-msix.yml.
+      - name: Upload SelfRelease binaries artifact
+        if: env.RUN_BUILD == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.arch == 'x64' && 'AgentRedactor-selfrelease-bin' || 'AgentRedactor-selfrelease-bin-arm64' }}
+          path: |
+            repo/windows/build/${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}/Release
+            !repo/windows/build/${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}/Release/models
+            !repo/windows/build/${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}/Release/obj
+            !repo/windows/build/${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}/Release/*.pdb
+          compression-level: 0
+          retention-days: 7
+
+  # Settings-migration tests and install/upgrade E2Es execute the built
+  # binaries, so each leg runs on hardware matching its target architecture
+  # (the build itself is cross-compiled on x64 runners). Downloads the
+  # artifacts the build job uploaded and runs the same checks that used to
+  # live inside the build job. Gates the release the same way: a failed
+  # install-e2e makes the candidate run fail, and publish only promotes
+  # successful main candidates.
+  install-e2e:
+    needs: [changes, build]
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch') || (github.event_name == 'workflow_dispatch' && !inputs.publish)
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+    runs-on: ${{ matrix.arch == 'x64' && 'windows-latest' || 'windows-11-arm' }}
+    env:
+      RUN_BUILD: ${{ needs.changes.outputs.windows == 'true' }}
+      EXPECTED_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || inputs.version }}
+    steps:
+      - name: Checkout
+        if: env.RUN_BUILD == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      # PR builds stamp a version one patch above live in the BUILD job (so
+      # the upgrade E2E has something to upgrade to), which also names the
+      # velopack artifact. Re-resolve here BEFORE any download: the static
+      # EXPECTED_VERSION env is empty on pull_request events, so without
+      # this the artifact lookup uses a bare "--x64" name and fails.
+      - name: Resolve expected version (PR stamping parity)
+        if: env.RUN_BUILD == 'true'
+        shell: pwsh
+        run: |
+          $expected = $env:EXPECTED_VERSION.Trim().TrimStart('v', 'V')
+          if (-not $expected) {
+            $fileVersion = (Get-Content -Raw repo/windows/version.txt).Trim()
+            $expected = $fileVersion
+            if ('${{ github.event_name }}' -eq 'pull_request') {
+              $feed = try { Invoke-RestMethod -Uri 'https://api.agentredactor.negativestarinnovators.com/updates/win/releases.win.json' -UserAgent 'AgentRedactor/1.0 (CI)' } catch { $null }
+              $live = $feed.Assets | Where-Object { $_.Version -and ("$($_.Type)" -in '1', 'Full') } |
+                ForEach-Object { $_.Version.TrimStart('v','V') } |
+                Sort-Object { [version]$_ } | Select-Object -Last 1
+              if ($live -and [version]$fileVersion -le [version]$live) {
+                $v = [version]$live
+                $expected = '{0}.{1}.{2}' -f $v.Major, $v.Minor, ($v.Build + 1)
+              }
+            }
+            echo "EXPECTED_VERSION=$expected" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+          Write-Host "install-e2e expected version: $expected"
+
+      - name: Download built binaries
+        if: env.RUN_BUILD == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.arch == 'x64' && 'AgentRedactor-selfrelease-bin' || 'AgentRedactor-selfrelease-bin-arm64' }}
+          path: repo/windows/build/${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}/Release
+
+      - name: Download Velopack output
+        if: env.RUN_BUILD == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: AgentRedactor-velopack-${{ env.EXPECTED_VERSION }}-${{ matrix.arch }}
+          path: repo/windows/build/${{ matrix.arch == 'x64' && 'velopack' || 'velopack-arm64' }}
+
       - name: Set up Python
         if: env.RUN_BUILD == 'true'
         uses: actions/setup-python@v5
@@ -328,35 +428,6 @@ jobs:
           AGENTREDACTOR_FEED_DIR: ${{ github.workspace }}/repo/windows/build/${{ matrix.arch == 'x64' && 'velopack' || 'velopack-arm64' }}
           AGENTREDACTOR_EXPECT_VERSION: ${{ env.EXPECTED_VERSION }}
         run: python -m pytest repo/tests/migration/test_selfrelease_upgrade.py -v
-
-      # Keep the raw Velopack output around per arch — the publish job below
-      # downloads both, and they help debug failed/odd releases. Runs even
-      # when an earlier test step failed, so failed runs still yield their
-      # packages (needed to re-seed R2 from a PR build).
-      - name: Upload Velopack output artifact
-        if: always() && env.RUN_BUILD == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: AgentRedactor-velopack-${{ env.EXPECTED_VERSION }}-${{ matrix.arch }}
-          path: repo/windows/build/${{ matrix.arch == 'x64' && 'velopack' || 'velopack-arm64' }}
-          retention-days: 30
-
-      # Upload the unpackaged SelfRelease build so the reusable GUI-test jobs
-      # below can test it without recompiling. Skipped on PRs, where those
-      # jobs don't run. models/, obj/ and the .pdb are excluded, mirroring
-      # the release-bin artifacts in build-msix.yml.
-      - name: Upload SelfRelease binaries artifact
-        if: ((github.ref == 'refs/heads/main' && github.event_name == 'push') || (github.event_name == 'workflow_dispatch' && !inputs.publish)) && needs.changes.outputs.windows == 'true' && env.RUN_BUILD == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.arch == 'x64' && 'AgentRedactor-selfrelease-bin' || 'AgentRedactor-selfrelease-bin-arm64' }}
-          path: |
-            repo/windows/build/${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}/Release
-            !repo/windows/build/${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}/Release/models
-            !repo/windows/build/${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}/Release/obj
-            !repo/windows/build/${{ matrix.arch == 'x64' && 'x64' || 'ARM64' }}/Release/*.pdb
-          compression-level: 0
-          retention-days: 7
 
   # FlaUI GUI tests run against final main candidates and dry-run dispatches.
   # Their results are part of the candidate run's successful conclusion.
