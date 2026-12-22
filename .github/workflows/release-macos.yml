@@ -195,6 +195,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
 
       - name: Install test dependencies
         if: env.RUN_BUILD == 'true'
@@ -208,13 +210,22 @@ jobs:
       # same files the other platforms ship) and the gitignored weights are
       # downloaded from the same R2 models endpoint the app itself uses.
       # Cached across runs.
+      - name: Resolve model version (ETag)
+        if: env.RUN_BUILD == 'true'
+        run: |
+          etag=unavailable
+          if e=$(curl -fsI --max-time 15 https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data | sed -n 's/^[Ee][Tt][Aa][Gg]: *//p' | tr -d '\r"'); then
+            [ -n "$e" ] && etag=${e#W/}
+          fi
+          echo "MODEL_ETAG=$etag" >> "$GITHUB_ENV"
+
       - name: Cache ONNX model weights
         if: env.RUN_BUILD == 'true'
         id: model-cache
         uses: actions/cache@v4
         with:
           path: ~/Library/Application Support/AgentRedactor/models
-          key: onnx-model-ner-macos-v1
+          key: onnx-model-ner-macos-${{ env.MODEL_ETAG }}
 
       - name: Stage model files (cache miss only)
         if: env.RUN_BUILD == 'true' && steps.model-cache.outputs.cache-hit != 'true'

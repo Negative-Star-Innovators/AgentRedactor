@@ -85,14 +85,26 @@ jobs:
           run-id: ${{ inputs.run-id }}
           path: ${{ env.RELEASE_DIR }}
 
-      # The ONNX weights are ~1.6 GB; cache them across runs. Bump v1 to
-      # invalidate. Restored cache makes the download step below a no-op.
-      # Arch-neutral file, shared between both legs.
+      # The ONNX weights are ~1.6 GB; cache them across runs. The key carries
+      # the model's ETag, so a new model version invalidates automatically
+      # (no manual "bump vN"). Restored cache makes the download step below a
+      # no-op. Arch-neutral file, shared between both legs and with Build MSIX
+      # (same key + same path layout there).
+      - name: Resolve model version (ETag)
+        shell: pwsh
+        run: |
+          $etag = 'unavailable'
+          try {
+            $h = (Invoke-WebRequest -Method Head -UseBasicParsing 'https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data' -TimeoutSec 15).Headers.ETag
+            if ($h) { $etag = (($h -replace 'W/', '') -replace '"', '') }
+          } catch {}
+          "MODEL_ETAG=$etag" | Out-File -Append $env:GITHUB_ENV
+
       - name: Cache ONNX model weights
         uses: actions/cache@v4
         with:
           path: repo/windows/models/onnx
-          key: onnx-models-v1
+          key: onnx-models-win-${{ env.MODEL_ETAG }}
 
       - name: Download ONNX model weights
         shell: pwsh
@@ -109,7 +121,18 @@ jobs:
           if ($LASTEXITCODE -ge 8) { exit $LASTEXITCODE }
           exit 0
 
+      - name: Cache FlaUI helper
+        uses: actions/cache@v4
+        id: flaui-cache
+        with:
+          path: |
+            repo/tests/gui/windows/FlaUIHelper/bin
+            repo/tests/gui/windows/FlaUIHelper/obj
+            ~/.nuget/packages
+          key: flaui-helper-${{ hashFiles('repo/tests/gui/windows/FlaUIHelper/**/*.cs', 'repo/tests/gui/windows/FlaUIHelper/*.csproj', 'repo/tests/gui/windows/build.ps1') }}
+
       - name: Build FlaUI helper
+        if: steps.flaui-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: repo/tests/gui/windows/build.ps1
 
@@ -156,6 +179,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: repo/tests/requirements.txt
 
       - name: Install test dependencies
         shell: pwsh
@@ -201,7 +226,7 @@ jobs:
         shell: pwsh
         run: |
           cd repo/tests
-          pytest -v cli/
+          pytest -n auto -v cli/
 
       - name: Show crash event-log entries (arm64)
         if: always() && inputs.arch == 'arm64'
