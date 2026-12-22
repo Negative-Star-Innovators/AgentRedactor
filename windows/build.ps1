@@ -187,8 +187,14 @@ if ($SelfRelease) {
 # Multi-core compile: the vcxproj leaves MultiProcessorCompilation off, so
 # without these MSBuild compiles roughly one file at a time. -m parallelizes
 # the build nodes and the property adds cl /MP (per-project file parallelism).
-$msbuildArgs += "-m"
-$msbuildArgs += "-p:MultiProcessorCompilation=true"
+# x64 target ONLY: /MP-compiled ARM64 binaries deterministically hang the
+# support report's synchronous submission in the ARM64 GUI suite (reproduced
+# 3x after PR #97 introduced /m; the pre-/MP ARM64 build passes). Bisected on
+# fix/arm64-revert-mp: same sources without /m -> arm64 GUI green.
+if ($Platform -ne "ARM64") {
+    $msbuildArgs += "-m"
+    $msbuildArgs += "-p:MultiProcessorCompilation=true"
+}
 & $msbuild @msbuildArgs
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 Mark-BuildPhase "Engine compile"
@@ -211,8 +217,10 @@ if ($Platform -eq "ARM64") {
 if ($SelfRelease) {
     $engineBuildArgs += "-p:SelfRelease=true"
 }
-$engineBuildArgs += "-m"
-$engineBuildArgs += "-p:MultiProcessorCompilation=true"
+if ($Platform -ne "ARM64") {
+    $engineBuildArgs += "-m"
+    $engineBuildArgs += "-p:MultiProcessorCompilation=true"
+}
 & $msbuild @engineBuildArgs
 if ($LASTEXITCODE -ne 0) { throw "Engine build failed" }
 Mark-BuildPhase "Notices and model staging"
