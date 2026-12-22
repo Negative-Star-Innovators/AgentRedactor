@@ -482,3 +482,18 @@ jobs:
               --endpoint-url https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com \
               --region auto --recursive --exclude "*" --include "assets.*.json" --include "RELEASES*"
           done
+
+  timing:
+    # Post-run report: queue time plus per-job/per-step durations for every
+    # job in this workflow (reads the Checks API for the current run).
+    # Runs even when the other jobs fail or are skipped.
+    if: always()
+    needs: [changes, build, publish]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py

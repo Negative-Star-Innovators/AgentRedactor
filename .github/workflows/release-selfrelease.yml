@@ -581,3 +581,18 @@ jobs:
             $p = Start-Process -FilePath $updateExe -ArgumentList 'uninstall' -PassThru -WindowStyle Hidden
             if (-not $p.WaitForExit(60000)) { $p.Kill() }
           }
+
+  timing:
+    # Post-run report: queue time plus per-job/per-step durations for every
+    # job in this workflow (reads the Checks API for the current run).
+    # Runs even when the other jobs fail or are skipped.
+    if: always()
+    needs: [changes, build, gui-tests-x64, gui-tests-arm64, publish, verify-live]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Record run timing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/ci_run_timing.py
