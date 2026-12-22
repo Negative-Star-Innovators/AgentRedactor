@@ -130,7 +130,13 @@ async def support_gui_app(
             pass
 
 
-async def wait_for_report(server: MockSupportServer, timeout: float = 20.0, count: int = 1) -> None:
+# The first report test submits the full reviewed-log bundle, which the GUI
+# collects and POSTs synchronously. On the free ARM64 Windows runner (several
+# times slower than x64, 20+ minutes into the suite) that exceeds 20 s even
+# though the submission path is healthy - the description-only test right
+# after passes with the same machinery. Generous ceiling; real hangs still
+# fail, just later.
+async def wait_for_report(server: MockSupportServer, timeout: float = 90.0, count: int = 1) -> None:
     deadline = time.monotonic() + timeout
     while server.responses < count:
         if time.monotonic() >= deadline:
