@@ -70,9 +70,10 @@ jobs:
       fail-fast: false
       matrix:
         arch: [x64, arm64]
-    # Build each architecture natively: x64 on windows-latest, ARM64 on the
-    # free ARM64 hosted runner (public preview, free for public repos).
-    runs-on: ${{ matrix.arch == 'x64' && 'windows-latest' || 'windows-11-arm' }}
+    # Both architectures compile on x64 runners: MSVC cross-compiles ARM64
+    # from an x64 host (build.ps1 already forces the 64-bit host tools for
+    # ARM64). Only the test jobs below need real ARM64 hardware.
+    runs-on: windows-latest
     steps:
       # The vcxproj references vcpkg at ..\..\vcpkg relative to itself, so the
       # repo is checked out into a subfolder and vcpkg sits next to it.
