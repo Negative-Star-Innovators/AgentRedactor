@@ -295,6 +295,33 @@ jobs:
         with:
           path: repo
 
+      # PR builds stamp a version one patch above live in the BUILD job (so
+      # the upgrade E2E has something to upgrade to), which also names the
+      # velopack artifact. Re-resolve here BEFORE any download: the static
+      # EXPECTED_VERSION env is empty on pull_request events, so without
+      # this the artifact lookup uses a bare "--x64" name and fails.
+      - name: Resolve expected version (PR stamping parity)
+        if: env.RUN_BUILD == 'true'
+        shell: pwsh
+        run: |
+          $expected = $env:EXPECTED_VERSION.Trim().TrimStart('v', 'V')
+          if (-not $expected) {
+            $fileVersion = (Get-Content -Raw repo/windows/version.txt).Trim()
+            $expected = $fileVersion
+            if ('${{ github.event_name }}' -eq 'pull_request') {
+              $feed = try { Invoke-RestMethod -Uri 'https://api.agentredactor.negativestarinnovators.com/updates/win/releases.win.json' -UserAgent 'AgentRedactor/1.0 (CI)' } catch { $null }
+              $live = $feed.Assets | Where-Object { $_.Version -and ("$($_.Type)" -in '1', 'Full') } |
+                ForEach-Object { $_.Version.TrimStart('v','V') } |
+                Sort-Object { [version]$_ } | Select-Object -Last 1
+              if ($live -and [version]$fileVersion -le [version]$live) {
+                $v = [version]$live
+                $expected = '{0}.{1}.{2}' -f $v.Major, $v.Minor, ($v.Build + 1)
+              }
+            }
+            echo "EXPECTED_VERSION=$expected" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+          Write-Host "install-e2e expected version: $expected"
+
       - name: Download built binaries
         if: env.RUN_BUILD == 'true'
         uses: actions/download-artifact@v4
