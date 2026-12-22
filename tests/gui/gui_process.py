@@ -7,6 +7,7 @@ up and restoring those dirs.
 
 from __future__ import annotations
 
+import os
 import platform
 import socket
 import subprocess
@@ -46,13 +47,23 @@ def _kill_existing_agent_redactor(
     timeout: float = 10.0,
     grace_period: float = 2.0,
 ) -> list[int]:
-    """Terminate any running GUI/engine processes and return killed PIDs."""
+    """Terminate running GUI/engine processes and return killed PIDs.
+
+    Under pytest-xdist (PYTEST_XDIST_WORKER is set) only processes spawned by
+    this worker are touched: another worker's engine is mid-test, and killing
+    it by name corrupts that worker's run. Serial runs keep the global sweep
+    so leftover engines from a crashed test are still cleaned up.
+    """
     killed: list[int] = []
+    xdist_worker = os.environ.get("PYTEST_XDIST_WORKER")
     targets = []
-    for proc in psutil.process_iter(["name"]):
+    for proc in psutil.process_iter(["name", "ppid"]):
         try:
-            if proc.info["name"] and proc.info["name"].lower() in _PROCESS_NAMES:
-                targets.append(proc)
+            if not (proc.info["name"] and proc.info["name"].lower() in _PROCESS_NAMES):
+                continue
+            if xdist_worker and proc.info["ppid"] != os.getpid():
+                continue
+            targets.append(proc)
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
 
