@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Цей елемент вже існує.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Повідомити про проблему</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Повідомити про проблему</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Надішліть звіт до Negative Star Innovators. Нічого не буде надіслано, доки ви не переглянете наведену нижче інформацію та не виберете Надіслати звіт.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Політика конфіденційності</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Інформація, яка буде надіслана</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Програма: {0} (рушій {1})
+ОС: {2} {3} | Архітектура: {4}
+Канал: {5} | Пакет: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Електронна адреса (необов'язково, лише для відповідей щодо цього звіту)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Що пішло не так? (обов'язково)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Опишіть проблему, очікувану поведінку та кроки для її відтворення.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Додати журнали</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Перегляньте журнали нижче. Якщо щось виглядає конфіденційним, зніміть прапорець Додати журнали.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Стандартні журнали не записано. Увімкніть параметр Увімкнути журналювання та відтворіть проблему, щоб додати журнали трафіку, або надішліть опис без журналів.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Нижче показано записів журналу: {0}.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Надіслати звіт</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Готово</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Введіть опис перед надсиланням звіту.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Введіть дійсну електронну адресу або залиште поле порожнім.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Надсилання звіту…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Звіт успішно надіслано. Ми можемо відповісти вам на {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Звіт успішно надіслано. Для подальшого зв'язку напишіть на support@negativestarinnovators.com і вкажіть номер звернення.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Номер звернення: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Копіювати номер</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Звіт не надіслано: {0}</value></data>
 </root>

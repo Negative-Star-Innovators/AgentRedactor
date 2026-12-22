@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>ეს ჩანაწერი უკვე არსებობს.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>პრობლემის ანგარიში</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>პრობლემის ანგარიში</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>გაუგზავნეთ ანგარიში Negative Star Innovators-ს. არაფერი გაიგზავნება, სანამ არ გადახედავთ ქვემოთ მოცემულ ინფორმაციას და არ აირჩევთ ანგარიშის გაგზავნას.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>კონფიდენციალურობის პოლიტიკა</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>ინფორმაცია, რომელიც გაიგზავნება</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>აპლიკაცია: {0} (ძრავა {1})
+OS: {2} {3} | არქიტექტურა: {4}
+არხი: {5} | პაკეტი: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>ელფოსტის მისამართი (არასავალდებულო, მხოლოდ ამ ანგარიშზე პასუხებისთვის)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>რა შეფერხება მოხდა? (სავალდებულო)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>აღწერეთ პრობლემა, რას ელოდით და მისი გამეორების ნაბიჯები.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>ჟურნალების ჩართვა</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>გადახედეთ ქვემოთ მოცემულ ჟურნალებს. თუ რამე სენსიტიურად გეჩვენებათ, მოხსენით მონიშვნა ჟურნალების ჩართვას.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>სტანდარტული ჟურნალები არ არის ჩაწერილი. ტრაფიკის ჟურნალების ჩასართავად მონიშნეთ პარამეტრი ჩართეთ ჟურნალი და გაიმეორეთ პრობლემა, ან გაგზავნეთ აღწერა ჟურნალების გარეშე.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>ქვემოთ ნაჩვენებია ჟურნალის {0} ჩანაწერი.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>ანგარიშის გაგზავნა</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>გაუქმება</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>დასრულებულია</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>ანგარიშის გაგზავნამდე შეიყვანეთ აღწერა.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>შეიყვანეთ სწორი ელფოსტის მისამართი ან დატოვეთ ცარიელი.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>მიმდინარეობს ანგარიშის გაგზავნა…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>ანგარიში წარმატებით გაიგზავნა. შესაძლოა გიპასუხოთ მისამართზე {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>ანგარიში წარმატებით გაიგზავნა. შემდგომი კავშირისთვის მისწერეთ support@negativestarinnovators.com-ზე და მიუთითეთ თქვენი საცნობარო ნომერი.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>საცნობარო ნომერი: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>ნომრის კოპირება</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>ანგარიში ვერ გაიგზავნა: {0}</value></data>
 </root>

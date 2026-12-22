@@ -179,6 +179,10 @@
       <translation>Neħħi</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Irrapporta problema</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Uri ċ-ċavetta API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Sigriet</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Talbiet: %1 PII: %2 Regex: %3 Kliem ewlieni: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Il-magna mhix qed taħdem — qed nipprova mill-ġdid...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Sintassi regex invalida.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Dan l-element diġà jeżisti.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Il-port %1 diġà qed jintuża</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Dan l-element diġà jeżisti.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Password ħażina.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Dan se jħassar il-log file attwali u l-logs tas-sessjoni arkivjati kollha b'mod permanenti. Ma jistax jitneħħa.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Talbiet: %1 PII: %2 Regex: %3 Kliem ewlieni: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Daħħal il-password prinċipali tiegħek biex tiftaħ.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Irrapporta problema</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Ibgħat rapport lil Negative Star Innovators. Xejn ma jintbagħat sakemm tirrevedi l-informazzjoni hawn taħt u tagħżel Ibgħat rapport.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Politika tal-privatezza</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informazzjoni li se tintbagħat</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Indirizz tal-email (mhux obbligatorju, għal tweġibiet dwar dan ir-rapport biss)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Iddeskrivi l-problema, x'kont qed tistenna u l-passi biex tirriproduċiha.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>X'mar ħażin? (meħtieġ)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Inkludi r-reġistri</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Irrevedi r-reġistri hawn taħt. Jekk xi ħaġa tidher sensittiva, neħħi l-għażla ta' Inkludi r-reġistri.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Ibgħat rapport</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Ikkanċella</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Qed jintbagħat ir-rapport tiegħek…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Ikkopja r-referenza</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Lest</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>L-ebda reġistru standard ma ġie rreġistrat. Ixgħel Ippermetti l-illoggjar u rriproduċi l-problema biex tinkludi r-reġistri tat-traffiku, jew ibgħat id-deskrizzjoni tiegħek mingħajr reġistri.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 entrati tar-reġistru murija hawn taħt.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Daħħal indirizz tal-email validu jew ħallih vojt.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Daħħal deskrizzjoni qabel tibgħat ir-rapport tiegħek.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Referenza: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Ir-rapport intbagħat b'suċċess. Għal segwitu, ibgħat email lil support@negativestarinnovators.com u inkludi n-numru ta' referenza tiegħek.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Ir-rapport intbagħat b'suċċess. Nistgħu nwieġbuk fuq %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Is-servizz tal-appoġġ irritorna tweġiba mhux mistennija.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Ir-rapport ma ntbagħatx: %1</translation>
     </message>
   </context>
 </TS>

@@ -179,6 +179,10 @@
       <translation>Wepụ</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Kpesa nsogbu</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Gosi igodo API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Nzuzo</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Arịrịọ: %1 PII: %2 Regex: %3 Okwu: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Igwe anaghị arụ ọrụ - na-anwale…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Regex syntax ezighị ezi.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Ntinye a adịla adị.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Port %1 na-arụ ọrụ</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Ntinye a adịla adị.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Okwuntughe na-ezighi ezi.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Nke a ga-ebibi log file ugbu a na logs niile e chekwara nke ọma. Enweghị ike ịmegharị ya.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Arịrịọ: %1 PII: %2 Regex: %3 Okwu: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Tinye paswọọdụ nna ukwu gị ka imeghe.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Kpesa nsogbu</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Zipu mkpesa na Negative Star Innovators. A gaghị ezipu ihe ọ bụla ruo mgbe i nyochara ozi dị n'okpuru ma họrọ Zipu mkpesa.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Iwu nzuzo</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Ozi a ga-ezipu</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Adreesị ozi-e (nhọrọ, naanị maka azịza gbasara mkpesa a)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Kọwaa nsogbu ahụ, ihe ị tụrụ anya ya, na usoro iji megharịa ya.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Gịnị gara ezighi ezi? (achọrọ)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Tinye ndekọ</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Nyochaa ndekọ dị n'okpuru. Ọ bụrụ na ihe ọ bụla dị ka ihe nzuzo, wepụ nhọrọ Tinye ndekọ.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Zipu mkpesa</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Kagbuo</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Na-ezipu mkpesa gị…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Detuo ntụaka</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Emechaala</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Enweghị ndekọ nkịtị edere. Gbanwuo Kwado ịde osisi ma megharịa nsogbu ahụ iji tinye ndekọ okporo ụzọ data, ma ọ bụ zipu nkọwa gị n'enweghị ndekọ.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Egosipụtara ndenye ndekọ %1 n'okpuru.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Tinye adreesị ozi-e ziri ezi ma ọ bụ hapụ ya n'efu.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Tinye nkọwa tupu izipu mkpesa gị.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Ntụaka: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Ezipụla mkpesa nke ọma. Maka nleba anya, zipu ozi-e na support@negativestarinnovators.com ma tinye nọmba ntụaka gị.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Ezipụla mkpesa nke ọma. Anyị nwere ike ịza gị na %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Ọrụ nkwado weghachiri azịza a na-atụghị anya ya.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Ezipụghị mkpesa: %1</translation>
     </message>
   </context>
 </TS>

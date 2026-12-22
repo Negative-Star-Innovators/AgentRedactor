@@ -179,6 +179,10 @@
       <translation>Sil</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Problem barədə hesabat ver</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>API açarını göstərin</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Gizli</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Sorğular: %1 PII: %2 Regex: %3 Açar sözlər: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Mühərrik işləmir — yenidən cəhd edilir...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Yanlış regex sintaksisi.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Bu giriş artıq mövcuddur.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>%1 port artıq istifadə olunur</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Bu giriş artıq mövcuddur.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Səhv parol.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Bu, cari jurnal faylını və bütün arxivləşdirilmiş sessiya qeydlərini həmişəlik siləcək. Bu geri qaytarıla bilməz.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Sorğular: %1 PII: %2 Regex: %3 Açar sözlər: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Kilidi açmaq üçün əsas parolunuzu daxil edin.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Problem barədə hesabat ver</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Negative Star Innovators şirkətinə hesabat göndərin. Aşağıdakı məlumatları nəzərdən keçirib Hesabat göndər seçimini etməyənə qədər heç nə göndərilmir.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Məxfilik siyasəti</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Göndəriləcək məlumatlar</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-poçt ünvanı (istəyə bağlı, yalnız bu hesabatla bağlı cavablar üçün)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Problemi, nə gözlədiyinizi və onu təkrarlamaq üçün addımları təsvir edin.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Nə səhv getdi? (tələb olunur)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Jurnalları daxil et</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Aşağıdakı jurnalları nəzərdən keçirin. Hər hansı həssas məlumat görünürsə, Jurnalları daxil et seçimini ləğv edin.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Hesabat göndər</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Ləğv et</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Hesabatınız göndərilir…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>İstinadı kopyala</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Hazırdır</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Standart jurnal qeyd olunmayıb. Trafik jurnallarını daxil etmək üçün Girişi aktivləşdirin seçimini yandırın və problemi təkrarlayın, ya da təsvirinizi jurnalsız göndərin.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Aşağıda %1 jurnal qeydi göstərilir.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Etibarlı e-poçt ünvanı daxil edin və ya boş buraxın.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Hesabatınızı göndərməzdən əvvəl təsvir daxil edin.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>İstinad: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Hesabat uğurla göndərildi. Əlavə məlumat üçün support@negativestarinnovators.com ünvanına yazın və istinad nömrənizi qeyd edin.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Hesabat uğurla göndərildi. Sizə %1 ünvanına cavab verə bilərik.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Dəstək xidməti gözlənilməz cavab qaytardı.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Hesabat göndərilmədi: %1</translation>
     </message>
   </context>
 </TS>

@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Αυτή η καταχώρηση υπάρχει ήδη.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Αναφορά προβλήματος</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Αναφορά προβλήματος</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Στείλτε μια αναφορά στην Negative Star Innovators. Δεν αποστέλλεται τίποτα μέχρι να ελέγξετε τις παρακάτω πληροφορίες και να επιλέξετε Αποστολή αναφοράς.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Πολιτική απορρήτου</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Πληροφορίες που θα αποσταλούν</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Εφαρμογή: {0} (μηχανή {1})
+ΛΣ: {2} {3} | Αρχιτεκτονική: {4}
+Κανάλι: {5} | Πακέτο: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Διεύθυνση email (προαιρετικό, μόνο για απαντήσεις σχετικά με αυτήν την αναφορά)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Τι πήγε στραβά; (απαιτείται)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Περιγράψτε το πρόβλημα, τι περιμένατε και τα βήματα για την αναπαραγωγή του.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Συμπερίληψη αρχείων καταγραφής</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Ελέγξτε τα παρακάτω αρχεία καταγραφής. Εάν κάτι φαίνεται ευαίσθητο, αποεπιλέξτε το Συμπερίληψη αρχείων καταγραφής.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Δεν καταγράφηκαν τυπικά αρχεία καταγραφής. Ενεργοποιήστε την επιλογή Ενεργοποίηση καταγραφής και αναπαραγάγετε το πρόβλημα για να συμπεριλάβετε αρχεία καταγραφής κίνησης ή στείλτε την περιγραφή σας χωρίς αρχεία καταγραφής.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Παρακάτω εμφανίζονται {0} καταχωρίσεις αρχείου καταγραφής.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Αποστολή αναφοράς</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Ακύρωση</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Τέλος</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Εισαγάγετε μια περιγραφή πριν στείλετε την αναφορά σας.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Εισαγάγετε μια έγκυρη διεύθυνση email ή αφήστε το πεδίο κενό.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Αποστολή της αναφοράς σας…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Η αναφορά υποβλήθηκε με επιτυχία. Ενδέχεται να σας απαντήσουμε στο {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Η αναφορά υποβλήθηκε με επιτυχία. Για συνέχεια, στείλτε email στο support@negativestarinnovators.com και συμπεριλάβετε τον κωδικό αναφοράς σας.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Κωδικός αναφοράς: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Αντιγραφή κωδικού</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Η αναφορά δεν στάλθηκε: {0}</value></data>
 </root>

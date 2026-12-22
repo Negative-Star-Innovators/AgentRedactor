@@ -179,6 +179,10 @@
       <translation>Odstrani</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Prijavi težavo</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Prikaži ključ API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Skrivnost</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Zahteve: %1 PII: %2 Regex: %3 Ključne besede: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Motor ne deluje - ponovni poskus ...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Neveljavna regex sintaksa.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Ta vnos že obstaja.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Vrata %1 so že v uporabi</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Ta vnos že obstaja.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Napačno geslo.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>To bo trajno izbrisalo trenutno dnevniško datoteko in vse arhivirane dnevnike sej. Tega ni mogoče razveljaviti.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Zahteve: %1 PII: %2 Regex: %3 Ključne besede: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Vnesite glavno geslo za odklepanje.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Prijavi težavo</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Pošljite poročilo družbi Negative Star Innovators. Nič ni poslano, dokler ne pregledate spodnjih podatkov in izberete Pošlji poročilo.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Pravilnik o zasebnosti</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Podatki, ki bodo poslani</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>E-poštni naslov (izbirno, samo za odgovore glede tega poročila)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Opišite težavo, kaj ste pričakovali in korake za njeno ponovitev.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Kaj je šlo narobe? (obvezno)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Vključi dnevnike</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Preglejte spodnje dnevnike. Če je karkoli videti občutljivo, odznačite Vključi dnevnike.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Pošlji poročilo</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Prekliči</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Pošiljanje poročila…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kopiraj referenco</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Končano</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Ni zabeleženih standardnih dnevnikov. Vklopite Omogoči beleženje in ponovite težavo, da vključite dnevnike prometa, ali pa pošljite opis brez dnevnikov.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>Spodaj je prikazanih %1 vnosov dnevnika.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Vnesite veljaven e-poštni naslov ali polje pustite prazno.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Pred pošiljanjem poročila vnesite opis.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Referenca: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Poročilo je bilo uspešno poslano. Za nadaljnje spremljanje pišite na support@negativestarinnovators.com in navedite svojo referenčno številko.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Poročilo je bilo uspešno poslano. Odgovorimo vam lahko na %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Storitev podpore je vrnila nepričakovan odgovor.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Poročilo ni bilo poslano: %1</translation>
     </message>
   </context>
 </TS>

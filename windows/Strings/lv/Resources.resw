@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Šis ieraksts jau eksistē.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Ziņot par problēmu</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Ziņot par problēmu</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Nosūtiet ziņojumu uzņēmumam Negative Star Innovators. Nekas netiek nosūtīts, kamēr neesat pārskatījis tālāk norādīto informāciju un izvēlējies Nosūtīt ziņojumu.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Privātuma politika</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informācija, kas tiks nosūtīta</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Lietotne: {0} (dzinējs {1})
+OS: {2} {3} | Arhitektūra: {4}
+Kanāls: {5} | Pakotne: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-pasta adrese (neobligāti, tikai atbildēm par šo ziņojumu)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Kas nogāja greizi? (obligāti)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Aprakstiet problēmu, gaidīto rezultātu un darbības tās atkārtošanai.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Iekļaut žurnālus</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Pārskatiet tālāk redzamos žurnālus. Ja kaut kas šķiet sensitīvs, noņemiet atzīmi no Iekļaut žurnālus.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Nav ierakstīti standarta žurnāli. Ieslēdziet Iespējot reģistrēšanu un atkārtojiet problēmu, lai iekļautu datplūsmas žurnālus, vai nosūtiet aprakstu bez žurnāliem.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Tālāk parādīti {0} žurnāla ieraksti.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Nosūtīt ziņojumu</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Atcelt</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Gatavs</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Pirms ziņojuma nosūtīšanas ievadiet aprakstu.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Ievadiet derīgu e-pasta adresi vai atstājiet lauku tukšu.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Notiek ziņojuma nosūtīšana…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Ziņojums veiksmīgi iesniegts. Mēs varam jums atbildēt uz {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Ziņojums veiksmīgi iesniegts. Lai sazinātos par turpmāko gaitu, rakstiet uz support@negativestarinnovators.com un norādiet savu atsauces numuru.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Atsauce: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopēt atsauci</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Ziņojums netika nosūtīts: {0}</value></data>
 </root>

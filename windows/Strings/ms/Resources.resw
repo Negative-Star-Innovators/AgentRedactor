@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Entri ini sudah wujud.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Laporkan masalah</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Laporkan masalah</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Hantar laporan kepada Negative Star Innovators. Tiada apa-apa yang dihantar sehingga anda menyemak maklumat di bawah dan memilih Hantar laporan.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Dasar privasi</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Maklumat yang akan dihantar</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Aplikasi: {0} (enjin {1})
+OS: {2} {3} | Seni bina: {4}
+Saluran: {5} | Pakej: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Alamat e-mel (pilihan, hanya untuk balasan mengenai laporan ini)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Apakah yang berlaku? (diperlukan)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Terangkan masalah, perkara yang anda jangkakan dan langkah untuk mengulanginya.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Sertakan log</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Semak log di bawah. Jika ada sesuatu yang kelihatan sensitif, nyahpilih Sertakan log.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Tiada log standard direkodkan. Hidupkan Dayakan pengelogan dan ulangi isu untuk menyertakan log trafik, atau hantar penerangan anda tanpa log.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>{0} entri log ditunjukkan di bawah.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Hantar laporan</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Batal</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Selesai</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Masukkan penerangan sebelum menghantar laporan anda.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Masukkan alamat e-mel yang sah atau biarkan kosong.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Menghantar laporan anda…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Laporan berjaya diserahkan. Kami mungkin membalas kepada anda di {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Laporan berjaya diserahkan. Untuk tindakan susulan, e-mel ke support@negativestarinnovators.com dan sertakan nombor rujukan anda.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Rujukan: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Salin rujukan</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Laporan tidak dihantar: {0}</value></data>
 </root>

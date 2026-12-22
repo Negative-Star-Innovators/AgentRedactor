@@ -179,6 +179,10 @@
       <translation>Alih keluar</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Laporkan masalah</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Tunjukkan kunci API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Rahsia</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Permintaan: %1 PII: %2 Regex: %3 Kata kunci: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Enjin tidak berfungsi — mencuba semula…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Sintaks regex tidak sah.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Entri ini sudah wujud.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Port %1 sudah digunakan</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Entri ini sudah wujud.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Kata laluan salah.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Ini akan memadamkan fail log semasa dan semua log sesi yang diarkibkan secara kekal. Ini tidak boleh dibuat asal.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Permintaan: %1 PII: %2 Regex: %3 Kata kunci: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Masukkan kata laluan induk anda untuk membuka kunci.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Laporkan masalah</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Hantar laporan kepada Negative Star Innovators. Tiada apa-apa yang dihantar sehingga anda menyemak maklumat di bawah dan memilih Hantar laporan.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Dasar privasi</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Maklumat yang akan dihantar</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Alamat e-mel (pilihan, hanya untuk balasan mengenai laporan ini)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Terangkan masalah, perkara yang anda jangkakan dan langkah untuk mengulanginya.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Apakah yang berlaku? (diperlukan)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Sertakan log</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Semak log di bawah. Jika ada sesuatu yang kelihatan sensitif, nyahpilih Sertakan log.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Hantar laporan</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Batal</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Menghantar laporan anda…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Salin rujukan</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Selesai</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Tiada log standard direkodkan. Hidupkan Dayakan pengelogan dan ulangi isu untuk menyertakan log trafik, atau hantar penerangan anda tanpa log.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 entri log ditunjukkan di bawah.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Masukkan alamat e-mel yang sah atau biarkan kosong.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Masukkan penerangan sebelum menghantar laporan anda.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Rujukan: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Laporan berjaya diserahkan. Untuk tindakan susulan, e-mel ke support@negativestarinnovators.com dan sertakan nombor rujukan anda.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Laporan berjaya diserahkan. Kami mungkin membalas kepada anda di %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Perkhidmatan sokongan mengembalikan respons yang tidak dijangka.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Laporan tidak dihantar: %1</translation>
     </message>
   </context>
 </TS>

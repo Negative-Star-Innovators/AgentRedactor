@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Ta vnos že obstaja.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Prijavi težavo</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Prijavi težavo</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Pošljite poročilo družbi Negative Star Innovators. Nič ni poslano, dokler ne pregledate spodnjih podatkov in izberete Pošlji poročilo.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Pravilnik o zasebnosti</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Podatki, ki bodo poslani</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Aplikacija: {0} (pogon {1})
+OS: {2} {3} | Arhitektura: {4}
+Kanal: {5} | Paket: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-poštni naslov (izbirno, samo za odgovore glede tega poročila)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Kaj je šlo narobe? (obvezno)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Opišite težavo, kaj ste pričakovali in korake za njeno ponovitev.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Vključi dnevnike</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Preglejte spodnje dnevnike. Če je karkoli videti občutljivo, odznačite Vključi dnevnike.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Ni zabeleženih standardnih dnevnikov. Vklopite Omogoči beleženje in ponovite težavo, da vključite dnevnike prometa, ali pa pošljite opis brez dnevnikov.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Spodaj je prikazanih {0} vnosov dnevnika.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Pošlji poročilo</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Prekliči</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Končano</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Pred pošiljanjem poročila vnesite opis.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Vnesite veljaven e-poštni naslov ali polje pustite prazno.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Pošiljanje poročila…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Poročilo je bilo uspešno poslano. Odgovorimo vam lahko na {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Poročilo je bilo uspešno poslano. Za nadaljnje spremljanje pišite na support@negativestarinnovators.com in navedite svojo referenčno številko.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenca: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopiraj referenco</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Poročilo ni bilo poslano: {0}</value></data>
 </root>

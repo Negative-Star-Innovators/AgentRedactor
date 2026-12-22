@@ -179,6 +179,10 @@
       <translation>हटाएँ</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>समस्या की रिपोर्ट करें</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>एपीआई कुंजी दिखाएँ</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>गुप्त</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>अनुरोध: %1 पीआईआई: %2 रेगेक्स: %3 कीवर्ड: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>इंजन नहीं चल रहा है - पुनः प्रयास किया जा रहा है...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>अमान्य regex सिंटैक्स।</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>यह प्रविष्टि पहले से मौजूद है।</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>पोर्ट %1 पहले से ही उपयोग में है</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>यह प्रविष्टि पहले से मौजूद है।</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>ग़लत पासवर्ड.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>यह वर्तमान लॉग फ़ाइल और सभी संग्रहीत सत्र लॉग को स्थायी रूप से हटा देगा। इसे पूर्ववत नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>अनुरोध: %1 पीआईआई: %2 रेगेक्स: %3 कीवर्ड: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>अनलॉक करने के लिए अपना मास्टर पासवर्ड दर्ज करें।</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>समस्या की रिपोर्ट करें</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Negative Star Innovators को रिपोर्ट भेजें। जब तक आप नीचे दी गई जानकारी की समीक्षा करके रिपोर्ट भेजें नहीं चुनते, तब तक कुछ भी नहीं भेजा जाता।</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>गोपनीयता नीति</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>भेजी जाने वाली जानकारी</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>ईमेल पता (वैकल्पिक, केवल इस रिपोर्ट के उत्तर के लिए)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>समस्या, आपकी अपेक्षा और इसे दोहराने के चरणों का वर्णन करें।</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>क्या गड़बड़ हुई? (आवश्यक)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>लॉग शामिल करें</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>नीचे दिए गए लॉग की समीक्षा करें। यदि कुछ भी संवेदनशील दिखे, तो लॉग शामिल करें का चयन हटा दें।</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>रिपोर्ट भेजें</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>रद्द करें</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>आपकी रिपोर्ट भेजी जा रही है…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>संदर्भ कॉपी करें</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>पूर्ण</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>कोई मानक लॉग रिकॉर्ड नहीं किया गया। ट्रैफ़िक लॉग शामिल करने के लिए लॉगिंग सक्षम करें चालू करें और समस्या को दोहराएं, या बिना लॉग के अपना विवरण भेजें।</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>नीचे %1 लॉग प्रविष्टियां दिखाई गई हैं।</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>एक मान्य ईमेल पता दर्ज करें या इसे खाली छोड़ दें।</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>अपनी रिपोर्ट भेजने से पहले विवरण दर्ज करें।</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>संदर्भ: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>रिपोर्ट सफलतापूर्वक सबमिट हो गई। आगे की जानकारी के लिए, support@negativestarinnovators.com पर ईमेल करें और अपनी संदर्भ संख्या शामिल करें।</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>रिपोर्ट सफलतापूर्वक सबमिट हो गई। हम आपको %1 पर उत्तर दे सकते हैं।</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>सहायता सेवा ने एक अप्रत्याशित उत्तर लौटाया।</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>रिपोर्ट नहीं भेजी गई: %1</translation>
     </message>
   </context>
 </TS>

@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Ta pozycja już istnieje.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Zgłoś problem</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Zgłoś problem</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Wyślij zgłoszenie do Negative Star Innovators. Nic nie zostanie wysłane, dopóki nie przejrzysz poniższych informacji i nie wybierzesz Wyślij zgłoszenie.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Polityka prywatności</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informacje, które zostaną wysłane</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Aplikacja: {0} (silnik {1})
+System: {2} {3} | Arch.: {4}
+Kanał: {5} | Pakiet: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Adres e-mail (opcjonalnie, tylko do odpowiedzi w sprawie tego zgłoszenia)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Co poszło nie tak? (wymagane)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Opisz problem, oczekiwane działanie i kroki potrzebne do jego odtworzenia.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Dołącz dzienniki</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Przejrzyj poniższe dzienniki. Jeśli coś wygląda na poufne, odznacz Dołącz dzienniki.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Nie zarejestrowano standardowych dzienników. Włącz opcję Włącz rejestrowanie i odtwórz problem, aby dołączyć dzienniki ruchu, lub wyślij opis bez dzienników.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Poniżej wyświetlono {0} wpisów dziennika.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Wyślij zgłoszenie</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Gotowe</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Wprowadź opis przed wysłaniem zgłoszenia.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Wprowadź prawidłowy adres e-mail lub pozostaw pole puste.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Wysyłanie zgłoszenia…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Zgłoszenie zostało wysłane. Możemy odpowiedzieć na adres {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Zgłoszenie zostało wysłane. Aby uzyskać dalsze informacje, napisz na adres support@negativestarinnovators.com i podaj swój numer referencyjny.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Numer referencyjny: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopiuj numer</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Nie wysłano zgłoszenia: {0}</value></data>
 </root>

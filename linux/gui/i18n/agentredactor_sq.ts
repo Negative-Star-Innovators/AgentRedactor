@@ -179,6 +179,10 @@
       <translation>Hiq</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Raporto një problem</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Shfaq çelësin API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Sekret</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Kërkesat: %1 PII: %2 Regex: %3 Fjalë kyçe: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Motori nuk funksionon - po riprovohet…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Sintaksë regex e pavlefshme.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Ky element ekziston tashmë.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Porti %1 është tashmë në përdorim</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Ky element ekziston tashmë.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Fjalëkalim i gabuar.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Kjo do të fshijë përgjithmonë skedarin aktual të regjistrave dhe të gjitha regjistrat e arkivuara të seancave. Nuk mund të zhbëhet.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Kërkesat: %1 PII: %2 Regex: %3 Fjalë kyçe: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Futni fjalëkalimin tuaj kryesor për ta zhbllokuar.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Raporto një problem</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Dërgo një raport te Negative Star Innovators. Asgjë nuk dërgohet derisa të rishikosh informacionin më poshtë dhe të zgjedhësh Dërgo raportin.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Politika e privatësisë</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informacioni që do të dërgohet</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Adresa e email-it (opsionale, vetëm për përgjigjet rreth këtij raporti)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Përshkruaj problemin, çfarë prisje të ndodhte dhe hapat për ta riprodhuar atë.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Çfarë shkoi keq? (e detyrueshme)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Përfshi regjistrat</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Rishiko regjistrat më poshtë. Nëse diçka duket e ndjeshme, hiq zgjedhjen nga Përfshi regjistrat.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Dërgo raportin</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Anulo</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Duke dërguar raportin tënd…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Kopjo referencën</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>U krye</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Nuk u regjistruan regjistra standardë. Ndiz Aktivizo regjistrimin dhe riprodho problemin për të përfshirë regjistrat e trafikut, ose dërgo përshkrimin pa regjistra.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 hyrje regjistri të shfaqura më poshtë.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Vendos një adresë të vlefshme email-i ose lëre bosh.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Vendos një përshkrim përpara se të dërgosh raportin.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Referenca: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Raporti u dërgua me sukses. Për ndjekje të mëtejshme, dërgo email te support@negativestarinnovators.com dhe përfshi numrin tënd të referencës.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Raporti u dërgua me sukses. Mund të të përgjigjemi në %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Shërbimi i mbështetjes ktheu një përgjigje të papritur.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Raporti nuk u dërgua: %1</translation>
     </message>
   </context>
 </TS>

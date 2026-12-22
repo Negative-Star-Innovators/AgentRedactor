@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Dieser Eintrag existiert bereits.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Problem melden</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Problem melden</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Senden Sie einen Bericht an Negative Star Innovators. Es wird nichts gesendet, bis Sie die folgenden Informationen überprüft und Bericht senden ausgewählt haben.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Datenschutzerklärung</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Informationen, die gesendet werden</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>App: {0} (Engine {1})
+OS: {2} {3} | Arch: {4}
+Kanal: {5} | Paket: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>E-Mail-Adresse (optional, nur für Antworten zu diesem Bericht)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Was ist schiefgelaufen? (erforderlich)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Beschreiben Sie das Problem, das erwartete Verhalten und die Schritte zur Reproduktion.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Protokolle einschließen</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Überprüfen Sie die folgenden Protokolle. Falls etwas vertraulich aussieht, deaktivieren Sie Protokolle einschließen.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Keine Standardprotokolle aufgezeichnet. Aktivieren Sie Protokollierung aktivieren und reproduzieren Sie das Problem, um Datenverkehrsprotokolle einzuschließen, oder senden Sie Ihre Beschreibung ohne Protokolle.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Unten werden {0} Protokolleinträge angezeigt.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Bericht senden</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Fertig</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Geben Sie eine Beschreibung ein, bevor Sie Ihren Bericht senden.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Geben Sie eine gültige E-Mail-Adresse ein oder lassen Sie das Feld leer.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Bericht wird gesendet…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Bericht erfolgreich gesendet. Wir antworten Ihnen möglicherweise an {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Bericht erfolgreich gesendet. Für Rückfragen schreiben Sie an support@negativestarinnovators.com und geben Sie Ihre Referenznummer an.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenz: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Referenz kopieren</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Bericht nicht gesendet: {0}</value></data>
 </root>

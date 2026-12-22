@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Mục nhập này đã tồn tại.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Báo cáo sự cố</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Báo cáo sự cố</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Gửi báo cáo cho Negative Star Innovators. Không có dữ liệu nào được gửi đi cho đến khi bạn xem lại thông tin bên dưới và chọn Gửi báo cáo.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Chính sách quyền riêng tư</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Thông tin sẽ được gửi</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Ứng dụng: {0} (công cụ {1})
+HĐH: {2} {3} | Kiến trúc: {4}
+Kênh: {5} | Gói: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Địa chỉ email (tùy chọn, chỉ dùng để trả lờI về báo cáo này)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Đã xảy ra lỗi gì? (bắt buộc)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Mô tả sự cố, kết quả bạn mong đợi và các bước tái hiện sự cố.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Bao gồm nhật ký</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Xem lại nhật ký bên dưới. Nếu có thông tin nhạy cảm, hãy bỏ chọn Bao gồm nhật ký.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Không có nhật ký chuẩn nào được ghi lại. Hãy kích hoạt Bật ghi nhật ký và tái hiện sự cố để bao gồm nhật ký lưu lượng, hoặc gửi mô tả của bạn mà không kèm nhật ký.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Hiển thị {0} mục nhật ký bên dưới.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Gửi báo cáo</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Hủy</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Xong</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Nhập mô tả trước khi gửi báo cáo của bạn.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Nhập địa chỉ email hợp lệ hoặc để trống.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Đang gửi báo cáo của bạn…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Đã gửi báo cáo thành công. Chúng tôi có thể trả lờI bạn qua {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Đã gửi báo cáo thành công. Để theo dõi thêm, hãy gửi email tới support@negativestarinnovators.com và kèm theo mã tham chiếu của bạn.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Mã tham chiếu: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Sao chép mã</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Chưa gửi được báo cáo: {0}</value></data>
 </root>

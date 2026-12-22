@@ -179,6 +179,10 @@
       <translation>הסר</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>דווח על בעיה</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>הצג מפתח API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>סוד</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>בקשות: %1 PII: %2 Regex: %3 מילות מפתח: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>המנוע לא פועל - מנסה שוב...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>תחביר regex לא חוקי.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>רשומה זו כבר קיימת.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>פורט %1 כבר בשימוש</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>רשומה זו כבר קיימת.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>סיסמה שגויה.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>פעולה זו תמחק לצמיתות את קובץ היומן הנוכחי ואת כל יומני ההפעלה המאוחסנים. לא ניתן לבטל זאת.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>בקשות: %1 PII: %2 Regex: %3 מילות מפתח: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>הזן את סיסמת האב שלך כדי לבטל את הנעילה.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>דווח על בעיה</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>שלח דיווח אל Negative Star Innovators. דבר לא נשלח עד שתעבור על המידע שלהלן ותבחר שלח דיווח.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>מדיניות פרטיות</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>מידע שיישלח</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>כתובת דוא"ל (אופציונלי, לתגובות על דיווח זה בלבד)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>תאר את הבעיה, את מה שציפית שיקרה ואת השלבים לשחזור הבעיה.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>מה השתבש? (נדרש)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>כלול יומנים</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>סקור את היומנים שלהלן. אם מידע כלשהו נראה רגיש, בטל את הסימון של כלול יומנים.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>שלח דיווח</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>ביטול</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>שולח את הדיווח…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>העתק אסמכתא</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>סיום</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>לא תועדו יומנים רגילים. הפעל את אפשר רישום ושחזר את הבעיה כדי לכלול יומני תעבורה, או שלח את התיאור ללא יומנים.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 רשומות יומן מוצגות להלן.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>הזן כתובת דוא"ל תקינה או השאר שדה זה ריק.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>הזן תיאור לפני שליחת הדיווח.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>אסמכתא: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>הדיווח נשלח בהצלחה. להמשך טיפול, שלח דוא"ל אל support@negativestarinnovators.com וציין את מספר האסמכתא שלך.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>הדיווח נשלח בהצלחה. ייתכן שנשיב לך בכתובת %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>שירות התמיכה החזיר תגובה בלתי צפויה.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>הדיווח לא נשלח: %1</translation>
     </message>
   </context>
 </TS>

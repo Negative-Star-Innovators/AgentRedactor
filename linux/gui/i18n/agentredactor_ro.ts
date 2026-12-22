@@ -179,6 +179,10 @@
       <translation>Elimină</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Raportează o problemă</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Afișați cheia API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Secret</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Solicitări: %1 PII: %2 Regex: %3 Cuvinte cheie: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Motorul nu funcționează — se reîncercă...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Sintaxă regex invalidă.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Această înregistrare există deja.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Portul %1 este deja utilizat</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Această înregistrare există deja.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Parolă greșită.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Aceasta va șterge permanent fișierul jurnal curent și toate jurnalele de sesiune arhivate. Nu poate fi anulată.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Solicitări: %1 PII: %2 Regex: %3 Cuvinte cheie: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Introduceți parola principală pentru a debloca.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Raportează o problemă</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Trimite un raport către Negative Star Innovators. Nimic nu este trimis până când nu verifici informațiile de mai jos și nu selectezi Trimite raport.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Politica de confidențialitate</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informații care vor fi trimise</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Adresă de e-mail (opțional, doar pentru răspunsuri la acest raport)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Descrie problema, ce te așteptai să se întâmple și pașii pentru a o reproduce.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Ce nu a mers bine? (obligatoriu)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Include jurnalele</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Verifică jurnalele de mai jos. Dacă ceva pare sensibil, debifează Include jurnalele.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Trimite raport</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Anulează</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Se trimite raportul…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Copiază referința</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Gata</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Nu există jurnale standard înregistrate. Activează opțiunea Activați înregistrarea în jurnal și reproduce problema pentru a include jurnalele de trafic, sau trimite descrierea fără jurnale.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 intrări de jurnal afișate mai jos.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Introdu o adresă de e-mail validă sau lasă câmpul gol.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Introdu o descriere înainte de a trimite raportul.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Referință: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Raport trimis cu succes. Pentru urmărire, trimite un e-mail la support@negativestarinnovators.com și include numărul tău de referință.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Raport trimis cu succes. Este posibil să îți răspundem la %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Serviciul de asistență a returnat un răspuns neașteptat.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Raport netrimis: %1</translation>
     </message>
   </context>
 </TS>

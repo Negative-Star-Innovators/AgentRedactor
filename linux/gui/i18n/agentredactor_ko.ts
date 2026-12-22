@@ -179,6 +179,10 @@
       <translation>제거</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>문제 보고</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>API 키 표시</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>비밀</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>요청: %1 PII: %2 정규식: %3 키워드: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>엔진이 실행되고 있지 않습니다. 다시 시도하는 중입니다…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>정규식 구문이 잘못되었습니다.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>이미 존재하는 항목입니다.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>포트 %1이(가) 이미 사용 중입니다</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>이미 존재하는 항목입니다.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>비밀번호가 잘못되었습니다.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>현재 로그 파일과 모든 보관된 세션 로그가 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>요청: %1 PII: %2 정규식: %3 키워드: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>잠금을 해제하려면 마스터 비밀번호를 입력하세요.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>문제 보고</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Negative Star Innovators에 보고서를 보냅니다. 아래 정보를 검토하고 보고서 보내기를 선택하기 전까지는 아무것도 전송되지 않습니다.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>개인정보 처리방침</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>전송될 정보</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>이메일 주소 (선택 사항, 이 보고서에 대한 회신 전용)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>문제 내용, 예상한 동작 및 재현 단계를 설명하세요.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>어떤 문제가 발생했나요? (필수)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>로그 포함</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>아래 로그를 검토하세요. 민감한 정보가 보이면 로그 포함 선택을 해제하세요.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>보고서 보내기</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>취소</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>보고서 보내는 중…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>참조 번호 복사</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>완료</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>기록된 표준 로그가 없습니다. 트래픽 로그를 포함하려면 로깅 활성화를 켜고 문제를 재현하거나 로그 없이 설명을 보내세요.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>아래에 %1개의 로그 항목이 표시됩니다.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>올바른 이메일 주소를 입력하거나 비워 두세요.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>보고서를 보내기 전에 설명을 입력하세요.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>참조 번호: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>보고서가 제출되었습니다. 후속 문의는 참조 번호를 포함하여 support@negativestarinnovators.com으로 이메일을 보내세요.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>보고서가 제출되었습니다. %1(으)로 회신할 수 있습니다.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>지원 서비스가 예기치 않은 응답을 반환했습니다.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>보고서 전송 실패: %1</translation>
     </message>
   </context>
 </TS>

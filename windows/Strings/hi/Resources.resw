@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>यह प्रविष्टि पहले से मौजूद है।</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>समस्या की रिपोर्ट करें</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>समस्या की रिपोर्ट करें</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Negative Star Innovators को रिपोर्ट भेजें। जब तक आप नीचे दी गई जानकारी की समीक्षा करके रिपोर्ट भेजें नहीं चुनते, तब तक कुछ भी नहीं भेजा जाता।</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>गोपनीयता नीति</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>भेजी जाने वाली जानकारी</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>ऐप: {0} (इंजन {1})
+OS: {2} {3} | आर्किटेक्चर: {4}
+चैनल: {5} | पैकेज: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>ईमेल पता (वैकल्पिक, केवल इस रिपोर्ट के उत्तर के लिए)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>क्या गड़बड़ हुई? (आवश्यक)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>समस्या, आपकी अपेक्षा और इसे दोहराने के चरणों का वर्णन करें।</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>लॉग शामिल करें</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>नीचे दिए गए लॉग की समीक्षा करें। यदि कुछ भी संवेदनशील दिखे, तो लॉग शामिल करें का चयन हटा दें।</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>कोई मानक लॉग रिकॉर्ड नहीं किया गया। ट्रैफ़िक लॉग शामिल करने के लिए लॉगिंग सक्षम करें चालू करें और समस्या को दोहराएं, या बिना लॉग के अपना विवरण भेजें।</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>नीचे {0} लॉग प्रविष्टियां दिखाई गई हैं।</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>रिपोर्ट भेजें</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>पूर्ण</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>अपनी रिपोर्ट भेजने से पहले विवरण दर्ज करें।</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>एक मान्य ईमेल पता दर्ज करें या इसे खाली छोड़ दें।</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>आपकी रिपोर्ट भेजी जा रही है…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>रिपोर्ट सफलतापूर्वक सबमिट हो गई। हम आपको {0} पर उत्तर दे सकते हैं।</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>रिपोर्ट सफलतापूर्वक सबमिट हो गई। आगे की जानकारी के लिए, support@negativestarinnovators.com पर ईमेल करें और अपनी संदर्भ संख्या शामिल करें।</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>संदर्भ: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>संदर्भ कॉपी करें</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>रिपोर्ट नहीं भेजी गई: {0}</value></data>
 </root>

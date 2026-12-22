@@ -179,6 +179,10 @@
       <translation>Supprimer</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Signaler un problème</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Afficher la clé API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Secret</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Requêtes : %1 PII : %2 Regex : %3 Mots clés : %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Le moteur ne tourne pas – réessayez…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Syntaxe regex non valide.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Cette entrée existe déjà.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>Le port %1 est déjà utilisé</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Cette entrée existe déjà.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Mauvais mot de passe.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Cela supprimera définitivement le fichier journal actuel et tous les journaux de session archivés. Cette action est irréversible.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Requêtes : %1 PII : %2 Regex : %3 Mots clés : %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Entrez votre mot de passe principal pour déverrouiller.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Signaler un problème</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Envoyer un rapport à Negative Star Innovators. Rien n'est envoyé tant que vous n'avez pas vérifié les informations ci-dessous et sélectionné Envoyer le rapport.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Politique de confidentialité</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informations qui seront envoyées</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Adresse e-mail (facultatif, uniquement pour les réponses concernant ce rapport)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Décrivez le problème, le comportement attendu et les étapes pour le reproduire.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Quel est le problème ? (obligatoire)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Inclure les journaux</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Vérifiez les journaux ci-dessous. Si quelque chose semble sensible, décochez Inclure les journaux.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Envoyer le rapport</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Annuler</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Envoi de votre rapport…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Copier la référence</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Terminé</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Aucun journal standard enregistré. Activez l'option Activer la journalisation et reproduisez le problème pour inclure les journaux de trafic, ou envoyez votre description sans journaux.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 entrées de journal affichées ci-dessous.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Saisissez une adresse e-mail valide ou laissez le champ vide.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Saisissez une description avant d'envoyer votre rapport.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Référence : %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Rapport envoyé avec succès. Pour tout suivi, écrivez à support@negativestarinnovators.com en indiquant votre numéro de référence.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Rapport envoyé avec succès. Nous pouvons vous répondre à l'adresse %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Le service d'assistance a renvoyé une réponse inattendue.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Rapport non envoyé : %1</translation>
     </message>
   </context>
 </TS>

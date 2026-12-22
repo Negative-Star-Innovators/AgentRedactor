@@ -179,6 +179,10 @@
       <translation>削除</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>問題を報告</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>APIキーを表示</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>秘密</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>リクエスト: %1 PII: %2 正規表現: %3 キーワード: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>エンジンが動作していません - 再試行しています…</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>正規表現の構文が無効です。</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>このエントリは既に存在します。</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>ポート %1 は既に使用されています</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>このエントリは既に存在します。</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>パスワードが間違っています。</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>現在のログファイルとすべてのアーカイブ済みセッション ログが完全に削除されます。この操作は元に戻せません。</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>リクエスト: %1 PII: %2 正規表現: %3 キーワード: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>マスターパスワードを入力してロックを解除します。</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>問題を報告</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Negative Star Innovators に報告を送信します。以下の情報を確認し、報告を送信 を選択するまで何も送信されません。</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>プライバシーポリシー</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>送信される情報</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>メールアドレス (任意、この報告への返信専用)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>問題の内容、期待していた動作、および再現手順を入力してください。</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>何が問題でしたか？ (必須)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>ログを含める</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>以下のログを確認してください。機密情報が含まれている場合は、ログを含める の選択を解除してください。</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>報告を送信</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>キャンセル</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>報告を送信しています…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>番号をコピー</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>完了</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>標準ログが記録されていません。トラフィックログを含めるには ロギングを有効にする をオンにして問題を再現するか、ログなしで説明を送信してください。</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>以下に %1 件のログエントリを表示しています。</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>有効なメールアドレスを入力するか、空のままにしてください。</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>報告を送信する前に説明を入力してください。</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>照会番号: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>報告が正常に送信されました。フォローアップが必要な場合は、照会番号を添えて support@negativestarinnovators.com までメールでお問い合わせください。</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>報告が正常に送信されました。%1 宛てに返信する場合があります。</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>サポートサービスから予期しない応答が返されました。</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>報告を送信できませんでした: %1</translation>
     </message>
   </context>
 </TS>

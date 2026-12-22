@@ -724,4 +724,31 @@
   <data name="Validation_DuplicateEntry" xml:space="preserve">
     <value>Kiingilio hiki tayari kipo.</value>
   </data>
+  <data name="SupportReport_Button.Content" xml:space="preserve"><value>Ripoti tatizo</value></data>
+  <data name="SupportReport_Title.Text" xml:space="preserve"><value>Ripoti tatizo</value></data>
+  <data name="SupportReport_Intro.Text" xml:space="preserve"><value>Tuma ripoti kwa Negative Star Innovators. Hakuna kinachotumwa hadi utakapokagua maelezo yaliyo hapa chini na kuchagua Tuma ripoti.</value></data>
+  <data name="SupportReport_Privacy.Content" xml:space="preserve"><value>Sera ya faragha</value></data>
+  <data name="SupportReport_BuildHeader.Text" xml:space="preserve"><value>Maelezo yatakayotumwa</value></data>
+  <data name="SupportReport_BuildFormat.Text" xml:space="preserve"><value>Programu: {0} (injini {1})
+OS: {2} {3} | Usanifu: {4}
+Chaneli: {5} | Kifurushi: {6}</value></data>
+  <data name="SupportReport_EmailLabel.Text" xml:space="preserve"><value>Anwani ya barua pepe (si lazima, kwa majibu kuhusu ripoti hii pekee)</value></data>
+  <data name="SupportReport_EmailPlaceholder.PlaceholderText" xml:space="preserve"><value>you@example.com</value></data>
+  <data name="SupportReport_DescriptionLabel.Text" xml:space="preserve"><value>Nini kimeharibika? (inahitajika)</value></data>
+  <data name="SupportReport_DescriptionPlaceholder.PlaceholderText" xml:space="preserve"><value>Eleza tatizo, ulichotarajia na hatua za kulirudia.</value></data>
+  <data name="SupportReport_IncludeLogs.Content" xml:space="preserve"><value>Jumuisha kumbukumbu</value></data>
+  <data name="SupportReport_LogsHint.Text" xml:space="preserve"><value>Kagua kumbukumbu zilizo hapa chini. Ikiwa chochote kinaonekana kuwa nyeti, ondoa tiki kwenye Jumuisha kumbukumbu.</value></data>
+  <data name="SupportReport_NoLogs.Text" xml:space="preserve"><value>Hakuna kumbukumbu za kawaida zilizorekodiwa. Washa chaguo la Washa kumbukumbu kisha urudie tatizo ili kujumuisha kumbukumbu za trafiki, au tuma maelezo yako bila kumbukumbu.</value></data>
+  <data name="SupportReport_LogCount.Text" xml:space="preserve"><value>Maingizo {0} ya kumbukumbu yanaonyeshwa hapa chini.</value></data>
+  <data name="SupportReport_SendButton.Content" xml:space="preserve"><value>Tuma ripoti</value></data>
+  <data name="SupportReport_CancelButton.Content" xml:space="preserve"><value>Ghairi</value></data>
+  <data name="SupportReport_DoneButton.Content" xml:space="preserve"><value>Imekamilika</value></data>
+  <data name="SupportReport_SendValidation.Text" xml:space="preserve"><value>Weka maelezo kabla ya kutuma ripoti yako.</value></data>
+  <data name="SupportReport_EmailInvalid.Text" xml:space="preserve"><value>Weka anwani sahihi ya barua pepe au uache tupu.</value></data>
+  <data name="SupportReport_Sending.Text" xml:space="preserve"><value>Inatuma ripoti yako…</value></data>
+  <data name="SupportReport_SuccessWithEmail.Text" xml:space="preserve"><value>Ripoti imewasilishwa kikamilifu. Tunaweza kukujibu kupitia {0}.</value></data>
+  <data name="SupportReport_SuccessWithoutEmail.Text" xml:space="preserve"><value>Ripoti imewasilishwa kikamilifu. Kwa ufuatiliaji, tuma barua pepe kwa support@negativestarinnovators.com na ujumuishe nambari yako ya marejeleo.</value></data>
+  <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Marejeleo: {0}</value></data>
+  <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Nakili marejeleo</value></data>
+  <data name="SupportReport_Error.Text" xml:space="preserve"><value>Ripoti haijatumwa: {0}</value></data>
 </root>

@@ -179,6 +179,10 @@
       <translation>Rimuovi</translation>
     </message>
     <message>
+      <source>Report a problem</source>
+      <translation>Segnala un problema</translation>
+    </message>
+    <message>
       <source>Show API key</source>
       <translation>Mostra la chiave API</translation>
     </message>
@@ -339,10 +343,6 @@
       <translation>Segreto</translation>
     </message>
     <message>
-      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
-      <translation>Richieste: %1 PII: %2 Regex: %3 Parole chiave: %4</translation>
-    </message>
-    <message>
       <source>Engine is not running — retrying…</source>
       <translation>Il motore non funziona: nuovo tentativo...</translation>
     </message>
@@ -369,10 +369,6 @@
     <message>
       <source>Invalid regex syntax.</source>
       <translation>Sintassi regex non valida.</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Questa voce esiste già.</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -451,6 +447,10 @@
       <translation>La porta %1 è già in uso</translation>
     </message>
     <message>
+      <source>This entry already exists.</source>
+      <translation>Questa voce esiste già.</translation>
+    </message>
+    <message>
       <source>Wrong password.</source>
       <translation>Password errata.</translation>
     </message>
@@ -473,6 +473,10 @@
     <message>
       <source>This will permanently delete the current log file and all archived session logs. This cannot be undone.</source>
       <translation>Questo eliminerà definitivamente il file di log attuale e tutti i log di sessione archiviati. Non può essere annullato.</translation>
+    </message>
+    <message>
+      <source>Requests: %1   PII: %2   Regex: %3   Keywords: %4</source>
+      <translation>Richieste: %1 PII: %2 Regex: %3 Parole chiave: %4</translation>
     </message>
     <message>
       <source>Downloading AI model</source>
@@ -562,6 +566,101 @@
     <message>
       <source>Enter your master password to unlock.</source>
       <translation>Inserisci la tua password principale per sbloccare.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SupportReportDialog</name>
+    <message>
+      <source>Report a problem</source>
+      <translation>Segnala un problema</translation>
+    </message>
+    <message>
+      <source>Send a report to Negative Star Innovators. Nothing is sent until you review the information below and select Send report.</source>
+      <translation>Invia una segnalazione a Negative Star Innovators. Non viene inviato nulla finché non esamini le informazioni seguenti e selezioni Invia segnalazione.</translation>
+    </message>
+    <message>
+      <source>Privacy policy</source>
+      <translation>Informativa sulla privacy</translation>
+    </message>
+    <message>
+      <source>Information that will be sent</source>
+      <translation>Informazioni che verranno inviate</translation>
+    </message>
+    <message>
+      <source>Email address (optional, only for replies about this report)</source>
+      <translation>Indirizzo e-mail (facoltativo, solo per le risposte a questa segnalazione)</translation>
+    </message>
+    <message>
+      <source>Describe the problem, what you expected, and steps to reproduce it.</source>
+      <translation>Descrivi il problema, cosa ti aspettavi e i passaggi per riprodurlo.</translation>
+    </message>
+    <message>
+      <source>What went wrong? (required)</source>
+      <translation>Cosa è andato storto? (obbligatorio)</translation>
+    </message>
+    <message>
+      <source>Include logs</source>
+      <translation>Includi registri</translation>
+    </message>
+    <message>
+      <source>Review the logs below. If anything looks sensitive, deselect Include logs.</source>
+      <translation>Esamina i registri seguenti. Se qualcosa sembra sensibile, deseleziona Includi registri.</translation>
+    </message>
+    <message>
+      <source>Send report</source>
+      <translation>Invia segnalazione</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>Annulla</translation>
+    </message>
+    <message>
+      <source>Sending your report…</source>
+      <translation>Invio della segnalazione…</translation>
+    </message>
+    <message>
+      <source>Copy reference</source>
+      <translation>Copia riferimento</translation>
+    </message>
+    <message>
+      <source>Done</source>
+      <translation>Fine</translation>
+    </message>
+    <message>
+      <source>No standard logs recorded. Turn on Enable logging and reproduce the issue to include traffic logs, or send your description without logs.</source>
+      <translation>Nessun registro standard acquisito. Attiva Abilita la registrazione e riproduci il problema per includere i registri del traffico, oppure invia la descrizione senza registri.</translation>
+    </message>
+    <message>
+      <source>%1 log entries shown below.</source>
+      <translation>%1 voci di registro mostrate di seguito.</translation>
+    </message>
+    <message>
+      <source>Enter a valid email address or leave it empty.</source>
+      <translation>Inserisci un indirizzo e-mail valido o lascia il campo vuoto.</translation>
+    </message>
+    <message>
+      <source>Enter a description before sending your report.</source>
+      <translation>Inserisci una descrizione prima di inviare la segnalazione.</translation>
+    </message>
+    <message>
+      <source>Reference: %1</source>
+      <translation>Riferimento: %1</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. For follow-up, email support@negativestarinnovators.com and include your reference number.</source>
+      <translation>Segnalazione inviata correttamente. Per ulteriori informazioni, scrivi a support@negativestarinnovators.com e includi il tuo numero di riferimento.</translation>
+    </message>
+    <message>
+      <source>Report submitted successfully. We may reply to you at %1.</source>
+      <translation>Segnalazione inviata correttamente. Potremmo risponderti all'indirizzo %1.</translation>
+    </message>
+    <message>
+      <source>The support service returned an unexpected response.</source>
+      <translation>Il servizio di supporto ha restituito una risposta imprevista.</translation>
+    </message>
+    <message>
+      <source>Report not sent: %1</source>
+      <translation>Segnalazione non inviata: %1</translation>
     </message>
   </context>
 </TS>
