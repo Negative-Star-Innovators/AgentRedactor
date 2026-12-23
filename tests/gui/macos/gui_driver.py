@@ -11,12 +11,21 @@ HELPER = Path(__file__).parent / "AccessibilityHelper" / "bin" / "agentredactor-
 def _run(*args: str, input_text: str | None = None, timeout: float = 45) -> str:
     if not HELPER.is_file():
         raise FileNotFoundError(f"GUI helper not built: {HELPER}")
-    result = subprocess.run(
-        [str(HELPER), *args], input=input_text, capture_output=True,
-        text=True, timeout=timeout, check=False)
-    if result.returncode != 0:
-        raise RuntimeError(f"GUI helper failed ({' '.join(args)}): {result.stdout}{result.stderr}")
-    return result.stdout.strip()
+    retry_missing = bool(args) and args[0] in (
+        "click", "click-title", "set-text", "get-text", "select-popup")
+    deadline = time.monotonic() + 15
+    while True:
+        result = subprocess.run(
+            [str(HELPER), *args], input=input_text, capture_output=True,
+            text=True, timeout=timeout, check=False)
+        if result.returncode == 0:
+            return result.stdout.strip()
+        output = f"{result.stdout}{result.stderr}"
+        if (retry_missing and "Accessibility element not found:" in output
+                and time.monotonic() < deadline):
+            time.sleep(0.5)
+            continue
+        raise RuntimeError(f"GUI helper failed ({' '.join(args)}): {output}")
 
 
 def wait_until(description: str, getter: Callable[[], Any],
