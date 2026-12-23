@@ -216,17 +216,34 @@ jobs:
         shell: pwsh
         run: |
           cd repo/tests
-          # Sharding splits the collected GUI test FILES round-robin across
-          # sibling jobs (same set pytest gui/ would collect, just partitioned).
           $count = [int]'${{ inputs.shard-count }}'
           $index = [int]'${{ inputs.shard-index }}'
           # Always an array: splatting a bare string would iterate its CHARACTERS.
           $target = @('gui/')
           if ($count -gt 1) {
-            $all = @(Get-ChildItem gui -Recurse -Filter 'test_*.py' | Sort-Object FullName | ForEach-Object FullName)
-            $mine = @()
-            for ($i = $index; $i -lt $all.Count; $i += $count) { $mine += $all[$i] }
-            Write-Host "Shard $($index + 1) of $count : $($mine.Count) of $($all.Count) GUI test files"
+            # Duration-balanced static shard assignment, from measured per-file
+            # ARM64 pytest durations (round 2 of the sharded validation run).
+            # The coverage guard below fails loudly if a test file exists on
+            # disk that isn't listed, so a newly added test can never silently
+            # skip CI — the author must assign it to a shard.
+            $shards = @(
+              @('test_gui_support_report.py','test_gui_profiles.py','test_gui_master_password.py','test_gui_cli_live_sync.py','test_gui_counter_persistence.py','test_gui_tray_recovery.py','macos/test_gui_settings.py'),
+              @('test_gui_logging.py','test_gui_port_status.py','test_gui_api_key.py','test_gui_api_key_cli_sync.py','test_gui_statistics.py','macos/test_gui_smoke.py'),
+              @('test_gui_pii_controls.py','test_gui_regex_redaction.py','test_gui_keyword_redaction.py','test_gui_clear_buttons.py','test_gui_responses_api.py','macos/test_gui_support_report_macos.py')
+            )
+            if ($shards.Count -ne $count) { throw "Shard assignment has $($shards.Count) groups but shard-count is $count" }
+            $mine = @($shards[$index] | ForEach-Object { "gui/$_" })
+            # Coverage guard: every test file on disk must be in exactly one shard.
+            $all = @(Get-ChildItem gui -Recurse -Filter 'test_*.py' | ForEach-Object { $_.FullName.Replace('\','/').Replace((Get-Location).Path.Replace('\','/') + '/','') } | Sort-Object)
+            $listed = @($shards | ForEach-Object { $_ } | ForEach-Object { "gui/$_" } | Sort-Object)
+            $missing = @($all | Where-Object { $listed -notcontains $_ })
+            $extra   = @($listed | Where-Object { $all -notcontains $_ })
+            if ($missing.Count -gt 0 -or $extra.Count -gt 0) {
+              if ($missing.Count -gt 0) { Write-Host "UNASSIGNED TEST FILES: $($missing -join ', ')" }
+              if ($extra.Count -gt 0)   { Write-Host "STALE SHARD ENTRIES: $($extra -join ', ')" }
+              throw 'GUI shard assignment out of sync with tests/gui/ — assign every test file to exactly one shard.'
+            }
+            Write-Host "Shard $($index + 1) of $count : $($mine.Count) GUI test files (duration-balanced)"
             $target = $mine
           }
           if ('${{ inputs.arch }}' -eq 'arm64') {

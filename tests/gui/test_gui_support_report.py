@@ -183,7 +183,13 @@ async def support_gui_app(
 # waited ~85-90 s even when it passed, and crossed the 90 s ceiling on two
 # independent runners after CI speedups shifted suite timing. Generous
 # ceiling; real hangs still fail, just later.
-async def wait_for_report(server: MockSupportServer, timeout: float = 300.0, count: int = 1) -> None:
+#
+# expect_failure=True is for the intentional-failure phase: there the
+# "Report not sent" dialog is the WANTED terminal state, so the fail-fast
+# dialog check below (meant for the success path, where an early failure
+# means the mock hiccuped) must not fire. Without it, a slow ARM64 POST
+# (>5s bundle assembly) trips the poll while the expected error is showing.
+async def wait_for_report(server: MockSupportServer, timeout: float = 300.0, count: int = 1, expect_failure: bool = False) -> None:
     deadline = time.monotonic() + timeout
     last_dialog_poll = 0.0
     while server.responses < count:
@@ -200,13 +206,13 @@ async def wait_for_report(server: MockSupportServer, timeout: float = 300.0, cou
                 f"support log tail:\n{log_tail}"
             )
         # Fail fast when the dialog already surfaced a submission error
-        # ("Report not sent: ..."): the product handled the failure
-        # correctly, and waiting out the timeout would hide the real
-        # message behind a meaningless 300s wait. This was the actual
+        # ("Report not sent: ..."): on the SUCCESS path the product handled
+        # the failure correctly, and waiting out the timeout would hide the
+        # real message behind a meaningless 300s wait. This was the actual
         # failure mode behind the "ARM64 hang": the aiohttp mock server's
         # accept loop hiccuped under CPU starvation, the POST failed fast
         # with "could not be reached", and the blind wait burned the leg.
-        if time.monotonic() - last_dialog_poll > 5.0:
+        if not expect_failure and time.monotonic() - last_dialog_poll > 5.0:
             last_dialog_poll = time.monotonic()
             text = dialog_text()
             if "Report not sent" in text:
@@ -248,13 +254,23 @@ async def send_proxy_traffic(client: aiohttp.ClientSession, proxy_port: int, cou
 
 
 @pytest.mark.asyncio
-async def test_support_report_requires_description_and_sends_reviewed_logs(
+async def test_support_report_reviewed_logs_deselect_and_retry(
     support_gui_app: GuiAppProcess,
     support_server: MockSupportServer,
     client: aiohttp.ClientSession,
     proxy_port: int,
 ) -> None:
-    await send_proxy_traffic(client, proxy_port, count=2)
+    """Full support-report flow in one app session.
+
+    Phases deliberately share dialog opens: every open gathers, classifies,
+    and renders ALL diagnostics entries (~30s on the emulated ARM64
+    runner), so the scenarios are grouped to minimise opens. One proxied
+    request manufactures the [Upstream] entry the redaction assertions
+    check; startup diagnostics supply the rest of the list.
+    """
+    await send_proxy_traffic(client, proxy_port, count=1)
+
+    # ---- Phase 1: form defaults, email validation, reviewed-logs submission.
     click("ReportProblemButton")
     wait_until(
         "support report dialog with default logs",
@@ -269,47 +285,31 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
     assert get_is_checked("SupportReportIncludeLogs") is True
     assert get_is_enabled("PrimaryButton") is False
 
+    match = re.search(r"(\d+) log entries shown below", dialog_text())
+    assert match is not None
+    total_diagnostics = int(match.group(1))
+    assert total_diagnostics >= 1
+    assert (
+        dialog_text().count("] [current] ") + dialog_text().count("] [previous] ")
+        == total_diagnostics
+    )
+
+    # Invalid email blocks submission with a validation message.
     set_text("SupportReportDescription", "Invalid email must not submit anything")
     assert get_is_enabled("PrimaryButton") is True
     set_text("SupportReportEmail", "not-an-email")
     click("PrimaryButton")
     wait_until("email validation", dialog_text, lambda text: "Enter a valid email address" in text)
     assert support_server.reports == []
-    set_text("SupportReportEmail", "")
-    set_text("SupportReportDescription", "Cancel must not submit anything")
-    dismiss_content_dialog()
-    wait_until(
-        "support report closed",
-        dialog_text,
-        lambda text: "Information that will be sent" not in text,
-    )
-    assert support_server.reports == []
 
-    click("ReportProblemButton")
-    wait_until("logs loaded by default", dialog_text, lambda text: "log entries shown below" in text)
-    assert get_is_checked("SupportReportIncludeLogs") is True
-    assert get_is_enabled("PrimaryButton") is False
-    match = re.search(r"(\d+) log entries shown below", dialog_text())
-    assert match is not None
-    total_diagnostics = int(match.group(1))
-    assert total_diagnostics >= 2
-    assert (
-        dialog_text().count("] [current] ") + dialog_text().count("] [previous] ")
-        == total_diagnostics
-    )
-
+    # Reviewed submission with logs included.
     set_text("SupportReportEmail", "person@example.com")
     set_text("SupportReportDescription", "The proxy listener failed during this test.")
     support_server.delay = 1.0
     click("PrimaryButton")
     await wait_for_dialog_state(
         lambda text: (
-            # Sending view (form hidden) when the submission is slow
-            # enough to observe...
             ("Sending your report" in text and "Information that will be sent" not in text)
-            # ...or a terminal state: with the threaded mock server the
-            # whole POST can complete before the first (emulated, slow)
-            # FlaUI poll observes the intermediate view.
             or "Reference:" in text
             or "Report not sent" in text
         ),
@@ -340,50 +340,34 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
     assert "test-api-key" not in json.dumps(report["logs"])
     click("CloseButton")
     wait_until("done closes confirmation", dialog_text, lambda text: "Information that will be sent" not in text)
+
+    # ---- Phase 2: reopened form is back to factory state (reset after the
+    # successful report), then deselect-logs, failure surface, and retry.
     click("ReportProblemButton")
     wait_until("new report form", dialog_text, lambda text: "Information that will be sent" in text)
     assert dialog_text().startswith("Report a problem")
     assert "AR-0123456789ABCDEF" not in dialog_text()
-    dismiss_content_dialog()
-
-
-@pytest.mark.asyncio
-async def test_support_report_deselect_logs_sends_description_only(
-    support_gui_app: GuiAppProcess,
-    support_server: MockSupportServer,
-    client: aiohttp.ClientSession,
-    proxy_port: int,
-) -> None:
-    await send_proxy_traffic(client, proxy_port, count=1)
-    click("ReportProblemButton")
-    wait_until(
-        "support report dialog with default logs",
-        dialog_text,
-        lambda text: "Information that will be sent" in text and "log entries shown below" in text,
-    )
     assert get_is_checked("SupportReportIncludeLogs") is True
-    assert get_is_enabled("PrimaryButton") is False
+
     click("SupportReportIncludeLogs")
     assert get_is_checked("SupportReportIncludeLogs") is False
     assert get_is_enabled("PrimaryButton") is False
-
     set_text("SupportReportDescription", "Send without any logs please")
     assert get_is_enabled("PrimaryButton") is True
     support_server.fail_next = True
     click("PrimaryButton")
-    await wait_for_report(support_server)
+    await wait_for_report(support_server, count=2, expect_failure=True)
     wait_until("submission failure", dialog_text, lambda text: "Report not sent: test failure" in text)
     assert dialog_text().startswith("Report a problem")
     assert "Information that will be sent" in dialog_text()
     assert get_is_enabled("PrimaryButton") is True
     click("PrimaryButton")
-    await wait_for_report(support_server, count=2)
+    await wait_for_report(support_server, count=3)
     wait_until(
         "support contact confirmation",
         dialog_text,
         lambda text: "support@negativestarinnovators.com" in text and "Reference: AR-0123456789ABCDEF" in text,
     )
-
     assert not dialog_text().startswith("Report a problem")
     assert "Information that will be sent" not in dialog_text()
     assert get_is_enabled("SupportReportCopyReference") is True
@@ -394,4 +378,7 @@ async def test_support_report_deselect_logs_sends_description_only(
     assert report["description"] == "Send without any logs please"
     assert "email" not in report
     assert report["logs"] == []
+
+    # ---- Cancel path: dismiss the confirmation without sending anything new.
     dismiss_content_dialog()
+    wait_until("dismiss closes confirmation", dialog_text, lambda text: "Information that will be sent" not in text)

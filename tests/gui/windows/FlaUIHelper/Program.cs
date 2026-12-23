@@ -339,6 +339,8 @@ namespace FlaUIHelper
                             return ClearLogs(automation);
                         case "set-pii-type":
                             return SetPiiType(automation, args);
+                        case "get-pii-type-state":
+                            return GetPiiTypeState(automation, args);
                         case "get-pii-master-state":
                             return GetPiiMasterState(automation);
                         case "set-pii-master":
@@ -410,6 +412,7 @@ namespace FlaUIHelper
             Console.WriteLine("  FlaUIHelper.exe clear-session-redactions");
             Console.WriteLine("  FlaUIHelper.exe clear-logs");
             Console.WriteLine("  FlaUIHelper.exe set-pii-type --type <type> --enabled true|false");
+            Console.WriteLine("  FlaUIHelper.exe get-pii-type-state --type <type>");
             Console.WriteLine("  FlaUIHelper.exe get-pii-master-state");
             Console.WriteLine("  FlaUIHelper.exe set-pii-master --enabled true|false");
             Console.WriteLine("  FlaUIHelper.exe get-statistics");
@@ -1866,6 +1869,39 @@ namespace FlaUIHelper
             return 0;
         }
 
+        // Maps internal PII type names to the English UI labels used in HomePage.xaml.cs.
+        private static string PiiLabelFor(string type)
+        {
+            var labelMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "account_number", "Account number" },
+                { "private_address", "Address" },
+                { "private_date", "Date" },
+                { "private_email", "Email" },
+                { "private_person", "Person" },
+                { "private_phone", "Phone" },
+                { "private_url", "URL" },
+                { "secret", "Secret" },
+            };
+            if (!labelMap.TryGetValue(type, out string label))
+            {
+                throw new InvalidOperationException($"Unknown PII type '{type}'.");
+            }
+            return label;
+        }
+
+        private static CheckBox FindPiiCheckBox(Window window, string label)
+        {
+            var cb = Retry.WhileNull(() =>
+                window.FindFirstDescendant(x => x.ByName(label))?.AsCheckBox(),
+                ControlFindTimeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
+            if (cb == null)
+            {
+                throw new InvalidOperationException($"PII checkbox for '{label}' not found.");
+            }
+            return cb;
+        }
+
         private static int SetPiiType(UIA3Automation automation, string[] args)
         {
             string type = GetArg(args, "--type");
@@ -1878,33 +1914,10 @@ namespace FlaUIHelper
                 return 1;
             }
 
-            // Map internal PII type names to the English UI labels used in HomePage.xaml.cs.
-            var labelMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-            {
-                { "account_number", "Account number" },
-                { "private_address", "Address" },
-                { "private_date", "Date" },
-                { "private_email", "Email" },
-                { "private_person", "Person" },
-                { "private_phone", "Phone" },
-                { "private_url", "URL" },
-                { "secret", "Secret" },
-            };
-
-            if (!labelMap.TryGetValue(type, out string label))
-            {
-                throw new InvalidOperationException($"Unknown PII type '{type}'.");
-            }
-
+            string label = PiiLabelFor(type);
             var window = PrepareWindow(automation);
             MaximizeWindow(window);
-            var cb = Retry.WhileNull(() =>
-                window.FindFirstDescendant(x => x.ByName(label))?.AsCheckBox(),
-                ControlFindTimeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
-            if (cb == null)
-            {
-                throw new InvalidOperationException($"PII checkbox for '{label}' not found.");
-            }
+            var cb = FindPiiCheckBox(window, label);
 
             bool currentlyChecked = cb.IsChecked.HasValue && cb.IsChecked.Value;
             Console.WriteLine($"PII '{label}' current state: {(currentlyChecked ? "checked" : "unchecked")}, desired: {(enabled ? "checked" : "unchecked")}");
@@ -1923,6 +1936,27 @@ namespace FlaUIHelper
             Thread.Sleep(ObservationDelayMs);
 
             Console.WriteLine("OK");
+            return 0;
+        }
+
+        // Prints True/False: whether the PII type checkbox is currently checked.
+        // Lets tests read a toggle back after save_profile() to confirm it
+        // survived the app's 1-second settings poll (the poll can revert an
+        // unsaved edit that races it, leaving save_profile persisting the old
+        // state — the test_gui_pii_toggle_via_ui flake).
+        private static int GetPiiTypeState(UIA3Automation automation, string[] args)
+        {
+            string type = GetArg(args, "--type");
+            if (string.IsNullOrEmpty(type))
+            {
+                Console.Error.WriteLine("ERROR: --type is required.");
+                return 1;
+            }
+            string label = PiiLabelFor(type);
+            var window = PrepareWindow(automation);
+            var cb = FindPiiCheckBox(window, label);
+            bool isChecked = cb.IsChecked.HasValue && cb.IsChecked.Value;
+            Console.WriteLine(isChecked ? "True" : "False");
             return 0;
         }
 

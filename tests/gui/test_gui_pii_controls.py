@@ -9,11 +9,18 @@ from mock_llm import MockLLM
 
 from gui_process import GuiAppProcess
 from windows.gui_driver import (
+    click,
+    dismiss_content_dialog,
+    get_content_dialog_text,
     get_debug_log_text,
+    get_is_checked,
+    get_is_enabled,
     get_log_text,
     get_pii_master_state,
+    get_pii_type_state,
     get_session_redactions,
     get_statistics,
+    quit_app,
     save_profile,
     set_pii_master,
     set_pii_type,
@@ -196,6 +203,15 @@ async def test_gui_pii_toggle_via_ui(
     # Toggle Person off and verify no redaction.
     set_pii_type("private_person", enabled=False)
     save_profile()
+    # The app re-applies persisted settings on a 1-second poll; if that poll
+    # fires between the toggle and Save it silently reverts the checkbox and
+    # save_profile persists the OLD state — the flake behind this test. Wait
+    # for the saved state to read back before sending traffic.
+    wait_until(
+        "person toggle persisted off",
+        lambda: get_pii_type_state("private_person"),
+        lambda checked: checked is False,
+    )
 
     mock_llm.reset()
     request_text = f"My name is {secret}."
@@ -203,13 +219,22 @@ async def test_gui_pii_toggle_via_ui(
 
     upstream_body = mock_llm.last_request
     assert upstream_body is not None
-    assert secret in _extract_last_user_message(upstream_body)
+    upstream_content = _extract_last_user_message(upstream_body)
+    assert secret in upstream_content, (
+        f"expected '{secret}' unredacted with person toggled off; "
+        f"person checkbox now reads {get_pii_type_state('private_person')}"
+    )
 
     # Toggle Person back on and verify redaction occurs.
     # Use different text so the proxy does not reuse the cached fragment from
     # the first request.
     set_pii_type("private_person", enabled=True)
     save_profile()
+    wait_until(
+        "person toggle persisted on",
+        lambda: get_pii_type_state("private_person"),
+        lambda checked: checked is True,
+    )
 
     mock_llm.reset()
     secret2 = "Alice Smith"
