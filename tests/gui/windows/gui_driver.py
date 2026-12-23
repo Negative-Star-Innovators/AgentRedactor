@@ -482,6 +482,18 @@ def get_pii_master_state() -> bool:
     return output == "True"
 
 
+def get_pii_type_state(pii_type: str) -> bool:
+    """Return whether a PII type checkbox is checked for the current profile.
+
+    Use with wait_until() after set_pii_type()+save_profile() to confirm the
+    toggle survived the app's 1-second settings poll before sending traffic.
+    """
+    output = _run_helper("get-pii-type-state", "--type", pii_type).strip()
+    if output not in ("True", "False"):
+        raise RuntimeError(f"get-pii-type-state returned unexpected output: {output!r}")
+    return output == "True"
+
+
 def set_pii_master(enabled: bool) -> None:
     """Set the master AI/PII detection switch on or off."""
     _run_helper(
