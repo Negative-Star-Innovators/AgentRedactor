@@ -72,6 +72,10 @@ jobs:
 
   gui-tests-arm64:
     needs: resolve-msix-run
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
     uses: ./.github/workflows/tests-gui.yml
     with:
       arch: arm64
@@ -79,6 +83,8 @@ jobs:
       test-channel: microsoft-store
       test-package: msix
       run-id: ${{ needs.resolve-msix-run.outputs.run_id }}
+      shard-index: ${{ matrix.shard }}
+      shard-count: 3
 
   gui-tests:
     # Fallback for when the hosted runners prove flaky for this app. Opt-in
