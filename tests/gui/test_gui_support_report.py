@@ -183,7 +183,13 @@ async def support_gui_app(
 # waited ~85-90 s even when it passed, and crossed the 90 s ceiling on two
 # independent runners after CI speedups shifted suite timing. Generous
 # ceiling; real hangs still fail, just later.
-async def wait_for_report(server: MockSupportServer, timeout: float = 300.0, count: int = 1) -> None:
+#
+# expect_failure=True is for the intentional-failure phase: there the
+# "Report not sent" dialog is the WANTED terminal state, so the fail-fast
+# dialog check below (meant for the success path, where an early failure
+# means the mock hiccuped) must not fire. Without it, a slow ARM64 POST
+# (>5s bundle assembly) trips the poll while the expected error is showing.
+async def wait_for_report(server: MockSupportServer, timeout: float = 300.0, count: int = 1, expect_failure: bool = False) -> None:
     deadline = time.monotonic() + timeout
     last_dialog_poll = 0.0
     while server.responses < count:
@@ -200,13 +206,13 @@ async def wait_for_report(server: MockSupportServer, timeout: float = 300.0, cou
                 f"support log tail:\n{log_tail}"
             )
         # Fail fast when the dialog already surfaced a submission error
-        # ("Report not sent: ..."): the product handled the failure
-        # correctly, and waiting out the timeout would hide the real
-        # message behind a meaningless 300s wait. This was the actual
+        # ("Report not sent: ..."): on the SUCCESS path the product handled
+        # the failure correctly, and waiting out the timeout would hide the
+        # real message behind a meaningless 300s wait. This was the actual
         # failure mode behind the "ARM64 hang": the aiohttp mock server's
         # accept loop hiccuped under CPU starvation, the POST failed fast
         # with "could not be reached", and the blind wait burned the leg.
-        if time.monotonic() - last_dialog_poll > 5.0:
+        if not expect_failure and time.monotonic() - last_dialog_poll > 5.0:
             last_dialog_poll = time.monotonic()
             text = dialog_text()
             if "Report not sent" in text:
@@ -350,7 +356,7 @@ async def test_support_report_reviewed_logs_deselect_and_retry(
     assert get_is_enabled("PrimaryButton") is True
     support_server.fail_next = True
     click("PrimaryButton")
-    await wait_for_report(support_server, count=2)
+    await wait_for_report(support_server, count=2, expect_failure=True)
     wait_until("submission failure", dialog_text, lambda text: "Report not sent: test failure" in text)
     assert dialog_text().startswith("Report a problem")
     assert "Information that will be sent" in dialog_text()
