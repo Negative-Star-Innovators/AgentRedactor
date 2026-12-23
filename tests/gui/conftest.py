@@ -323,3 +323,29 @@ async def gui_app_legacy_verbose_logging(
             quit_app()
         except Exception:
             pass
+
+
+# --- Cross-VM sharding (CI splits the suite across several runner VMs) ------
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption(
+        "--shard",
+        action="store",
+        default=None,
+        metavar="I/N",
+        help="Run only shard I of N (1-based) of the collected tests.",
+    )
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list) -> None:
+    shard = config.getoption("--shard")
+    if not shard:
+        return
+    index_s, total_s = shard.split("/")
+    index, total = int(index_s), int(total_s)
+    if not (1 <= index <= total):
+        raise pytest.UsageError(f"--shard expects I/N with 1 <= I <= N, got {shard!r}")
+    keep = {id(item) for idx, item in enumerate(items) if idx % total == index - 1}
+    selected = [item for item in items if id(item) in keep]
+    deselected = [item for item in items if id(item) not in keep]
+    config.hook.pytest_deselected(items=deselected)
+    items[:] = selected

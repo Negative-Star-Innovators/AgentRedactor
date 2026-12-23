@@ -54,10 +54,22 @@ jobs:
   gui:
     runs-on: ${{ inputs.arch == 'x64' && 'windows-latest' || 'windows-11-arm' }}
     timeout-minutes: 60
+    # The ARM64 suite is the pipeline's long pole, so it is sharded across
+    # three runner VMs (each pays its own setup, then runs ~1/3 of the
+    # tests via tests/gui/conftest.py's --shard hook). x64 stays a single
+    # full-suite leg. Check names become "... / gui (1..3)" on main only;
+    # these legs never run on PRs, and release gating is on the whole run.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.arch == 'arm64' && '[1, 2, 3]' || '[1]') }}
     env:
       RELEASE_DIR: repo/windows/build/${{ inputs.arch == 'x64' && 'x64' || 'ARM64' }}/Release
       AGENTREDACTOR_TEST_CHANNEL: ${{ inputs.test-channel }}
       AGENTREDACTOR_TEST_PACKAGE: ${{ inputs.test-package }}
+      # x64 runs the full suite (1/1 = no filtering); each ARM64 leg runs
+      # its third of the collected tests.
+      SHARD: ${{ inputs.arch == 'arm64' && format('{0}/3', matrix.shard) || '1/1' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -210,13 +222,13 @@ jobs:
               'while ($true) { Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Name -match ''CloudExperienceHost|UserOOBEBroker'' } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2 }'
             try {
               cd repo/tests
-              pytest -v gui/
+              pytest -v gui/ --shard $env:SHARD
             } finally {
               Stop-Process -Id $watchdog.Id -Force -ErrorAction SilentlyContinue
             }
           } else {
             cd repo/tests
-            pytest -v gui/
+            pytest -v gui/ --shard $env:SHARD
           }
 
       # CLI tests: headless (no GUI session needed) — they drive
