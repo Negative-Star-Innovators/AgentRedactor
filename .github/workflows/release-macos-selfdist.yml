@@ -32,7 +32,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: release-macos-signed-${{ github.ref }}
+  group: release-macos-selfdist-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -92,7 +92,7 @@ jobs:
 
           if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             run_id="$(gh run list --repo "${GITHUB_REPOSITORY}" \
-              --workflow release-macos-signed.yml \
+              --workflow release-macos-selfdist.yml \
               --commit "${GITHUB_SHA}" --branch main --event push --status success \
               --limit 20 --json databaseId | jq -er '.[0].databaseId')"
           else
