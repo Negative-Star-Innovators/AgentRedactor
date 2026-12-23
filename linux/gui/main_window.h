@@ -3,8 +3,8 @@
 // Linux mirror of windows/MainWindow + HomePage: a single window with a
 // profile sidebar and per-profile cards on page 0 (quick start, profile,
 // regex, keywords, AI detection, statistics, session redactions, prompt),
-// a separate global Settings page at stack index 2 (language, start on
-// boot, password, logs, updates), lock overlay at index 1, the blocking
+// a global Settings page in the right-pane stack (language, start on
+// boot, password, logs, updates), lock overlay at central index 1, the blocking
 // model-download dialog, close-to-tray and the inactivity re-lock. All strings go through tr(); retranslateUi()
 // applies language changes live (TranslatorLoader drives
 // QEvent::LanguageChange).
@@ -34,6 +34,7 @@ class QPushButton;
 class QShowEvent;
 class QHideEvent;
 class QStackedLayout;
+class QStackedWidget;
 class QTimer;
 class QVBoxLayout;
 
@@ -148,8 +149,11 @@ private:
     TrayIcon* tray_ = nullptr;
     TranslatorLoader* translator_ = nullptr;
 
-    // Central stack: page 0 = content, page 1 = lock overlay, page 2 = settings page.
+    // Central lock stack: page 0 = content, page 1 = lock overlay. The right
+    // pane switches independently between main cards and Settings page so
+    // the profile sidebar stays visible and lock indices are never shared.
     QStackedLayout* centralStack_ = nullptr;
+    QStackedWidget* rightStack_ = nullptr;
     QWidget* settingsPage_ = nullptr;
     QLabel* settingsTitleLabel_ = nullptr;
 

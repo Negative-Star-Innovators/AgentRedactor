@@ -39,7 +39,7 @@ The ONNX Runtime directory must contain `LICENSE` and
 
 ## Key files and concepts
 
-- `linux/gui/` — Qt6 GUI (`agentredactor-gui`). Main page holds per-profile cards plus the per-profile Prompt card at the bottom; sidebar `settingsButton` opens a separate global Settings page at `centralStack_` index 2 (index 1 stays the lock overlay) holding `settingsCard` (Start on Boot, Language, Check for updates), `passwordCard`, and `logsCard` with a Back button (`settingsBackButton`). Settings widgets are built inside `MainWindow` methods so Qt `tr()` context stays `MainWindow` and existing `.ts` translations apply.; `support_report_dialog.*` implements the opt-in report-a-problem flow and uses `GET /support/diagnostics` plus direct Qt Network submission to the Cloudflare Worker.
+- `linux/gui/` — Qt6 GUI (`agentredactor-gui`). Main page holds per-profile cards plus the per-profile Prompt card at the bottom; sidebar `settingsButton` opens a global Settings page in the right-pane `rightStack_` (`QStackedWidget`; `centralStack_` stays dedicated to lock overlay so indices never conflict and left sidebar stays visible) holding `settingsCard` (Start on Boot, Language, Check for updates), `passwordCard`, and `logsCard` with a Back button (`settingsBackButton`). Settings widgets are built inside `MainWindow` methods so Qt `tr()` context stays `MainWindow` and existing `.ts` translations apply.; `support_report_dialog.*` implements the opt-in report-a-problem flow and uses `GET /support/diagnostics` plus direct Qt Network submission to the Cloudflare Worker.
 - `linux/engine/` — dual-mode engine/CLI binary (`agentredactor`)
 - `core/` — proxy, redaction, settings, and model-download code
 - `linux/build-release.sh` — release build producing the Velopack AppImage

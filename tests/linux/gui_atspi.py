@@ -888,8 +888,13 @@ class AtspiGui:
             return
         except Exception:
             pass
-        self.press_named("Settings", within=self._sidebar(), timeout=10)
-        self.panel("Logs", timeout=10)
+        self.press_until(
+            "Settings page open",
+            lambda: self.find("button", "Settings", timeout=10),
+            lambda: len(self.find_all("panel", "Logs", showing=True)) > 0,
+            timeout=20,
+            interval=1.0,
+        )
 
     def clear_logs(self) -> None:
         self._ensure_settings_open()

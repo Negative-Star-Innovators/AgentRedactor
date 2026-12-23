@@ -28,6 +28,7 @@
 #include <QShowEvent>
 #include <QSplitter>
 #include <QStackedLayout>
+#include <QStackedWidget>
 #include <QStatusBar>
 #include <QStyle>
 #include <QTimer>
@@ -554,7 +555,15 @@ void MainWindow::buildUi() {
 
     cardsLayout->addStretch();
     scroll->setWidget(cards);
-    splitter->addWidget(scroll);
+
+    auto* rightContainer = new QWidget(splitter);
+    auto* rightOuter = new QVBoxLayout(rightContainer);
+    rightOuter->setContentsMargins(0, 0, 0, 0);
+    rightStack_ = new QStackedWidget(rightContainer);
+    rightStack_->setObjectName(QStringLiteral("rightStack"));
+    rightOuter->addWidget(rightStack_);
+    rightStack_->addWidget(scroll);
+    splitter->addWidget(rightContainer);
     splitter->setStretchFactor(0, 0); // sidebar keeps its fixed width
     splitter->setStretchFactor(1, 1); // cards take the remaining space
 
@@ -595,9 +604,10 @@ void MainWindow::buildUi() {
     overlayOuter->addStretch();
     centralStack_->addWidget(lockOverlay_);
 
-    // ---- Page 2: global Settings page (built by MainWindow so tr() context
-    // stays "MainWindow" and existing .ts translations apply unchanged) ----
-    settingsPage_ = new QWidget(central);
+    // ---- Global Settings page in the right-pane stack (built by MainWindow
+    // so tr() context stays "MainWindow" and existing .ts translations apply
+    // unchanged). Left sidebar stays visible. ----
+    settingsPage_ = new QWidget(rightStack_);
     settingsPage_->setObjectName(QStringLiteral("settingsPage"));
     auto* settingsOuter = new QVBoxLayout(settingsPage_);
     settingsOuter->setContentsMargins(0, 0, 0, 0);
@@ -699,7 +709,7 @@ void MainWindow::buildUi() {
     settingsCardsLayout->addStretch();
     settingsScroll->setWidget(settingsHost);
     settingsOuter->addWidget(settingsScroll);
-    centralStack_->addWidget(settingsPage_);
+    rightStack_->addWidget(settingsPage_);
 
     setCentralWidget(central);
     centralStack_->setCurrentIndex(0);
@@ -1300,7 +1310,10 @@ json* MainWindow::selectedProfile() {
 }
 
 void MainWindow::onProfileSelectionChanged() {
-    if (!loading_) loadProfileIntoForm(profileList_->currentRow());
+    if (!loading_) {
+        loadProfileIntoForm(profileList_->currentRow());
+        if (rightStack_) rightStack_->setCurrentIndex(0);
+    }
 }
 
 json MainWindow::gatherProfileFromForm() {
@@ -1483,14 +1496,14 @@ void MainWindow::onRemoveProfile() {
 }
 
 void MainWindow::onOpenSettings() {
-    if (centralStack_->currentIndex() != 1) {
-        centralStack_->setCurrentIndex(2);
+    if (rightStack_ && settingsPage_) {
+        rightStack_->setCurrentWidget(settingsPage_);
     }
 }
 
 void MainWindow::onCloseSettings() {
-    if (centralStack_->currentIndex() == 2) {
-        centralStack_->setCurrentIndex(0);
+    if (rightStack_) {
+        rightStack_->setCurrentIndex(0);
     }
 }
 
@@ -1750,8 +1763,10 @@ void MainWindow::showLockOverlay() {
 
 void MainWindow::hideLockOverlay() {
     const bool wasLocked = centralStack_->currentIndex() == 1;
-    if (wasLocked) reloadProfiles(true);
-    centralStack_->setCurrentIndex(0);
+    if (wasLocked) {
+        reloadProfiles(true);
+        centralStack_->setCurrentIndex(0);
+    }
     inactivityTimer_->start();
 }
 
