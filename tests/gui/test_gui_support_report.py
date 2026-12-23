@@ -303,10 +303,17 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
     support_server.delay = 1.0
     click("PrimaryButton")
     await wait_for_dialog_state(
-        lambda text: not text.startswith("Report a problem")
-        and "Sending your report" in text
-        and "Information that will be sent" not in text,
-        "sending-only view",
+        lambda text: (
+            # Sending view (form hidden) when the submission is slow
+            # enough to observe...
+            ("Sending your report" in text and "Information that will be sent" not in text)
+            # ...or a terminal state: with the threaded mock server the
+            # whole POST can complete before the first (emulated, slow)
+            # FlaUI poll observes the intermediate view.
+            or "Reference:" in text
+            or "Report not sent" in text
+        ),
+        "sending or terminal view",
     )
     await wait_for_report(support_server)
     wait_until("reference confirmation", dialog_text, lambda text: "Reference: AR-0123456789ABCDEF" in text)
