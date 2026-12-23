@@ -49,6 +49,16 @@ on:
         required: false
         type: string
         default: ''
+      shard-index:
+        description: 'Which shard of the GUI suite this leg runs (0-based)'
+        required: false
+        type: number
+        default: 0
+      shard-count:
+        description: 'Total shards across sibling jobs; 1 = whole suite in this leg'
+        required: false
+        type: number
+        default: 1
 
 jobs:
   gui:
@@ -205,18 +215,29 @@ jobs:
       - name: Run GUI tests
         shell: pwsh
         run: |
+          cd repo/tests
+          # Sharding splits the collected GUI test FILES round-robin across
+          # sibling jobs (same set pytest gui/ would collect, just partitioned).
+          $count = [int]'${{ inputs.shard-count }}'
+          $index = [int]'${{ inputs.shard-index }}'
+          $target = 'gui/'
+          if ($count -gt 1) {
+            $all = @(Get-ChildItem gui -Recurse -Filter 'test_*.py' | Sort-Object FullName | ForEach-Object FullName)
+            $mine = @()
+            for ($i = $index; $i -lt $all.Count; $i += $count) { $mine += $all[$i] }
+            Write-Host "Shard $($index + 1) of $count : $($mine.Count) of $($all.Count) GUI test files"
+            $target = $mine
+          }
           if ('${{ inputs.arch }}' -eq 'arm64') {
             $watchdog = Start-Process -PassThru -WindowStyle Hidden powershell -ArgumentList '-NoProfile','-Command',
               'while ($true) { Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Name -match ''CloudExperienceHost|UserOOBEBroker'' } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2 }'
             try {
-              cd repo/tests
-              pytest -v gui/
+              pytest -v @target
             } finally {
               Stop-Process -Id $watchdog.Id -Force -ErrorAction SilentlyContinue
             }
           } else {
-            cd repo/tests
-            pytest -v gui/
+            pytest -v @target
           }
 
       # CLI tests: headless (no GUI session needed) — they drive

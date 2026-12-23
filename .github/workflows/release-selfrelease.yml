@@ -444,12 +444,18 @@ jobs:
   gui-tests-arm64:
     needs: [changes, build]
     if: ((github.ref == 'refs/heads/main' && github.event_name == 'push') || (github.event_name == 'workflow_dispatch' && !inputs.publish)) && needs.changes.outputs.windows == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
     uses: ./.github/workflows/tests-gui.yml
     with:
       arch: arm64
       artifact: AgentRedactor-selfrelease-bin-arm64
       test-channel: self-release
       test-package: velopack
+      shard-index: ${{ matrix.shard }}
+      shard-count: 3
 
   # One job promotes both channels from a successful two-arch main candidate.
   # R2 is the ONLY update source — the api worker
