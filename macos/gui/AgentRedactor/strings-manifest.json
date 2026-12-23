@@ -8692,6 +8692,33 @@
     "zh-CN": "（未命名）",
     "zh-TW": "（未命名）"
   },
+  "Prompt_EmptyError.Text": {
+    "en": "Prompt text cannot be empty. Use Reset to default to restore the default prompt."
+  },
+  "Prompt_EnableCheck.Content": {
+    "en": "Include privacy notice prompt in requests"
+  },
+  "Prompt_Hint.Text": {
+    "en": "Sent as a system instruction so the AI understands placeholders and uses them correctly. The prompt itself is always in English."
+  },
+  "Prompt_ResetMessage.Text": {
+    "en": "Replace your custom prompt with the default prompt?"
+  },
+  "Prompt_ResetTitle.Text": {
+    "en": "Reset prompt to default?"
+  },
+  "Prompt_ResetToDefault": {
+    "en": "Reset to default"
+  },
+  "Prompt_SaveButton.Content": {
+    "en": "Save prompt"
+  },
+  "Prompt_SaveError.Text": {
+    "en": "Could not save the prompt. The engine did not accept the update."
+  },
+  "Prompt_Title.Text": {
+    "en": "Prompt"
+  },
   "ProxyLog_Keywords": {
     "af": "Sleutelwoorde: {0}",
     "ar": "الكلمات الرئيسية: {0}",

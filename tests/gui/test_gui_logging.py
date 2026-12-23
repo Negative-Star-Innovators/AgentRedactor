@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
+import time
 from pathlib import Path
 
 import aiohttp
@@ -14,6 +16,9 @@ from mock_llm import MockLLM
 from gui_process import GuiAppProcess
 from windows.gui_driver import (
     add_keyword,
+    click,
+    dismiss_content_dialog,
+    get_content_dialog_text,
     get_debug_log_text,
     get_is_checked,
     get_is_enabled,
@@ -22,6 +27,7 @@ from windows.gui_driver import (
     set_api_key,
     set_enable_logging,
     set_show_sensitive,
+    set_text,
 )
 
 
@@ -282,3 +288,78 @@ async def test_gui_verbose_setting_migrates(
     settings = json.loads(_settings_path().read_text(encoding="utf-8"))
     assert settings.get("logging_enabled") is True
     assert "verbose_logging" not in settings
+
+
+def _read_profiles_from_disk() -> list[dict]:
+    path = _settings_path()
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data.get("profiles", [])
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
+async def _wait_for_profile_prompt(custom_value: str, timeout: float = 15.0) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        profiles = _read_profiles_from_disk()
+        if profiles and all(p.get("prompt_custom", "") == custom_value for p in profiles):
+            return True
+        await asyncio.sleep(0.5)
+    return False
+
+
+@pytest.mark.asyncio
+async def test_gui_settings_navigation_and_prompt_card(
+    gui_app: GuiAppProcess,
+    client: aiohttp.ClientSession,
+    mock_llm: MockLLM,
+) -> None:
+    # Sidebar Settings link opens the Settings view in the same window.
+    click("SettingsButton")
+    assert get_is_enabled("SettingsLanguageCombo") is True
+    assert get_is_checked("RequirePasswordCheck") is False
+
+    # Logging controls live on Settings now and apply immediately.
+    set_enable_logging(False)
+    assert get_is_enabled("ShowSensitiveCheck") is False
+    set_enable_logging(True)
+    assert get_is_enabled("ShowSensitiveCheck") is True
+
+    # Back returns to the profile page with the Prompt card at the bottom.
+    click("SettingsBackButton")
+    custom_prompt = "E2E custom prompt notice: copy placeholders exactly."
+    set_text("PromptTextBox", custom_prompt)
+    click("PromptSaveBtn")
+    assert await _wait_for_profile_prompt(custom_prompt), (
+        "settings.json did not persist the custom prompt from Prompt card Save"
+    )
+
+    response = await _send_chat_request(gui_app, client, "Hello there")
+    assert response is not None
+    assert mock_llm.last_request is not None
+    sys_contents = [
+        m.get("content", "") for m in mock_llm.last_request.get("messages", [])
+        if m.get("role") == "system"
+    ]
+    assert any(custom_prompt in c for c in sys_contents), (
+        f"custom prompt not injected into system field sent upstream: {sys_contents}"
+    )
+
+    # Reset to default clears prompt_custom and restores built-in default text.
+    click("PromptResetBtn")
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline and not get_content_dialog_text():
+        await asyncio.sleep(0.2)
+    dismiss_content_dialog()
+    assert await _wait_for_profile_prompt("")
+
+    response = await _send_chat_request(gui_app, client, "Hello again")
+    assert response is not None
+    sys_contents = [
+        m.get("content", "") for m in mock_llm.last_request.get("messages", [])
+        if m.get("role") == "system"
+    ]
+    assert any("[Agent Redactor" in c and "privacy layer notice" in c for c in sys_contents)

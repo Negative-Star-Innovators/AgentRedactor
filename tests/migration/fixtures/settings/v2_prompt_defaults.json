@@ -1,0 +1,21 @@
+{
+  "app_language": "en",
+  "logging_enabled": true,
+  "profiles": [
+    {
+      "alias": "Work",
+      "id": "p1",
+      "port": 8080,
+      "upstream_url": "https://api.example.com/v1"
+    },
+    {
+      "alias": "Custom toggle",
+      "id": "p2",
+      "port": 8081,
+      "prompt_enabled": false,
+      "upstream_url": "https://api2.example.com/v1"
+    }
+  ],
+  "settings_version": 2,
+  "start_on_boot": false
+}

@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "HomePage.h"
 #include "HomePage.xaml.g.hpp"
+#include "SettingsPage.h"
 #include "AppState.h"
 #include "SupportReportDialog.h"
 #include "settings_manager.h"
@@ -91,12 +92,12 @@ namespace winrt::AgentRedactor::implementation
         AddProfileBtn().Click({ this, &HomePage::AddProfile_Click });
         RemoveProfileBtn().Click({ this, &HomePage::RemoveProfile_Click });
         ReportProblemBtn().Click({ this, &HomePage::ReportProblem_Click });
+        SettingsBtn().Click({ this, &HomePage::Settings_Click });
         ProfileList().SelectionChanged({ this, &HomePage::ProfileList_SelectionChanged });
-        RequirePasswordCheck().Click({ this, &HomePage::RequirePassword_Click });
-        EnableLoggingCheck().Click({ this, &HomePage::EnableLogging_Click });
-        ShowSensitiveCheck().Click({ this, &HomePage::ShowSensitive_Click });
-        OpenLogBtn().Click({ this, &HomePage::OpenLog_Click });
-        OpenFolderBtn().Click({ this, &HomePage::OpenLogsFolder_Click });
+        PromptEnableCheck().Click({ this, &HomePage::PromptEnable_Click });
+        PromptTextBox().TextChanged({ this, &HomePage::PromptTextBox_TextChanged });
+        PromptSaveBtn().Click({ this, &HomePage::PromptSave_Click });
+        PromptResetBtn().Click({ this, &HomePage::PromptReset_Click });
         PortBox().BeforeTextChanging([this](IInspectable const&, TextBoxBeforeTextChangingEventArgs const& e) {
             for (wchar_t c : e.NewText()) {
                 if (c < L'0' || c > L'9') {
@@ -186,20 +187,17 @@ namespace winrt::AgentRedactor::implementation
         DetectionDescription().Text(::AgentRedactor::LocString(L"HomePage_Detection_Description/Text").c_str());
         DetectionSlowWarning().Text(::AgentRedactor::LocString(L"HomePage_Detection_SlowWarning/Text").c_str());
         DetectionConfidenceLabel().Text(::AgentRedactor::LocString(L"HomePage_Detection_ConfidenceLabel/Text").c_str());
-        PasswordTitle().Text(::AgentRedactor::LocString(L"HomePage_Password_Title/Text").c_str());
-        RequirePasswordCheck().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_RequirePasswordCheck/Content")));
         StatisticsTitle().Text(::AgentRedactor::LocString(L"HomePage_Statistics_Title/Text").c_str());
         ClearStatisticsBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_Statistics_ClearButton/Content")));
         SessionRedactionsTitle().Text(::AgentRedactor::LocString(L"HomePage_SessionRedactions_Title/Text").c_str());
         ClearMatchesBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_SessionRedactions_ClearButton/Content")));
         SessionRedactionsDescription().Text(::AgentRedactor::LocString(L"HomePage_SessionRedactions_Description/Text").c_str());
-        LogsTitle().Text(::AgentRedactor::LocString(L"HomePage_Logs_Title/Text").c_str());
-        EnableLoggingCheck().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_Logs_EnableLoggingCheck/Content")));
-        ShowSensitiveCheck().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_Logs_SensitiveCheck/Content")));
-        LogsDisclaimer().Text(::AgentRedactor::LocString(L"HomePage_Logs_Disclaimer/Text").c_str());
-        OpenLogBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_Logs_OpenLogButton/Content")));
-        OpenFolderBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_Logs_OpenFolderButton/Content")));
-        ClearLogsBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_Logs_ClearButton/Content")));
+        SettingsBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"SettingsPage_Title/Text")));
+        PromptTitle().Text(::AgentRedactor::LocString(L"Prompt_Title/Text").c_str());
+        PromptEnableCheck().Content(winrt::box_value(::AgentRedactor::LocString(L"Prompt_EnableCheck/Content")));
+        PromptHint().Text(::AgentRedactor::LocString(L"Prompt_Hint/Text").c_str());
+        PromptSaveBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"Prompt_SaveButton/Content")));
+        PromptResetBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"Prompt_ResetToDefault")));
         // PII category labels and the session-redactions list are also built
         // from localized strings, but only at load time; re-localize them on
         // a language change. The PII checkboxes are updated in place (labels
@@ -314,7 +312,7 @@ namespace winrt::AgentRedactor::implementation
 
         auto borders = {
             QuickStartBorder(), ProfileCardBorder(), RegexCardBorder(), KeywordCardBorder(),
-            SecurityCardBorder(), PasswordCardBorder(), StatusCardBorder(), LogsCardBorder(), MatchesCardBorder()
+            SecurityCardBorder(), StatusCardBorder(), MatchesCardBorder(), PromptCardBorder()
         };
         for (auto& b : borders) {
             b.Background(SolidColorBrush(cardBg));
@@ -324,11 +322,9 @@ namespace winrt::AgentRedactor::implementation
         auto checkBrush = dark
             ? SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, 255, 255, 255))
             : SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, 26, 26, 26));
-        RequirePasswordCheck().Foreground(checkBrush);
         CaseSensitiveCheck().Foreground(checkBrush);
         ShowKeyCheck().Foreground(checkBrush);
-        EnableLoggingCheck().Foreground(checkBrush);
-        ShowSensitiveCheck().Foreground(checkBrush);
+        PromptEnableCheck().Foreground(checkBrush);
         // Theme static text boxes
         ThemeTextBox(ProfileNameBox(), dark);
         ThemeTextBox(PortBox(), dark);
@@ -337,6 +333,7 @@ namespace winrt::AgentRedactor::implementation
         ThemeTextBox(ConfidenceThresholdBox(), dark);
         ThemeTextBox(NewRegexBox(), dark);
         ThemeTextBox(NewKeywordBox(), dark);
+        ThemeTextBox(PromptTextBox(), dark);
 
         // Update dynamic control foregrounds without recreating them
         for (auto& cb : piiCheckBoxes_) { cb.Foreground(checkBrush); }
@@ -409,11 +406,6 @@ namespace winrt::AgentRedactor::implementation
                     LoadMatchesList();
                 });
             });
-            // Sync logging controls with persisted / runtime state.
-            bool loggingEnabled = app->Settings()->IsLoggingEnabled();
-            EnableLoggingCheck().IsChecked(loggingEnabled);
-            ShowSensitiveCheck().IsEnabled(loggingEnabled);
-            ShowSensitiveCheck().IsChecked(loggingEnabled && app->Logs()->IsShowSensitive());
         }
     }
 
@@ -431,7 +423,7 @@ namespace winrt::AgentRedactor::implementation
         if (fresh.empty() && profiles_.empty()) {
             // First run: bootstrap the default profile.
             LoadData();
-        } else if (!ProfilesMatch(fresh) && !formDirty_) {
+        } else if (!ProfilesMatch(fresh) && !formDirty_ && !promptDirty_) {
             // Diff-aware refresh: rebuild the profile UI only when the
             // engine's profiles actually changed on the fields the list/form
             // display. A profilesRevision bump caused by the GUI's OWN
@@ -463,11 +455,6 @@ namespace winrt::AgentRedactor::implementation
             // Sync just the box; never a full rebuild while edits are dirty.
             RefreshSelectedProfileApiKey();
         }
-        bool loggingEnabled = app->Settings()->IsLoggingEnabled();
-        EnableLoggingCheck().IsChecked(loggingEnabled);
-        ShowSensitiveCheck().IsEnabled(loggingEnabled);
-        ShowSensitiveCheck().IsChecked(loggingEnabled && app->Logs()->IsShowSensitive());
-        RequirePasswordCheck().IsChecked(app->Settings()->IsMasterPasswordEnabled());
     }
 
     void HomePage::OnNavigatedFrom(Navigation::NavigationEventArgs const&)
@@ -524,9 +511,6 @@ namespace winrt::AgentRedactor::implementation
         LoadKeywordList();
         LoadMatchesList();
         UpdateStats();
-
-        auto settings = app->Settings();
-        RequirePasswordCheck().IsChecked(settings->IsMasterPasswordEnabled());
     }
 
     void HomePage::LoadProfileList()
@@ -685,6 +669,8 @@ namespace winrt::AgentRedactor::implementation
                     && f.useOpenAIModel == o.useOpenAIModel
                     && f.enabledPIITypes == o.enabledPIITypes
                     && f.piiConfidenceThreshold == o.piiConfidenceThreshold
+                    && f.promptEnabled == o.promptEnabled
+                    && f.promptCustom == o.promptCustom
                     && f.regexPatterns.size() == o.regexPatterns.size()
                     && f.keywords.size() == o.keywords.size();
                 if (!same) break;
@@ -719,7 +705,7 @@ namespace winrt::AgentRedactor::implementation
         // Add/Delete row handlers all do). Defer the reload entirely while
         // the four profile text fields have uncommitted edits, so a pending
         // edit is never wiped by a poll tick (Linux `if (!dirty_)` parity).
-        if (formDirty_) return;
+        if (formDirty_ || promptDirty_) return;
         auto fresh = app->Settings()->GetProfiles();
         if (ProfilesMatch(fresh)) {
             // Visible fields are unchanged, but the diff compares the masked
@@ -815,6 +801,7 @@ namespace winrt::AgentRedactor::implementation
         ConfidenceThresholdBox().Text(::AgentRedactor::Utils::FormatLocalizedFloat(p.piiConfidenceThreshold, 2));
         UpdateProxyStatus();
         loadingProfileForm_ = false;
+        LoadPromptFromProfile(switching);
     }
 
 
@@ -1490,106 +1477,6 @@ namespace winrt::AgentRedactor::implementation
     // -------------------------------------------------------------------------
     // Windows Hello protection handlers (checkbox-based)
     // -------------------------------------------------------------------------
-    void HomePage::RequirePassword_Click(IInspectable const&, RoutedEventArgs const&)
-    {
-        // Guard against re-entry: a second click while a dialog is in flight
-        // would throw (only one ContentDialog can be open) and, inside the
-        // fire_and_forget coroutine, terminate the process.
-        if (activeDialog_) return;
-        bool checked = RequirePasswordCheck().IsChecked().GetBoolean();
-
-        if (checked) {
-            // Enabling needs no consent and no confirmation: turn protection
-            // on directly (the engine persists a random AES key wrapped in
-            // DPAPI — there is no typed password to set).
-            auto app = ::AgentRedactor::AppState::Instance();
-            if (!app || !app->Settings()->EnableMasterPassword()) {
-                RequirePasswordCheck().IsChecked(false);
-                ShowEnablePasswordFailedAsync();
-            }
-        } else {
-            // Disabling DOES require a fresh Windows Hello verification
-            // before protection is turned off; revert the checkbox until
-            // that verification has succeeded.
-            RequirePasswordCheck().IsChecked(true);
-            DisableWithHelloAsync();
-        }
-    }
-
-    winrt::fire_and_forget HomePage::ShowEnablePasswordFailedAsync()
-    {
-        auto lifetime = get_strong();
-        ContentDialog err;
-        err.XamlRoot(lifetime->XamlRoot());
-        ThemeContentDialog(err, lifetime->IsDarkMode());
-        err.Title(box_value(::AgentRedactor::LocString(L"Dialog_EnableMasterPasswordFailed_Title")));
-        err.Content(box_value(::AgentRedactor::LocString(L"Dialog_EnableMasterPasswordFailed_Message")));
-        err.CloseButtonText(::AgentRedactor::LocString(L"Dialog_OKButton"));
-        lifetime->activeDialog_ = err;
-        co_await err.ShowAsync();
-        lifetime->activeDialog_ = nullptr;
-    }
-
-    winrt::fire_and_forget HomePage::DisableWithHelloAsync()
-    {
-        auto lifetime = get_strong();
-        auto app = ::AgentRedactor::AppState::Instance();
-        if (!app) {
-            lifetime->RequirePasswordCheck().IsChecked(true);
-            co_return;
-        }
-        // Disabling strips ALL protection, so it demands a fresh Windows Hello
-        // consent BEFORE the engine call. The prompt runs IN-PROCESS attached
-        // to this (active) window, so the Windows Security dialog comes to the
-        // foreground — an engine-owned prompt would belong to a background
-        // process and land behind the app. After a Verified result the engine
-        // session is unlocked via the trusted /unlock path, and only then is
-        // the disable accepted (the engine's disable endpoint requires an
-        // unlocked session, like the api-key endpoint). The padlock overlay
-        // covers the window for the whole flow so the regex/keywords/PII
-        // content is never visible behind the dialog.
-        app->SetSessionLockOverlay(true);
-        LOG(L"[HomePage] Disable flow: padlock overlay shown, prompt starting");
-        auto message = ::AgentRedactor::LocString(L"Dialog_DisableHello_Message");
-        bool verified = false;
-        try {
-            verified = co_await ::AgentRedactor::RequestHelloUnlockAsync(app->MainWindow(), message);
-        } catch (...) {
-            verified = false;
-        }
-        if (!verified) {
-            ContentDialog err;
-            err.XamlRoot(lifetime->XamlRoot());
-            ThemeContentDialog(err, lifetime->IsDarkMode());
-            err.Title(box_value(::AgentRedactor::LocString(L"Dialog_HelloFailed_Title")));
-            err.Content(box_value(::AgentRedactor::LocString(L"Dialog_DisableHelloFailed_Message")));
-            err.CloseButtonText(::AgentRedactor::LocString(L"Dialog_OKButton"));
-            lifetime->activeDialog_ = err;
-            co_await err.ShowAsync();
-            lifetime->activeDialog_ = nullptr;
-            app->SetSessionLockOverlay(false);
-            co_return;
-        }
-        app->Settings()->UnlockEngine();
-        auto outcome = app->Settings()->DisableMasterPassword();
-        app->SetSessionLockOverlay(false);
-        if (outcome.ok) {
-            lifetime->RequirePasswordCheck().IsChecked(false);
-            co_return;
-        }
-        ContentDialog err;
-        err.XamlRoot(lifetime->XamlRoot());
-        ThemeContentDialog(err, lifetime->IsDarkMode());
-        err.Title(box_value(::AgentRedactor::LocString(L"Dialog_HelloFailed_Title")));
-        err.Content(box_value(::AgentRedactor::LocString(L"Dialog_DisableHelloFailed_Message")));
-        err.CloseButtonText(::AgentRedactor::LocString(L"Dialog_OKButton"));
-        lifetime->activeDialog_ = err;
-        co_await err.ShowAsync();
-        lifetime->activeDialog_ = nullptr;
-        // Protection is still on: re-assert the checked state.
-        lifetime->RequirePasswordCheck().IsChecked(true);
-    }
-
     void HomePage::ClearStatisticsBtn_Click(IInspectable const&, RoutedEventArgs const&)
     {
         auto app = ::AgentRedactor::AppState::Instance();
@@ -1602,164 +1489,118 @@ namespace winrt::AgentRedactor::implementation
         UpdateStats();
     }
 
-    void HomePage::ClearLogsBtn_Click(IInspectable const&, RoutedEventArgs const&)
+    void HomePage::Settings_Click(IInspectable const&, RoutedEventArgs const&)
     {
-        ShowClearLogsConfirmationAsync();
+        if (Frame()) Frame().Navigate(xaml_typename<AgentRedactor::SettingsPage>());
     }
 
-    winrt::fire_and_forget HomePage::ShowClearLogsConfirmationAsync()
+    void HomePage::LoadPromptFromProfile(bool force)
+    {
+        auto app = ::AgentRedactor::AppState::Instance();
+        if (!app || currentProfileId_.empty()) return;
+        if (!force && promptDirty_) return;
+        auto opt = app->Settings()->GetProfileById(currentProfileId_);
+        if (!opt) return;
+        loadingPrompt_ = true;
+        PromptEnableCheck().IsChecked(opt->promptEnabled);
+        PromptTextBox().Text(opt->EffectivePrompt());
+        PromptErrorText().Visibility(Visibility::Collapsed);
+        loadingPrompt_ = false;
+        promptDirty_ = false;
+    }
+
+    void HomePage::PromptEnable_Click(IInspectable const&, RoutedEventArgs const&)
+    {
+        if (loadingPrompt_) return;
+        promptDirty_ = true;
+    }
+
+    void HomePage::PromptTextBox_TextChanged(IInspectable const&, TextChangedEventArgs const&)
+    {
+        if (loadingPrompt_) return;
+        promptDirty_ = true;
+    }
+
+    bool HomePage::SavePromptFromUi()
+    {
+        auto app = ::AgentRedactor::AppState::Instance();
+        if (!app || currentProfileId_.empty()) return false;
+        auto opt = app->Settings()->GetProfileById(currentProfileId_);
+        if (!opt) return false;
+        std::wstring text = PromptTextBox().Text().c_str();
+        if (::AgentRedactor::Utils::Trim(text).empty()) {
+            PromptErrorText().Text(::AgentRedactor::LocString(L"Prompt_EmptyError/Text").c_str());
+            PromptErrorText().Visibility(Visibility::Visible);
+            return false;
+        }
+        auto p = *opt;
+        p.promptEnabled = PromptEnableCheck().IsChecked().GetBoolean();
+        p.promptCustom = (text == ::AgentRedactor::ApiKeyProfile::DefaultPrompt())
+            ? std::wstring() : text;
+        if (!app->Settings()->UpdateProfile(p)) {
+            PromptErrorText().Text(::AgentRedactor::LocString(L"Prompt_SaveError/Text").c_str());
+            PromptErrorText().Visibility(Visibility::Visible);
+            return false;
+        }
+        // Prompt-only updates apply on the next request without restarting
+        // proxies; refresh cached snapshot so the 1s poll sees no diff.
+        profiles_ = app->Settings()->GetProfiles();
+        promptDirty_ = false;
+        PromptErrorText().Visibility(Visibility::Collapsed);
+        return true;
+    }
+
+    void HomePage::PromptSave_Click(IInspectable const&, RoutedEventArgs const&)
+    {
+        SavePromptFromUi();
+    }
+
+    void HomePage::PromptReset_Click(IInspectable const&, RoutedEventArgs const&)
+    {
+        if (!activeDialog_) ShowResetPromptConfirmationAsync();
+    }
+
+    winrt::fire_and_forget HomePage::ShowResetPromptConfirmationAsync()
     {
         auto lifetime = get_strong();
         try
         {
-            bool dark = lifetime->IsDarkMode();
-
             ContentDialog dialog;
             dialog.XamlRoot(lifetime->XamlRoot());
-            ThemeContentDialog(dialog, dark);
-            dialog.Title(box_value(::AgentRedactor::LocString(L"Dialog_DeleteAllLogs_Title")));
-            dialog.Content(box_value(::AgentRedactor::LocString(L"Dialog_DeleteAllLogs_Message")));
-            dialog.PrimaryButtonText(::AgentRedactor::LocString(L"Dialog_DeleteAllLogs_Button"));
+            ThemeContentDialog(dialog, lifetime->IsDarkMode());
+            dialog.Title(box_value(::AgentRedactor::LocString(L"Prompt_ResetTitle/Text")));
+            dialog.Content(box_value(::AgentRedactor::LocString(L"Prompt_ResetMessage/Text")));
+            dialog.PrimaryButtonText(::AgentRedactor::LocString(L"Prompt_ResetToDefault"));
             dialog.CloseButtonText(::AgentRedactor::LocString(L"Dialog_CancelButton"));
             dialog.DefaultButton(ContentDialogButton::Close);
 
             lifetime->activeDialog_ = dialog;
             auto result = co_await dialog.ShowAsync();
             lifetime->activeDialog_ = nullptr;
+            if (result != ContentDialogResult::Primary) co_return;
 
-            if (result == ContentDialogResult::Primary) {
-                if (auto app = ::AgentRedactor::AppState::Instance(); app && app->Engine()) {
-                    app->Engine()->Delete(L"/logs");
-                }
-                auto logDir = ::AgentRedactor::Utils::GetAppDataPath();
-                auto logFile = logDir / L"agent_redactor.log";
-                std::error_code ec;
-                std::filesystem::remove(logDir / L"support_diagnostics.json", ec);
-                std::filesystem::remove(logDir / L"support_diagnostics.previous.json", ec);
-                auto sessionsDir = logDir / L"sessions";
-                try {
-                    std::filesystem::remove(logFile);
-                    if (std::filesystem::exists(sessionsDir)) {
-                        for (const auto& entry : std::filesystem::directory_iterator(sessionsDir)) {
-                            std::filesystem::remove(entry.path());
-                        }
-                    }
-                } catch (...) {}
-            }
-        }
-        catch (const winrt::hresult_error& e)
-        {
-            LOGF(L"[HomePage] ShowClearLogsConfirmationAsync hresult error: %s (0x%08X)", e.message().c_str(), e.code());
-            lifetime->activeDialog_ = nullptr;
-        }
-        catch (const std::exception& e)
-        {
-            LOGF(L"[HomePage] ShowClearLogsConfirmationAsync std exception: %s", ::AgentRedactor::Utils::Utf8ToWide(e.what()).c_str());
-            lifetime->activeDialog_ = nullptr;
-        }
-        catch (...)
-        {
-            LOGF(L"[HomePage] ShowClearLogsConfirmationAsync unknown exception");
-            lifetime->activeDialog_ = nullptr;
-        }
-    }
-
-    void HomePage::EnableLogging_Click(IInspectable const&, RoutedEventArgs const&)
-    {
-        bool checked = EnableLoggingCheck().IsChecked().GetBoolean();
-        auto app = ::AgentRedactor::AppState::Instance();
-        if (!app) return;
-        app->Settings()->SetLoggingEnabled(checked);
-        app->Logs()->SetLoggingEnabled(checked);
-        ShowSensitiveCheck().IsEnabled(checked);
-        if (!checked) {
-            ShowSensitiveCheck().IsChecked(false);
-            app->Logs()->SetShowSensitive(false);
-        }
-    }
-
-    void HomePage::ShowSensitive_Click(IInspectable const&, RoutedEventArgs const&)
-    {
-        bool checked = ShowSensitiveCheck().IsChecked().GetBoolean();
-        if (checked) {
-            ShowSensitiveInfoDialogAsync();
-        } else {
             auto app = ::AgentRedactor::AppState::Instance();
-            if (app) {
-                app->Logs()->SetShowSensitive(false);
-            }
-        }
-    }
-
-    winrt::fire_and_forget HomePage::ShowSensitiveInfoDialogAsync()
-    {
-        auto lifetime = get_strong();
-        try
-        {
-            bool dark = lifetime->IsDarkMode();
-
-            ContentDialog dialog;
-            dialog.XamlRoot(lifetime->XamlRoot());
-            ThemeContentDialog(dialog, dark);
-            dialog.Title(box_value(::AgentRedactor::LocString(L"Dialog_EnableSensitiveInfo_Title")));
-            dialog.Content(box_value(::AgentRedactor::LocString(L"Dialog_EnableSensitiveInfo_Message")));
-            dialog.PrimaryButtonText(::AgentRedactor::LocString(L"Dialog_EnableButton"));
-            dialog.CloseButtonText(::AgentRedactor::LocString(L"Dialog_CancelButton"));
-            dialog.DefaultButton(ContentDialogButton::Primary);
-
-            lifetime->activeDialog_ = dialog;
-            auto result = co_await dialog.ShowAsync();
-            lifetime->activeDialog_ = nullptr;
-
-            if (result == ContentDialogResult::Primary) {
-                auto app = ::AgentRedactor::AppState::Instance();
-                if (app) {
-                    app->Logs()->SetShowSensitive(true);
-                }
-                lifetime->ShowSensitiveCheck().IsChecked(true);
+            if (!app || lifetime->currentProfileId_.empty()) co_return;
+            auto opt = app->Settings()->GetProfileById(lifetime->currentProfileId_);
+            if (!opt) co_return;
+            auto p = *opt;
+            p.promptCustom = L"";
+            if (app->Settings()->UpdateProfile(p)) {
+                lifetime->profiles_ = app->Settings()->GetProfiles();
+                lifetime->loadingPrompt_ = true;
+                lifetime->PromptTextBox().Text(p.EffectivePrompt());
+                lifetime->loadingPrompt_ = false;
+                lifetime->promptDirty_ = false;
+                lifetime->PromptErrorText().Visibility(Visibility::Collapsed);
             } else {
-                lifetime->ShowSensitiveCheck().IsChecked(false);
+                lifetime->PromptErrorText().Text(::AgentRedactor::LocString(L"Prompt_SaveError/Text").c_str());
+                lifetime->PromptErrorText().Visibility(Visibility::Visible);
             }
-        }
-        catch (const winrt::hresult_error& e)
-        {
-            LOGF(L"[HomePage] ShowSensitiveInfoDialogAsync hresult error: %s (0x%08X)", e.message().c_str(), e.code());
-            lifetime->activeDialog_ = nullptr;
-        }
-        catch (const std::exception& e)
-        {
-            LOGF(L"[HomePage] ShowSensitiveInfoDialogAsync std exception: %s", ::AgentRedactor::Utils::Utf8ToWide(e.what()).c_str());
-            lifetime->activeDialog_ = nullptr;
         }
         catch (...)
         {
-            LOGF(L"[HomePage] ShowSensitiveInfoDialogAsync unknown exception");
             lifetime->activeDialog_ = nullptr;
         }
-    }
-
-    void HomePage::OpenLog_Click(IInspectable const&, RoutedEventArgs const&)
-    {
-        auto path = ::AgentRedactor::Utils::GetCurrentLogFilePath();
-        if (path.empty() || !::AgentRedactor::Utils::FileExists(path)) return;
-        // MSIX/Store sandbox: the app writes through a translated view of
-        // %APPDATA% (real data lives under Local\Packages\<pkg>\LocalCache\...),
-        // so the literal path does not exist for an outside process. Resolve
-        // the host-visible path before shelling out, or Notepad reports
-        // "The system cannot find the path specified".
-        auto hostPath = ::AgentRedactor::Utils::GetHostVisiblePath(path);
-        if (hostPath.empty()) return;
-        ShellExecuteW(nullptr, L"open", hostPath.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-    }
-
-    void HomePage::OpenLogsFolder_Click(IInspectable const&, RoutedEventArgs const&)
-    {
-        auto path = ::AgentRedactor::Utils::GetAppDataPath();
-        if (path.empty() || !::AgentRedactor::Utils::FileExists(path)) return;
-        // Same sandbox path-translation note as OpenLog_Click.
-        auto hostPath = ::AgentRedactor::Utils::GetHostVisiblePath(path);
-        if (hostPath.empty()) return;
-        ShellExecuteW(nullptr, L"open", hostPath.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
     }
 
     std::wstring HomePage::ValidateRegex(const std::wstring& pattern)

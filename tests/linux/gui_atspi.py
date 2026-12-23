@@ -882,7 +882,17 @@ class AtspiGui:
         card = self.panel("Session Redactions")
         self.press_named("Clear", within=card)
 
+    def _ensure_settings_open(self) -> None:
+        try:
+            self.panel("Logs", timeout=0.5)
+            return
+        except Exception:
+            pass
+        self.press_named("Settings", within=self._sidebar(), timeout=10)
+        self.panel("Logs", timeout=10)
+
     def clear_logs(self) -> None:
+        self._ensure_settings_open()
         card = self.panel("Logs")
         self.press_named("Delete all logs", within=card)
         self.dialog_text("Delete all logs?")
@@ -891,10 +901,12 @@ class AtspiGui:
     # -- logging / API key ---------------------------------------------------------
 
     def set_logging(self, enabled: bool) -> None:
+        self._ensure_settings_open()
         card = self.panel("Logs")
         self.set_checkbox("Enable logging", enabled, within=card)
 
     def logging_checked(self) -> bool:
+        self._ensure_settings_open()
         card = self.panel("Logs")
         return _checked(self.checkbox("Enable logging", within=card))
 

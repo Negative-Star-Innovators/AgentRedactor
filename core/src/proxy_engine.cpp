@@ -224,6 +224,117 @@ void RedactJsonStrings(json& node, const std::string& key, unsigned flags,
     }
 }
 
+enum class PromptApiKind { None, Anthropic, ChatCompletions, Responses, Gemini };
+
+bool EndsWithStr(const std::wstring& value, const std::wstring& suffix) {
+    return value.size() >= suffix.size() &&
+        value.compare(value.size() - suffix.size(), suffix.size(), suffix) == 0;
+}
+
+PromptApiKind DetectPromptApiKind(const std::string& method, const std::wstring& path) {
+    if (method != "POST") return PromptApiKind::None;
+    std::wstring p = path;
+    const size_t q = p.find(L'?');
+    if (q != std::wstring::npos) p = p.substr(0, q);
+    const std::wstring lower = Utils::ToLower(p);
+    if (EndsWithStr(lower, L"/messages")) return PromptApiKind::Anthropic;
+    if (EndsWithStr(lower, L"/chat/completions")) return PromptApiKind::ChatCompletions;
+    if (EndsWithStr(lower, L"/responses")) return PromptApiKind::Responses;
+    if (lower.find(L":generatecontent") != std::wstring::npos ||
+        lower.find(L":streamgeneratecontent") != std::wstring::npos) {
+        return PromptApiKind::Gemini;
+    }
+    return PromptApiKind::None;
+}
+
+bool IsTextSlotItem(const json& item) {
+    if (!item.is_object() || !item.contains("text") || !item["text"].is_string()) return false;
+    if (item.contains("type")) {
+        return item["type"].is_string() && item["type"].get<std::string>() == "text";
+    }
+    return true;
+}
+
+bool SlotContains(const json& slot, const std::string& text) {
+    if (text.empty()) return true;
+    if (slot.is_string()) {
+        return slot.get_ref<const std::string&>().find(text) != std::string::npos;
+    }
+    if (slot.is_array()) {
+        for (const auto& item : slot) {
+            if (IsTextSlotItem(item) && item.at("text").get<std::string>() == text) return true;
+        }
+    }
+    return false;
+}
+
+void SlotAppend(json& slot, const std::string& text, bool addType) {
+    if (slot.is_string()) {
+        auto& s = slot.get_ref<std::string&>();
+        if (!s.empty()) s += "\n\n";
+        s += text;
+    } else if (slot.is_array()) {
+        json item = json::object();
+        if (addType) item["type"] = "text";
+        item["text"] = text;
+        slot.push_back(std::move(item));
+    }
+}
+
+bool RemoveFromPlainString(std::string& s, const std::string& oldText) {
+    if (oldText.empty()) return false;
+    const size_t pos = s.find(oldText);
+    if (pos == std::string::npos) return false;
+    const size_t after = pos + oldText.size();
+    if (after + 2 <= s.size() && s.compare(after, 2, "\n\n") == 0) {
+        s.erase(pos, oldText.size() + 2);
+    } else if (pos >= 2 && s.compare(pos - 2, 2, "\n\n") == 0) {
+        s.erase(pos - 2, oldText.size() + 2);
+    } else {
+        s.erase(pos, oldText.size());
+    }
+    return true;
+}
+
+void SlotRemoveAll(json& slot, const std::string& oldText, bool& removedAny) {
+    if (oldText.empty()) return;
+    if (slot.is_string()) {
+        auto& s = slot.get_ref<std::string&>();
+        while (RemoveFromPlainString(s, oldText)) removedAny = true;
+    } else if (slot.is_array()) {
+        for (auto it = slot.begin(); it != slot.end();) {
+            if (IsTextSlotItem(*it)) {
+                auto& s = it->at("text").get_ref<std::string&>();
+                bool partTouched = false;
+                while (RemoveFromPlainString(s, oldText)) {
+                    removedAny = true;
+                    partTouched = true;
+                }
+                if (partTouched && s.empty()) {
+                    it = slot.erase(it);
+                    continue;
+                }
+            }
+            ++it;
+        }
+    }
+}
+
+bool IsSystemMessage(const json& msg) {
+    if (!msg.is_object() || !msg.contains("role") || !msg["role"].is_string()) return false;
+    const std::string role = msg["role"].get<std::string>();
+    return role == "system" || role == "developer";
+}
+
+size_t FindLeadingSystemMessage(const json& messages) {
+    if (!messages.is_array()) return std::string::npos;
+    for (size_t i = 0; i < messages.size(); ++i) {
+        if (IsSystemMessage(messages[i])) return i;
+        break; // only inspect the leading system/developer message
+    }
+    return std::string::npos;
+}
+
 } // namespace
 
 std::wstring ProxyEngine::ApplyForwardPropagation(const std::wstring& text, SessionState& session,
@@ -326,6 +437,165 @@ std::wstring ProxyEngine::UnredactAll(const std::wstring& text, const RedactionS
         result = Utils::ReplaceAll(result, label, original);
     }
     return result;
+}
+
+void ProxyEngine::ApplyPromptNotice(const ApiKeyProfile& profile, const std::string& method,
+    const std::wstring& path, json& jsonBody) {
+    const PromptApiKind kind = DetectPromptApiKind(method, path);
+    if (kind == PromptApiKind::None || !jsonBody.is_object()) return;
+
+    std::lock_guard<std::mutex> lock(promptMutex_);
+    const std::string target = profile.promptEnabled
+        ? Utils::WideToUtf8(profile.EffectivePrompt()) : std::string();
+
+    auto prevIt = lastInjectedPrompt_.find(profile.id);
+    if (prevIt != lastInjectedPrompt_.end() && prevIt->second != target) {
+        if (!prevIt->second.empty()) {
+            auto& pending = promptTombstones_[profile.id];
+            bool found = false;
+            for (auto& t : pending) {
+                if (t.text == prevIt->second) {
+                    t.remainingRequests = 3;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) pending.push_back({prevIt->second, 3});
+        }
+        if (target.empty()) lastInjectedPrompt_.erase(prevIt);
+        else prevIt->second = target;
+    } else if (prevIt == lastInjectedPrompt_.end() && !target.empty()) {
+        lastInjectedPrompt_[profile.id] = target;
+    }
+
+    auto runTombstones = [&](const std::function<bool(const std::string&)>& cleanFn) {
+        auto& pending = promptTombstones_[profile.id];
+        std::vector<PromptTombstone> kept;
+        for (auto t : pending) {
+            if (!t.text.empty() && cleanFn(t.text)) continue;
+            t.remainingRequests--;
+            if (t.remainingRequests > 0) kept.push_back(std::move(t));
+        }
+        pending = std::move(kept);
+    };
+
+    switch (kind) {
+    case PromptApiKind::Anthropic: {
+        auto clean = [&](const std::string& oldText) {
+            if (!jsonBody.contains("system")) return false;
+            auto& sys = jsonBody["system"];
+            if (!sys.is_string() && !sys.is_array()) return false;
+            bool removed = false;
+            SlotRemoveAll(sys, oldText, removed);
+            return removed;
+        };
+        runTombstones(clean);
+        if (!target.empty()) {
+            if (!jsonBody.contains("system") || jsonBody["system"].is_null()) {
+                jsonBody["system"] = target;
+            } else if (jsonBody["system"].is_string() || jsonBody["system"].is_array()) {
+                auto& sys = jsonBody["system"];
+                if (!SlotContains(sys, target)) SlotAppend(sys, target, true);
+            }
+        }
+        break;
+    }
+    case PromptApiKind::ChatCompletions: {
+        auto findSysIdx = [&]() -> size_t {
+            if (!jsonBody.contains("messages")) return std::string::npos;
+            return FindLeadingSystemMessage(jsonBody["messages"]);
+        };
+        auto clean = [&](const std::string& oldText) {
+            const size_t idx = findSysIdx();
+            if (idx == std::string::npos) return false;
+            auto& content = jsonBody["messages"][idx]["content"];
+            if (!content.is_string() && !content.is_array()) return false;
+            bool removed = false;
+            SlotRemoveAll(content, oldText, removed);
+            return removed;
+        };
+        runTombstones(clean);
+        if (jsonBody.contains("messages") && jsonBody["messages"].is_array()) {
+            auto& msgs = jsonBody["messages"];
+            const size_t idx = findSysIdx();
+            if (idx != std::string::npos && msgs[idx].value("content", json()).is_array() &&
+                msgs[idx]["content"].empty()) {
+                msgs.erase(msgs.begin() + static_cast<ptrdiff_t>(idx));
+            }
+        }
+        if (!target.empty()) {
+            if (!jsonBody.contains("messages") || !jsonBody["messages"].is_array()) {
+                jsonBody["messages"] = json::array({json{{"role", "system"}, {"content", target}}});
+            } else {
+                auto& msgs = jsonBody["messages"];
+                const size_t idx = findSysIdx();
+                if (idx == std::string::npos) {
+                    msgs.insert(msgs.begin(), json{{"role", "system"}, {"content", target}});
+                } else {
+                    auto& content = msgs[idx]["content"];
+                    if (!content.is_string() && !content.is_array()) {
+                        content = target;
+                    } else if (!SlotContains(content, target)) {
+                        SlotAppend(content, target, true);
+                    }
+                }
+            }
+        }
+        break;
+    }
+    case PromptApiKind::Responses: {
+        auto clean = [&](const std::string& oldText) {
+            if (!jsonBody.contains("instructions") || !jsonBody["instructions"].is_string()) return false;
+            bool removed = false;
+            SlotRemoveAll(jsonBody["instructions"], oldText, removed);
+            return removed;
+        };
+        runTombstones(clean);
+        if (!target.empty()) {
+            if (!jsonBody.contains("instructions") || jsonBody["instructions"].is_null()) {
+                jsonBody["instructions"] = target;
+            } else if (jsonBody["instructions"].is_string()) {
+                auto& inst = jsonBody["instructions"];
+                if (!SlotContains(inst, target)) SlotAppend(inst, target, false);
+            }
+        }
+        break;
+    }
+    case PromptApiKind::Gemini: {
+        auto clean = [&](const std::string& oldText) {
+            if (!jsonBody.contains("systemInstruction") || !jsonBody["systemInstruction"].is_object() ||
+                !jsonBody["systemInstruction"].contains("parts") || !jsonBody["systemInstruction"]["parts"].is_array()) {
+                return false;
+            }
+            bool removed = false;
+            SlotRemoveAll(jsonBody["systemInstruction"]["parts"], oldText, removed);
+            return removed;
+        };
+        runTombstones(clean);
+        if (jsonBody.contains("systemInstruction") && jsonBody["systemInstruction"].is_object() &&
+            jsonBody["systemInstruction"].contains("parts") &&
+            jsonBody["systemInstruction"]["parts"].is_array() &&
+            jsonBody["systemInstruction"]["parts"].empty() &&
+            jsonBody["systemInstruction"].size() == 1) {
+            jsonBody.erase("systemInstruction");
+        }
+        if (!target.empty()) {
+            if (!jsonBody.contains("systemInstruction") || jsonBody["systemInstruction"].is_null()) {
+                jsonBody["systemInstruction"] = json{{"parts", json::array({json{{"text", target}}})}};
+            } else if (jsonBody["systemInstruction"].is_object()) {
+                auto& si = jsonBody["systemInstruction"];
+                if (!si.contains("parts") || !si["parts"].is_array()) {
+                    si["parts"] = json::array({json{{"text", target}}});
+                } else if (!SlotContains(si["parts"], target)) {
+                    SlotAppend(si["parts"], target, false);
+                }
+            }
+        }
+        break;
+    }
+    default:
+        break;
+    }
 }
 
 bool ProxyEngine::IsSSE(const std::vector<std::pair<std::wstring, std::wstring>>& headers) {
@@ -685,6 +955,55 @@ std::string ProxyEngine::RebuildSSE(const std::string& sseBody, const RedactionS
         }
     }
 
+    // Gemini SSE pass (:streamGenerateContent?alt=sse). Chunks carry
+    // candidates[].content.parts[].text; labels can split across chunk
+    // boundaries, so group text by (candidate index, part index) channel,
+    // unredact the joined text, and redistribute. Opaque fields such as
+    // thoughtSignature are never touched.
+    {
+        struct GeminiTextRef {
+            size_t eventIdx;
+            size_t candidateIdx;
+            size_t partIdx;
+            std::string original;
+        };
+        std::map<std::string, std::vector<GeminiTextRef>> channels;
+        for (size_t e = 0; e < events.size(); ++e) {
+            if (!events[e].isJson) continue;
+            auto& ev = events[e].jsonObj;
+            if (!ev.contains("candidates") || !ev["candidates"].is_array()) continue;
+            auto& candidates = ev["candidates"];
+            for (size_t ci = 0; ci < candidates.size(); ++ci) {
+                auto& cand = candidates[ci];
+                if (!cand.is_object() || !cand.contains("content") || !cand["content"].is_object()) continue;
+                auto& content = cand["content"];
+                if (!content.contains("parts") || !content["parts"].is_array()) continue;
+                auto& parts = content["parts"];
+                for (size_t pi = 0; pi < parts.size(); ++pi) {
+                    if (!parts[pi].is_object() || !parts[pi].contains("text") || !parts[pi]["text"].is_string()) continue;
+                    const std::string channel = std::to_string(ci) + "|" + std::to_string(pi);
+                    channels[channel].push_back({e, ci, pi, parts[pi]["text"].get<std::string>()});
+                }
+            }
+        }
+        for (auto& [channel, refs] : channels) {
+            std::wstring full;
+            std::vector<std::string> originals;
+            for (const auto& r : refs) {
+                full += Utils::Utf8ToWide(r.original);
+                originals.push_back(r.original);
+            }
+            std::wstring unredacted = UnredactAll(full, state);
+            std::vector<std::wstring> chunks;
+            redistribute(unredacted, originals, chunks);
+            for (size_t i = 0; i < refs.size(); ++i) {
+                auto& r = refs[i];
+                events[r.eventIdx].jsonObj["candidates"][r.candidateIdx]["content"]["parts"][r.partIdx]["text"] =
+                    Utils::WideToUtf8(chunks[i]);
+            }
+        }
+    }
+
     // Pass 3: serialize events back
     std::ostringstream output;
     for (const auto& ev : events) {
@@ -850,6 +1169,9 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
         auto jsonBody = json::parse(body);
         parsedJson = true;
         RedactJsonStrings(jsonBody, "", kWalkAtRoot, redactTextFragment);
+        // Injected after redaction so keywords/regex/PII rules never rewrite
+        // the notice text or its placeholder examples.
+        ApplyPromptNotice(profile, method, path, jsonBody);
         auto jsonSerializeStart = std::chrono::high_resolution_clock::now();
         state.redactedText = Utils::Utf8ToWide(jsonBody.dump());
         auto jsonSerializeUs = std::chrono::duration_cast<std::chrono::microseconds>(

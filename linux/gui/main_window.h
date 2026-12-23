@@ -1,10 +1,11 @@
 #pragma once
 
 // Linux mirror of windows/MainWindow + HomePage: a single window with a
-// profile sidebar and the settings cards (quick start, API Proxy, regex,
-// keywords, AI detection, password, statistics, session redactions, logs),
-// plus the lock overlay, the blocking model-download dialog, close-to-tray
-// and the inactivity re-lock. All strings go through tr(); retranslateUi()
+// profile sidebar and per-profile cards on page 0 (quick start, profile,
+// regex, keywords, AI detection, statistics, session redactions, prompt),
+// a separate global Settings page at stack index 2 (language, start on
+// boot, password, logs, updates), lock overlay at index 1, the blocking
+// model-download dialog, close-to-tray and the inactivity re-lock. All strings go through tr(); retranslateUi()
 // applies language changes live (TranslatorLoader drives
 // QEvent::LanguageChange).
 
@@ -27,6 +28,7 @@ class QDialog;
 class QLabel;
 class QLineEdit;
 class QListWidget;
+class QPlainTextEdit;
 class QProgressBar;
 class QPushButton;
 class QShowEvent;
@@ -66,6 +68,10 @@ private slots:
     void onAddProfile();
     void onRemoveProfile();
     void onReportProblem();
+    void onOpenSettings();
+    void onCloseSettings();
+    void onSavePrompt();
+    void onResetPrompt();
     void onSaveProfile();
     void onCopyUrl();
     void onToggleApiKeyVisible(bool visible);
@@ -142,14 +148,17 @@ private:
     TrayIcon* tray_ = nullptr;
     TranslatorLoader* translator_ = nullptr;
 
-    // Central stack: page 0 = content, page 1 = lock overlay.
+    // Central stack: page 0 = content, page 1 = lock overlay, page 2 = settings page.
     QStackedLayout* centralStack_ = nullptr;
+    QWidget* settingsPage_ = nullptr;
+    QLabel* settingsTitleLabel_ = nullptr;
 
     // Sidebar
     QLabel* profilesHeader_ = nullptr;
     QListWidget* profileList_ = nullptr;
     QPushButton* addProfileBtn_ = nullptr;
     QPushButton* removeProfileBtn_ = nullptr;
+    QPushButton* settingsBtn_ = nullptr;
     QPushButton* reportProblemBtn_ = nullptr;
 
     // Quick start card
@@ -215,11 +224,19 @@ private:
     QCheckBox* showSensitiveCheck_ = nullptr;
     QLabel* logsDisclaimerLabel_ = nullptr;
 
-    // Settings card
+    // Global settings card (on the Settings stack page)
     QCheckBox* startOnBootCheck_ = nullptr;
     QLabel* languageLabel_ = nullptr;
     QComboBox* languageCombo_ = nullptr;
     QPushButton* checkUpdatesBtn_ = nullptr;
+
+    // Prompt notice card (per-profile, bottom of main page)
+    QCheckBox* promptEnabledCheck_ = nullptr;
+    QPlainTextEdit* promptEdit_ = nullptr;
+    QLabel* promptHintLabel_ = nullptr;
+    QLabel* promptStatusLabel_ = nullptr;
+    QPushButton* promptSaveBtn_ = nullptr;
+    QPushButton* promptResetBtn_ = nullptr;
 
     // Self-update (Velopack); nullptr in non-self-release builds.
     AppUpdateManager* updateMgr_ = nullptr;
@@ -241,6 +258,8 @@ private:
     uint64_t prevProfilesRevision_ = UINT64_MAX;
     bool loading_ = false;  // suppress dirty-tracking while populating
     bool dirty_ = false;    // form edited since last load/save
+    bool promptDirty_ = false; // prompt editor edited since last load/save
+    std::string promptLoadedId_;
     // reloadProfiles re-entry guard: the poll timer (and modal dialogs' nested
     // event loops) can trigger a reload while one is already rebuilding the
     // profile list and rows. Re-entry during that teardown is a use-after-free

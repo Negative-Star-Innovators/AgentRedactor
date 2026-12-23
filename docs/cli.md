@@ -80,6 +80,44 @@ agentredactor pii-types enable | disable <type> [--profile P]
   `--ignore-case`; without it, the first case-sensitive match, falling back to
   an ignore-case entry.
 
+### Prompt notice (profile-scoped)
+
+```text
+agentredactor prompt enable | disable [--profile P | --all]
+agentredactor prompt get [--profile P]
+agentredactor prompt set (<text> | --file <path>) [--profile P | --all]
+agentredactor prompt reset [--profile P | --all]
+```
+
+- Enabled by default on every profile (including existing profiles after upgrade).
+- The proxy appends the prompt to the system field **after** redaction, so
+  keywords/regex/PII rules never mask words inside the notice. It is appended
+  at the end (preserving the client's original system prefix and cache
+  blocks). Supported targets: OpenAI Chat Completions (`system` or
+  `developer` message), Anthropic Messages (`system` string or text
+  blocks), OpenAI Responses (`instructions`).
+- Built-in default explains placeholders, tells the model to copy them
+  exactly in text and tool/function arguments, warns that tool outputs are
+  masked the same way, and tells it how to report a task genuinely blocked
+  by masking. It only mentions the masking/instructions if the user asks
+  or when blocked. The injected prompt text is always English.
+- `prompt get` prints the **effective** prompt (your custom prompt, or the
+  built-in default when no custom prompt is stored).
+- `prompt set` stores the exact text you give it as a full replacement
+  (including any header/label, which you can keep, change, or remove).
+  Inline `<text>` and `--file <path>` are mutually exclusive; `--file -`
+  reads UTF-8 from stdin, and a leading UTF-8 BOM is stripped. Prompt text
+  must be non-empty (max 64 KiB). Saving the prompt-only update applies on
+  the next request without restarting proxy listeners.
+- `prompt reset` clears the custom text so the profile follows the built-in
+  default (useful after default updates, and `prompt enable` turns it on
+  again without touching custom text).
+- `--all` applies `enable`, `disable`, `set`, or `reset` to every profile in
+  one command (one password/Hello consent per CLI invocation). `--all` and
+  `--profile` are mutually exclusive. **`set --all` and `reset --all`
+  overwrite custom prompts on every profile** — use per-profile `--profile`
+  when you only mean one profile.
+
 ### Security
 
 ```text
@@ -122,6 +160,10 @@ agentredactor profiles add openrouter \
 
 # Review the result
 agentredactor profiles list
+
+# Edit a profile's prompt notice from a UTF-8 file and later reset to default
+agentredactor prompt set --file my_notice.txt --profile openrouter
+agentredactor prompt reset --profile openrouter
 ```
 
 ## Notes

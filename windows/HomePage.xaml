@@ -19,6 +19,7 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" x:Name="ProfilesHeader" FontSize="16" FontWeight="SemiBold" Margin="16,16,16,8"/>
@@ -31,9 +32,11 @@
                 </ListView.ItemContainerStyle>
             </ListView>
 
-            <HyperlinkButton x:Name="ReportProblemBtn" Grid.Row="2" Margin="8,0,8,8"
+            <HyperlinkButton x:Name="SettingsBtn" Grid.Row="2" Margin="8,0,8,4"
+                HorizontalAlignment="Left" AutomationProperties.AutomationId="SettingsButton"/>
+            <HyperlinkButton x:Name="ReportProblemBtn" Grid.Row="3" Margin="8,0,8,8"
                 HorizontalAlignment="Left" AutomationProperties.AutomationId="ReportProblemButton"/>
-            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="8,0,8,16" Spacing="8">
+            <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="8,0,8,16" Spacing="8">
                 <Button x:Name="AddProfileBtn" Padding="16,4"/>
                 <Button x:Name="RemoveProfileBtn" Padding="16,4"/>
             </StackPanel>
@@ -209,14 +212,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Password Card -->
-                <Border x:Name="PasswordCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
-                    <StackPanel>
-                        <TextBlock x:Name="PasswordTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
-                        <CheckBox x:Name="RequirePasswordCheck"/>
-                    </StackPanel>
-                </Border>
-
                 <!-- Statistics Card -->
                 <Border x:Name="StatusCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
                     <StackPanel>
@@ -249,30 +244,26 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Logs Card -->
-                <Border x:Name="LogsCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock x:Name="LogsTitle" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Grid.Row="0" Grid.ColumnSpan="2"/>
-                        <StackPanel Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,8,0,0" Spacing="4">
-                            <CheckBox x:Name="EnableLoggingCheck"/>
-                            <CheckBox x:Name="ShowSensitiveCheck"/>
+                <!-- Prompt Notice Card -->
+                <Border x:Name="PromptCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
+                    <StackPanel Spacing="10">
+                        <TextBlock x:Name="PromptTitle" FontSize="16" FontWeight="SemiBold"/>
+                        <CheckBox x:Name="PromptEnableCheck"
+                            AutomationProperties.AutomationId="PromptEnableCheck"/>
+                        <TextBlock x:Name="PromptHint" FontSize="12" Opacity="0.6" TextWrapping="Wrap"/>
+                        <TextBox x:Name="PromptTextBox" AcceptsReturn="True" TextWrapping="Wrap"
+                            MinHeight="150" MaxHeight="360" HorizontalAlignment="Stretch"
+                            AutomationProperties.AutomationId="PromptTextBox"/>
+                        <TextBlock x:Name="PromptErrorText" FontSize="12" Opacity="0.85"
+                            TextWrapping="Wrap" Visibility="Collapsed"
+                            AutomationProperties.AutomationId="PromptErrorText"/>
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Button x:Name="PromptSaveBtn" Style="{StaticResource AccentButtonStyle}"
+                                AutomationProperties.AutomationId="PromptSaveBtn"/>
+                            <Button x:Name="PromptResetBtn"
+                                AutomationProperties.AutomationId="PromptResetBtn"/>
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
-                            <HyperlinkButton x:Name="OpenLogBtn" VerticalAlignment="Center"/>
-                            <HyperlinkButton x:Name="OpenFolderBtn" VerticalAlignment="Center"/>
-                            <Button x:Name="ClearLogsBtn" Padding="12,4" Click="ClearLogsBtn_Click"/>
-                        </StackPanel>
-                        <TextBlock x:Name="LogsDisclaimer" Grid.Row="2" Grid.ColumnSpan="2" FontSize="11" Opacity="0.6" Margin="0,6,0,0" TextWrapping="Wrap"/>
-                    </Grid>
+                    </StackPanel>
                 </Border>
 
             </StackPanel>

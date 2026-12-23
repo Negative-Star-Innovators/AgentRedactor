@@ -19,6 +19,7 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMessageBox>
+#include <QPlainTextEdit>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QScreen>
@@ -244,6 +245,11 @@ void MainWindow::buildUi() {
     connect(profileList_, &QListWidget::currentRowChanged,
         this, &MainWindow::onProfileSelectionChanged);
     sidebarLayout->addWidget(profileList_);
+    settingsBtn_ = new QPushButton(sidebar);
+    settingsBtn_->setObjectName(QStringLiteral("settingsButton"));
+    settingsBtn_->setFlat(true);
+    connect(settingsBtn_, &QPushButton::clicked, this, &MainWindow::onOpenSettings);
+    sidebarLayout->addWidget(settingsBtn_);
     reportProblemBtn_ = new QPushButton(sidebar);
     reportProblemBtn_->setObjectName(QStringLiteral("reportProblemButton"));
     reportProblemBtn_->setFlat(true);
@@ -481,15 +487,6 @@ void MainWindow::buildUi() {
     detectionLayout->addLayout(piiGrid);
     cardsLayout->addWidget(detectionCard);
 
-    // -- Password card --
-    QVBoxLayout* passwordLayout;
-    auto* passwordCard = makeCard(QString(), passwordLayout, cards);
-    passwordCard->setObjectName(QStringLiteral("passwordCard"));
-    requirePasswordCheck_ = new QCheckBox(passwordCard);
-    connect(requirePasswordCheck_, &QCheckBox::toggled, this, &MainWindow::onRequirePasswordToggled);
-    passwordLayout->addWidget(requirePasswordCheck_);
-    cardsLayout->addWidget(passwordCard);
-
     // -- Statistics card --
     QVBoxLayout* statsLayout;
     auto* statsCard = makeCard(QString(), statsLayout, cards);
@@ -519,66 +516,41 @@ void MainWindow::buildUi() {
     matchesLayout2->addWidget(clearMatchesBtn, 0, Qt::AlignLeft);
     cardsLayout->addWidget(matchesCard);
 
-    // -- Logs card --
-    QVBoxLayout* logsLayout;
-    auto* logsCard = makeCard(QString(), logsLayout, cards);
-    logsCard->setObjectName(QStringLiteral("logsCard"));
-    loggingCheck_ = new QCheckBox(logsCard);
-    connect(loggingCheck_, &QCheckBox::toggled, this, &MainWindow::onLoggingToggled);
-    showSensitiveCheck_ = new QCheckBox(logsCard);
-    connect(showSensitiveCheck_, &QCheckBox::toggled, this, &MainWindow::onShowSensitiveToggled);
-    logsLayout->addWidget(loggingCheck_);
-    logsLayout->addWidget(showSensitiveCheck_);
-    auto* logBtns = new QHBoxLayout;
-    auto* openLogBtn = new QPushButton(logsCard);
-    openLogBtn->setObjectName(QStringLiteral("openLogBtn"));
-    connect(openLogBtn, &QPushButton::clicked, this, &MainWindow::onOpenLog);
-    auto* openFolderBtn = new QPushButton(logsCard);
-    openFolderBtn->setObjectName(QStringLiteral("openFolderBtn"));
-    connect(openFolderBtn, &QPushButton::clicked, this, &MainWindow::onOpenLogFolder);
-    auto* clearLogsBtn = new QPushButton(logsCard);
-    clearLogsBtn->setObjectName(QStringLiteral("clearLogsBtn"));
-    connect(clearLogsBtn, &QPushButton::clicked, this, &MainWindow::onClearLogs);
-    logBtns->addWidget(openLogBtn);
-    logBtns->addWidget(openFolderBtn);
-    logBtns->addWidget(clearLogsBtn);
-    logBtns->addStretch();
-    logsLayout->addLayout(logBtns);
-    logsDisclaimerLabel_ = makeHint(logsCard);
-    logsLayout->addWidget(logsDisclaimerLabel_);
-    cardsLayout->addWidget(logsCard);
-
-    // -- Settings card --
-    QVBoxLayout* settingsLayout;
-    auto* settingsCard = makeCard(QString(), settingsLayout, cards);
-    settingsCard->setObjectName(QStringLiteral("settingsCard"));
-    startOnBootCheck_ = new QCheckBox(settingsCard);
-    connect(startOnBootCheck_, &QCheckBox::toggled, this, &MainWindow::onStartOnBootToggled);
-    settingsLayout->addWidget(startOnBootCheck_);
-
-    // Language selector (Windows: Settings page combo + tray submenu). Qt
-    // retranslates live, so no restart is needed here — the settings poll
-    // re-applies the tag and retranslateUi rebuilds every string.
-    auto* langRow = new QHBoxLayout;
-    languageLabel_ = new QLabel(settingsCard);
-    languageCombo_ = new QComboBox(settingsCard);
-    languageCombo_->addItem(QString(), QString()); // "System default" (retranslateUi)
-    for (const auto& lang : SUPPORTED_LANGUAGES) {
-        languageCombo_->addItem(QString::fromStdWString(lang.nativeName),
-            QString::fromStdWString(lang.tag));
-    }
-    connect(languageCombo_, &QComboBox::activated, this, &MainWindow::onLanguageSelected);
-    langRow->addWidget(languageLabel_);
-    langRow->addWidget(languageCombo_, 1);
-    settingsLayout->addLayout(langRow);
-    if (AppUpdateManager::IsSelfRelease()) {
-        checkUpdatesBtn_ = new QPushButton(settingsCard);
-        connect(checkUpdatesBtn_, &QPushButton::clicked, this, [this] {
-            updateMgr_->CheckForUpdates(true);
-        });
-        settingsLayout->addWidget(checkUpdatesBtn_, 0, Qt::AlignLeft);
-    }
-    cardsLayout->addWidget(settingsCard);
+    // -- Prompt notice card (per-profile, bottom of main page) --
+    QVBoxLayout* promptLayout;
+    auto* promptCard = makeCard(QString(), promptLayout, cards);
+    promptCard->setObjectName(QStringLiteral("promptCard"));
+    promptEnabledCheck_ = new QCheckBox(promptCard);
+    promptEnabledCheck_->setObjectName(QStringLiteral("promptEnabledCheck"));
+    connect(promptEnabledCheck_, &QCheckBox::toggled, this, [this](bool) {
+        if (!loading_) promptDirty_ = true;
+    });
+    promptLayout->addWidget(promptEnabledCheck_);
+    promptHintLabel_ = makeHint(promptCard);
+    promptLayout->addWidget(promptHintLabel_);
+    promptEdit_ = new QPlainTextEdit(promptCard);
+    promptEdit_->setObjectName(QStringLiteral("promptEdit"));
+    promptEdit_->setMinimumHeight(150);
+    promptEdit_->setMaximumHeight(360);
+    connect(promptEdit_, &QPlainTextEdit::textChanged, this, [this] {
+        if (!loading_) promptDirty_ = true;
+    });
+    promptLayout->addWidget(promptEdit_);
+    auto* promptBtns = new QHBoxLayout;
+    promptSaveBtn_ = new QPushButton(promptCard);
+    promptSaveBtn_->setObjectName(QStringLiteral("promptSaveBtn"));
+    connect(promptSaveBtn_, &QPushButton::clicked, this, &MainWindow::onSavePrompt);
+    promptResetBtn_ = new QPushButton(promptCard);
+    promptResetBtn_->setObjectName(QStringLiteral("promptResetBtn"));
+    connect(promptResetBtn_, &QPushButton::clicked, this, &MainWindow::onResetPrompt);
+    promptBtns->addWidget(promptSaveBtn_);
+    promptBtns->addWidget(promptResetBtn_);
+    promptBtns->addStretch();
+    promptLayout->addLayout(promptBtns);
+    promptStatusLabel_ = makeHint(promptCard);
+    promptStatusLabel_->setStyleSheet(QStringLiteral("color: #ff8080;"));
+    promptLayout->addWidget(promptStatusLabel_);
+    cardsLayout->addWidget(promptCard);
 
     cardsLayout->addStretch();
     scroll->setWidget(cards);
@@ -623,6 +595,112 @@ void MainWindow::buildUi() {
     overlayOuter->addStretch();
     centralStack_->addWidget(lockOverlay_);
 
+    // ---- Page 2: global Settings page (built by MainWindow so tr() context
+    // stays "MainWindow" and existing .ts translations apply unchanged) ----
+    settingsPage_ = new QWidget(central);
+    settingsPage_->setObjectName(QStringLiteral("settingsPage"));
+    auto* settingsOuter = new QVBoxLayout(settingsPage_);
+    settingsOuter->setContentsMargins(0, 0, 0, 0);
+    settingsOuter->setSpacing(0);
+
+    auto* settingsTopBar = new QHBoxLayout;
+    settingsTopBar->setContentsMargins(16, 12, 16, 4);
+    auto* settingsBackBtn = new QPushButton(settingsPage_);
+    settingsBackBtn->setObjectName(QStringLiteral("settingsBackButton"));
+    connect(settingsBackBtn, &QPushButton::clicked, this, &MainWindow::onCloseSettings);
+    settingsTitleLabel_ = new QLabel(settingsPage_);
+    settingsTitleLabel_->setObjectName(QStringLiteral("settingsPageTitle"));
+    QFont settingsTitleFont = settingsTitleLabel_->font();
+    settingsTitleFont.setBold(true);
+    settingsTitleFont.setPointSize(14);
+    settingsTitleLabel_->setFont(settingsTitleFont);
+    settingsTopBar->addWidget(settingsBackBtn);
+    settingsTopBar->addSpacing(12);
+    settingsTopBar->addWidget(settingsTitleLabel_);
+    settingsTopBar->addStretch();
+    settingsOuter->addLayout(settingsTopBar);
+
+    auto* settingsScroll = new QScrollArea(settingsPage_);
+    settingsScroll->setWidgetResizable(true);
+    settingsScroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+    settingsScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    auto* settingsHost = new QWidget(settingsScroll);
+    auto* settingsCardsLayout = new QVBoxLayout(settingsHost);
+    settingsCardsLayout->setContentsMargins(24, 16, 24, 24);
+    settingsCardsLayout->setSpacing(16);
+
+    // Language + Start on Boot card (reuses settingsCard objectName).
+    QVBoxLayout* settingsLayout;
+    auto* settingsCard = makeCard(QString(), settingsLayout, settingsHost);
+    settingsCard->setObjectName(QStringLiteral("settingsCard"));
+    startOnBootCheck_ = new QCheckBox(settingsCard);
+    connect(startOnBootCheck_, &QCheckBox::toggled, this, &MainWindow::onStartOnBootToggled);
+    settingsLayout->addWidget(startOnBootCheck_);
+
+    auto* langRow = new QHBoxLayout;
+    languageLabel_ = new QLabel(settingsCard);
+    languageCombo_ = new QComboBox(settingsCard);
+    languageCombo_->addItem(QString(), QString()); // "System default" (retranslateUi)
+    for (const auto& lang : SUPPORTED_LANGUAGES) {
+        languageCombo_->addItem(QString::fromStdWString(lang.nativeName),
+            QString::fromStdWString(lang.tag));
+    }
+    connect(languageCombo_, &QComboBox::activated, this, &MainWindow::onLanguageSelected);
+    langRow->addWidget(languageLabel_);
+    langRow->addWidget(languageCombo_, 1);
+    settingsLayout->addLayout(langRow);
+    if (AppUpdateManager::IsSelfRelease()) {
+        checkUpdatesBtn_ = new QPushButton(settingsCard);
+        connect(checkUpdatesBtn_, &QPushButton::clicked, this, [this] {
+            updateMgr_->CheckForUpdates(true);
+        });
+        settingsLayout->addWidget(checkUpdatesBtn_, 0, Qt::AlignLeft);
+    }
+    settingsCardsLayout->addWidget(settingsCard);
+
+    // Password card (moved from main page).
+    QVBoxLayout* passwordLayout;
+    auto* passwordCard = makeCard(QString(), passwordLayout, settingsHost);
+    passwordCard->setObjectName(QStringLiteral("passwordCard"));
+    requirePasswordCheck_ = new QCheckBox(passwordCard);
+    connect(requirePasswordCheck_, &QCheckBox::toggled, this, &MainWindow::onRequirePasswordToggled);
+    passwordLayout->addWidget(requirePasswordCheck_);
+    settingsCardsLayout->addWidget(passwordCard);
+
+    // Logs card (moved from main page).
+    QVBoxLayout* logsLayout;
+    auto* logsCard = makeCard(QString(), logsLayout, settingsHost);
+    logsCard->setObjectName(QStringLiteral("logsCard"));
+    loggingCheck_ = new QCheckBox(logsCard);
+    connect(loggingCheck_, &QCheckBox::toggled, this, &MainWindow::onLoggingToggled);
+    showSensitiveCheck_ = new QCheckBox(logsCard);
+    connect(showSensitiveCheck_, &QCheckBox::toggled, this, &MainWindow::onShowSensitiveToggled);
+    logsLayout->addWidget(loggingCheck_);
+    logsLayout->addWidget(showSensitiveCheck_);
+    auto* logBtns = new QHBoxLayout;
+    auto* openLogBtn = new QPushButton(logsCard);
+    openLogBtn->setObjectName(QStringLiteral("openLogBtn"));
+    connect(openLogBtn, &QPushButton::clicked, this, &MainWindow::onOpenLog);
+    auto* openFolderBtn = new QPushButton(logsCard);
+    openFolderBtn->setObjectName(QStringLiteral("openFolderBtn"));
+    connect(openFolderBtn, &QPushButton::clicked, this, &MainWindow::onOpenLogFolder);
+    auto* clearLogsBtn = new QPushButton(logsCard);
+    clearLogsBtn->setObjectName(QStringLiteral("clearLogsBtn"));
+    connect(clearLogsBtn, &QPushButton::clicked, this, &MainWindow::onClearLogs);
+    logBtns->addWidget(openLogBtn);
+    logBtns->addWidget(openFolderBtn);
+    logBtns->addWidget(clearLogsBtn);
+    logBtns->addStretch();
+    logsLayout->addLayout(logBtns);
+    logsDisclaimerLabel_ = makeHint(logsCard);
+    logsLayout->addWidget(logsDisclaimerLabel_);
+    settingsCardsLayout->addWidget(logsCard);
+
+    settingsCardsLayout->addStretch();
+    settingsScroll->setWidget(settingsHost);
+    settingsOuter->addWidget(settingsScroll);
+    centralStack_->addWidget(settingsPage_);
+
     setCentralWidget(central);
     centralStack_->setCurrentIndex(0);
 
@@ -641,6 +719,7 @@ void MainWindow::retranslateUi() {
     findChild<QGroupBox*>(QStringLiteral("matchesCard"))->setTitle(tr("Session Redactions"));
     findChild<QGroupBox*>(QStringLiteral("logsCard"))->setTitle(tr("Logs"));
     findChild<QGroupBox*>(QStringLiteral("settingsCard"))->setTitle(tr("Settings"));
+    findChild<QGroupBox*>(QStringLiteral("promptCard"))->setTitle(tr("Prompt"));
 
     aliasLabel_->setText(tr("Name:"));
     portLabel_->setText(tr("Local URL"));
@@ -673,7 +752,16 @@ void MainWindow::retranslateUi() {
 
     addProfileBtn_->setText(tr("Add"));
     removeProfileBtn_->setText(tr("Remove"));
+    settingsBtn_->setText(tr("Settings"));
+    settingsBtn_->setAccessibleName(tr("Settings"));
     reportProblemBtn_->setText(tr("Report a problem"));
+    settingsTitleLabel_->setText(tr("Settings"));
+    findChild<QPushButton*>(QStringLiteral("settingsBackButton"))->setText(tr("Back"));
+    promptEnabledCheck_->setText(tr("Include privacy notice prompt in requests"));
+    promptHintLabel_->setText(tr("Sent as a system instruction so the AI understands placeholders and uses them correctly. The prompt itself is always in English."));
+    promptSaveBtn_->setText(tr("Save prompt"));
+    promptResetBtn_->setText(tr("Reset to default"));
+    promptEdit_->setAccessibleName(tr("Prompt"));
     showKeyCheck_->setText(tr("Show API key"));
     copyUrlBtn_->setText(tr("Copy"));
     saveBtn_->setText(tr("Save"));
@@ -1183,6 +1271,17 @@ void MainWindow::loadProfileIntoForm(int index) {
         });
     }
 
+    const std::string pid = p.value("id", std::string());
+    if (pid != promptLoadedId_ || !promptDirty_) {
+        QSignalBlocker b1(promptEnabledCheck_);
+        QSignalBlocker b2(promptEdit_);
+        promptEnabledCheck_->setChecked(p.value("prompt_enabled", true));
+        promptEdit_->setPlainText(QString::fromStdString(p.value("effective_prompt", std::string())));
+        promptStatusLabel_->clear();
+        promptLoadedId_ = pid;
+        promptDirty_ = false;
+    }
+
     loading_ = false;
     dirty_ = false;
     updatePortStatus();
@@ -1381,6 +1480,81 @@ void MainWindow::onRemoveProfile() {
         dirty_ = false;
         reloadProfiles(false);
     }
+}
+
+void MainWindow::onOpenSettings() {
+    if (centralStack_->currentIndex() != 1) {
+        centralStack_->setCurrentIndex(2);
+    }
+}
+
+void MainWindow::onCloseSettings() {
+    if (centralStack_->currentIndex() == 2) {
+        centralStack_->setCurrentIndex(0);
+    }
+}
+
+void MainWindow::onSavePrompt() {
+    json* p = selectedProfile();
+    if (!p) return;
+    const QString text = promptEdit_->toPlainText();
+    if (text.trimmed().isEmpty()) {
+        promptStatusLabel_->setText(tr("Prompt text cannot be empty. Use Reset to default to restore the default prompt."));
+        return;
+    }
+    json updated = *p;
+    updated["prompt_enabled"] = promptEnabledCheck_->isChecked();
+    updated["prompt_custom"] = text.toStdString();
+    const std::string pid = p->value("id", std::string());
+    if (!appState_->client().PutProfile(w(selectedProfileId()), updated)) {
+        promptStatusLabel_->setText(tr("Could not save the prompt. The engine did not accept the update."));
+        return;
+    }
+    json fresh;
+    if (appState_->client().GetProfiles(fresh) && fresh.is_array()) {
+        for (const auto& fp : fresh) {
+            if (fp.value("id", std::string()) == pid) {
+                profiles_[static_cast<size_t>(profileList_->currentRow())] = fp;
+                break;
+            }
+        }
+    }
+    promptDirty_ = false;
+    promptStatusLabel_->clear();
+}
+
+void MainWindow::onResetPrompt() {
+    json* p = selectedProfile();
+    if (!p) return;
+    const auto answer = QMessageBox::question(this, tr("Reset prompt to default?"),
+        tr("Replace your custom prompt with the default prompt?"));
+    if (answer != QMessageBox::Yes) return;
+
+    const std::string pid = p->value("id", std::string());
+    json updated = *p;
+    updated["prompt_custom"] = std::string();
+    if (!appState_->client().PutProfile(w(selectedProfileId()), updated)) {
+        promptStatusLabel_->setText(tr("Could not save the prompt. The engine did not accept the update."));
+        return;
+    }
+    json fresh;
+    if (appState_->client().GetProfiles(fresh) && fresh.is_array()) {
+        for (const auto& fp : fresh) {
+            if (fp.value("id", std::string()) == pid) {
+                const int row = profileList_->currentRow();
+                if (row >= 0 && row < static_cast<int>(profiles_.size())) {
+                    profiles_[row] = fp;
+                    loading_ = true;
+                    promptEdit_->setPlainText(QString::fromStdString(
+                        fp.value("effective_prompt", std::string())));
+                    loading_ = false;
+                }
+                break;
+            }
+        }
+    }
+    promptDirty_ = false;
+    promptStatusLabel_->clear();
 }
 
 void MainWindow::onReportProblem() {

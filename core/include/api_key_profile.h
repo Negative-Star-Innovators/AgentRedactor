@@ -53,6 +53,16 @@ struct ApiKeyProfile {
     RedactionStats stats;
     bool enabled = true;
 
+    // Per-profile privacy-layer prompt notice injected into the system field.
+    // promptCustom empty = follow the built-in default prompt.
+    bool promptEnabled = true;
+    std::wstring promptCustom;
+
+    static std::wstring DefaultPrompt();
+    std::wstring EffectivePrompt() const {
+        return promptCustom.empty() ? DefaultPrompt() : promptCustom;
+    }
+
     // Set when the corresponding sensitive field could not be decrypted (e.g.
     // the Linux machine key source changed). This lets the settings layer
     // preserve the encrypted blob instead of overwriting it with an empty value.

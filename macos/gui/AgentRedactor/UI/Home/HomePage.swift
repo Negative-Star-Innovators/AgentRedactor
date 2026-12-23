@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// The unified main page (Windows HomePage / Linux MainWindow parity): every
-/// card belongs to the profile selected in the sidebar, and the global cards
-/// (logs, settings) follow below. Selection and content are always on screen
-/// together, so the per-profile binding is self-evident.
+/// The unified main page: cards for the profile selected in the sidebar
+/// (proxy settings, AI detection, regex, keywords, statistics, and the
+/// per-profile prompt notice at the bottom). Global logs and settings live
+/// in the separate Settings view opened from the sidebar.
 struct HomePage: View {
     @EnvironmentObject var appState: AppState
 
@@ -16,11 +16,10 @@ struct HomePage: View {
                 RegexPage()
                 KeywordsPage()
                 StatisticsPage()
+                PromptCard(profile: appState.selectedProfile!)
             } else if !appState.profiles.isEmpty {
                 SelectProfileHint()
             }
-            LogsPage()
-            SettingsPage()
         }
     }
 }

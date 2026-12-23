@@ -14,13 +14,11 @@ namespace winrt::AgentRedactor::implementation
         void OnLoaded(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void ClearMatchesBtn_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void ClearStatisticsBtn_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
-        void ClearLogsBtn_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
-        void EnableLogging_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
-        void ShowSensitive_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
-        winrt::fire_and_forget ShowSensitiveInfoDialogAsync();
-        void OpenLog_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
-        void OpenLogsFolder_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
-        winrt::fire_and_forget ShowClearLogsConfirmationAsync();
+        void Settings_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+        void PromptEnable_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+        void PromptTextBox_TextChanged(IInspectable const&, Microsoft::UI::Xaml::Controls::TextChangedEventArgs const&);
+        void PromptSave_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+        void PromptReset_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         winrt::fire_and_forget ShowErrorAsync(std::wstring message);
         static std::wstring ValidateRegex(const std::wstring& pattern);
         void LocalizeStaticUI();
@@ -75,8 +73,6 @@ namespace winrt::AgentRedactor::implementation
         void UpdateProxyStatus();
 
         void FinishInitialization();
-        winrt::fire_and_forget DisableWithHelloAsync();
-        winrt::fire_and_forget ShowEnablePasswordFailedAsync();
         winrt::fire_and_forget ShowRemoveProfileConfirmationAsync();
         winrt::fire_and_forget ShowPortErrorAsync(std::wstring message);
         winrt::fire_and_forget ShowHttpWarningAsync();
@@ -90,7 +86,9 @@ namespace winrt::AgentRedactor::implementation
         void ShowKey_Toggled(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void AddRegex_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void AddKeyword_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
-        void RequirePassword_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+        void LoadPromptFromProfile(bool force);
+        bool SavePromptFromUi();
+        winrt::fire_and_forget ShowResetPromptConfirmationAsync();
 
         Microsoft::UI::Xaml::Controls::ContentDialog activeDialog_{ nullptr };
 
@@ -129,6 +127,8 @@ namespace winrt::AgentRedactor::implementation
         // rebuild so a pending edit is never wiped (Linux `dirty_` parity);
         // SaveProfileFromUi() or LoadProfileForm() clears it.
         bool formDirty_ = false;
+        bool promptDirty_ = false;
+        bool loadingPrompt_ = false;
 
         // Last api-key value the code wrote to the box (LoadProfileForm /
         // RefreshSelectedProfileApiKey) or committed (SaveProfileFromUi).

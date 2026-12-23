@@ -1,7 +1,7 @@
 {
-  "settings_version": 2,
-  "start_on_boot": false,
-  "logging_enabled": false,
   "app_language": "fr",
-  "onnx_provider": "cpu"
+  "logging_enabled": false,
+  "onnx_provider": "cpu",
+  "settings_version": 3,
+  "start_on_boot": false
 }

@@ -261,7 +261,7 @@ def test_upgrade_from_live_dmg(tmp_path: Path, protect: bool) -> None:
         assert "SETTINGS_MIGRATION_OK" in result.stdout
 
         upgraded_settings = json.loads(settings_path.read_text(encoding="utf-8"))
-        assert upgraded_settings["settings_version"] == 2
+        assert upgraded_settings["settings_version"] == 3
         assert upgraded_settings["app_language"] == "en"
         assert upgraded_settings["profiles"][0]["alias"] == "upgrade-from-live"
         assert upgraded_settings["profiles"][0]["port"] == proxy_port

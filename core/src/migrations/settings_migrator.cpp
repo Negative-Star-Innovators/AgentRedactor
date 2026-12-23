@@ -30,6 +30,18 @@ void Migrate1To2(json& settings) {
     }
 }
 
+// 2 -> 3: per-profile prompt notice enabled by default. Only sets missing
+// prompt_enabled flags on profile objects; encrypted sensitive fields and
+// every other key are untouched.
+void Migrate2To3(json& settings) {
+    if (!settings.contains("profiles") || !settings["profiles"].is_array()) return;
+    for (auto& profile : settings["profiles"]) {
+        if (profile.is_object() && !profile.contains("prompt_enabled")) {
+            profile["prompt_enabled"] = true;
+        }
+    }
+}
+
 struct Migration {
     int fromVersion;
     MigrationStep apply;
@@ -40,6 +52,7 @@ struct Migration {
 // SETTINGS_SCHEMA_VERSION in include/migrations/settings_migrator.h.
 const Migration kMigrations[] = {
     { 1, &Migrate1To2 },
+    { 2, &Migrate2To3 },
 };
 
 } // anonymous namespace

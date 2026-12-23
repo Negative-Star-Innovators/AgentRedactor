@@ -1,20 +1,38 @@
 import SwiftUI
 
-/// Settings page: language combo (53 languages, live switch), start-on-login
-/// (SMAppService), privacy-policy access, optional self-release update check,
-/// and master-password enable/disable through direct Apple authentication.
+/// Global Settings view shown in the detail pane when opened from the sidebar
+/// Settings button. Privacy Policy sits near the top for App Store rule
+/// 5.1.1(i) easy access (and is present in App Store Connect metadata).
 struct SettingsPage: View {
     @EnvironmentObject var appState: AppState
     @ObservedObject private var loc = LocalizationManager.shared
+    var onBack: (() -> Void)? = nil
 
     var body: some View {
         VStack(spacing: 16) {
-            MasterPasswordCard()
-            LanguageCard()
-            StartOnLoginCard()
+            HStack(spacing: 10) {
+                Button {
+                    onBack?()
+                } label: {
+                    Label {
+                        LocText("SettingsPage_BackButton.Content")
+                    } icon: {
+                        Image(systemName: "chevron.left")
+                    }
+                }
+                .buttonStyle(.borderless)
+                .accessibilityIdentifier("settings.back")
+                Spacer()
+            }
             Link(destination: URL(string: "https://agentredactor.negativestarinnovators.com/privacy.html")!) {
                 LocText("MacSettings_PrivacyPolicy")
             }
+            .accessibilityIdentifier("settings.privacy-policy")
+            .frame(maxWidth: .infinity, alignment: .leading)
+            LanguageCard()
+            StartOnLoginCard()
+            MasterPasswordCard()
+            LogsCard()
             #if !APPSTORE
             UpdatesCard()
             #endif
@@ -37,7 +55,7 @@ private struct LanguageCard: View {
     }
 
     var body: some View {
-        Card("SettingsPage_Language_Header.Header") {
+        Card("TrayMenu_Language") {
             Picker(selection: Binding(
                 get: { selectedTag },
                 set: { newTag in
@@ -89,7 +107,7 @@ private struct StartOnLoginCard: View {
                         }
                     }
                 )) {
-                    LocText("MacSettings_StartOnLogin")
+                    LocText("TrayMenu_StartOnBoot")
                 }
                 .toggleStyle(.checkbox)
                 if let serviceError {

@@ -38,6 +38,17 @@ open macos/build/AgentRedactor.app
 
 ## Conventions
 
+- Settings & prompt layout: global Settings is a detail-pane view in
+  `RootView` (sidebar `settings.open` button above Report a problem;
+  `settings.back` button or selecting a profile returns to HomePage).
+  It holds a near-top Privacy Policy `Link` (`settings.privacy-policy`;
+  required above fold for App Store rule 5.1.1(i) easy access), language,
+  start on login (reusing `TrayMenu_*` keys), `MasterPasswordCard`,
+  `LogsCard`, and `UpdatesCard` (non-Store). `HomePage` is per-profile
+  cards plus `PromptCard` (`UI/Home/PromptCard.swift`) at the bottom.
+  `ApiKeyProfileModel` round-trips `prompt_enabled`, `prompt_custom`, and
+  server-computed `effective_prompt` on every profile PUT.
+
 - The GUI mirrors the Windows/Linux thin-client architecture: read
   `<configDir>/control.json`, bearer-authenticated requests to
   `127.0.0.1:<port>`; `<configDir>` is

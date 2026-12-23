@@ -317,7 +317,7 @@ def test_selfrelease_upgrade(tmp_path, protect: bool):
         assert "SETTINGS_MIGRATION_OK" in result.stdout
 
         settings = json.loads((config_dir / "settings.json").read_text(encoding="utf-8"))
-        assert settings["settings_version"] == 2
+        assert settings["settings_version"] == 3
         assert settings["start_on_boot"] is False
         assert settings["app_language"] == "en"
         assert "verbose_logging" not in settings

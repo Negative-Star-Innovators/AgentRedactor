@@ -47,6 +47,7 @@ def test_detection_logging_and_language(app: MacAppProcess) -> None:
         "AI detection disabled", lambda: selected_profile(app),
         lambda profile: profile.get("use_openai_model") is False)
 
+    gui_driver.click(app.pid, "settings.open")
     gui_driver.click(app.pid, "logging.enabled")
     gui_driver.wait_until(
         "logging enabled", lambda: app.api("GET", "/settings"),

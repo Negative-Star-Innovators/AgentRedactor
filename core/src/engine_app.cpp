@@ -653,9 +653,10 @@ HttpResponse EngineApp::HandleProxyRequest(int port, const std::string& method, 
             bool isError = false;
             std::string errorBody;
 
-            // If no labels were inserted into the request, the upstream response
-            // cannot contain any labels to unredact, so pass chunks straight through.
-            bool needsUnredaction = requestBody.find("<<REDACTED_") != std::string::npos;
+            // Only run SSE unredaction when this request actually produced
+            // redaction labels. (Checking request text for "<<REDACTED_" would
+            // false-positive on prompts or user text that mention that marker.)
+            bool needsUnredaction = !state.piiMap.empty() || !state.regexMap.empty() || !state.keywordMap.empty();
 
             auto sendChunk = [&](const std::string& data) -> bool {
                 return HttpServer::SendChunk(clientSocket, data.data(), data.size());
@@ -1256,6 +1257,7 @@ HttpResponse EngineApp::ApiGetProfiles() {
         }
         json pj;
         p.ToJson(pj);
+        pj["effective_prompt"] = Utils::WideToUtf8(p.EffectivePrompt());
         pj["proxyRunning"] = IsProxyRunning(p.port);
         arr.push_back(std::move(pj));
     }
@@ -1280,6 +1282,9 @@ HttpResponse EngineApp::ApiGetProfileApiKey(const std::wstring& id) {
 HttpResponse EngineApp::ApiPostProfile(const std::string& body) {
     json j = json::parse(body.empty() ? std::string("{}") : body);
     ApiKeyProfile profile = ApiKeyProfile::FromJson(j);
+    if (Utils::WideToUtf8(profile.promptCustom).size() > 64 * 1024) {
+        return JsonResponse(400, "{\"error\": \"prompt exceeds 64 KiB limit\"}");
+    }
     settings_->AddProfile(profile);
     ++profilesRevision_;
     RequestProxyRestart();
@@ -1288,27 +1293,45 @@ HttpResponse EngineApp::ApiPostProfile(const std::string& body) {
 }
 
 HttpResponse EngineApp::ApiPutProfile(const std::wstring& id, const std::string& body) {
-    if (!settings_->GetProfileById(id)) {
+    auto storedOpt = settings_->GetProfileById(id);
+    if (!storedOpt) {
         return JsonResponse(404, "{\"error\": \"unknown profile\"}");
     }
+    const ApiKeyProfile stored = *storedOpt;
     json j = json::parse(body);
     ApiKeyProfile profile = ApiKeyProfile::FromJson(j);
+    if (Utils::WideToUtf8(profile.promptCustom).size() > 64 * 1024) {
+        return JsonResponse(400, "{\"error\": \"prompt exceeds 64 KiB limit\"}");
+    }
     profile.id = id;
+    if (!j.contains("prompt_enabled")) profile.promptEnabled = stored.promptEnabled;
+    if (!j.contains("prompt_custom")) profile.promptCustom = stored.promptCustom;
     // A masked apiKey means "unchanged": keep the stored key.
     if (profile.apiKey.find(L"...****") != std::wstring::npos) {
-        profile.apiKey = settings_->GetProfileById(id)->apiKey;
+        profile.apiKey = stored.apiKey;
     }
     // While locked the sensitive fields are encrypted and read back empty;
     // never let a locked save wipe the stored api key / keywords / regex.
     if (settings_->IsMasterPasswordEnabled() && !settings_->IsUnlocked()) {
-        auto stored = settings_->GetProfileById(id);
-        profile.apiKey = stored->apiKey;
-        profile.keywords = stored->keywords;
-        profile.regexPatterns = stored->regexPatterns;
+        profile.apiKey = stored.apiKey;
+        profile.keywords = stored.keywords;
+        profile.regexPatterns = stored.regexPatterns;
+    }
+    // Prompt settings apply on the next request (profiles are looked up per
+    // request) and do not require restarting proxy listeners. Compare the
+    // remaining settings (ignoring live stats) to restart only when needed.
+    json beforeJson, afterJson;
+    stored.ToJson(beforeJson);
+    profile.ToJson(afterJson);
+    for (const char* k : {"stats", "prompt_enabled", "prompt_custom"}) {
+        beforeJson.erase(k);
+        afterJson.erase(k);
     }
     settings_->UpdateProfile(profile);
     ++profilesRevision_;
-    RequestProxyRestart();
+    if (beforeJson != afterJson) {
+        RequestProxyRestart();
+    }
     return JsonResponse(200, "{\"ok\": true}");
 }
 
