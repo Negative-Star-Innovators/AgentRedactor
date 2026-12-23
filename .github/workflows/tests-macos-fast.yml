@@ -1,0 +1,137 @@
+name: Tests macOS (Fast)
+
+# Fast, unsigned test-only signal for macOS engine, CLI, migration, and SwiftUI
+# Accessibility GUI suites. No Velopack/DMG packaging, no signing secrets, and
+# no `environment` deployment gate (so no environment approval or deployment
+# status coupling). Runs alongside the full Release macOS workflow; Release
+# macOS is not gated on this job yet.
+
+env:
+  PYTEST_ADDOPTS: "--durations=25 --durations-min=1"
+  AGENTREDACTOR_CI: '1'
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-macos-fast-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      macos: ${{ steps.diff.outputs.macos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        shell: bash
+        run: |
+          BASE=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          fi
+          python3 scripts/ci_platform_changes.py --base "$BASE"
+
+  fast-tests:
+    name: fast-tests
+    needs: changes
+    timeout-minutes: 45
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-26' || 'macos-15' }}
+    env:
+      RUN_TESTS: ${{ github.event_name != 'pull_request' || needs.changes.outputs.macos == 'true' }}
+    steps:
+      - name: Checkout
+        if: env.RUN_TESTS == 'true'
+        uses: actions/checkout@v4
+
+      - name: Install build + test dependencies (brew)
+        if: env.RUN_TESTS == 'true'
+        run: |
+          uname -m | grep -q arm64 || { echo "macOS runner is not arm64"; exit 1; }
+          brew install cmake ninja nlohmann-json openssl@3 xcodegen
+
+      - name: Install Rust tokenizer toolchain
+        if: env.RUN_TESTS == 'true'
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal
+          rustup default 1.100.0
+          rustup target add aarch64-apple-darwin
+
+      - name: Fetch dependencies
+        if: env.RUN_TESTS == 'true'
+        run: macos/fetch-deps.sh
+
+      - name: Set up Python
+        if: env.RUN_TESTS == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+
+      - name: Install test dependencies
+        if: env.RUN_TESTS == 'true'
+        run: pip install -r tests/requirements.txt
+
+      - name: Resolve model version (ETag)
+        if: env.RUN_TESTS == 'true'
+        run: |
+          etag=unavailable
+          if e=$(curl -fsI --max-time 15 https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data | sed -n 's/^[Ee][Tt][Aa][Gg]: *//p' | tr -d '\r"'); then
+            [ -n "$e" ] && etag=${e#W/}
+          fi
+          echo "MODEL_ETAG=$etag" >> "$GITHUB_ENV"
+
+      - name: Cache ONNX model weights
+        if: env.RUN_TESTS == 'true'
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Application Support/AgentRedactor/models
+          key: onnx-model-ner-macos-${{ env.MODEL_ETAG }}
+
+      - name: Stage model files (cache miss only)
+        if: env.RUN_TESTS == 'true' && steps.model-cache.outputs.cache-hit != 'true'
+        run: |
+          dest="$HOME/Library/Application Support/AgentRedactor/models"
+          mkdir -p "$dest/onnx"
+          cp windows/models/config.json windows/models/tokenizer.json \
+            windows/models/viterbi_calibration.json "$dest/"
+          cp windows/models/onnx/model_quantized.onnx "$dest/onnx/"
+          curl -fL --retry 3 -A "AgentRedactor/1.0 (CI)" -o "$dest/onnx/model_quantized.onnx_data" \
+            https://api.agentredactor.negativestarinnovators.com/models/model_quantized.onnx_data
+
+      - name: Build engine (Release, dev flavor)
+        if: env.RUN_TESTS == 'true'
+        run: |
+          cmake -S macos -B macos/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build macos/build
+
+      - name: Build development AgentRedactor.app
+        if: env.RUN_TESTS == 'true'
+        run: macos/build-app.sh
+
+      - name: Run CLI tests
+        if: env.RUN_TESTS == 'true'
+        env:
+          AGENTREDACTOR_ENGINE_BIN: ${{ github.workspace }}/macos/build/engine/agentredactor
+        run: python -m pytest tests/cli -q
+
+      - name: Run migration tests
+        if: env.RUN_TESTS == 'true'
+        env:
+          AGENTREDACTOR_EXE: ${{ github.workspace }}/macos/build/engine/agentredactor
+        run: python -m pytest tests/migration -q
+
+      - name: Run SwiftUI Accessibility GUI tests
+        if: env.RUN_TESTS == 'true'
+        env:
+          AGENTREDACTOR_GUI_TEST: "1"
+        run: python -m pytest tests/gui/macos -q
