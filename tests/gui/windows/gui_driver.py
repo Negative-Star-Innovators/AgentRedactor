@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import atexit
 import os
+import queue
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -22,8 +25,153 @@ HELPER_EXE = (
     / "FlaUIHelper.exe"
 )
 
+# Persistent helper server: one FlaUIHelper process serves every command for
+# the whole pytest process, so CLR/UI Automation init is paid once instead of
+# per interaction. Each subprocess spawn costs ~0.3-1s on x64 hosts and
+# seconds under emulation on the ARM64 runner, and the suite makes hundreds
+# of calls. Set FLAUI_HELPER_MODE=spawn to force the legacy per-call mode.
+_HELPER_MODE = os.environ.get("FLAUI_HELPER_MODE", "serve")
+
+
+def _quote_arg(arg: str) -> str:
+    return '"' + arg.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+class _HelperServer:
+    """Line-framed stdin/stdout client for `FlaUIHelper.exe --serve`."""
+
+    def __init__(self) -> None:
+        self._proc: subprocess.Popen | None = None
+        self._lock = threading.Lock()
+        self._queue: queue.Queue = queue.Queue()
+
+    def _start(self) -> None:
+        if not HELPER_EXE.exists():
+            raise FileNotFoundError(
+                f"FlaUIHelper.exe not found at {HELPER_EXE}. "
+                "Run tests/gui/windows/build.ps1 first."
+            )
+        creationflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
+        self._proc = subprocess.Popen(
+            [str(HELPER_EXE), "--serve"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+            creationflags=creationflags,
+        )
+        self._queue = queue.Queue()
+        threading.Thread(target=self._pump, daemon=True).start()
+
+    def _pump(self) -> None:
+        proc = self._proc
+        if proc is None or proc.stdout is None:
+            self._queue.put(None)
+            return
+        try:
+            for line in proc.stdout:
+                self._queue.put(line)
+        finally:
+            self._queue.put(None)
+
+    def _stop(self) -> None:
+        proc, self._proc = self._proc, None
+        if proc is None:
+            return
+        try:
+            if proc.stdin:
+                proc.stdin.write("shutdown-helper\n")
+                proc.stdin.flush()
+            proc.wait(timeout=5)
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+
+    def run(self, args: tuple, timeout: float) -> str:
+        line = " ".join(_quote_arg(a) for a in args)
+        with self._lock:
+            try:
+                return self._run_once(line, args, timeout)
+            except (TimeoutError, BrokenPipeError) as first:
+                # One respawn covers a wedged helper or crashed process. A
+                # wedged command may have partially run before the timeout;
+                # the retry is best-effort, matching the suite's existing
+                # tolerance for transient UIAutomation stalls. Command-level
+                # failures (rc != 0) raise RuntimeError and never respawn.
+                print(f"[FlaUIHelper] server hiccup ({first}); respawning")
+                self._stop()
+                self._start()
+                return self._run_once(line, args, timeout)
+
+    def _run_once(self, line: str, args: tuple, timeout: float) -> str:
+        if self._proc is None or self._proc.poll() is not None:
+            self._start()
+        assert self._proc is not None and self._proc.stdin is not None
+        self._proc.stdin.write(line + "\n")
+        self._proc.stdin.flush()
+        deadline = time.monotonic() + timeout
+        rc: int | None = None
+        body: list[str] = []
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError(f"helper did not answer within {timeout}s")
+            item = self._queue.get(timeout=remaining)
+            if item is None:
+                raise BrokenPipeError("helper process exited")
+            if item.startswith("<<FLAUI "):
+                try:
+                    rc = int(item[len("<<FLAUI "):].strip().rstrip(">>").strip())
+                except ValueError:
+                    rc = 1
+                continue
+            if item.startswith("<<FLAUI-END>>"):
+                break
+            if rc is not None:
+                body.append(item)
+        output = "".join(body)
+        print(f"[FlaUIHelper] {' '.join(args)} -> rc={rc}")
+        if output.strip():
+            print(f"[FlaUIHelper output]\n{output}")
+        if rc != 0:
+            raise RuntimeError(f"FlaUIHelper failed ({rc}): {output}")
+        return output
+
+
+_HELPER_SERVER: _HelperServer | None = None
+_HELPER_SERVER_GUARD = threading.Lock()
+
+
+def _helper_server() -> _HelperServer:
+    global _HELPER_SERVER
+    with _HELPER_SERVER_GUARD:
+        if _HELPER_SERVER is None:
+            _HELPER_SERVER = _HelperServer()
+            atexit.register(_HELPER_SERVER._stop)
+        return _HELPER_SERVER
+
 
 def _run_helper(*args: str, timeout: float = 120.0) -> str:
+    if _HELPER_MODE != "spawn":
+        server = _helper_server()
+        try:
+            return server.run(args, timeout)
+        except RuntimeError as exc:
+            # Preserve the legacy retry for transient WaitUntilClickable
+            # timeouts (UI still busy, e.g. after removing a profile).
+            if "WaitUntilClickable" in str(exc) and "TimeoutException" in str(exc):
+                time.sleep(1.0)
+                return server.run(args, timeout)
+            raise
+    return _run_helper_spawn(args, timeout)
+
+
+def _run_helper_spawn(args: tuple, timeout: float) -> str:
     if not HELPER_EXE.exists():
         raise FileNotFoundError(
             f"FlaUIHelper.exe not found at {HELPER_EXE}. "
