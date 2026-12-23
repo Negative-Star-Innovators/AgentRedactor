@@ -220,7 +220,8 @@ jobs:
           # sibling jobs (same set pytest gui/ would collect, just partitioned).
           $count = [int]'${{ inputs.shard-count }}'
           $index = [int]'${{ inputs.shard-index }}'
-          $target = 'gui/'
+          # Always an array: splatting a bare string would iterate its CHARACTERS.
+          $target = @('gui/')
           if ($count -gt 1) {
             $all = @(Get-ChildItem gui -Recurse -Filter 'test_*.py' | Sort-Object FullName | ForEach-Object FullName)
             $mine = @()
