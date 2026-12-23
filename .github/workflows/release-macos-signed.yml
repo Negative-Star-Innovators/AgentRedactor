@@ -65,6 +65,9 @@ jobs:
       sign: true
     secrets: inherit
 
+  # Publish promotes a TESTED candidate; the candidate must be a successful
+  # main PUSH run of this workflow (the publish job validates event/branch/
+  # conclusion), so a workflow_dispatch build alone can never be promoted.
   publish:
     if: >-
       github.repository == 'Negative-Star-Innovators/AgentRedactor' &&
