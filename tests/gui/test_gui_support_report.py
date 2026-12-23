@@ -46,8 +46,8 @@ class MockSupportServer:
     """Local stand-in for the support endpoint.
 
     Deliberately stdlib ThreadingHTTPServer on a dedicated thread, NOT an
-    aiohttp app on the pytest event loop: the ARM64 GUI runner is a
-    3-core x64-emulated box also running the engine's PII model, and a
+    aiohttp app on the pytest event loop: the ARM64 GUI runner is a native
+    but weak ~3-core VM also running the engine's PII model, and a
     starved asyncio loop intermittently fails accept() ('Accept failed on
     a socket'), after which the client gets 'could not be reached' and the
     whole leg burns a 300s blind wait. A threaded server accepts
