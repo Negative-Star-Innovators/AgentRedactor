@@ -523,21 +523,19 @@ void ProxyEngine::ApplyPromptNotice(const ApiKeyProfile& profile, const std::str
                 msgs.erase(msgs.begin() + static_cast<ptrdiff_t>(idx));
             }
         }
-        if (!target.empty()) {
-            if (!jsonBody.contains("messages") || !jsonBody["messages"].is_array()) {
-                jsonBody["messages"] = json::array({json{{"role", "system"}, {"content", target}}});
+        if (!target.empty() && jsonBody.contains("messages") && jsonBody["messages"].is_array()) {
+            // Never synthesize a "messages" array on a body that lacks one
+            // (real Chat Completions requests always carry messages).
+            auto& msgs = jsonBody["messages"];
+            const size_t idx = findSysIdx();
+            if (idx == std::string::npos) {
+                msgs.insert(msgs.begin(), json{{"role", "system"}, {"content", target}});
             } else {
-                auto& msgs = jsonBody["messages"];
-                const size_t idx = findSysIdx();
-                if (idx == std::string::npos) {
-                    msgs.insert(msgs.begin(), json{{"role", "system"}, {"content", target}});
-                } else {
-                    auto& content = msgs[idx]["content"];
-                    if (!content.is_string() && !content.is_array()) {
-                        content = target;
-                    } else if (!SlotContains(content, target)) {
-                        SlotAppend(content, target, true);
-                    }
+                auto& content = msgs[idx]["content"];
+                if (!content.is_string() && !content.is_array()) {
+                    content = target;
+                } else if (!SlotContains(content, target)) {
+                    SlotAppend(content, target, true);
                 }
             }
         }

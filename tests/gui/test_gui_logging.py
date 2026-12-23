@@ -17,8 +17,6 @@ from gui_process import GuiAppProcess
 from windows.gui_driver import (
     add_keyword,
     click,
-    dismiss_content_dialog,
-    get_content_dialog_text,
     get_debug_log_text,
     get_is_checked,
     get_is_enabled,
@@ -350,10 +348,7 @@ async def test_gui_settings_navigation_and_prompt_card(
 
     # Reset to default clears prompt_custom and restores built-in default text.
     click("PromptResetBtn")
-    deadline = time.monotonic() + 5
-    while time.monotonic() < deadline and not get_content_dialog_text():
-        await asyncio.sleep(0.2)
-    dismiss_content_dialog()
+    click("PrimaryButton")
     assert await _wait_for_profile_prompt("")
 
     response = await _send_chat_request(gui_app, client, "Hello again")
