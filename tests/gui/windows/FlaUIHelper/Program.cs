@@ -160,9 +160,119 @@ namespace FlaUIHelper
                 return 1;
             }
 
+            // Persistent mode: one process serves many commands over stdin,
+            // so the test suite pays CLR/UIA initialization once instead of
+            // per interaction (dominant cost on the emulated ARM64 runner).
+            if (args.Length == 1 && args[0] == "--serve")
+                return Serve();
+
             using (var automation = new UIA3Automation())
             {
-                try
+                return RunCommand(automation, args, capture: false).rc;
+            }
+        }
+
+        // Reads one command per stdin line until EOF or a `shutdown-helper`
+        // command. Each response is framed so the Python client can delimit it:
+        //   <<FLAUI {rc}>>
+        //   <captured command output>
+        //   <<FLAUI-END>>
+        private static int Serve()
+        {
+            Console.InputEncoding = new System.Text.UTF8Encoding(false);
+            using (var automation = new UIA3Automation())
+            {
+                string line;
+                while ((line = Console.ReadLine()) != null)
+                {
+                    line = line.Trim();
+                    if (line.Length == 0) continue;
+                    var tokens = SplitCommandLine(line);
+                    if (tokens.Length == 0) continue;
+                    if (string.Equals(tokens[0], "shutdown-helper", StringComparison.OrdinalIgnoreCase))
+                        break;
+                    var (rc, output) = RunCommand(automation, tokens, capture: true);
+                    Console.Out.Write("<<FLAUI " + rc + ">>\n");
+                    if (!string.IsNullOrEmpty(output))
+                        Console.Out.Write(output);
+                    if (output == null || !output.EndsWith("\n"))
+                        Console.Out.Write("\n");
+                    Console.Out.Write("<<FLAUI-END>>\n");
+                    Console.Out.Flush();
+                }
+            }
+            return 0;
+        }
+
+        // Tokens are whitespace-separated; a double-quoted segment may contain
+        // spaces; \" and \\ are the escape sequences (the Python client
+        // quotes every argument).
+        private static string[] SplitCommandLine(string line)
+        {
+            var tokens = new List<string>();
+            var current = new System.Text.StringBuilder();
+            bool inQuotes = false;
+            for (int i = 0; i < line.Length; i++)
+            {
+                char c = line[i];
+                if (c == '\\' && i + 1 < line.Length && (line[i + 1] == '"' || line[i + 1] == '\\'))
+                {
+                    current.Append(line[i + 1]);
+                    i++;
+                }
+                else if (c == '"')
+                {
+                    inQuotes = !inQuotes;
+                }
+                else if (char.IsWhiteSpace(c) && !inQuotes)
+                {
+                    if (current.Length > 0) { tokens.Add(current.ToString()); current.Clear(); }
+                }
+                else
+                {
+                    current.Append(c);
+                }
+            }
+            if (current.Length > 0) tokens.Add(current.ToString());
+            return tokens.ToArray();
+        }
+
+        private static (int rc, string output) RunCommand(UIA3Automation automation, string[] args, bool capture)
+        {
+            var realOut = Console.Out;
+            var realErr = Console.Error;
+            System.IO.StringWriter captured = null;
+            if (capture)
+            {
+                captured = new System.IO.StringWriter();
+                Console.SetOut(captured);
+                Console.SetError(captured);
+            }
+            int rc;
+            try
+            {
+                rc = Dispatch(automation, args);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("ERROR: " + ex);
+                rc = 1;
+            }
+            finally
+            {
+                if (capture)
+                {
+                    Console.Out.Flush();
+                    Console.SetOut(realOut);
+                    Console.SetError(realErr);
+                }
+            }
+            return (rc, capture ? captured.ToString() : null);
+        }
+
+        private static int Dispatch(UIA3Automation automation, string[] args)
+        {
+            {
                 {
                     string command = args[0].ToLowerInvariant();
                     switch (command)
@@ -263,11 +373,6 @@ namespace FlaUIHelper
                             PrintUsage();
                             return 1;
                     }
-                }
-                catch (Exception ex)
-                {
-                    Console.Error.WriteLine("ERROR: " + ex);
-                    return 1;
                 }
             }
         }
