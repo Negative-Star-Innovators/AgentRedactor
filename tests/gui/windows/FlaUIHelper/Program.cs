@@ -212,6 +212,7 @@ namespace FlaUIHelper
             var tokens = new List<string>();
             var current = new System.Text.StringBuilder();
             bool inQuotes = false;
+            bool tokenStarted = false;
             for (int i = 0; i < line.Length; i++)
             {
                 char c = line[i];
@@ -219,21 +220,24 @@ namespace FlaUIHelper
                 {
                     current.Append(line[i + 1]);
                     i++;
+                    tokenStarted = true;
                 }
                 else if (c == '"')
                 {
                     inQuotes = !inQuotes;
+                    tokenStarted = true;
                 }
                 else if (char.IsWhiteSpace(c) && !inQuotes)
                 {
-                    if (current.Length > 0) { tokens.Add(current.ToString()); current.Clear(); }
+                    if (tokenStarted) { tokens.Add(current.ToString()); current.Clear(); tokenStarted = false; }
                 }
                 else
                 {
                     current.Append(c);
+                    tokenStarted = true;
                 }
             }
-            if (current.Length > 0) tokens.Add(current.ToString());
+            if (tokenStarted) tokens.Add(current.ToString());
             return tokens.ToArray();
         }
 
