@@ -112,6 +112,8 @@ void SupportReportClient::WarmUp() {
 }
 
 SupportReportResult SupportReportClient::Submit(const nlohmann::json& report) {
+    const auto t0 = GetTickCount64();
+    LOGF(L"[SupportReport] Submit entered");
     auto state = GetSharedHttp();
     if (!state || !state->session) return Failure(0, L"Could not initialize the network connection.");
     if (!state->connect) return Failure(0, L"Could not connect to the support service.");
@@ -119,15 +121,19 @@ SupportReportResult SupportReportClient::Submit(const nlohmann::json& report) {
     WinHttpHandle request{ WinHttpOpenRequest(state->connect, L"POST", state->target.c_str(), nullptr,
         WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, state->secure ? WINHTTP_FLAG_SECURE : 0) };
     if (!request) return Failure(0, L"Could not create the support request.");
+    LOGF(L"[SupportReport] request opened (t=%llums)", GetTickCount64() - t0);
     WinHttpSetTimeouts(request, 10000, 15000, 15000, 30000);
     const std::string body = report.dump();
     const wchar_t headers[] = L"Content-Type: application/json; charset=utf-8";
+    LOGF(L"[SupportReport] sending %zuby body (t=%llums)", body.size(), GetTickCount64() - t0);
     if (!WinHttpSendRequest(request, headers, static_cast<DWORD>(-1L),
             const_cast<char*>(body.data()), static_cast<DWORD>(body.size()),
             static_cast<DWORD>(body.size()), 0) ||
         !WinHttpReceiveResponse(request, nullptr)) {
+        LOGF(L"[SupportReport] send/receive failed (t=%llums, le=%lu)", GetTickCount64() - t0, GetLastError());
         return Failure(0, L"The support service could not be reached.");
     }
+    LOGF(L"[SupportReport] response received (t=%llums)", GetTickCount64() - t0);
 
     DWORD status = 0;
     DWORD statusSize = sizeof(status);
@@ -149,6 +155,7 @@ SupportReportResult SupportReportClient::Submit(const nlohmann::json& report) {
 
     try {
         const auto response = nlohmann::json::parse(responseBody);
+        LOGF(L"[SupportReport] Submit done: status=%lu (t=%llums)", status, GetTickCount64() - t0);
         if (status == 201 && response.contains("reference") && response["reference"].is_string()) {
             SupportReportResult result;
             result.success = true;

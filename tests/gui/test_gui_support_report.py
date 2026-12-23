@@ -6,6 +6,9 @@ import json
 import os
 import platform
 import shutil
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
 import subprocess
@@ -23,6 +26,7 @@ from windows.gui_driver import (
     click,
     dismiss_content_dialog,
     get_content_dialog_text,
+    get_debug_log_text,
     get_is_checked,
     get_is_enabled,
     quit_app,
@@ -39,37 +43,80 @@ EXPECTED_ARCH = os.environ.get("AGENTREDACTOR_TEST_ARCH") or (
 
 
 class MockSupportServer:
+    """Local stand-in for the support endpoint.
+
+    Deliberately stdlib ThreadingHTTPServer on a dedicated thread, NOT an
+    aiohttp app on the pytest event loop: the ARM64 GUI runner is a
+    3-core x64-emulated box also running the engine's PII model, and a
+    starved asyncio loop intermittently fails accept() ('Accept failed on
+    a socket'), after which the client gets 'could not be reached' and the
+    whole leg burns a 300s blind wait. A threaded server accepts
+    independently of the test's scheduling.
+    """
+
     def __init__(self) -> None:
         self.reports: list[dict] = []
         self.responses = 0
-        self.runner: web.AppRunner | None = None
         self.url = ""
         self.delay = 0.0
         self.fail_next = False
+        self._httpd: ThreadingHTTPServer | None = None
+        self._thread: threading.Thread | None = None
 
     async def start(self) -> None:
-        async def handle(request: web.Request) -> web.Response:
-            self.reports.append(await request.json())
-            if self.delay:
-                await asyncio.sleep(self.delay)
-            if self.fail_next:
-                self.fail_next = False
-                self.responses += 1
-                return web.json_response({"error": "test failure"}, status=503)
-            self.responses += 1
-            return web.json_response({"reference": "AR-0123456789ABCDEF"}, status=201)
+        server = self
 
-        app = web.Application()
-        app.router.add_post("/support/report", handle)
-        self.runner = web.AppRunner(app)
-        await self.runner.setup()
-        site = web.TCPSite(self.runner, "127.0.0.1", 0)
-        await site.start()
-        self.url = f"http://127.0.0.1:{site._server.sockets[0].getsockname()[1]}/support/report"
+        class Handler(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def log_message(self, *args):  # keep CI output clean
+                pass
+
+            def do_GET(self):
+                # The app's WarmUp() probes /health on dialog open.
+                payload = b"{}"
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+
+            def do_POST(self):
+                length = int(self.headers.get("Content-Length", 0))
+                body = self.rfile.read(length)
+                try:
+                    server.reports.append(json.loads(body))
+                except Exception:
+                    pass
+                if server.delay:
+                    time.sleep(server.delay)
+                if server.fail_next:
+                    server.fail_next = False
+                    payload = b'{"error": "test failure"}'
+                    status = 503
+                else:
+                    payload = b'{"reference": "AR-0123456789ABCDEF"}'
+                    status = 201
+                server.responses += 1
+                self.send_response(status)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+
+        self._httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self._httpd.daemon_threads = True
+        self.url = f"http://127.0.0.1:{self._httpd.server_address[1]}/support/report"
+        self._thread = threading.Thread(
+            target=self._httpd.serve_forever, kwargs={"poll_interval": 0.1}, daemon=True
+        )
+        self._thread.start()
 
     async def stop(self) -> None:
-        if self.runner:
-            await self.runner.cleanup()
+        if self._httpd:
+            self._httpd.shutdown()
+            self._httpd.server_close()
+            self._httpd = None
 
 
 @pytest_asyncio.fixture
@@ -138,9 +185,34 @@ async def support_gui_app(
 # ceiling; real hangs still fail, just later.
 async def wait_for_report(server: MockSupportServer, timeout: float = 300.0, count: int = 1) -> None:
     deadline = time.monotonic() + timeout
+    last_dialog_poll = 0.0
     while server.responses < count:
         if time.monotonic() >= deadline:
-            raise AssertionError("timed out waiting for support response")
+            # Diagnostics for a genuine stall: what the dialog still shows,
+            # and the app's [SupportReport] stage timings (Submit logs each
+            # WinHTTP stage with elapsed ms).
+            log_tail = "\n".join(
+                line for line in get_debug_log_text().splitlines() if "[SupportReport]" in line
+            )[-3000:]
+            raise AssertionError(
+                "timed out waiting for support response; "
+                f"dialog now shows: {dialog_text()!r}; "
+                f"support log tail:\n{log_tail}"
+            )
+        # Fail fast when the dialog already surfaced a submission error
+        # ("Report not sent: ..."): the product handled the failure
+        # correctly, and waiting out the timeout would hide the real
+        # message behind a meaningless 300s wait. This was the actual
+        # failure mode behind the "ARM64 hang": the aiohttp mock server's
+        # accept loop hiccuped under CPU starvation, the POST failed fast
+        # with "could not be reached", and the blind wait burned the leg.
+        if time.monotonic() - last_dialog_poll > 5.0:
+            last_dialog_poll = time.monotonic()
+            text = dialog_text()
+            if "Report not sent" in text:
+                raise AssertionError(
+                    f"submission failed before the mock server responded; dialog shows: {text!r}"
+                )
         await asyncio.sleep(0.25)
 
 
@@ -231,10 +303,17 @@ async def test_support_report_requires_description_and_sends_reviewed_logs(
     support_server.delay = 1.0
     click("PrimaryButton")
     await wait_for_dialog_state(
-        lambda text: not text.startswith("Report a problem")
-        and "Sending your report" in text
-        and "Information that will be sent" not in text,
-        "sending-only view",
+        lambda text: (
+            # Sending view (form hidden) when the submission is slow
+            # enough to observe...
+            ("Sending your report" in text and "Information that will be sent" not in text)
+            # ...or a terminal state: with the threaded mock server the
+            # whole POST can complete before the first (emulated, slow)
+            # FlaUI poll observes the intermediate view.
+            or "Reference:" in text
+            or "Report not sent" in text
+        ),
+        "sending or terminal view",
     )
     await wait_for_report(support_server)
     wait_until("reference confirmation", dialog_text, lambda text: "Reference: AR-0123456789ABCDEF" in text)
