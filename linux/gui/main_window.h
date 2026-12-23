@@ -73,6 +73,7 @@ private slots:
     void onCloseSettings();
     void onSavePrompt();
     void onResetPrompt();
+    void onTogglePromptEnabled(bool checked);
     void onSaveProfile();
     void onCopyUrl();
     void onToggleApiKeyVisible(bool visible);
@@ -262,7 +263,7 @@ private:
     uint64_t prevProfilesRevision_ = UINT64_MAX;
     bool loading_ = false;  // suppress dirty-tracking while populating
     bool dirty_ = false;    // form edited since last load/save
-    bool promptDirty_ = false; // prompt editor edited since last load/save
+    bool promptDirty_ = false; // prompt text edited since last load/save (checkbox saves immediately)
     std::string promptLoadedId_;
     // reloadProfiles re-entry guard: the poll timer (and modal dialogs' nested
     // event loops) can trigger a reload while one is already rebuilding the

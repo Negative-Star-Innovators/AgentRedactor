@@ -309,6 +309,16 @@ async def _wait_for_profile_prompt(custom_value: str, timeout: float = 15.0) -> 
     return False
 
 
+async def _wait_for_profile_prompt_enabled(enabled: bool, timeout: float = 15.0) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        profiles = _read_profiles_from_disk()
+        if profiles and all(p.get("prompt_enabled") is enabled for p in profiles):
+            return True
+        await asyncio.sleep(0.5)
+    return False
+
+
 @pytest.mark.asyncio
 async def test_gui_settings_navigation_and_prompt_card(
     gui_app: GuiAppProcess,
@@ -358,3 +368,28 @@ async def test_gui_settings_navigation_and_prompt_card(
         if m.get("role") == "system"
     ]
     assert any("[Agent Redactor" in c and "privacy layer notice" in c for c in sys_contents)
+
+    # Checkbox saves per-profile immediately on click without PromptSaveBtn.
+    click("PromptEnableCheck")
+    assert await _wait_for_profile_prompt_enabled(False), (
+        "settings.json prompt_enabled did not turn false on checkbox click"
+    )
+    click("SettingsButton")
+    click("SettingsBackButton")
+    assert get_is_checked("PromptEnableCheck") is False, (
+        "PromptEnableCheck reverted to enabled after Settings round-trip"
+    )
+
+    response = await _send_chat_request(gui_app, client, "Disabled check")
+    assert response is not None
+    sys_contents = [
+        m.get("content", "") for m in mock_llm.last_request.get("messages", [])
+        if m.get("role") == "system"
+    ]
+    assert not any("privacy layer notice" in c for c in sys_contents), (
+        f"prompt still injected after disabling checkbox: {sys_contents}"
+    )
+
+    click("PromptEnableCheck")
+    assert await _wait_for_profile_prompt_enabled(True)
+    assert get_is_checked("PromptEnableCheck") is True

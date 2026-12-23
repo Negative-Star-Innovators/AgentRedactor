@@ -523,9 +523,7 @@ void MainWindow::buildUi() {
     promptCard->setObjectName(QStringLiteral("promptCard"));
     promptEnabledCheck_ = new QCheckBox(promptCard);
     promptEnabledCheck_->setObjectName(QStringLiteral("promptEnabledCheck"));
-    connect(promptEnabledCheck_, &QCheckBox::toggled, this, [this](bool) {
-        if (!loading_) promptDirty_ = true;
-    });
+    connect(promptEnabledCheck_, &QCheckBox::toggled, this, &MainWindow::onTogglePromptEnabled);
     promptLayout->addWidget(promptEnabledCheck_);
     promptHintLabel_ = makeHint(promptCard);
     promptLayout->addWidget(promptHintLabel_);
@@ -1505,6 +1503,34 @@ void MainWindow::onCloseSettings() {
     if (rightStack_) {
         rightStack_->setCurrentIndex(0);
     }
+}
+
+void MainWindow::onTogglePromptEnabled(bool checked) {
+    if (loading_) return;
+    json* p = selectedProfile();
+    if (!p) return;
+    const std::string pid = p->value("id", std::string());
+    json updated = *p;
+    updated["prompt_enabled"] = checked;
+    if (!appState_->client().PutProfile(w(selectedProfileId()), updated)) {
+        promptStatusLabel_->setText(tr("Could not save the prompt. The engine did not accept the update."));
+        QSignalBlocker b(promptEnabledCheck_);
+        promptEnabledCheck_->setChecked(p->value("prompt_enabled", true));
+        return;
+    }
+    json fresh;
+    if (appState_->client().GetProfiles(fresh) && fresh.is_array()) {
+        for (const auto& fp : fresh) {
+            if (fp.value("id", std::string()) == pid) {
+                const int row = profileList_->currentRow();
+                if (row >= 0 && row < static_cast<int>(profiles_.size())) {
+                    profiles_[static_cast<size_t>(row)] = fp;
+                }
+                break;
+            }
+        }
+    }
+    if (!promptDirty_) promptStatusLabel_->clear();
 }
 
 void MainWindow::onSavePrompt() {

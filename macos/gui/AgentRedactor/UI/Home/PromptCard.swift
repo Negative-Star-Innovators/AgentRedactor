@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// Per-profile privacy prompt notice (bottom of HomePage). Default on; user
-/// edits the effective text (default pre-filled) and saves explicitly so
-/// in-progress edits are never overwritten by the 1-second profile poll.
+/// Per-profile privacy prompt notice (bottom of HomePage). Default on; the
+/// enabled checkbox saves immediately on click. Prompt text edits (default
+/// pre-filled) save explicitly so in-progress edits are never overwritten by
+/// the 1-second profile poll.
 struct PromptCard: View {
     @EnvironmentObject var appState: AppState
     let profile: ApiKeyProfileModel
@@ -21,7 +22,7 @@ struct PromptCard: View {
                     get: { promptEnabled },
                     set: { newValue in
                         promptEnabled = newValue
-                        dirty = true
+                        Task { await saveEnabled(newValue) }
                     }
                 )) {
                     LocText("Prompt_EnableCheck.Content")
@@ -76,7 +77,7 @@ struct PromptCard: View {
             if !dirty { loadFromProfile() }
         }
         .onChange(of: profile.promptEnabled) { _, newValue in
-            if !dirty { promptEnabled = newValue }
+            if !saving { promptEnabled = newValue }
         }
         .confirmationDialog(
             Text(LocString("Prompt_ResetTitle.Text")),
@@ -97,6 +98,22 @@ struct PromptCard: View {
         draftText = profile.effectivePrompt
         dirty = false
         errorMessage = nil
+    }
+
+    @MainActor
+    private func saveEnabled(_ newValue: Bool) async {
+        saving = true
+        var updated = profile
+        updated.promptEnabled = newValue
+        let result = await appState.saveProfile(updated)
+        saving = false
+        switch result {
+        case .success:
+            if !dirty { errorMessage = nil }
+        case .failure(let error):
+            promptEnabled = profile.promptEnabled
+            errorMessage = LocString("Prompt_SaveError.Text") + " " + error.surfacedMessage
+        }
     }
 
     @MainActor

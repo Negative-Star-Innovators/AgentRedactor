@@ -1512,7 +1512,22 @@ namespace winrt::AgentRedactor::implementation
     void HomePage::PromptEnable_Click(IInspectable const&, RoutedEventArgs const&)
     {
         if (loadingPrompt_) return;
-        promptDirty_ = true;
+        auto app = ::AgentRedactor::AppState::Instance();
+        if (!app || currentProfileId_.empty()) return;
+        auto opt = app->Settings()->GetProfileById(currentProfileId_);
+        if (!opt) return;
+        auto p = *opt;
+        p.promptEnabled = PromptEnableCheck().IsChecked().GetBoolean();
+        if (!app->Settings()->UpdateProfile(p)) {
+            PromptErrorText().Text(::AgentRedactor::LocString(L"Prompt_SaveError/Text").c_str());
+            PromptErrorText().Visibility(Visibility::Visible);
+            loadingPrompt_ = true;
+            PromptEnableCheck().IsChecked(opt->promptEnabled);
+            loadingPrompt_ = false;
+            return;
+        }
+        profiles_ = app->Settings()->GetProfiles();
+        if (!promptDirty_) PromptErrorText().Visibility(Visibility::Collapsed);
     }
 
     void HomePage::PromptTextBox_TextChanged(IInspectable const&, TextChangedEventArgs const&)

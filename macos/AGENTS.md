@@ -47,7 +47,9 @@ open macos/build/AgentRedactor.app
   `LogsCard`, and `UpdatesCard` (non-Store). `HomePage` is per-profile
   cards plus `PromptCard` (`UI/Home/PromptCard.swift`) at the bottom.
   `ApiKeyProfileModel` round-trips `prompt_enabled`, `prompt_custom`, and
-  server-computed `effective_prompt` on every profile PUT.
+  server-computed `effective_prompt` on every profile PUT. On all GUI
+  platforms the prompt enable checkbox saves `prompt_enabled` immediately on
+  click; only prompt text edits use Save prompt.
 
 - The GUI mirrors the Windows/Linux thin-client architecture: read
   `<configDir>/control.json`, bearer-authenticated requests to
