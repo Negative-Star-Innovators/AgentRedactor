@@ -41,11 +41,12 @@ on:
       APPLE_TEAM_ID:
         required: false
 
-# Rapid pushes to the same PR cancel the superseded run. Tag pushes get their
+# Rapid pushes to the same PR cancel the superseded run; main merges queue so
+# they never cancel each other's in-flight candidates. Tag pushes get their
 # own group per ref, so a release in flight is never cancelled.
 concurrency:
   group: release-macos-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # Publishing uploads to the R2 bucket (R2 is the only release host; no GitHub
 # release is created).
@@ -80,9 +81,11 @@ jobs:
 
   build:
     needs: changes
-    # macos-15 is GitHub's hosted Apple silicon (arm64) image — the only arch
-    # this workflow packs (channel osx-arm64).
-    runs-on: macos-15
+    # Both macos-26 and macos-15 are GitHub's hosted Apple silicon (arm64)
+    # images — the only arch this workflow packs (channel osx-arm64).
+    # PR-only jobs use macos-26 to sidestep macos-15 pool capacity crunches;
+    # signed/release jobs stay on macos-15.
+    runs-on: ${{ github.event_name == 'pull_request' && 'macos-26' || 'macos-15' }}
     environment: ${{ inputs.sign && 'macos-selfrelease' || 'macos-pr-unsigned' }}
     env:
       # Reusable calls, manual runs, and code diffs always build; docs-only PRs skip.
@@ -172,7 +175,7 @@ jobs:
       - name: Install build + test dependencies (brew)
         if: env.RUN_BUILD == 'true'
         run: |
-          uname -m | grep -q arm64 || { echo "macos-15 runner is not arm64 — refusing to pack osx-arm64"; exit 1; }
+          uname -m | grep -q arm64 || { echo "macOS runner is not arm64 — refusing to pack osx-arm64"; exit 1; }
           brew install cmake ninja nlohmann-json openssl@3 xcodegen
 
       - name: Install Rust tokenizer toolchain
