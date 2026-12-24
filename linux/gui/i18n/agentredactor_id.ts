@@ -451,8 +451,8 @@
       <translation>Kesalahan</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Mesin menolak profil tersebut. Periksa log mesin untuk detailnya.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profil tidak dapat disimpan karena mesin Agent Redactor tidak merespons. Tutup lalu buka kembali Agent Redactor, kemudian coba lagi.</translation>
     </message>
     <message>
       <source>Profile %1</source>

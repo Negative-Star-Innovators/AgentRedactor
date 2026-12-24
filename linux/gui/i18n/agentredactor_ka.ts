@@ -451,8 +451,8 @@
       <translation>შეცდომა</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>ძრავმა უარყო პროფილი. შეამოწმეთ ძრავის ჟურნალი დეტალებისთვის.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>პროფილის შენახვა ვერ მოხერხდა, რადგან Agent Redactor-ის ძრავა არ პასუხობს. დახურეთ და ხელახლა გახსენით Agent Redactor, შემდეგ კი კვლავ სცადეთ.</translation>
     </message>
     <message>
       <source>Profile %1</source>

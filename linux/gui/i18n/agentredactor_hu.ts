@@ -451,8 +451,8 @@
       <translation>Hiba</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>A motor elutasította a profilt. A részletekért ellenőrizze a motornaplót.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>A profil mentése nem sikerült, mert az Agent Redactor motorja nem válaszol. Zárja be, majd nyissa meg újra az Agent Redactor alkalmazást, és próbálja meg ismét.</translation>
     </message>
     <message>
       <source>Profile %1</source>

@@ -451,8 +451,8 @@
       <translation>Xəta</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Mühərrik profili rədd etdi. Təfərrüatlar üçün mühərrik jurnalını yoxlayın.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Agent Redactor mühərriki cavab vermədiyi üçün profil yadda saxlanıla bilmədi. Agent Redactor-u bağlayıb yenidən açın, sonra yenidən cəhd edin.</translation>
     </message>
     <message>
       <source>Profile %1</source>

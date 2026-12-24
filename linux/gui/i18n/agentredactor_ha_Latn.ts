@@ -451,8 +451,8 @@
       <translation>Kuskure</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Injin ya ƙi bayanin martabar. Bincika log ɗin injin don cikakkun bayanai.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Ba a iya ajiye bayanan martabar ba saboda injin Agent Redactor ba ya amsawa. Rufe ka sake buɗe Agent Redactor, sannan ka sake gwadawa."</translation>
     </message>
     <message>
       <source>Profile %1</source>

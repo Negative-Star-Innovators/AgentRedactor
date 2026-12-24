@@ -451,8 +451,8 @@
       <translation>Hata</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Motor profili reddetti. Ayrıntılar için motor günlüğünü kontrol edin.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Agent Redactor motoru yanıt vermediği için profil kaydedilemedi. Agent Redactor'ı kapatıp yeniden açın, ardından tekrar deneyin.</translation>
     </message>
     <message>
       <source>Profile %1</source>

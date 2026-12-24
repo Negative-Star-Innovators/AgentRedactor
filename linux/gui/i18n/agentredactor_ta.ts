@@ -451,8 +451,8 @@
       <translation>பிழை</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>இயந்திரம் சுயவிவரத்தை நிராகரித்தது. விவரங்களுக்கு என்ஜின் பதிவைச் சரிபார்க்கவும்.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Agent Redactor இயந்திரம் பதிலளிக்காததால் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. Agent Redactor ஐ மூடி மீண்டும் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.</translation>
     </message>
     <message>
       <source>Profile %1</source>

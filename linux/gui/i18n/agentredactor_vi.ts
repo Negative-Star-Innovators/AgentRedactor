@@ -451,8 +451,8 @@
       <translation>Lỗi</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Động cơ đã từ chối hồ sơ. Kiểm tra nhật ký động cơ để biết chi tiết.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Không thể lưu hồ sơ vì công cụ xử lý Agent Redactor không phản hồi. Hãy đóng và mở lại Agent Redactor, sau đó thử lại.</translation>
     </message>
     <message>
       <source>Profile %1</source>

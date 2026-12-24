@@ -451,8 +451,8 @@
       <translation>ข้อผิดพลาด</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>เครื่องยนต์ปฏิเสธโปรไฟล์ ตรวจสอบบันทึกเครื่องยนต์เพื่อดูรายละเอียด</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>ไม่สามารถบันทึกโปรไฟล์ได้เนื่องจากเอ็นจินของ Agent Redactor ไม่ตอบสนอง ปิดแล้วเปิด Agent Redactor ใหม่อีกครั้ง จากนั้นลองอีกครั้ง</translation>
     </message>
     <message>
       <source>Profile %1</source>

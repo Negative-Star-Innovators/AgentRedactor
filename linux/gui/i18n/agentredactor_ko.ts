@@ -451,8 +451,8 @@
       <translation>오류</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>엔진이 프로필을 거부했습니다. 자세한 내용은 엔진 로그를 확인하세요.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Agent Redactor 엔진이 응답하지 않아 프로필을 저장할 수 없습니다. Agent Redactor를 닫았다가 다시 연 다음, 다시 시도하세요.</translation>
     </message>
     <message>
       <source>Profile %1</source>

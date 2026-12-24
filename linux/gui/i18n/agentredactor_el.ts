@@ -451,8 +451,8 @@
       <translation>Σφάλμα</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Ο κινητήρας απέρριψε το προφίλ. Ελέγξτε το αρχείο καταγραφής του κινητήρα για λεπτομέρειες.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Δεν ήταν δυνατή η αποθήκευση του προφίλ επειδή η μηχανή του Agent Redactor δεν αποκρίνεται. Κλείστε και ανοίξτε ξανά το Agent Redactor και, στη συνέχεια, προσπαθήστε ξανά.</translation>
     </message>
     <message>
       <source>Profile %1</source>

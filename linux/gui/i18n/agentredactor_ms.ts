@@ -451,8 +451,8 @@
       <translation>ralat</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Enjin menolak profil. Semak log enjin untuk butiran.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profil tidak dapat disimpan kerana enjin Agent Redactor tidak bertindak balas. Tutup dan buka semula Agent Redactor, kemudian cuba lagi.</translation>
     </message>
     <message>
       <source>Profile %1</source>

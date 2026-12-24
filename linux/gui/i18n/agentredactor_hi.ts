@@ -451,8 +451,8 @@
       <translation>त्रुटि</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>इंजन ने प्रोफ़ाइल को अस्वीकार कर दिया. विवरण के लिए इंजन लॉग की जाँच करें।</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>प्रोफ़ाइल सहेजी नहीं जा सकी क्योंकि Agent Redactor इंजन जवाब नहीं दे रहा है। Agent Redactor को बंद करके फिर से खोलें, और फिर से प्रयास करें।</translation>
     </message>
     <message>
       <source>Profile %1</source>

@@ -451,8 +451,8 @@
       <translation>Greška</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Motor je odbio profil. Provjerite zapisnik motora za detalje.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Nije moguće spremiti profil jer mehanizam aplikacije Agent Redactor ne reagira. Zatvorite i ponovno otvorite Agent Redactor, zatim pokušajte ponovno.</translation>
     </message>
     <message>
       <source>Profile %1</source>

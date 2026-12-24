@@ -451,8 +451,8 @@
       <translation>Villa</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Vélin hafnaði prófílnum. Athugaðu vélarskrána til að fá nánari upplýsingar.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Ekki tókst að vista sniðið vegna þess að vél Agent Redactor svarar ekki. Lokaðu og opnaðu Agent Redactor aftur og reyndu síðan aftur.</translation>
     </message>
     <message>
       <source>Profile %1</source>

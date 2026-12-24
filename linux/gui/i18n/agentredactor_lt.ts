@@ -451,8 +451,8 @@
       <translation>Klaida</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Variklis atmetė profilį. Norėdami gauti daugiau informacijos, patikrinkite variklio žurnalą.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Nepavyko įrašyti profilio, nes „Agent Redactor“ variklis neatsako. Uždarykite ir vėl atidarykite „Agent Redactor“, tada bandykite dar kartą.</translation>
     </message>
     <message>
       <source>Profile %1</source>

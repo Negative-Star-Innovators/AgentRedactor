@@ -451,8 +451,8 @@
       <translation>Fout</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>De motor heeft het profiel afgewezen. Controleer het motorlogboek voor meer informatie.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Het profiel kon niet worden opgeslagen omdat de engine van Agent Redactor niet reageert. Sluit Agent Redactor, open de app opnieuw en probeer het dan nogmaals.</translation>
     </message>
     <message>
       <source>Profile %1</source>

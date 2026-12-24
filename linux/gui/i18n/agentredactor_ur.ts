@@ -451,8 +451,8 @@
       <translation>خرابی</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>انجن نے پروفائل کو مسترد کر دیا۔ تفصیلات کے لیے انجن لاگ چیک کریں۔</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>پروفائل محفوظ نہیں ہو سکی کیونکہ Agent Redactor انجن جواب نہیں دے رہا ہے۔ Agent Redactor کو بند کر کے دوبارہ کھولیں، پھر دوبارہ کوشش کریں۔</translation>
     </message>
     <message>
       <source>Profile %1</source>

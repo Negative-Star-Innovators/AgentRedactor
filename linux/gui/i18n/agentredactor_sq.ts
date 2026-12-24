@@ -451,8 +451,8 @@
       <translation>Gabim</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Motori refuzoi profilin. Kontrolloni regjistrin e motorit për detaje.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profili nuk u ruajt dot sepse motori i Agent Redactor nuk po përgjigjet. Mbylleni dhe rihapeni Agent Redactor, pastaj provoni përsëri.</translation>
     </message>
     <message>
       <source>Profile %1</source>

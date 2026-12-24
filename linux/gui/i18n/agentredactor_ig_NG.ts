@@ -451,8 +451,8 @@
       <translation>Mmehie</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Injin ahụ jụrụ profaịlụ. Lelee ndekọ engine maka nkọwa.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Enweghị ike ichekwa profaịlụ ahụ n'ihi na injin Agent Redactor anaghị azaghachi. Mechie ma mepee Agent Redactor ọzọ, wee nwaa ọzọ.</translation>
     </message>
     <message>
       <source>Profile %1</source>

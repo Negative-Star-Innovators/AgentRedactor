@@ -451,8 +451,8 @@
       <translation>Viga</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Mootor lükkas profiili tagasi. Vaadake üksikasju mootori logist.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profiili ei saanud salvestada, kuna Agent Redactori mootor ei reageeri. Sulgege ja avage Agent Redactor uuesti ning proovige siis uuesti.</translation>
     </message>
     <message>
       <source>Profile %1</source>

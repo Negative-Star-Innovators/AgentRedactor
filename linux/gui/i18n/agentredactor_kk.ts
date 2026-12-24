@@ -451,8 +451,8 @@
       <translation>Қате</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Қозғалтқыш профильді қабылдамады. Мәліметтер алу үшін қозғалтқыш журналын тексеріңіз.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Agent Redactor қозғалтқышы жауап бермегендіктен профильді сақтау мүмкін болмады. Agent Redactor бағдарламасын жауып, қайта ашыңыз, содан кейін қайталап көріңіз.</translation>
     </message>
     <message>
       <source>Profile %1</source>

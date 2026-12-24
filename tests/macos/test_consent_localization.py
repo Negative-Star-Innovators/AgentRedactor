@@ -71,3 +71,15 @@ def test_supportreport_and_saveprofile_error_translations_synced() -> None:
         expected = resw(ROOT / "windows/Strings" / lang / "Resources.resw")[ekey]
         assert expected and manifest[ekey][lang] == expected
         assert catalog["strings"][ekey]["localizations"][lang]["stringUnit"]["value"] == expected
+
+        assert manifest["Error_SaveProfileFailed"][lang] == expected
+
+    # Linux uses the same message text via tr() so sync_ts.py reuses .resw values.
+    for tf in (ROOT / "linux/gui/i18n").glob("agentredactor_*.ts"):
+        root = ET.parse(tf).getroot()
+        matches = [m for m in root.iter("message")
+                   if m.findtext("source") == win_en[ekey]]
+        assert matches, tf.name
+        for m in matches:
+            tr = m.find("translation")
+            assert tr is not None and (tr.text or "").strip() and tr.get("type") != "unfinished", (tf.name, ekey)

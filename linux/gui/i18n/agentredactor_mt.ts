@@ -451,8 +451,8 @@
       <translation>Żball</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Il-magna rrifjutat il-profil. Iċċekkja l-ġurnal tal-magna għad-dettalji.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Il-profil ma setax jiġi ssejvjat għax il-magna ta' Agent Redactor mhix qed tirrispondi. Agħlaq u erġa' iftaħ Agent Redactor, imbagħad erġa' pprova.</translation>
     </message>
     <message>
       <source>Profile %1</source>

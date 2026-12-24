@@ -451,8 +451,8 @@
       <translation>Chyba</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Motor odmítl profil. Podrobnosti najdete v protokolu motoru.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profil se nepodařilo uložit, protože engine Agent Redactor neodpovídá. Zavřete a znovu otevřete Agent Redactor a poté to zkuste znovu.</translation>
     </message>
     <message>
       <source>Profile %1</source>

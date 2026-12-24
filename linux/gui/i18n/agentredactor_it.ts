@@ -451,8 +451,8 @@
       <translation>Errore</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Il motore ha rifiutato il profilo. Controlla il registro del motore per i dettagli.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Impossibile salvare il profilo perché il motore di Agent Redactor non risponde. Chiudi e riapri Agent Redactor, quindi riprova.</translation>
     </message>
     <message>
       <source>Profile %1</source>

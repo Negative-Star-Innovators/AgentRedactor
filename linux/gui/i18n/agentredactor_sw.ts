@@ -451,8 +451,8 @@
       <translation>Hitilafu</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Injini ilikataa wasifu. Angalia logi ya injini kwa maelezo.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Wasifu haukuweza kuhifadhiwa kwa sababu injini ya Agent Redactor haijibu. Funga kisha ufungue tena Agent Redactor, halafu ujaribu tena.</translation>
     </message>
     <message>
       <source>Profile %1</source>

@@ -1449,7 +1449,7 @@ void MainWindow::onSaveProfile() {
     const json updated = gatherProfileFromForm();
     if (!appState_->client().PutProfile(w(selectedProfileId()), updated)) {
         QMessageBox::warning(this, tr("Error"),
-            tr("The engine rejected the profile. Check the engine log for details."));
+            tr("The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again."));
         return;
     }
     // PUT /profiles already restarts the listeners engine-side.

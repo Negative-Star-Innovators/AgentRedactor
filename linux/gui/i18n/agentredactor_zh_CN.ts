@@ -451,8 +451,8 @@
       <translation>错误</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>引擎拒绝了该配置文件。检查引擎日志以了解详细信息。</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>无法保存配置文件，因为 Agent Redactor 引擎无响应。请关闭并重新打开 Agent Redactor，然后再试一次。</translation>
     </message>
     <message>
       <source>Profile %1</source>

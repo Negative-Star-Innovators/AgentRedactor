@@ -451,8 +451,8 @@
       <translation>Eroare</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Motorul a respins profilul. Verificați jurnalul motorului pentru detalii.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profilul nu a putut fi salvat deoarece motorul Agent Redactor nu răspunde. Închideți și redeschideți Agent Redactor, apoi încercați din nou.</translation>
     </message>
     <message>
       <source>Profile %1</source>

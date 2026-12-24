@@ -451,8 +451,8 @@
       <translation>Kļūda</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Dzinējs profilu noraidīja. Sīkāku informāciju skatiet dzinēja žurnālā.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Neizdevās saglabāt profilu, jo Agent Redactor dzinējs nereaģē. Aizveriet un vēlreiz atveriet Agent Redactor, pēc tam mēģiniet vēlreiz.</translation>
     </message>
     <message>
       <source>Profile %1</source>

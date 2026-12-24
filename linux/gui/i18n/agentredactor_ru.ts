@@ -451,8 +451,8 @@
       <translation>Ошибка</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Двигатель отклонил профиль. Подробности смотрите в журнале двигателя.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Не удалось сохранить профиль, так как движок Agent Redactor не отвечает. Закройте и снова откройте Agent Redactor, затем повторите попытку.</translation>
     </message>
     <message>
       <source>Profile %1</source>
