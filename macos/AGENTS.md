@@ -78,7 +78,9 @@ open macos/build/AgentRedactor.app
   `windows/Strings/<tag>/Resources.resw` when they change. macOS's
   `SupportBuildMetadata.displayText` uses `LocFormat("SupportReport_BuildFormat.Text", ...)`
   with `"macOS"` as the `{2}` OS-name argument so its labels translate from the
-  same template as Windows; Linux's report build summary likewise uses a `tr()`
+  same template as Windows, and `SupportReportView`'s build GroupBox renders
+  `Text(build.displayText)` directly (never hardcoded label `Text` rows);
+  Linux's report build summary likewise uses a `tr()`
   `%1`-`%7` source matched to that `.resw` value via `sync_ts.py`.
 - Master password: the GUI gates the engine's typed-password flow with
   LocalAuthentication and stores the secret in a device-only Keychain item.

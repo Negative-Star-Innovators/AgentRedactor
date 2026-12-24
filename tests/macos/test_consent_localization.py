@@ -100,3 +100,13 @@ def test_linux_report_build_format_uses_localized_template() -> None:
                 ):
                     found = True
         assert found, tf.name
+
+
+def test_macos_report_visible_build_block_uses_localized_template() -> None:
+    view_src = (ROOT / "macos/gui/AgentRedactor/UI/Support/SupportReportView.swift").read_text(encoding="utf-8")
+    model_src = (ROOT / "macos/gui/AgentRedactor/Core/SupportReportModels.swift").read_text(encoding="utf-8")
+    assert "Text(build.displayText)" in view_src
+    assert 'Text("App version:' not in view_src
+    assert 'Text("Engine version:' not in view_src
+    assert 'Text("Architecture:' not in view_src
+    assert 'LocFormat("SupportReport_BuildFormat.Text"' in model_src
