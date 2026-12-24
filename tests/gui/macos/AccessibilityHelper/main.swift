@@ -69,7 +69,15 @@ func findIdentifier(_ pid: pid_t, _ identifier: String) -> AXUIElement? {
 }
 
 func press(_ element: AXUIElement, _ description: String) throws {
-    _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
+    // Buttons in alerts/dialogs don't need scrolling; scrolling or sleeping
+    // before pressing a dialog button can stale its AX element token.
+    let role = attribute(element, kAXRoleAttribute) as? String ?? ""
+    if role != "AXButton" {
+        _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
+        Thread.sleep(forTimeInterval: 0.2)
+    }
+    // Single press only: never blind-retry AXPress, since an error return can
+    // still follow a completed toggle action (double-toggle hazard).
     let result = AXUIElementPerformAction(element, kAXPressAction as CFString)
     guard result == .success else { throw HelperError.actionFailed(description, result) }
 }
