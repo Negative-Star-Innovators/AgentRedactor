@@ -639,6 +639,14 @@
       <translation>Πληροφορίες που θα αποσταλούν</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Εφαρμογή: %1 (μηχανή %2)
+ΛΣ: %3 %4 | Αρχιτεκτονική: %5
+Κανάλι: %6 | Πακέτο: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Διεύθυνση email (προαιρετικό, μόνο για απαντήσεις σχετικά με αυτήν την αναφορά)</translation>
     </message>

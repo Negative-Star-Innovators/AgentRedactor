@@ -639,6 +639,14 @@
       <translation>Bayanan da za a aika</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Manhaja: %1 (injin %2)
+OS: %3 %4 | Tsarin Arch: %5
+Tasha: %6 | Kunshi: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Adireshin imel (na zaɓi, don amsa game da wannan rahoto kaɗai)</translation>
     </message>

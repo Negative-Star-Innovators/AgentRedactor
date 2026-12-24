@@ -639,6 +639,14 @@
       <translation>Informații care vor fi trimise</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Aplicație: %1 (motor %2)
+SO: %3 %4 | Arhitectură: %5
+Canal: %6 | Pachet: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Adresă de e-mail (opțional, doar pentru răspunsuri la acest raport)</translation>
     </message>

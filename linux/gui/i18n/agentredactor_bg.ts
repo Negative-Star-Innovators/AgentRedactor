@@ -639,6 +639,14 @@
       <translation>Информация, която ще бъде изпратена</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Приложение: %1 (двигател %2)
+ОС: %3 %4 | Арх.: %5
+Канал: %6 | Пакет: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Имейл адрес (незадължително, само за отговори относно този доклад)</translation>
     </message>

@@ -639,6 +639,14 @@
       <translation>Maklumat yang akan dihantar</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Aplikasi: %1 (enjin %2)
+OS: %3 %4 | Seni bina: %5
+Saluran: %6 | Pakej: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Alamat e-mel (pilihan, hanya untuk balasan mengenai laporan ini)</translation>
     </message>

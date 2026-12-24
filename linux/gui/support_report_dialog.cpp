@@ -117,8 +117,8 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     buildText->setTextFormat(Qt::PlainText);
     buildText->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     buildText->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-    buildText->setText(QStringLiteral("App: %1 (engine %2)\nOS: Linux %3 | Arch: %4\nChannel: %5 | Package: %6")
-        .arg(appVersion, engineVersion, QSysInfo::productVersion(), architecture, channel, package));
+    buildText->setText(tr("App: %1 (engine %2)\nOS: %3 %4 | Arch: %5\nChannel: %6 | Package: %7")
+        .arg(appVersion, engineVersion, QStringLiteral("Linux"), QSysInfo::productVersion(), architecture, channel, package));
     buildLayout->addWidget(buildText);
     layout->addWidget(buildCard);
 

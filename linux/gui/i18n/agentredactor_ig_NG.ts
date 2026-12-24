@@ -639,6 +639,14 @@
       <translation>Ozi a ga-ezipu</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Ngwa: %1 (injin %2)
+OS: %3 %4 | Arch: %5
+Ọwa: %6 | Ngwugwu: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Adreesị ozi-e (nhọrọ, naanị maka azịza gbasara mkpesa a)</translation>
     </message>

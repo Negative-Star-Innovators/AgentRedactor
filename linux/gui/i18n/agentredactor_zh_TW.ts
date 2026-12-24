@@ -639,6 +639,14 @@
       <translation>將傳送的資訊</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>應用程式：%1（引擎 %2）
+系統：%3 %4 | 架構：%5
+通道：%6 | 套件：%7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>電子郵件地址（選填，僅用於回覆此報告）</translation>
     </message>

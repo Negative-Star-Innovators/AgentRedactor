@@ -639,6 +639,14 @@
       <translation>Podatki, ki bodo poslani</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Aplikacija: %1 (pogon %2)
+OS: %3 %4 | Arhitektura: %5
+Kanal: %6 | Paket: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>E-poštni naslov (izbirno, samo za odgovore glede tega poročila)</translation>
     </message>

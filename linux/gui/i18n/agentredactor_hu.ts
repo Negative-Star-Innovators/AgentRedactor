@@ -639,6 +639,14 @@
       <translation>Elküldésre kerülő adatok</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Alkalmazás: %1 (motor %2)
+OS: %3 %4 | Architektúra: %5
+Csatorna: %6 | Csomag: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>E-mail-cím (nem kötelező, csak erre a jelentésre adott válaszokhoz)</translation>
     </message>

@@ -639,6 +639,14 @@
       <translation>전송될 정보</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>앱: %1 (엔진 %2)
+OS: %3 %4 | 아키텍처: %5
+채널: %6 | 패키지: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>이메일 주소 (선택 사항, 이 보고서에 대한 회신 전용)</translation>
     </message>

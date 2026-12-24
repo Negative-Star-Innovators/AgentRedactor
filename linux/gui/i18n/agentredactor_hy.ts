@@ -639,6 +639,14 @@
       <translation>Տեղեկություն, որը կուղարկվի</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Հավելված՝ %1 (շարժիչ %2)
+ՕՀ՝ %3 %4 | Ճարտարապետություն՝ %5
+Ալիք՝ %6 | Փաթեթ՝ %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Էլ. փոստի հասցե (ոչ պարտադիր, միայն այս զեկույցի վերաբերյալ պատասխանների համար)</translation>
     </message>

@@ -639,6 +639,14 @@
       <translation>送信される情報</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>アプリ: %1 (エンジン %2)
+OS: %3 %4 | アーキテクチャ: %5
+チャネル: %6 | パッケージ: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>メールアドレス (任意、この報告への返信専用)</translation>
     </message>

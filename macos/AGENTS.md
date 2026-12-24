@@ -72,12 +72,14 @@ open macos/build/AgentRedactor.app
   catalog formatting rather than committing unrelated generator normalization.
   Mac-only strings use the `Mac*` prefix and live in `macos/strings/`.
   The 53-language list in `Localization/Languages.swift` stays in sync with
-  `SUPPORTED_LANGUAGES` in `core/include/constants.h`. `SupportReport_*` keys
-  (except `SupportReport_BuildFormat.Text`, used by Windows `LocFormat` while
-  macOS's `SupportBuildMetadata.displayText` formats its build block directly
-  in Swift without reading that key) and `Error_SaveProfileFailed` carry all 53
-  languages in the manifest and xcstrings; keep non-en `SupportReport_*` values
-  in sync with `windows/Strings/<tag>/Resources.resw` when they change.
+  `SUPPORTED_LANGUAGES` in `core/include/constants.h`. All 25 `SupportReport_*`
+  keys and `Error_SaveProfileFailed` carry all 53 languages in the manifest and
+  xcstrings; keep non-en `SupportReport_*` values in sync with
+  `windows/Strings/<tag>/Resources.resw` when they change. macOS's
+  `SupportBuildMetadata.displayText` uses `LocFormat("SupportReport_BuildFormat.Text", ...)`
+  with `"macOS"` as the `{2}` OS-name argument so its labels translate from the
+  same template as Windows; Linux's report build summary likewise uses a `tr()`
+  `%1`-`%7` source matched to that `.resw` value via `sync_ts.py`.
 - Master password: the GUI gates the engine's typed-password flow with
   LocalAuthentication and stores the secret in a device-only Keychain item.
   Touch ID never replaces the engine-side secret. Keychain failures are

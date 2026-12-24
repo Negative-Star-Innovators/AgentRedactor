@@ -639,6 +639,14 @@
       <translation>Informacioni që do të dërgohet</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Aplikacioni: %1 (motori %2)
+SO: %3 %4 | Arkitektura: %5
+Kanali: %6 | Paketa: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Adresa e email-it (opsionale, vetëm për përgjigjet rreth këtij raporti)</translation>
     </message>

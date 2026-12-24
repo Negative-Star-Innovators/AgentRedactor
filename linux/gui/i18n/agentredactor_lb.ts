@@ -639,6 +639,14 @@
       <translation>Informatiounen, déi geschéckt ginn</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>App: %1 (Engine %2)
+OS: %3 %4 | Arch: %5
+Kanal: %6 | Pak: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>E-Mail-Adress (optional, nëmme fir Äntwerten zu dësem Rapport)</translation>
     </message>

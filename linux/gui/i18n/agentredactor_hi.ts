@@ -639,6 +639,14 @@
       <translation>भेजी जाने वाली जानकारी</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>ऐप: %1 (इंजन %2)
+OS: %3 %4 | आर्किटेक्चर: %5
+चैनल: %6 | पैकेज: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>ईमेल पता (वैकल्पिक, केवल इस रिपोर्ट के उत्तर के लिए)</translation>
     </message>

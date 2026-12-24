@@ -74303,7 +74303,7 @@
             "value" : "التطبيق: {0} (المحرك {1})\nنظام التشغيل: {2} {3} | البنية: {4}\nالقناة: {5} | الحزمة: {6}"
           }
         },
-        "az" : {
+        "az-Latn" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tətbiq: {0} (mühərrik {1})\nƏS: {2} {3} | Arxitektura: {4}\nKanal: {5} | Paket: {6}"
@@ -74342,7 +74342,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App version: {0}\nEngine version: {1}\nOS: {2} {3}\nArchitecture: {4}\nChannel: {5}\nPackage: {6}"
+            "value" : "App: {0} (engine {1})\nOS: {2} {3} | Arch: {4}\nChannel: {5} | Package: {6}"
           }
         },
         "es" : {
@@ -74375,7 +74375,7 @@
             "value" : "Application : {0} (moteur {1})\nSE : {2} {3} | Arch. : {4}\nCanal : {5} | Paquet : {6}"
           }
         },
-        "ha" : {
+        "ha-Latn" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Manhaja: {0} (injin {1})\nOS: {2} {3} | Tsarin Arch: {4}\nTasha: {5} | Kunshi: {6}"

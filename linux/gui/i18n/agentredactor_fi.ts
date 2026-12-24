@@ -639,6 +639,14 @@
       <translation>Lähetettävät tiedot</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Sovellus: %1 (moottori %2)
+Käyttöjärjestelmä: %3 %4 | Arkkitehtuuri: %5
+Kanava: %6 | Paketti: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Sähköpostiosoite (valinnainen, vain tähän raporttiin liittyviä vastauksia varten)</translation>
     </message>

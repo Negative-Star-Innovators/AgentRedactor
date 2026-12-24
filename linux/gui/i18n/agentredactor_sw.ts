@@ -639,6 +639,14 @@
       <translation>Maelezo yatakayotumwa</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Programu: %1 (injini %2)
+OS: %3 %4 | Usanifu: %5
+Chaneli: %6 | Kifurushi: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>Anwani ya barua pepe (si lazima, kwa majibu kuhusu ripoti hii pekee)</translation>
     </message>

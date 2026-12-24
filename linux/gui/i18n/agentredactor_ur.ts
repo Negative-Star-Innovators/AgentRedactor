@@ -639,6 +639,14 @@
       <translation>بھیجی جانے والی معلومات</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>ایپ: %1 (انجن %2)
+OS: %3 %4 | آرکیٹیکچر: %5
+چینل: %6 | پیکیج: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>ای میل پتہ (اختیاری، صرف اس رپورٹ کے جوابات کے لیے)</translation>
     </message>

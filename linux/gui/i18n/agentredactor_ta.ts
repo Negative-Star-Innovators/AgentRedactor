@@ -639,6 +639,14 @@
       <translation>அனுப்பப்படும் தகவல்</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>செயலி: %1 (இயந்திரம் %2)
+OS: %3 %4 | கட்டமைப்பு: %5
+சேனல்: %6 | தொகுப்பு: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>மின்னஞ்சல் முகவரி (விருப்பமானது, இந்த அறிக்கை குறித்த பதில்களுக்கு மட்டும்)</translation>
     </message>

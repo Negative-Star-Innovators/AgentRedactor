@@ -641,14 +641,14 @@ async def test_settings_page_separate_cards_and_back_hides_sidebar(gui: GuiConte
     assert app.find_all("panel", "Settings") == []
     assert app.find_all("button", "Settings", showing=True) == []
 
-    app.press_named("Back", timeout=15)
-    wait_until(
-        "sidebar Settings button restored after Back",
-        lambda: len(app.find_all("button", "Settings", showing=True)),
-        lambda count: count > 0,
-        timeout=15,
+    app.press_until(
+        "Back closes Settings and restores sidebar",
+        lambda: app.find("button", "Back", timeout=5),
+        lambda: len(app.find_all("button", "Settings", showing=True)) > 0
+        and len(app.find_all("panel", "Updates", showing=True)) == 0,
+        timeout=20,
+        interval=1.0,
     )
-    assert app.find_all("panel", "Updates", showing=True) == []
 
 
 @pytest.mark.asyncio

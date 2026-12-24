@@ -639,6 +639,14 @@
       <translation>المعلومات التي سيتم إرسالها</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>التطبيق: %1 (المحرك %2)
+نظام التشغيل: %3 %4 | البنية: %5
+القناة: %6 | الحزمة: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>عنوان البريد الإلكتروني (اختياري، للردود على هذا التقرير فقط)</translation>
     </message>

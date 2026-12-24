@@ -55,9 +55,8 @@ def test_supportreport_and_saveprofile_error_translations_synced() -> None:
     win_en = resw(ROOT / "windows/Strings/en/Resources.resw")
     langs = sorted(p.name for p in (ROOT / "windows/Strings").iterdir() if p.is_dir())
 
-    keys = sorted(k for k in manifest if k.startswith("SupportReport_")
-                  and k != "SupportReport_BuildFormat.Text")
-    assert len(keys) == 24
+    keys = sorted(k for k in manifest if k.startswith("SupportReport_"))
+    assert len(keys) == 25
     for key in keys:
         for lang in langs:
             expected = win_en[key] if lang == "en" else resw(
@@ -83,3 +82,21 @@ def test_supportreport_and_saveprofile_error_translations_synced() -> None:
         for m in matches:
             tr = m.find("translation")
             assert tr is not None and (tr.text or "").strip() and tr.get("type") != "unfinished", (tf.name, ekey)
+
+
+def test_linux_report_build_format_uses_localized_template() -> None:
+    src = "App: %1 (engine %2)\nOS: %3 %4 | Arch: %5\nChannel: %6 | Package: %7"
+    ts_files = list((ROOT / "linux/gui/i18n").glob("agentredactor_*.ts"))
+    assert len(ts_files) == 52
+    for tf in ts_files:
+        root = ET.parse(tf).getroot()
+        found = False
+        for m in root.iter("message"):
+            if m.findtext("source") == src:
+                tr = m.find("translation")
+                text = (tr.text or "") if tr is not None else ""
+                if tr is not None and tr.get("type") != "unfinished" and all(
+                    f"%{i}" in text for i in range(1, 8)
+                ):
+                    found = True
+        assert found, tf.name

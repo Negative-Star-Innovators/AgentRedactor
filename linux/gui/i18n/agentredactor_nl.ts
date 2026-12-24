@@ -639,6 +639,14 @@
       <translation>Informatie die wordt verzonden</translation>
     </message>
     <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>App: %1 (engine %2)
+OS: %3 %4 | Architectuur: %5
+Kanaal: %6 | Pakket: %7</translation>
+    </message>
+    <message>
       <source>Email address (optional, only for replies about this report)</source>
       <translation>E-mailadres (optioneel, alleen voor antwoorden over deze melding)</translation>
     </message>
