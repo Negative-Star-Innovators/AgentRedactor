@@ -68,16 +68,16 @@ func findIdentifier(_ pid: pid_t, _ identifier: String) -> AXUIElement? {
     }
 }
 
+func checkboxValue(_ element: AXUIElement) -> Bool? {
+    guard let v = attribute(element, kAXValueAttribute) else { return nil }
+    if let b = v as? Bool { return b }
+    if let n = v as? NSNumber { return n.boolValue }
+    if let i = v as? Int { return i != 0 }
+    return nil
+}
+
 func press(_ element: AXUIElement, _ description: String) throws {
-    // Buttons in alerts/dialogs don't need scrolling; scrolling or sleeping
-    // before pressing a dialog button can stale its AX element token.
-    let role = attribute(element, kAXRoleAttribute) as? String ?? ""
-    if role != "AXButton" {
-        _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
-        Thread.sleep(forTimeInterval: 0.2)
-    }
-    // Single press only: never blind-retry AXPress, since an error return can
-    // still follow a completed toggle action (double-toggle hazard).
+    _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
     let result = AXUIElementPerformAction(element, kAXPressAction as CFString)
     guard result == .success else { throw HelperError.actionFailed(description, result) }
 }
@@ -172,19 +172,21 @@ func run(_ arguments: [String]) throws {
     case "activate":
         try activate(pid)
     case "click":
-        guard arguments.count == 4, let element = findIdentifier(pid, arguments[3]) else {
-            throw HelperError.elementNotFound(arguments.count == 4 ? arguments[3] : "identifier")
+        guard arguments.count == 4 else { throw HelperError.invalidArguments }
+        try activate(pid)
+        guard let element = findIdentifier(pid, arguments[3]) else {
+            throw HelperError.elementNotFound(arguments[3])
         }
         try press(element, arguments[3])
     case "set-checked":
-        // Idempotent checkbox set: verify value after each press and only press
-        // again when still not at desired value. Avoids double-toggling when AX
-        // returns an error despite having applied the toggle.
         guard arguments.count == 5, let desired = Bool(arguments[4]) else {
             throw HelperError.invalidArguments
         }
+        try activate(pid)
+        Thread.sleep(forTimeInterval: 0.2)
+        let targetValue = desired ? kCFBooleanTrue : kCFBooleanFalse
         var matched = false
-        for _ in 0..<5 {
+        for attempt in 0..<6 {
             guard let element = findIdentifier(pid, arguments[3]) else {
                 throw HelperError.elementNotFound(arguments[3])
             }
@@ -194,7 +196,14 @@ func run(_ arguments: [String]) throws {
             }
             _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
             Thread.sleep(forTimeInterval: 0.15)
-            _ = AXUIElementPerformAction(element, kAXPressAction as CFString)
+            var settable: DarwinBoolean = false
+            if attempt < 3,
+               AXUIElementIsAttributeSettable(element, kAXValueAttribute as CFString, &settable) == .success,
+               settable.boolValue {
+                _ = AXUIElementSetAttributeValue(element, kAXValueAttribute as CFString, targetValue)
+            } else {
+                _ = AXUIElementPerformAction(element, kAXPressAction as CFString)
+            }
             Thread.sleep(forTimeInterval: 0.25)
         }
         guard matched else {
@@ -203,6 +212,7 @@ func run(_ arguments: [String]) throws {
         print("OK")
     case "click-title":
         guard arguments.count == 4 else { throw HelperError.invalidArguments }
+        try activate(pid)
         guard let element = find(windows(application(pid: pid)), matching: {
             attribute($0, kAXTitleAttribute) as? String == arguments[3]
         }) else {
