@@ -279,10 +279,6 @@
       <translation>Weergawe %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Opdaterings word deur die Microsoft Store bestuur.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Meesterwagwoord</translation>
     </message>

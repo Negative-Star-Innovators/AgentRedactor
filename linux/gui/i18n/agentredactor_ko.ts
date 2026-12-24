@@ -279,10 +279,6 @@
       <translation>버전 %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>업데이트는 Microsoft Store에서 관리합니다.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>마스터 암호</translation>
     </message>

@@ -279,10 +279,6 @@
       <translation>Versioni %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Përditësimet menaxhohen nga Microsoft Store.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Fjalëkalimi kryesor</translation>
     </message>

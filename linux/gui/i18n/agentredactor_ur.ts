@@ -279,10 +279,6 @@
       <translation>ورژن %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>اپڈیٹس Microsoft Store کے ذریعے منظم ہوتی ہیں۔</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>ماسٹر پاس ورڈ</translation>
     </message>

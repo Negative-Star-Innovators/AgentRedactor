@@ -279,10 +279,6 @@
       <translation>Version %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Updates werden über den Microsoft Store verwaltet.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Hauptpasswort</translation>
     </message>

@@ -279,10 +279,6 @@
       <translation>பதிப்பு %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>புதுப்பிப்புகள் Microsoft Store மூலம் நிர்வகிக்கப்படுகின்றன.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>முதன்மை கடவுச்சொல்</translation>
     </message>

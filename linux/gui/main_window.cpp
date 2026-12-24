@@ -700,8 +700,8 @@ void MainWindow::buildUi() {
     logsLayout->addWidget(logsDisclaimerLabel_);
     settingsCardsLayout->addWidget(logsCard);
 
-    // Updates card (mirrors Windows: Check button only for Velopack self-release;
-    // otherwise states that the store manages updates and has no button).
+    // Updates card: Check button on Velopack self-release builds; version-only
+    // card on non-selfrelease builds (Linux has no Microsoft Store package).
     QVBoxLayout* updatesLayout;
     auto* updatesCard = makeCard(QString(), updatesLayout, settingsHost);
     updatesCard->setObjectName(QStringLiteral("updatesCard"));
@@ -714,9 +714,6 @@ void MainWindow::buildUi() {
         if (updateMgr_) updateMgr_->CheckForUpdates(true);
     });
     updatesLayout->addWidget(checkUpdatesBtn_, 0, Qt::AlignLeft);
-    updatesStoreLabel_ = makeHint(updatesCard);
-    updatesStoreLabel_->setVisible(!AppUpdateManager::IsSelfRelease());
-    updatesLayout->addWidget(updatesStoreLabel_);
     settingsCardsLayout->addWidget(updatesCard);
 
     settingsCardsLayout->addStretch();
@@ -809,7 +806,6 @@ void MainWindow::retranslateUi() {
     languageCombo_->setItemText(0, tr("System default"));
     updatesVersionLabel_->setText(tr("Version %1").arg(QStringLiteral(AR_VERSION_STRING)));
     checkUpdatesBtn_->setText(tr("Check for updates"));
-    updatesStoreLabel_->setText(tr("Updates are managed by the Microsoft Store."));
     unlockBox_->setPlaceholderText(tr("Master Password"));
     findChild<QPushButton*>(QStringLiteral("unlockBtn"))->setText(tr("Unlock"));
     if (auto* t = findChild<QLabel*>(QStringLiteral("lockTitle")))

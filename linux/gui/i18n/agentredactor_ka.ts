@@ -279,10 +279,6 @@
       <translation>ვერსია %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>განახლებებს მართავს Microsoft Store.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>მთავარი პაროლი</translation>
     </message>

@@ -279,10 +279,6 @@
       <translation>バージョン %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>更新は Microsoft Store によって管理されます。</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>マスター パスワード</translation>
     </message>

@@ -279,10 +279,6 @@
       <translation>Verzia %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Aktualizácie spravuje Microsoft Store.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Hlavné heslo</translation>
     </message>

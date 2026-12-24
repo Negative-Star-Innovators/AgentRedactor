@@ -279,10 +279,6 @@
       <translation>Versija %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Atjauninājumus pārvalda Microsoft Store.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Galvenā parole</translation>
     </message>

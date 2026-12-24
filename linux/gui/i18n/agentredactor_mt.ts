@@ -279,10 +279,6 @@
       <translation>Verżjoni %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>L-aġġornamenti huma mmaniġġjati mill-Microsoft Store.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Password Prinċipali</translation>
     </message>

@@ -279,10 +279,6 @@
       <translation>Sigar %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Microsoft Store ne ke sarrafa sabuntawa.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Babbar kalmar sirri</translation>
     </message>

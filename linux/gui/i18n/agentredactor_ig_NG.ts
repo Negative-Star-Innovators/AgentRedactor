@@ -279,10 +279,6 @@
       <translation>Ụdị %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Microsoft Store na-elekọta mmelite.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Master Password</translation>
     </message>

@@ -279,10 +279,6 @@
       <translation>Нұсқа %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Жаңартуларды Microsoft Store басқарады.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Негізгі құпия сөз</translation>
     </message>

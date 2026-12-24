@@ -279,10 +279,6 @@
       <translation>Versiunea %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Actualizările sunt gestionate de Microsoft Store.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Parolă principală</translation>
     </message>

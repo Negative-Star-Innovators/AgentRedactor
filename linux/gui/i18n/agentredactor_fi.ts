@@ -279,10 +279,6 @@
       <translation>Versio %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Microsoft Store hallinnoi päivityksiä.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Pääsalasana</translation>
     </message>

@@ -279,10 +279,6 @@
       <translation>Versiya %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Yeniləmələr Microsoft Store tərəfindən idarə olunur.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Master Parol</translation>
     </message>

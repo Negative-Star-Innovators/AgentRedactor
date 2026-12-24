@@ -279,10 +279,6 @@
       <translation>版本 %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>更新由 Microsoft Store 管理。</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>主密碼</translation>
     </message>

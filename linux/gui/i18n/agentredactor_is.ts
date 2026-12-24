@@ -279,10 +279,6 @@
       <translation>Útgáfa %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Microsoft Store sér um uppfærslur.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Aðallykilorð</translation>
     </message>

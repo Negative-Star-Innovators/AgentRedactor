@@ -279,10 +279,6 @@
       <translation>Տարբերակ %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>Թարմացումները կառավարվում են Microsoft Store-ի կողմից։</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Հիմնական գաղտնաբառ</translation>
     </message>

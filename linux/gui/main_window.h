@@ -240,7 +240,6 @@ private:
     QComboBox* languageCombo_ = nullptr;
     QPushButton* checkUpdatesBtn_ = nullptr;
     QLabel* updatesVersionLabel_ = nullptr;
-    QLabel* updatesStoreLabel_ = nullptr;
 
     // Prompt notice card (per-profile, bottom of main page)
     QCheckBox* promptEnabledCheck_ = nullptr;

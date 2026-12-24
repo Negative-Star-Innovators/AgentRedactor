@@ -279,10 +279,6 @@
       <translation>Verzió %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>A frissítéseket a Microsoft Store kezeli.</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>Mesterjelszó</translation>
     </message>

@@ -279,10 +279,6 @@
       <translation>संस्करण %1</translation>
     </message>
     <message>
-      <source>Updates are managed by the Microsoft Store.</source>
-      <translation>अपडेट Microsoft Store द्वारा प्रबंधित किए जाते हैं।</translation>
-    </message>
-    <message>
       <source>Master Password</source>
       <translation>मास्टर पासवर्ड</translation>
     </message>
