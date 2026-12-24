@@ -21,7 +21,9 @@ def _run(*args: str, input_text: str | None = None, timeout: float = 45) -> str:
         if result.returncode == 0:
             return result.stdout.strip()
         output = f"{result.stdout}{result.stderr}"
-        if (retry_missing and "Accessibility element not found:" in output
+        if (retry_missing
+                and ("Accessibility element not found:" in output
+                     or "failed with AXError" in output)
                 and time.monotonic() < deadline):
             time.sleep(0.5)
             continue

@@ -70,17 +70,8 @@ func findIdentifier(_ pid: pid_t, _ identifier: String) -> AXUIElement? {
 
 func press(_ element: AXUIElement, _ description: String) throws {
     _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
-    // Give AX scroll/layout a beat before pressing: SwiftUI controls can
-    // transiently return AXError -25200 (kAXErrorFailure) when pressed in the
-    // same turn as AXScrollToVisible.
-    Thread.sleep(forTimeInterval: 0.2)
-    var lastResult = AXUIElementPerformAction(element, kAXPressAction as CFString)
-    for attempt in 0..<4 {
-        if lastResult == .success { break }
-        if attempt >= 0 { Thread.sleep(forTimeInterval: 0.3) }
-        lastResult = AXUIElementPerformAction(element, kAXPressAction as CFString)
-    }
-    guard lastResult == .success else { throw HelperError.actionFailed(description, lastResult) }
+    let result = AXUIElementPerformAction(element, kAXPressAction as CFString)
+    guard result == .success else { throw HelperError.actionFailed(description, result) }
 }
 
 func coreAuthApplication() -> AXUIElement? {
