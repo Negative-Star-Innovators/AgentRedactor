@@ -83,6 +83,10 @@
       <translation>Astellungen</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Numm:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Problem mellen</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Zréck</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Prompt mam Dateschutzhiwäis an Ufroen abannen</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Gëtt als Systeminstruktioun geschéckt, fir datt d'KI Plazhaler versteet a richteg benotzt. De Standard-Prompt ass op Englesch.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Prompt späicheren</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Op Standard zrécksetzen</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Sidd Dir sécher? Dës Operatioun kann net réckgängeg gemaach ginn.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>De Prompt konnt net gespäichert ginn. D'Engine huet d'Aktualiséierung net ugeholl.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>De Prompt-Text däerf net eidel sinn. Benotzt „Op Standard zrécksetzen“, fir de Standard-Prompt erëmhierzestellen.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Prompt op Standard zrécksetzen?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Äre benotzerdefinéierte Prompt duerch de Standard-Prompt ersetzen?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

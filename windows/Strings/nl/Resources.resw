@@ -751,4 +751,13 @@ Kanaal: {5} | Pakket: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referentie: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Referentie kopiëren</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Melding niet verzonden: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Prompt voor privacyverklaring opnemen in aanvragen</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Wordt verzonden als systeeminstructie zodat de AI tijdelijke aanduidingen begrijpt en correct gebruikt. De standaardprompt is in het Engels.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Prompt opslaan</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Standaardwaarden herstellen</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Prompt terugzetten naar standaard?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Uw aangepaste prompt vervangen door de standaardprompt?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>De prompttekst mag niet leeg zijn. Gebruik Standaardwaarden herstellen om de standaardprompt terug te zetten.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Kan de prompt niet opslaan. De engine heeft de update niet geaccepteerd.</value></data>
 </root>

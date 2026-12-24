@@ -751,4 +751,13 @@ Canal: {5} | Paquete: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referencia: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Copiar referencia</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>No se envió el informe: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Incluir el prompt de aviso de privacidad en las solicitudes</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Se envía como instrucción del sistema para que la IA entienda los marcadores de posición y los use correctamente. El prompt predeterminado está en inglés.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Guardar prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Restablecer a valores predeterminados</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>¿Restablecer el prompt al valor predeterminado?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>¿Reemplazar su prompt personalizado por el prompt predeterminado?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>El texto del prompt no puede estar vacío. Use «Restablecer a valores predeterminados» para restaurar el prompt predeterminado.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>No se pudo guardar el prompt. El motor no aceptó la actualización.</value></data>
 </root>

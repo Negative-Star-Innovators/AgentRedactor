@@ -83,6 +83,10 @@
       <translation>Параметрлер</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Промпт</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Аты:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Мәселе туралы есеп беру</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Артқа</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Сұрауларға құпиялылық туралы ескерту промптын қосу</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>ЖИ толтырғыштарды түсініп, оларды дұрыс пайдалануы үшін жүйелік нұсқаулық ретінде жіберіледі. Әдепкі промпт ағылшын тілінде.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Промптты сақтау</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Әдепкіге қалпына келтіру</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Сіз сенімдісіз бе? Бұл операция тұрақты.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Промптты сақтау мүмкін болмады. Қозғалтқыш жаңартуды қабылдамады.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Промпт мәтіні бос болмауы керек. Әдепкі промптты қалпына келтіру үшін «Әдепкіге қалпына келтіру» түймесін пайдаланыңыз.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Промптты әдепкі қалпына келтіру керек пе?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Теңшелетін промптты әдепкі промптпен ауыстыру керек пе?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

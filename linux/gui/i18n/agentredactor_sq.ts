@@ -83,6 +83,10 @@
       <translation>Cilësimet</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Udhëzuesi (Prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Emri:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Raporto një problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Prapa</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Përfshi udhëzuesin e njoftimit të privatësisë në kërkesa</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Dërgohet si udhëzim sistemi në mënyrë që IA-ja t'i kuptojë vendmbajtësit dhe t'i përdorë saktë. Udhëzuesi i parazgjedhur është në anglisht.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Ruaj udhëzuesin</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Rivendos te parazgjedhja</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Jeni i sigurt? Kjo veprim është e përhershme.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Udhëzuesi nuk u ruajt dot. Motori nuk e pranoi përditësimin.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Teksti i udhëzuesit nuk mund të jetë bosh. Përdorni «Rivendos te parazgjedhja» për të rikthyer udhëzuesin e parazgjedhur.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Të rivendoset udhëzuesi te parazgjedhja?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Të zëvendësohet udhëzuesi juaj i personalizuar me udhëzuesin e parazgjedhur?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

@@ -751,4 +751,13 @@ OS: {2} {3} | آرکیٹیکچر: {4}
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>حوالہ: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>حوالہ کاپی کریں</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>رپورٹ نہیں بھیجی گئی: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>پرامپٹ</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>درخواستوں میں رازداری کے نوٹس کا پرامپٹ شامل کریں</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>اسے سسٹم کی ہدایت کے طور پر بھیجا جاتا ہے تاکہ AI پلیس ہولڈرز کو سمجھے اور ان کا درست استعمال کرے۔ ڈیفالٹ پرامپٹ انگریزی میں ہے۔</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>پرامپٹ محفوظ کریں</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>ڈیفالٹ پر ری سیٹ کریں</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>پرامپٹ کو ڈیفالٹ پر ری سیٹ کریں؟</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>کیا آپ اپنے کسٹم پرامپٹ کو ڈیفالٹ پرامپٹ سے تبدیل کرنا چاہتے ہیں؟</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>پرامپٹ کا متن خالی نہیں ہو سکتا۔ ڈیفالٹ پرامپٹ بحال کرنے کے لیے "ڈیفالٹ پر ری سیٹ کریں" استعمال کریں۔</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>پرامپٹ محفوظ نہیں ہو سکا۔ انجن نے اپ ڈیٹ قبول نہیں کی۔</value></data>
 </root>

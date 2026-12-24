@@ -83,6 +83,10 @@
       <translation>Setări</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Nume:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Raportează o problemă</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Înapoi</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Include promptul privind notificarea de confidențialitate în solicitări</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Trimis ca instrucțiune de sistem pentru ca AI să înțeleagă substituenții și să îi utilizeze corect. Promptul implicit este în limba engleză.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Salvează promptul</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Resetează la implicit</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Sunteți sigur? Această operațiune este permanentă.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Nu s-a putut salva promptul. Motorul nu a acceptat actualizarea.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Textul promptului nu poate fi gol. Folosiți „Resetează la implicit” pentru a restaura promptul implicit.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Resetați promptul la valoarea implicită?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Înlocuiți promptul personalizat cu promptul implicit?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

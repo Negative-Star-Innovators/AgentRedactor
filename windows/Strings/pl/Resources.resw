@@ -751,4 +751,13 @@ Kanał: {5} | Pakiet: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Numer referencyjny: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopiuj numer</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Nie wysłano zgłoszenia: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Dołączaj prompt z informacją o prywatności do żądań</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Wysyłany jako instrukcja systemowa, aby AI rozumiało symbole zastępcze i poprawnie ich używało. Domyślny prompt jest w języku angielskim.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Zapisz prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Przywróć domyślny</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Przywrócić domyślny prompt?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Zastąpić niestandardowy prompt promptem domyślnym?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Treść promptu nie może być pusta. Użyj opcji „Przywróć domyślny”, aby przywrócić domyślny prompt.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Nie udało się zapisać promptu. Silnik nie zaakceptował aktualizacji.</value></data>
 </root>

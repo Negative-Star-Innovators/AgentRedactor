@@ -751,4 +751,13 @@
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Номер звернення: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Копіювати номер</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Звіт не надіслано: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Промпт</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Додавати промпт із повідомленням про конфіденційність до запитів</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Надсилається як системна інструкція, щоб ШІ розумів заповнювачі та правильно їх використовував. Стандартний промпт написаний англійською.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Зберегти промпт</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Скинути до стандартного</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Скинути промпт до стандартного?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Замінити ваш власний промпт стандартним?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Текст промпта не може бути порожнім. Скористайтеся кнопкою «Скинути до стандартного», щоб відновити стандартний промпт.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Не вдалося зберегти промпт. Рушій не прийняв оновлення.</value></data>
 </root>

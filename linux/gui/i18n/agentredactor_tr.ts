@@ -83,6 +83,10 @@
       <translation>Ayarlar</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>İstem (Prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>İsim:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Sorun bildir</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Geri</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>İsteklere gizlilik bildirimi istemini dahil et</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Yapay zekanın yer tutucuları anlaması ve doğru kullanması için sistem yönergesi olarak gönderilir. Varsayılan istem İngilizcedir.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>İstemi kaydet</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Varsayılana sıfırla</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Emin misiniz? Bu işlem kalıcıdır.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>İstem kaydedilemedi. Motor güncellemeyi kabul etmedi.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>İstem metni boş olamaz. Varsayılan istemi geri yüklemek için "Varsayılana sıfırla" seçeneğini kullanın.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>İstem varsayılana sıfırlansın mı?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Özel isteminiz varsayılan istemle değiştirilsin mi?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

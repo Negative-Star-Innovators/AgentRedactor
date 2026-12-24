@@ -83,6 +83,10 @@
       <translation>Settings</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Pangalan:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Mag-ulat ng problema</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Bumalik</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Isama ang prompt ng abiso sa privacy sa mga kahilingan</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Ipinapadala bilang tagubilin ng system upang maunawaan ng AI ang mga placeholder at magamit ang mga ito nang tama. Ang default na prompt ay nasa Ingles.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>I-save ang prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>I-reset sa default</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Sigurado ka ba? Permanenteng operasyon ito.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Hindi ma-save ang prompt. Hindi tinanggap ng engine ang update.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Hindi maaaring walang laman ang text ng prompt. Gamitin ang "I-reset sa default" upang maibalik ang default na prompt.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>I-reset ang prompt sa default?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Palitan ang iyong custom na prompt ng default na prompt?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

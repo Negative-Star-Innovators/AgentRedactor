@@ -83,6 +83,10 @@
       <translation>Nastavení</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Výzva (prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Jméno:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Nahlásit problém</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Zpět</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Zahrnout do požadavků výzvu s upozorněním na ochranu soukromí</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Odesílá se jako systémová instrukce, aby AI rozuměla zástupným symbolům a správně je používala. Výchozí výzva je v angličtině.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Uložit výzvu</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Obnovit výchozí</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Jste si jisti? Tato operace je trvalá.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Výzvu se nepodařilo uložit. Engine aktualizaci nepřijal.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Text výzvy nesmí být prázdný. Pro obnovení výchozí výzvy použijte Obnovit výchozí.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Obnovit výchozí výzvu?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Nahradit vlastní výzvu výchozí výzvou?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

@@ -83,6 +83,10 @@
       <translation>הגדרות</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>הנחיה (Prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>שֵׁם:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>דווח על בעיה</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>חזור</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>כלול הנחיית הודעת פרטיות בבקשות</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>נשלח כהנחיית מערכת כדי שהבינה המלאכותית תבין מצייני מיקום ותשתמש בהם כראוי. הנחיית ברירת המחדל היא באנגלית.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>שמור הנחיה</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>אפס לברירת המחדל</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>האם אתה בטוח? פעולה זו היא קבועה.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>לא ניתן היה לשמור את ההנחיה. המנוע לא קיבל את העדכון.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>טקסט ההנחיה אינו יכול להיות ריק. השתמש ב"אפס לברירת המחדל" כדי לשחזר את הנחיית ברירת המחדל.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>לאפס את ההנחיה לברירת המחדל?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>להחליף את ההנחיה המותאמת אישית בהנחיית ברירת המחדל?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

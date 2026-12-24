@@ -751,4 +751,13 @@ Canal : {5} | Paquet : {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Référence : {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Copier la référence</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Rapport non envoyé : {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Inclure le prompt d'avis de confidentialité dans les requêtes</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Envoyé en tant qu'instruction système afin que l'IA comprenne les espaces réservés et les utilise correctement. Le prompt par défaut est en anglais.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Enregistrer le prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Réinitialiser par défaut</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Réinitialiser le prompt par défaut ?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Remplacer votre prompt personnalisé par le prompt par défaut ?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Le texte du prompt ne peut pas être vide. Utilisez « Réinitialiser par défaut » pour restaurer le prompt par défaut.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Impossible d'enregistrer le prompt. Le moteur n'a pas accepté la mise à jour.</value></data>
 </root>

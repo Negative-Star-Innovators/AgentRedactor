@@ -83,6 +83,10 @@
       <translation>Կարգավորումներ</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Հուշում (Prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Անունը:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Զեկուցել խնդրի մասին</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Հետ</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Հարցումներում ներառել գաղտնիության ծանուցման հուշումը</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Ուղարկվում է որպես համակարգային հրահանգ, որպեսզի ԱԲ-ն հասկանա տեղապահները և ճիշտ օգտագործի դրանք։ Լռելյայն հուշումը անգլերեն է։</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Պահպանել հուշումը</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Վերականգնել լռելյայնը</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Համոզված եք? Այս գործողությունը անդառնալի է:</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Հնարավոր չեղավ պահպանել հուշումը։ Շարժիչը չընդունեց թարմացումը։</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Հուշման տեքստը չի կարող դատարկ լինել։ Լռելյայն հուշումը վերականգնելու համար օգտագործեք «Վերականգնել լռելյայնը»։</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Վերականգնե՞լ լռելյայն հուշումը։</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Փոխարինե՞լ ձեր հարմարեցված հուշումը լռելյայն հուշմամբ։</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

@@ -83,6 +83,10 @@
       <translation>Pengaturan</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Nama:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Laporkan masalah</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Kembali</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Sertakan prompt pemberitahuan privasi dalam permintaan</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Dikirim sebagai instruksi sistem agar AI memahami placeholder dan menggunakannya dengan benar. Prompt default menggunakan bahasa Inggris.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Simpan prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Atur ulang ke default</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Anda yakin? Operasi ini permanen.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Tidak dapat menyimpan prompt. Mesin tidak menerima pembaruan.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Teks prompt tidak boleh kosong. Gunakan "Atur ulang ke default" untuk memulihkan prompt default.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Atur ulang prompt ke default?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Ganti prompt kustom Anda dengan prompt default?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

@@ -83,6 +83,10 @@
       <translation>Impostazioni</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Nome:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Segnala un problema</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Indietro</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Includi il prompt dell'informativa sulla privacy nelle richieste</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Inviato come istruzione di sistema affinché l'IA comprenda i segnaposto e li utilizzi correttamente. Il prompt predefinito è in inglese.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Salva prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Ripristina predefinito</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Sei sicuro? Questa operazione è irreversibile.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Impossibile salvare il prompt. Il motore non ha accettato l'aggiornamento.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Il testo del prompt non può essere vuoto. Usa «Ripristina predefinito» per ripristinare il prompt predefinito.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Ripristinare il prompt predefinito?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Sostituire il prompt personalizzato con il prompt predefinito?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

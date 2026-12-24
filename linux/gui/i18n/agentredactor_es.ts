@@ -83,6 +83,10 @@
       <translation>Configuración</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Nombre:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Informar de un problema</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Atrás</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Incluir el prompt de aviso de privacidad en las solicitudes</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Se envía como instrucción del sistema para que la IA entienda los marcadores de posición y los use correctamente. El prompt predeterminado está en inglés.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Guardar prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Restablecer a valores predeterminados</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>¿Está seguro? Esta operación es permanente.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>No se pudo guardar el prompt. El motor no aceptó la actualización.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>El texto del prompt no puede estar vacío. Use «Restablecer a valores predeterminados» para restaurar el prompt predeterminado.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>¿Restablecer el prompt al valor predeterminado?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>¿Reemplazar su prompt personalizado por el prompt predeterminado?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

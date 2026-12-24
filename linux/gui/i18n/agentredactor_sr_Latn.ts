@@ -83,6 +83,10 @@
       <translation>Podešavanja</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>ime:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Prijavi problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Nazad</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Uključi prompt sa obaveštenjem o privatnosti u zahteve</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Šalje se kao sistemsko uputstvo kako bi VI razumeo čuvare mesta i pravilno ih koristio. Podrazumevani prompt je na engleskom jeziku.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Sačuvaj prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Vrati na podrazumevano</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Da li ste sigurni? Ova operacija je trajna.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Čuvanje prompta nije uspelo. Mehanizam nije prihvatio ažuriranje.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Tekst prompta ne može biti prazan. Koristite „Vrati na podrazumevano“ da biste vratili podrazumevani prompt.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Vratiti prompt na podrazumevano?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Zameniti prilagođeni prompt podrazumevanim promptom?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

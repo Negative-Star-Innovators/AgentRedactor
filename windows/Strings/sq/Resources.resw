@@ -751,4 +751,13 @@ Kanali: {5} | Paketa: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenca: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopjo referencën</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Raporti nuk u dërgua: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Udhëzuesi (Prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Përfshi udhëzuesin e njoftimit të privatësisë në kërkesa</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Dërgohet si udhëzim sistemi në mënyrë që IA-ja t'i kuptojë vendmbajtësit dhe t'i përdorë saktë. Udhëzuesi i parazgjedhur është në anglisht.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Ruaj udhëzuesin</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Rivendos te parazgjedhja</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Të rivendoset udhëzuesi te parazgjedhja?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Të zëvendësohet udhëzuesi juaj i personalizuar me udhëzuesin e parazgjedhur?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Teksti i udhëzuesit nuk mund të jetë bosh. Përdorni «Rivendos te parazgjedhja» për të rikthyer udhëzuesin e parazgjedhur.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Udhëzuesi nuk u ruajt dot. Motori nuk e pranoi përditësimin.</value></data>
 </root>

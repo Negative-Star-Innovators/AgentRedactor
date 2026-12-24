@@ -83,6 +83,10 @@
       <translation>Instellings</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Opdrag (Prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Naam:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Rapporteer 'n probleem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Terug</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Sluit privaatheidskennisgewing-opdrag by versoeke in</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Word as 'n stelselinstruksie gestuur sodat die KI plekhouers verstaan en dit korrek gebruik. Die verstekopdrag is in Engels.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Stoor opdrag</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Stel terug na verstek</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Is jy seker? Hierdie bewerking is permanent.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Kon nie die opdrag stoor nie. Die enjin het nie die opdatering aanvaar nie.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Opdragteks mag nie leeg wees nie. Gebruik "Stel terug na verstek" om die verstekopdrag te herstel.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Stel opdrag terug na verstek?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Vervang jou pasgemaakte opdrag met die verstekopdrag?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

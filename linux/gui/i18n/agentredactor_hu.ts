@@ -83,6 +83,10 @@
       <translation>Beállítások</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Név:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Probléma jelentése</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Vissza</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Adatvédelmi tájékoztató prompt belefoglalása a kérésekbe</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Rendszerutasításként kerül elküldésre, hogy az MI megértse és helyesen használja a helyőrzőket. Az alapértelmezett prompt angol nyelvű.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Prompt mentése</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Alapértelmezés visszaállítása</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Biztos benne? Ez a művelet végleges.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>A prompt mentése nem sikerült. A motor nem fogadta el a frissítést.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>A prompt szövege nem lehet üres. Az alapértelmezett prompt visszaállításához használja az Alapértelmezés visszaállítása gombot.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Visszaállítja a promptot az alapértelmezettre?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Lecseréli az egyéni promptot az alapértelmezett promptra?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

@@ -83,6 +83,10 @@
       <translation>Nastavitve</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Poziv (prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>ime:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Prijavi težavo</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Nazaj</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Vključi poziv z obvestilom o zasebnosti v zahteve</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Pošlje se kot sistemsko navodilo, da UI razume označbe mesta in jih pravilno uporablja. Privzeti poziv je v angleščini.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Shrani poziv</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Ponastavi na privzeto</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Ste prepričani? Ta operacija je trajna.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Poziva ni bilo mogoče shraniti. Pogon ni sprejel posodobitve.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Besedilo poziva ne sme biti prazno. Za obnovitev privzetega poziva uporabite Ponastavi na privzeto.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Ponastavim poziv na privzeto?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Želite svoj poziv po meri zamenjati s privzetim pozivom?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

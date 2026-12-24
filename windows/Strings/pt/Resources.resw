@@ -751,4 +751,13 @@ Canal: {5} | Pacote: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referência: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Copiar referência</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Relatório não enviado: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Incluir prompt de aviso de privacidade nas solicitações</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Enviado como instrução de sistema para que a IA entenda os marcadores de posição e os utilize corretamente. O prompt padrão está em inglês.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Salvar prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Redefinir para o padrão</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Redefinir o prompt para o padrão?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Substituir seu prompt personalizado pelo prompt padrão?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>O texto do prompt não pode ficar vazio. Use "Redefinir para o padrão" para restaurar o prompt padrão.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Não foi possível salvar o prompt. O mecanismo não aceitou a atualização.</value></data>
 </root>

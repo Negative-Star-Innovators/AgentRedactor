@@ -83,6 +83,10 @@
       <translation>Asetukset</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Kehote</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Nimi:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Ilmoita ongelmasta</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Takaisin</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Sisällytä tietosuojailmoituskehote pyyntöihin</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Lähetetään järjestelmäohjeena, jotta tekoäly ymmärtää paikkamerkit ja käyttää niitä oikein. Oletuskehote on englanniksi.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Tallenna kehote</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Palauta oletusasetukset</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Oletko varma? Tämä toiminto on pysyvä.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Kehotetta ei voitu tallentaa. Moottori ei hyväksynyt päivitystä.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Kehoteteksti ei voi olla tyhjä. Palauta oletuskehote valitsemalla Palauta oletusasetukset.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Palautetaanko kehote oletukseksi?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Korvataanko mukautettu kehote oletuskehotteella?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

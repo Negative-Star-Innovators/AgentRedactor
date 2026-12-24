@@ -83,6 +83,10 @@
       <translation>إعدادات</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>الموجه (Prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>اسم:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>الإبلاغ عن مشكلة</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>خلف</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>تضمين موجه إشعار الخصوصية في الطلبات</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>يُرسل كتعليمات نظام حتى يفهم الذكاء الاصطناعي العناصر النائبة ويستخدمها بشكل صحيح. الموجه الافتراضي باللغة الإنجليزية.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>حفظ الموجه</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>إعادة تعيين إلى الافتراضي</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>هل أنت متأكد؟ هذه العملية دائمة.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>تعذر حفظ الموجه. لم يقبل المحرك التحديث.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>لا يمكن أن يكون نص الموجه فارغًا. استخدم "إعادة تعيين إلى الافتراضي" لاستعادة الموجه الافتراضي.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>هل تريد إعادة تعيين الموجه إلى الافتراضي؟</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>هل تريد استبدال موجهك المخصص بالموجه الافتراضي؟</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

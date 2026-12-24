@@ -83,6 +83,10 @@
       <translation>Innstillinger</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Ledetekst</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Navn:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Rapporter et problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Tilbake</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Inkluder ledetekst for personvernmerknad i forespørsler</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Sendes som en systeminstruksjon slik at KI-en forstår plassholdere og bruker dem riktig. Standard ledetekst er på engelsk.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Lagre ledetekst</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Tilbakestill til standard</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Er du sikker? Denne operasjonen kan ikke angres.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Kunne ikke lagre ledeteksten. Motoren godtok ikke oppdateringen.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Ledeteksten kan ikke være tom. Bruk Tilbakestill til standard for å gjenopprette standard ledetekst.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Tilbakestille ledetekst til standard?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Erstatte den egendefinerte ledeteksten med standard ledetekst?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

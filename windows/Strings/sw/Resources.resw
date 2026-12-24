@@ -751,4 +751,13 @@ Chaneli: {5} | Kifurushi: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Marejeleo: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Nakili marejeleo</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Ripoti haijatumwa: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Maelekezo (Prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Jumuisha maelekezo ya ilani ya faragha katika maombi</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Hutumwa kama maelekezo ya mfumo ili AI ielewe vishikilia nafasi na kuvitumia kwa usahihi. Maelekezo chaguo-msingi yako kwa Kiingereza.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Hifadhi maelekezo</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Weka upya kwenye chaguo-msingi</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Je, ungependa kuweka upya maelekezo kwenye chaguo-msingi?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Je, ungependa kubadilisha maelekezo yako maalum na maelekezo chaguo-msingi?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Maandishi ya maelekezo hayawezi kuwa tupu. Tumia "Weka upya kwenye chaguo-msingi" ili kurejesha maelekezo chaguo-msingi.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Haikuweza kuhifadhi maelekezo. Injini haikukubali sasisho.</value></data>
 </root>

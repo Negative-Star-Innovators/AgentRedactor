@@ -83,6 +83,10 @@
       <translation>Saituna</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Umarni (Prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Suna:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Ba da rahoton matsala</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Baya</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Haɗa umarnin sanarwar keɓantawa a cikin buƙatu</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Ana aika shi azaman umarnin tsari don AI ya fahimci wuraren ajiya kuma ya yi amfani da su daidai. Umarnin tsoho yana cikin Turanci.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Ajiye umarni</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Sake saita zuwa tsoho</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Ka tabbata? Wannan aiki na dindindin ne.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Ba a iya ajiye umarnin ba. Injin bai karɓi sabuntawar ba.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Rubutun umarni ba zai iya zama fanko ba. Yi amfani da "Sake saita zuwa tsoho" don dawo da umarnin tsoho.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>A sake saita umarni zuwa tsoho?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>A maye gurbin umarninka na keɓaɓɓe da umarnin tsoho?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

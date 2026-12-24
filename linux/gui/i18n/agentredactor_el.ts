@@ -83,6 +83,10 @@
       <translation>Ρυθμίσεις</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Προτροπή</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Ονομα:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Αναφορά προβλήματος</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Πίσω</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Συμπερίληψη προτροπής ειδοποίησης απορρήτου στα αιτήματα</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Αποστέλλεται ως οδηγία συστήματος ώστε η ΤΝ να κατανοεί τα σύμβολα κράτησης θέσης και να τα χρησιμοποιεί σωστά. Η προεπιλεγμένη προτροπή είναι στα αγγλικά.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Αποθήκευση προτροπής</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Επαναφορά προεπιλογής</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Είστε σίγουροι; Αυτή η λειτουργία είναι μόνιμη.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Δεν ήταν δυνατή η αποθήκευση της προτροπής. Η μηχανή δεν αποδέχτηκε την ενημέρωση.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Το κείμενο της προτροπής δεν μπορεί να είναι κενό. Χρησιμοποιήστε «Επαναφορά προεπιλογής» για να επαναφέρετε την προεπιλεγμένη προτροπή.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Επαναφορά της προτροπής στην προεπιλογή;</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Αντικατάσταση της προσαρμοσμένης προτροπής σας με την προεπιλεγμένη προτροπή;</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

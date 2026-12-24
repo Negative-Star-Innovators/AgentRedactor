@@ -83,6 +83,10 @@
       <translation>設定</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>プロンプト</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>名前：</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>問題を報告</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>戻る</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>リクエストにプライバシー通知プロンプトを含める</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>AI がプレースホルダーを理解して正しく使用できるように、システム指示として送信されます。既定のプロンプトは英語です。</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>プロンプトを保存</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>既定値にリセット</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>よろしいですか？この操作は元に戻せません。</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>プロンプトを保存できませんでした。エンジンが更新を受け入れませんでした。</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>プロンプトのテキストを空にすることはできません。既定のプロンプトを復元するには「既定値にリセット」を使用してください。</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>プロンプトを既定値にリセットしますか？</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>カスタム プロンプトを既定のプロンプトに置き換えますか？</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

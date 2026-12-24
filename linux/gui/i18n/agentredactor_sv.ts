@@ -83,6 +83,10 @@
       <translation>Inställningar</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Namn:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Rapportera ett problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Tillbaka</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Inkludera prompt för sekretessmeddelande i begäranden</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Skickas som en systeminstruktion så att AI:n förstår platshållare och använder dem korrekt. Standardprompten är på engelska.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Spara prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Återställ till standard</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Är du säker? Denna åtgärd kan inte ångras.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Det gick inte att spara prompten. Motorn godkände inte uppdateringen.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Prompttexten får inte vara tom. Använd Återställ till standard för att återställa standardprompten.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Återställa prompten till standard?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Vill du ersätta din anpassade prompt med standardprompten?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

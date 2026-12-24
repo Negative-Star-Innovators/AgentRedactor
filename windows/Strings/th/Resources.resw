@@ -751,4 +751,13 @@ OS: {2} {3} | สถาปัตยกรรม: {4}
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>หมายเลขอ้างอิง: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>คัดลอกหมายเลขอ้างอิง</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>ส่งรายงานไม่สำเร็จ: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>พรอมต์</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>รวมพรอมต์ประกาศความเป็นส่วนตัวไว้ในคำขอ</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>ส่งเป็นคำสั่งระบบเพื่อให้ AI เข้าใจตัวยึดตำแหน่งและใช้งานอย่างถูกต้อง พรอมต์เริ่มต้นเป็นภาษาอังกฤษ</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>บันทึกพรอมต์</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>รีเซ็ตเป็นค่าเริ่มต้น</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>รีเซ็ตพรอมต์เป็นค่าเริ่มต้นหรือไม่</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>แทนที่พรอมต์แบบกำหนดเองของคุณด้วยพรอมต์เริ่มต้นหรือไม่</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>ข้อความพรอมต์ต้องไม่ว่างเปล่า ใช้ "รีเซ็ตเป็นค่าเริ่มต้น" เพื่อกู้คืนพรอมต์เริ่มต้น</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>ไม่สามารถบันทึกพรอมต์ได้ เอ็นจินไม่ยอมรับการอัปเดต</value></data>
 </root>

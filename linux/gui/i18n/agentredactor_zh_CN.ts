@@ -83,6 +83,10 @@
       <translation>设置</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>提示词</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>姓名：</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>报告问题</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>返回</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>在请求中包含隐私声明提示词</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>作为系统指令发送，以便 AI 理解占位符并正确使用它们。默认提示词为英文。</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>保存提示词</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>恢复默认</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>是否确定？此操作不可撤销。</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>无法保存提示词。引擎未接受此更新。</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>提示词文本不能为空。请使用“恢复默认”来还原默认提示词。</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>将提示词恢复为默认？</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>是否用默认提示词替换您的自定义提示词？</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

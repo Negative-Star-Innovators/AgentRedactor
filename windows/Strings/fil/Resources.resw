@@ -751,4 +751,13 @@ Channel: {5} | Package: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Reference: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopyahin ang reference</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Hindi naipadala ang ulat: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Isama ang prompt ng abiso sa privacy sa mga kahilingan</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Ipinapadala bilang tagubilin ng system upang maunawaan ng AI ang mga placeholder at magamit ang mga ito nang tama. Ang default na prompt ay nasa Ingles.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>I-save ang prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>I-reset sa default</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>I-reset ang prompt sa default?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Palitan ang iyong custom na prompt ng default na prompt?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Hindi maaaring walang laman ang text ng prompt. Gamitin ang "I-reset sa default" upang maibalik ang default na prompt.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Hindi ma-save ang prompt. Hindi tinanggap ng engine ang update.</value></data>
 </root>

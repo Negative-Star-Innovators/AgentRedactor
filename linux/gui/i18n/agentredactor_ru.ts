@@ -83,6 +83,10 @@
       <translation>Настройки</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Промпт</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Имя:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Сообщить о проблеме</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Назад</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Включать промпт с уведомлением о конфиденциальности в запросы</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Отправляется как системная инструкция, чтобы ИИ понимал заполнители и использовал их правильно. Промпт по умолчанию — на английском языке.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Сохранить промпт</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Сбросить по умолчанию</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Вы уверены? Эта операция необратима.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Не удалось сохранить промпт. Движок не принял обновление.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Текст промпта не может быть пустым. Используйте «Сбросить по умолчанию», чтобы восстановить исходный промпт.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Сбросить промпт к значению по умолчанию?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Заменить ваш пользовательский промпт на промпт по умолчанию?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

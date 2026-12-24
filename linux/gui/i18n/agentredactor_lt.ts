@@ -83,6 +83,10 @@
       <translation>Nustatymai</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Raginimas</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Vardas:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Pranešti apie problemą</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Atgal</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Įtraukti privatumo pranešimo raginimą į užklausas</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Siunčiama kaip sistemos instrukcija, kad DI suprastų vietos rezervavimo ženklus ir tinkamai juos naudotų. Numatytasis raginimas yra anglų kalba.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Įrašyti raginimą</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Atkurti numatytąjį</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Ar tikrai? Ši operacija yra neatšaukiama.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Nepavyko įrašyti raginimo. Variklis nepriėmė atnaujinimo.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Raginimo tekstas negali būti tuščias. Norėdami atkurti numatytąjį raginimą, naudokite „Atkurti numatytąjį“.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Atkurti numatytąjį raginimą?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Pakeisti jūsų tinkintą raginimą numatytuoju raginimu?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

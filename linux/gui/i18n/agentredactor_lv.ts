@@ -83,6 +83,10 @@
       <translation>Iestatījumi</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Uzvedne</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Vārds:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Ziņot par problēmu</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Atpakaļ</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Iekļaut pieprasījumos konfidencialitātes paziņojuma uzvedni</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Tiek nosūtīta kā sistēmas instrukcija, lai MI saprastu vietturus un pareizi tos izmantotu. Noklusējuma uzvedne ir angļu valodā.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Saglabāt uzvedni</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Atiestatīt uz noklusējumu</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Vai esat pārliecināts? Šī darbība ir neatgriezeniska.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Neizdevās saglabāt uzvedni. Dzinējs nepieņēma atjauninājumu.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Uzvednes teksts nedrīkst būt tukšs. Izmantojiet “Atiestatīt uz noklusējumu”, lai atjaunotu noklusējuma uzvedni.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Vai atiestatīt uzvedni uz noklusējumu?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Vai aizstāt jūsu pielāgoto uzvedni ar noklusējuma uzvedni?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

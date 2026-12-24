@@ -83,6 +83,10 @@
       <translation>Postavke</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Upit (prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Ime:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Prijavi problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Natrag</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Uključi upit obavijesti o privatnosti u zahtjeve</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Šalje se kao uputa sustava kako bi AI razumio rezervirana mjesta i ispravno ih koristio. Zadani upit je na engleskom jeziku.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Spremi upit</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Vrati na zadano</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Jeste li sigurni? Ova operacija je trajna.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Nije moguće spremiti upit. Mehanizam nije prihvatio ažuriranje.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Tekst upita ne može biti prazan. Upotrijebite Vrati na zadano za vraćanje zadanog upita.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Vratiti upit na zadano?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Zamijeniti prilagođeni upit zadanim upitom?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

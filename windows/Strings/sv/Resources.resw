@@ -751,4 +751,13 @@ Kanal: {5} | Paket: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referens: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopiera referens</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Rapporten skickades inte: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Inkludera prompt för sekretessmeddelande i begäranden</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Skickas som en systeminstruktion så att AI:n förstår platshållare och använder dem korrekt. Standardprompten är på engelska.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Spara prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Återställ till standard</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Återställa prompten till standard?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Vill du ersätta din anpassade prompt med standardprompten?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Prompttexten får inte vara tom. Använd Återställ till standard för att återställa standardprompten.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Det gick inte att spara prompten. Motorn godkände inte uppdateringen.</value></data>
 </root>

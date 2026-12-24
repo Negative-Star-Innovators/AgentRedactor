@@ -83,6 +83,10 @@
       <translation>Indstillinger</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Navn:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Rapportér et problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Tilbage</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Medtag prompt med privatlivsmeddelelse i anmodninger</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Sendes som en systeminstruktion, så AI'en forstår pladsholdere og bruger dem korrekt. Standardprompten er på engelsk.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Gem prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Nulstil til standard</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Er du sikker? Denne handling kan ikke fortrydes.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Prompten kunne ikke gemmes. Motoren accepterede ikke opdateringen.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Promptteksten må ikke være tom. Brug Nulstil til standard for at gendanne standardprompten.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Vil du nulstille prompten til standard?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Vil du erstatte din brugerdefinerede prompt med standardprompten?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

@@ -83,6 +83,10 @@
       <translation>Mipangilio</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Maelekezo (Prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Jina:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Ripoti tatizo</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Nyuma</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Jumuisha maelekezo ya ilani ya faragha katika maombi</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Hutumwa kama maelekezo ya mfumo ili AI ielewe vishikilia nafasi na kuvitumia kwa usahihi. Maelekezo chaguo-msingi yako kwa Kiingereza.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Hifadhi maelekezo</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Weka upya kwenye chaguo-msingi</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Una uhakika? Uendeshaji huu ni wa kudumu.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Haikuweza kuhifadhi maelekezo. Injini haikukubali sasisho.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Maandishi ya maelekezo hayawezi kuwa tupu. Tumia "Weka upya kwenye chaguo-msingi" ili kurejesha maelekezo chaguo-msingi.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Je, ungependa kuweka upya maelekezo kwenye chaguo-msingi?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Je, ungependa kubadilisha maelekezo yako maalum na maelekezo chaguo-msingi?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

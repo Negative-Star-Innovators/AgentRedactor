@@ -751,4 +751,13 @@ Kanál: {5} | Balík: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenčné číslo: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopírovať referenciu</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Hlásenie sa neodoslalo: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Výzva (prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Zahrnúť do požiadaviek výzvu s oznámením o ochrane súkromia</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Odosiela sa ako systémová inštrukcia, aby AI rozumela zástupným symbolom a správne ich používala. Predvolená výzva je v angličtine.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Uložiť výzvu</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Obnoviť predvolené</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Obnoviť výzvu na predvolenú?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Nahradiť vašu vlastnú výzvu predvolenou výzvou?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Text výzvy nemôže byť prázdny. Na obnovenie predvolenej výzvy použite Obnoviť predvolené.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Výzvu sa nepodarilo uložiť. Jadro aktualizáciu neprijalo.</value></data>
 </root>

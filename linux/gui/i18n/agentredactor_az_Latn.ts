@@ -83,6 +83,10 @@
       <translation>Parametrlər</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Adı:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Problem barədə hesabat ver</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Geri</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Sorğulara məxfilik bildirişi promptunu daxil et</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Süni intellektin yer tutucuları başa düşməsi və düzgün istifadə etməsi üçün sistem təlimatı kimi göndərilir. Standart prompt ingilis dilindədir.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Promptu yadda saxla</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Standarta sıfırla</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>əminsən? Bu əməliyyat daimidir.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Promptu yadda saxlamaq mümkün olmadı. Mühərrik yeniləməni qəbul etmədi.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Prompt mətni boş ola bilməz. Standart promptu bərpa etmək üçün "Standarta sıfırla" seçimindən istifadə edin.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Prompt standarta sıfırlansın?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Fərdi promptunuz standart promptla əvəz edilsin?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

@@ -83,6 +83,10 @@
       <translation>सेटिंग्स</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>प्रॉम्प्ट</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>नाम:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>समस्या की रिपोर्ट करें</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>पीछे</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>अनुरोधों में गोपनीयता सूचना प्रॉम्प्ट शामिल करें</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>इसे सिस्टम निर्देश के रूप में भेजा जाता है ताकि AI प्लेसहोल्डर्स को समझ सके और उनका सही उपयोग कर सके। डिफ़ॉल्ट प्रॉम्प्ट अंग्रेज़ी में है।</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>प्रॉम्प्ट सहेजें</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>डिफ़ॉल्ट पर रीसेट करें</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>क्या आप निश्चित हैं? यह कार्रवाई स्थायी है।</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>प्रॉम्प्ट सहेजा नहीं जा सका। इंजन ने अपडेट स्वीकार नहीं किया।</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>प्रॉम्प्ट टेक्स्ट खाली नहीं हो सकता। डिफ़ॉल्ट प्रॉम्प्ट पुनर्स्थापित करने के लिए "डिफ़ॉल्ट पर रीसेट करें" का उपयोग करें।</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>प्रॉम्प्ट को डिफ़ॉल्ट पर रीसेट करें?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>क्या आप अपने कस्टम प्रॉम्प्ट को डिफ़ॉल्ट प्रॉम्प्ट से बदलना चाहते हैं?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

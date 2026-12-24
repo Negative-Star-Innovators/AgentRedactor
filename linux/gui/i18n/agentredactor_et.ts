@@ -83,6 +83,10 @@
       <translation>Seaded</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Viip</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Nimi:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Teata probleemist</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Tagasi</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Kaasa päringutesse privaatsusteate viip</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Saadetakse süsteemijuhisena, et tehisintellekt mõistaks kohatäiteid ja kasutaks neid õigesti. Vaikeviip on inglise keeles.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Salvesta viip</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Taasta vaikeväärtus</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Kas olete kindel? See toiming on püsiv.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Viipa ei saanud salvestada. Mootor ei võtnud värskendust vastu.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Viiba tekst ei tohi olla tühi. Vaikeviiba taastamiseks kasutage valikut „Taasta vaikeväärtus“.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Kas taastada vaikeviip?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Kas asendada teie kohandatud viip vaikeviibaga?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

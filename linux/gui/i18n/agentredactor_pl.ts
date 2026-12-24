@@ -83,6 +83,10 @@
       <translation>Ustawienia</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Nazwa:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Zgłoś problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Wstecz</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Dołączaj prompt z informacją o prywatności do żądań</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Wysyłany jako instrukcja systemowa, aby AI rozumiało symbole zastępcze i poprawnie ich używało. Domyślny prompt jest w języku angielskim.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Zapisz prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Przywróć domyślny</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Czy na pewno? Ta operacja jest nieodwracalna.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Nie udało się zapisać promptu. Silnik nie zaakceptował aktualizacji.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Treść promptu nie może być pusta. Użyj opcji „Przywróć domyślny”, aby przywrócić domyślny prompt.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Przywrócić domyślny prompt?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Zastąpić niestandardowy prompt promptem domyślnym?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>

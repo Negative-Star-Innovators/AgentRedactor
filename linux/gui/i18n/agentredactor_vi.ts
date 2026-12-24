@@ -83,6 +83,10 @@
       <translation>Cài đặt</translation>
     </message>
     <message>
+      <source>Prompt</source>
+      <translation>Câu lệnh (Prompt)</translation>
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Tên:</translation>
     </message>
@@ -181,6 +185,26 @@
     <message>
       <source>Report a problem</source>
       <translation>Báo cáo sự cố</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Quay lại</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Bao gồm câu lệnh thông báo quyền riêng tư trong các yêu cầu</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Được gửi dưới dạng chỉ dẫn hệ thống để AI hiểu các trình giữ chỗ và sử dụng chúng chính xác. Câu lệnh mặc định bằng tiếng Anh.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Lưu câu lệnh</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Đặt lại về mặc định</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -433,6 +457,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Bạn có chắc không? Thao tác này không thể hoàn tác.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Không thể lưu câu lệnh. Công cụ xử lý không chấp nhận bản cập nhật.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Nội dung câu lệnh không được để trống. Hãy dùng "Đặt lại về mặc định" để khôi phục câu lệnh mặc định.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Đặt lại câu lệnh về mặc định?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Thay thế câu lệnh tùy chỉnh của bạn bằng câu lệnh mặc định?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
