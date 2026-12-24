@@ -1,14 +1,16 @@
 #pragma once
 
 // Linux mirror of windows/MainWindow + HomePage: a single window with a
-// profile sidebar and the settings cards (quick start, API Proxy, regex,
-// keywords, AI detection, password, statistics, session redactions, logs),
-// plus the lock overlay, the blocking model-download dialog, close-to-tray
-// and the inactivity re-lock. All strings go through tr(); retranslateUi()
+// profile sidebar and per-profile cards on page 0 (quick start, profile,
+// regex, keywords, AI detection, statistics, session redactions, prompt),
+// a global Settings page in the right-pane stack (language, start on
+// boot, password, logs, updates), lock overlay at central index 1, the blocking
+// model-download dialog, close-to-tray and the inactivity re-lock. All strings go through tr(); retranslateUi()
 // applies language changes live (TranslatorLoader drives
 // QEvent::LanguageChange).
 
 #include <QMainWindow>
+#include <QList>
 
 #include <array>
 
@@ -24,14 +26,18 @@ class QCheckBox;
 class QCloseEvent;
 class QComboBox;
 class QDialog;
+class QGroupBox;
+class QSplitter;
 class QLabel;
 class QLineEdit;
 class QListWidget;
+class QPlainTextEdit;
 class QProgressBar;
 class QPushButton;
 class QShowEvent;
 class QHideEvent;
 class QStackedLayout;
+class QStackedWidget;
 class QTimer;
 class QVBoxLayout;
 
@@ -66,6 +72,11 @@ private slots:
     void onAddProfile();
     void onRemoveProfile();
     void onReportProblem();
+    void onOpenSettings();
+    void onCloseSettings();
+    void onSavePrompt();
+    void onResetPrompt();
+    void onTogglePromptEnabled(bool checked);
     void onSaveProfile();
     void onCopyUrl();
     void onToggleApiKeyVisible(bool visible);
@@ -142,14 +153,23 @@ private:
     TrayIcon* tray_ = nullptr;
     TranslatorLoader* translator_ = nullptr;
 
-    // Central stack: page 0 = content, page 1 = lock overlay.
+    // Central lock stack: page 0 = content, page 1 = lock overlay. The right
+    // pane switches between main cards and Settings; the profile sidebar is
+    // hidden while Settings is open (Back restores it and the saved sizes).
     QStackedLayout* centralStack_ = nullptr;
+    QStackedWidget* rightStack_ = nullptr;
+    QWidget* settingsPage_ = nullptr;
+    QLabel* settingsTitleLabel_ = nullptr;
+    QWidget* sidebarPanel_ = nullptr;
+    QSplitter* mainSplitter_ = nullptr;
+    QList<int> splitterSizesBeforeSettings_;
 
     // Sidebar
     QLabel* profilesHeader_ = nullptr;
     QListWidget* profileList_ = nullptr;
     QPushButton* addProfileBtn_ = nullptr;
     QPushButton* removeProfileBtn_ = nullptr;
+    QPushButton* settingsBtn_ = nullptr;
     QPushButton* reportProblemBtn_ = nullptr;
 
     // Quick start card
@@ -215,11 +235,19 @@ private:
     QCheckBox* showSensitiveCheck_ = nullptr;
     QLabel* logsDisclaimerLabel_ = nullptr;
 
-    // Settings card
+    // Global Settings cards (on the Settings stack page)
     QCheckBox* startOnBootCheck_ = nullptr;
-    QLabel* languageLabel_ = nullptr;
     QComboBox* languageCombo_ = nullptr;
     QPushButton* checkUpdatesBtn_ = nullptr;
+    QLabel* updatesVersionLabel_ = nullptr;
+
+    // Prompt notice card (per-profile, bottom of main page)
+    QCheckBox* promptEnabledCheck_ = nullptr;
+    QPlainTextEdit* promptEdit_ = nullptr;
+    QLabel* promptHintLabel_ = nullptr;
+    QLabel* promptStatusLabel_ = nullptr;
+    QPushButton* promptSaveBtn_ = nullptr;
+    QPushButton* promptResetBtn_ = nullptr;
 
     // Self-update (Velopack); nullptr in non-self-release builds.
     AppUpdateManager* updateMgr_ = nullptr;
@@ -241,6 +269,8 @@ private:
     uint64_t prevProfilesRevision_ = UINT64_MAX;
     bool loading_ = false;  // suppress dirty-tracking while populating
     bool dirty_ = false;    // form edited since last load/save
+    bool promptDirty_ = false; // prompt text edited since last load/save (checkbox saves immediately)
+    std::string promptLoadedId_;
     // reloadProfiles re-entry guard: the poll timer (and modal dialogs' nested
     // event loops) can trigger a reload while one is already rebuilding the
     // profile list and rows. Re-entry during that teardown is a use-after-free

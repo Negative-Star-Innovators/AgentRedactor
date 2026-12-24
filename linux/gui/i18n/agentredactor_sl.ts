@@ -79,8 +79,16 @@
       <translation>Dnevniki</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Nastavitve</translation>
+      <source>Language</source>
+      <translation>Jezik</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Posodobitve</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Poziv (prompt)</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Odstrani</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Nastavitve</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Prijavi težavo</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Nazaj</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Vključi poziv z obvestilom o zasebnosti v zahteve</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Pošlje se kot sistemsko navodilo, da UI razume označbe mesta in jih pravilno uporablja. Privzeti poziv je v angleščini.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Shrani poziv</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Ponastavi na privzeto</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Začnite pri zagonu</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Jezik</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Sistemsko privzeto</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Različica %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Napaka</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Motor je zavrnil profil. Za podrobnosti preverite dnevnik motorja.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profila ni bilo mogoče shraniti, ker se pogon Agent Redactor ne odziva. Zaprite in znova odprite Agent Redactor ter poskusite znova.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Ste prepričani? Ta operacija je trajna.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Poziva ni bilo mogoče shraniti. Pogon ni sprejel posodobitve.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Besedilo poziva ne sme biti prazno. Za obnovitev privzetega poziva uporabite Ponastavi na privzeto.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Ponastavim poziv na privzeto?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Želite svoj poziv po meri zamenjati s privzetim pozivom?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Podatki, ki bodo poslani</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Aplikacija: %1 (pogon %2)
+OS: %3 %4 | Arhitektura: %5
+Kanal: %6 | Paket: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

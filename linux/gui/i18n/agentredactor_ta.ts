@@ -79,8 +79,16 @@
       <translation>பதிவுகள்</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>அமைப்புகள்</translation>
+      <source>Language</source>
+      <translation>மொழி</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>புதுப்பிப்புகள்</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>ப்ராம்ப்ட்</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>அகற்று</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>அமைப்புகள்</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>சிக்கல் அறிக்கை அனுப்பு</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>பின்</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>கோரிக்கைகளில் தனியுரிமை அறிவிப்பு ப்ராம்ப்ட்டைச் சேர்</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>இடநிரப்பிகளை AI புரிந்துகொண்டு சரியாகப் பயன்படுத்த இது கணினி அறிவுறுத்தலாக அனுப்பப்படுகிறது. இயல்புநிலை ப்ராம்ப்ட் ஆங்கிலத்தில் உள்ளது.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>ப்ராம்ப்ட்டைச் சேமி</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>இயல்புநிலைக்கு மீட்டமை</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>துவக்கத்தில் தொடங்கவும்</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>மொழி</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>கணினி இயல்புநிலை</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>பதிப்பு %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>பிழை</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>இயந்திரம் சுயவிவரத்தை நிராகரித்தது. விவரங்களுக்கு என்ஜின் பதிவைச் சரிபார்க்கவும்.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Agent Redactor இயந்திரம் பதிலளிக்காததால் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. Agent Redactor ஐ மூடி மீண்டும் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>நீங்கள் உறுதியாக இருக்கிறீர்களா? இந்த செயல் நிரந்தரமானது.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>ப்ராம்ப்ட்டைச் சேமிக்க முடியவில்லை. இயந்திரம் புதுப்பிப்பை ஏற்கவில்லை.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>ப்ராம்ப்ட் உரை காலியாக இருக்கக்கூடாது. இயல்புநிலை ப்ராம்ப்ட்டை மீட்டெடுக்க "இயல்புநிலைக்கு மீட்டமை" என்பதைப் பயன்படுத்தவும்.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>ப்ராம்ப்ட்டை இயல்புநிலைக்கு மீட்டமைக்கவா?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>உங்கள் தனிப்பயன் ப்ராம்ப்ட்டை இயல்புநிலை ப்ராம்ப்ட்டுடன் மாற்றவா?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>அனுப்பப்படும் தகவல்</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>செயலி: %1 (இயந்திரம் %2)
+OS: %3 %4 | கட்டமைப்பு: %5
+சேனல்: %6 | தொகுப்பு: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

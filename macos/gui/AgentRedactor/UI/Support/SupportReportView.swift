@@ -64,24 +64,11 @@ struct SupportReportView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     GroupBox {
-                        Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 2) {
-                            GridRow {
-                                Text("App version: \(build.appVersion)")
-                                Text("Channel: \(build.channel)")
-                            }
-                            GridRow {
-                                Text("Engine version: \(build.engineVersion)")
-                                Text("Package: \(build.package)")
-                            }
-                            GridRow {
-                                Text("OS: macOS \(build.osVersion)")
-                                Text("Architecture: \(build.arch)")
-                            }
-                        }
-                        .accessibilityLabel(build.displayText)
-                        .font(.system(.caption, design: .monospaced))
-                        .textSelection(.enabled)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(build.displayText)
+                            .font(.system(.caption, design: .monospaced))
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .fixedSize(horizontal: false, vertical: true)
                     } label: {
                         LocText("SupportReport_BuildHeader.Text")
                     }

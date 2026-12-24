@@ -79,8 +79,16 @@
       <translation>Logy</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Nastavenia</translation>
+      <source>Language</source>
+      <translation>Jazyk</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Aktualizácie</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Výzva (prompt)</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Odstrániť</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Nastavenia</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Nahlásiť problém</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Späť</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Zahrnúť do požiadaviek výzvu s oznámením o ochrane súkromia</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Odosiela sa ako systémová inštrukcia, aby AI rozumela zástupným symbolom a správne ich používala. Predvolená výzva je v angličtine.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Uložiť výzvu</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Obnoviť predvolené</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Začnite pri zavádzaní</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Jazyk</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Predvolené systémom</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Verzia %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Chyba</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Motor odmietol profil. Podrobnosti nájdete v denníku motora.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profil sa nepodarilo uložiť, pretože jadro Agent Redactor neodpovedá. Zatvorte a znova otvorte Agent Redactor a potom to skúste znova.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Ste si istí? Táto operácia je trvalá.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Výzvu sa nepodarilo uložiť. Jadro aktualizáciu neprijalo.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Text výzvy nemôže byť prázdny. Na obnovenie predvolenej výzvy použite Obnoviť predvolené.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Obnoviť výzvu na predvolenú?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Nahradiť vašu vlastnú výzvu predvolenou výzvou?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Informácie, ktoré sa odošlú</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Aplikácia: %1 (jadro %2)
+OS: %3 %4 | Architektúra: %5
+Kanál: %6 | Balík: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

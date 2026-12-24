@@ -79,8 +79,16 @@
       <translation>Loglêers</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Instellings</translation>
+      <source>Language</source>
+      <translation>Taal</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Opdaterings</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Opdrag (Prompt)</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Verwyder</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Instellings</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Rapporteer 'n probleem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Terug</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Sluit privaatheidskennisgewing-opdrag by versoeke in</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Word as 'n stelselinstruksie gestuur sodat die KI plekhouers verstaan en dit korrek gebruik. Die verstekopdrag is in Engels.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Stoor opdrag</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Stel terug na verstek</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Begin op Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Taal</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Stelselverstek</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Weergawe %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Fout</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Die enjin het die profiel verwerp. Gaan die enjinlogboek na vir besonderhede.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Die profiel kon nie gestoor word nie omdat die enjin van Agent Redactor nie reageer nie. Maak Agent Redactor toe en maak dit weer oop, en probeer dan weer.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Is jy seker? Hierdie bewerking is permanent.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Kon nie die opdrag stoor nie. Die enjin het nie die opdatering aanvaar nie.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Opdragteks mag nie leeg wees nie. Gebruik "Stel terug na verstek" om die verstekopdrag te herstel.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Stel opdrag terug na verstek?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Vervang jou pasgemaakte opdrag met die verstekopdrag?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Inligting wat gestuur sal word</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Toep: %1 (enjin %2)
+Bedryfstelsel: %3 %4 | Argitektuur: %5
+Kanaal: %6 | Paket: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

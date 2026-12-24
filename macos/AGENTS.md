@@ -38,6 +38,26 @@ open macos/build/AgentRedactor.app
 
 ## Conventions
 
+- Settings & prompt layout: global Settings is a detail-pane view in
+  `RootView` (sidebar `settings.open` button above Report a problem;
+  `settings.back` button or selecting a profile returns to HomePage).
+  While Settings is open `RootView` sets `splitViewVisibility` to `.detailOnly`
+  (and holds it closed) so the profile sidebar is hidden like Windows.
+  Top bar has `settings.back` + bold `settings.title` (`SettingsPage_Title.Text`).
+  Content holds a near-top Privacy Policy `Link` (`settings.privacy-policy`;
+  required above fold for App Store rule 5.1.1(i) easy access), language,
+  start on login (reusing `TrayMenu_*` keys), `MasterPasswordCard`,
+  `LogsCard`, and `UpdatesCard` — always present: non-APPSTORE builds show the
+  `settings.check-updates` button, APPSTORE builds show no button and a
+  store-managed note (`MacSettings_UpdatesAppStoreManaged` translated in all 53
+  `macos/strings/<tag>/` overlays + manifest/xcstrings; Windows MSIX uses
+  `SettingsPage_Updates_StoreManaged`). `HomePage` is per-profile
+  cards plus `PromptCard` (`UI/Home/PromptCard.swift`) at the bottom.
+  `ApiKeyProfileModel` round-trips `prompt_enabled`, `prompt_custom`, and
+  server-computed `effective_prompt` on every profile PUT. On all GUI
+  platforms the prompt enable checkbox saves `prompt_enabled` immediately on
+  click; only prompt text edits use Save prompt.
+
 - The GUI mirrors the Windows/Linux thin-client architecture: read
   `<configDir>/control.json`, bearer-authenticated requests to
   `127.0.0.1:<port>`; `<configDir>` is
@@ -52,7 +72,16 @@ open macos/build/AgentRedactor.app
   catalog formatting rather than committing unrelated generator normalization.
   Mac-only strings use the `Mac*` prefix and live in `macos/strings/`.
   The 53-language list in `Localization/Languages.swift` stays in sync with
-  `SUPPORTED_LANGUAGES` in `core/include/constants.h`.
+  `SUPPORTED_LANGUAGES` in `core/include/constants.h`. All 25 `SupportReport_*`
+  keys and `Error_SaveProfileFailed` carry all 53 languages in the manifest and
+  xcstrings; keep non-en `SupportReport_*` values in sync with
+  `windows/Strings/<tag>/Resources.resw` when they change. macOS's
+  `SupportBuildMetadata.displayText` uses `LocFormat("SupportReport_BuildFormat.Text", ...)`
+  with `"macOS"` as the `{2}` OS-name argument so its labels translate from the
+  same template as Windows, and `SupportReportView`'s build GroupBox renders
+  `Text(build.displayText)` directly (never hardcoded label `Text` rows);
+  Linux's report build summary likewise uses a `tr()`
+  `%1`-`%7` source matched to that `.resw` value via `sync_ts.py`.
 - Master password: the GUI gates the engine's typed-password flow with
   LocalAuthentication and stores the secret in a device-only Keychain item.
   Touch ID never replaces the engine-side secret. Keychain failures are

@@ -751,4 +751,14 @@ Kanal: {5} | Pakett: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Viide: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopeeri viide</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Raportit ei saadetud: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Viip</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Kaasa päringutesse privaatsusteate viip</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Saadetakse süsteemijuhisena, et tehisintellekt mõistaks kohatäiteid ja kasutaks neid õigesti. Vaikeviip on inglise keeles.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Salvesta viip</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Taasta vaikeväärtus</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Kas taastada vaikeviip?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Kas asendada teie kohandatud viip vaikeviibaga?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Viiba tekst ei tohi olla tühi. Vaikeviiba taastamiseks kasutage valikut „Taasta vaikeväärtus“.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Viipa ei saanud salvestada. Mootor ei võtnud värskendust vastu.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profiili ei saanud salvestada, kuna Agent Redactori mootor ei reageeri. Sulgege ja avage Agent Redactor uuesti ning proovige siis uuesti.</value></data>
 </root>

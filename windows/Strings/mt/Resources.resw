@@ -751,4 +751,14 @@ Kanal: {5} | Pakkett: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenza: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Ikkopja r-referenza</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Ir-rapport ma ntbagħatx: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Inkludi l-prompt tal-avviż tal-privatezza fit-talbiet</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Jintbagħat bħala struzzjoni tas-sistema sabiex l-IA tifhem il-placeholders u tużahom b'mod korrett. Il-prompt default huwa bl-Ingliż.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Issejvja l-prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Irrisettja għad-default</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Tirrisettja l-prompt għad-default?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Tissostitwixxi l-prompt personalizzat tiegħek bil-prompt default?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>It-test tal-prompt ma jistax ikun vojt. Uża "Irrisettja għad-default" biex tirrestawra l-prompt default.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Ma setax jiġi ssejvjat il-prompt. Il-magna ma aċċettatx l-aġġornament.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Il-profil ma setax jiġi ssejvjat għax il-magna ta' Agent Redactor mhix qed tirrispondi. Agħlaq u erġa' iftaħ Agent Redactor, imbagħad erġa' pprova.</value></data>
 </root>

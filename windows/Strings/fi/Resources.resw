@@ -751,4 +751,14 @@ Kanava: {5} | Paketti: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Viite: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopioi viite</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Raporttia ei lähetetty: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Kehote</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Sisällytä tietosuojailmoituskehote pyyntöihin</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Lähetetään järjestelmäohjeena, jotta tekoäly ymmärtää paikkamerkit ja käyttää niitä oikein. Oletuskehote on englanniksi.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Tallenna kehote</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Palauta oletusasetukset</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Palautetaanko kehote oletukseksi?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Korvataanko mukautettu kehote oletuskehotteella?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Kehoteteksti ei voi olla tyhjä. Palauta oletuskehote valitsemalla Palauta oletusasetukset.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Kehotetta ei voitu tallentaa. Moottori ei hyväksynyt päivitystä.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profiilia ei voitu tallentaa, koska Agent Redactor -moottori ei vastaa. Sulje ja avaa Agent Redactor uudelleen ja yritä sitten uudelleen.</value></data>
 </root>

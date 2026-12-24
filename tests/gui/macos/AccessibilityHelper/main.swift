@@ -68,6 +68,12 @@ func findIdentifier(_ pid: pid_t, _ identifier: String) -> AXUIElement? {
     }
 }
 
+func checkboxValue(_ element: AXUIElement) -> Bool? {
+    guard let v = attribute(element, kAXValueAttribute) else { return nil }
+    if let n = v as? NSNumber { return n.boolValue }
+    return nil
+}
+
 func press(_ element: AXUIElement, _ description: String) throws {
     _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
     let result = AXUIElementPerformAction(element, kAXPressAction as CFString)
@@ -124,7 +130,7 @@ func run(_ arguments: [String]) throws {
     try requireAccessibility()
     let command = arguments[1]
     var pid: pid_t = 0
-    if ["wait-window", "window-count", "activate", "click", "click-title", "set-text", "get-text", "select-popup", "exists", "close-window", "dump"].contains(command) {
+    if ["wait-window", "window-count", "activate", "click", "click-title", "set-text", "get-text", "select-popup", "set-checked", "exists", "close-window", "dump"].contains(command) {
         guard arguments.count >= 3, let parsed = Int32(arguments[2]) else {
             throw HelperError.invalidArguments
         }
@@ -164,12 +170,47 @@ func run(_ arguments: [String]) throws {
     case "activate":
         try activate(pid)
     case "click":
-        guard arguments.count == 4, let element = findIdentifier(pid, arguments[3]) else {
-            throw HelperError.elementNotFound(arguments.count == 4 ? arguments[3] : "identifier")
+        guard arguments.count == 4 else { throw HelperError.invalidArguments }
+        try activate(pid)
+        guard let element = findIdentifier(pid, arguments[3]) else {
+            throw HelperError.elementNotFound(arguments[3])
         }
         try press(element, arguments[3])
+    case "set-checked":
+        guard arguments.count == 5, let desired = Bool(arguments[4]) else {
+            throw HelperError.invalidArguments
+        }
+        try activate(pid)
+        Thread.sleep(forTimeInterval: 0.2)
+        let targetValue: CFTypeRef = desired ? (true as CFTypeRef) : (false as CFTypeRef)
+        var matched = false
+        for attempt in 0..<6 {
+            guard let element = findIdentifier(pid, arguments[3]) else {
+                throw HelperError.elementNotFound(arguments[3])
+            }
+            if checkboxValue(element) == desired {
+                matched = true
+                break
+            }
+            _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
+            Thread.sleep(forTimeInterval: 0.15)
+            var settable: DarwinBoolean = false
+            if attempt < 3,
+               AXUIElementIsAttributeSettable(element, kAXValueAttribute as CFString, &settable) == .success,
+               settable.boolValue {
+                _ = AXUIElementSetAttributeValue(element, kAXValueAttribute as CFString, targetValue)
+            } else {
+                _ = AXUIElementPerformAction(element, kAXPressAction as CFString)
+            }
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+        guard matched else {
+            throw HelperError.actionFailed(arguments[3], AXError(rawValue: -25200)!)
+        }
+        print("OK")
     case "click-title":
         guard arguments.count == 4 else { throw HelperError.invalidArguments }
+        try activate(pid)
         guard let element = find(windows(application(pid: pid)), matching: {
             attribute($0, kAXTitleAttribute) as? String == arguments[3]
         }) else {

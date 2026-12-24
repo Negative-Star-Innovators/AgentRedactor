@@ -751,4 +751,14 @@ Csatorna: {5} | Csomag: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Hivatkozás: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Hivatkozás másolása</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>A jelentés nem lett elküldve: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Adatvédelmi tájékoztató prompt belefoglalása a kérésekbe</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Rendszerutasításként kerül elküldésre, hogy az MI megértse és helyesen használja a helyőrzőket. Az alapértelmezett prompt angol nyelvű.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Prompt mentése</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Alapértelmezés visszaállítása</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Visszaállítja a promptot az alapértelmezettre?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Lecseréli az egyéni promptot az alapértelmezett promptra?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>A prompt szövege nem lehet üres. Az alapértelmezett prompt visszaállításához használja az Alapértelmezés visszaállítása gombot.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>A prompt mentése nem sikerült. A motor nem fogadta el a frissítést.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>A profil mentése nem sikerült, mert az Agent Redactor motorja nem válaszol. Zárja be, majd nyissa meg újra az Agent Redactor alkalmazást, és próbálja meg ismét.</value></data>
 </root>

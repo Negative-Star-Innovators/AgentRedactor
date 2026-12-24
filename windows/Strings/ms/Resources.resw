@@ -751,4 +751,14 @@ Saluran: {5} | Pakej: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Rujukan: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Salin rujukan</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Laporan tidak dihantar: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Sertakan prompt notis privasi dalam permintaan</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Dihantar sebagai arahan sistem supaya AI memahami pemegang tempat dan menggunakannya dengan betul. Prompt lalai adalah dalam bahasa Inggeris.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Simpan prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Tetapkan semula ke lalai</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Tetapkan semula prompt ke lalai?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Gantikan prompt tersuai anda dengan prompt lalai?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Teks prompt tidak boleh kosong. Gunakan "Tetapkan semula ke lalai" untuk memulihkan prompt lalai.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Tidak dapat menyimpan prompt. Enjin tidak menerima kemas kini.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profil tidak dapat disimpan kerana enjin Agent Redactor tidak bertindak balas. Tutup dan buka semula Agent Redactor, kemudian cuba lagi.</value></data>
 </root>

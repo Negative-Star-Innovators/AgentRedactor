@@ -79,8 +79,16 @@
       <translation>Loggar</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Inställningar</translation>
+      <source>Language</source>
+      <translation>Språk</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Uppdateringar</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Ta bort</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Inställningar</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Rapportera ett problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Tillbaka</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Inkludera prompt för sekretessmeddelande i begäranden</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Skickas som en systeminstruktion så att AI:n förstår platshållare och använder dem korrekt. Standardprompten är på engelska.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Spara prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Återställ till standard</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Börja på Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Språk</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Systemstandard</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Version %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Fel</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Motorn avvisade profilen. Kontrollera motorloggen för detaljer.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Det gick inte att spara profilen eftersom motorn i Agent Redactor inte svarar. Stäng och öppna Agent Redactor igen och försök sedan igen.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Är du säker? Denna åtgärd kan inte ångras.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Det gick inte att spara prompten. Motorn godkände inte uppdateringen.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Prompttexten får inte vara tom. Använd Återställ till standard för att återställa standardprompten.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Återställa prompten till standard?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Vill du ersätta din anpassade prompt med standardprompten?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Information som kommer att skickas</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>App: %1 (motor %2)
+OS: %3 %4 | Arkitektur: %5
+Kanal: %6 | Paket: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

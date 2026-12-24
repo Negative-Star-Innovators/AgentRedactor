@@ -751,4 +751,14 @@ Kanal: {5} | Paket: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenca: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopiraj referencu</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Izvješće nije poslano: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Upit (prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Uključi upit obavijesti o privatnosti u zahtjeve</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Šalje se kao uputa sustava kako bi AI razumio rezervirana mjesta i ispravno ih koristio. Zadani upit je na engleskom jeziku.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Spremi upit</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Vrati na zadano</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Vratiti upit na zadano?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Zamijeniti prilagođeni upit zadanim upitom?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Tekst upita ne može biti prazan. Upotrijebite Vrati na zadano za vraćanje zadanog upita.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Nije moguće spremiti upit. Mehanizam nije prihvatio ažuriranje.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Nije moguće spremiti profil jer mehanizam aplikacije Agent Redactor ne reagira. Zatvorite i ponovno otvorite Agent Redactor, zatim pokušajte ponovno.</value></data>
 </root>

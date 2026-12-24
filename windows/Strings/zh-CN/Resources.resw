@@ -751,4 +751,14 @@
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>参考编号：{0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>复制编号</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>报告未发送：{0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>提示词</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>在请求中包含隐私声明提示词</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>作为系统指令发送，以便 AI 理解占位符并正确使用它们。默认提示词为英文。</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>保存提示词</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>恢复默认</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>将提示词恢复为默认？</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>是否用默认提示词替换您的自定义提示词？</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>提示词文本不能为空。请使用“恢复默认”来还原默认提示词。</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>无法保存提示词。引擎未接受此更新。</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>无法保存配置文件，因为 Agent Redactor 引擎无响应。请关闭并重新打开 Agent Redactor，然后再试一次。</value></data>
 </root>

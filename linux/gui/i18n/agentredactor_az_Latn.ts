@@ -79,8 +79,16 @@
       <translation>Qeydlər</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Parametrlər</translation>
+      <source>Language</source>
+      <translation>Dil</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Yeniləmələr</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Sil</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Parametrlər</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Problem barədə hesabat ver</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Geri</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Sorğulara məxfilik bildirişi promptunu daxil et</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Süni intellektin yer tutucuları başa düşməsi və düzgün istifadə etməsi üçün sistem təlimatı kimi göndərilir. Standart prompt ingilis dilindədir.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Promptu yadda saxla</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Standarta sıfırla</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Boot-da başlayın</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Dil</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Sistem standartı</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versiya %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Xəta</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Mühərrik profili rədd etdi. Təfərrüatlar üçün mühərrik jurnalını yoxlayın.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Agent Redactor mühərriki cavab vermədiyi üçün profil yadda saxlanıla bilmədi. Agent Redactor-u bağlayıb yenidən açın, sonra yenidən cəhd edin.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>əminsən? Bu əməliyyat daimidir.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Promptu yadda saxlamaq mümkün olmadı. Mühərrik yeniləməni qəbul etmədi.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Prompt mətni boş ola bilməz. Standart promptu bərpa etmək üçün "Standarta sıfırla" seçimindən istifadə edin.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Prompt standarta sıfırlansın?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Fərdi promptunuz standart promptla əvəz edilsin?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Göndəriləcək məlumatlar</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Tətbiq: %1 (mühərrik %2)
+ƏS: %3 %4 | Arxitektura: %5
+Kanal: %6 | Paket: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

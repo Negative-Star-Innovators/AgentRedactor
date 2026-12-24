@@ -79,8 +79,16 @@
       <translation>Naplók</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Beállítások</translation>
+      <source>Language</source>
+      <translation>Nyelv</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Frissítések</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Eltávolítás</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Beállítások</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Probléma jelentése</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Vissza</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Adatvédelmi tájékoztató prompt belefoglalása a kérésekbe</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Rendszerutasításként kerül elküldésre, hogy az MI megértse és helyesen használja a helyőrzőket. Az alapértelmezett prompt angol nyelvű.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Prompt mentése</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Alapértelmezés visszaállítása</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Indítsa el a Boot-on</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Nyelv</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Rendszer alapértelmezett</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Verzió %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Hiba</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>A motor elutasította a profilt. A részletekért ellenőrizze a motornaplót.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>A profil mentése nem sikerült, mert az Agent Redactor motorja nem válaszol. Zárja be, majd nyissa meg újra az Agent Redactor alkalmazást, és próbálja meg ismét.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Biztos benne? Ez a művelet végleges.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>A prompt mentése nem sikerült. A motor nem fogadta el a frissítést.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>A prompt szövege nem lehet üres. Az alapértelmezett prompt visszaállításához használja az Alapértelmezés visszaállítása gombot.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Visszaállítja a promptot az alapértelmezettre?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Lecseréli az egyéni promptot az alapértelmezett promptra?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Elküldésre kerülő adatok</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Alkalmazás: %1 (motor %2)
+OS: %3 %4 | Architektúra: %5
+Csatorna: %6 | Csomag: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

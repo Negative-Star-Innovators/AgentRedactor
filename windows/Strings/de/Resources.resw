@@ -751,4 +751,14 @@ Kanal: {5} | Paket: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenz: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Referenz kopieren</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Bericht nicht gesendet: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Datenschutzhinweis-Prompt in Anfragen einfügen</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Wird als Systemanweisung gesendet, damit die KI Platzhalter versteht und richtig verwendet. Der Standard-Prompt ist auf Englisch.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Prompt speichern</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Auf Standard zurücksetzen</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Prompt auf Standard zurücksetzen?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Ihren benutzerdefinierten Prompt durch den Standard-Prompt ersetzen?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Der Prompt-Text darf nicht leer sein. Verwenden Sie „Auf Standard zurücksetzen“, um den Standard-Prompt wiederherzustellen.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Der Prompt konnte nicht gespeichert werden. Die Engine hat die Aktualisierung nicht akzeptiert.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Das Profil konnte nicht gespeichert werden, da die Engine von Agent Redactor nicht reagiert. Schließen Sie Agent Redactor, öffnen Sie die App erneut und versuchen Sie es dann noch einmal.</value></data>
 </root>

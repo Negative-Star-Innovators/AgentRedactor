@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Không, không hỏi lại</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Khởi động khi đăng nhập</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Chính sách quyền riêng tư</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Các bản cập nhật được quản lý bởi App Store.</value></data>
 </root>

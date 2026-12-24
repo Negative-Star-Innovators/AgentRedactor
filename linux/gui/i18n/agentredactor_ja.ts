@@ -79,8 +79,16 @@
       <translation>ログ</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>設定</translation>
+      <source>Language</source>
+      <translation>言語</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>更新</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>プロンプト</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>削除</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>設定</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>問題を報告</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>戻る</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>リクエストにプライバシー通知プロンプトを含める</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>AI がプレースホルダーを理解して正しく使用できるように、システム指示として送信されます。既定のプロンプトは英語です。</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>プロンプトを保存</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>既定値にリセット</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>ブート時に開始</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>言語</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>システム既定</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>バージョン %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>エラー</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>エンジンがプロファイルを拒否しました。詳細については、エンジン ログを確認してください。</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Agent Redactor エンジンが応答しないため、プロファイルを保存できませんでした。Agent Redactor を閉じて再度開いてから、もう一度お試しください。</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>よろしいですか？この操作は元に戻せません。</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>プロンプトを保存できませんでした。エンジンが更新を受け入れませんでした。</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>プロンプトのテキストを空にすることはできません。既定のプロンプトを復元するには「既定値にリセット」を使用してください。</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>プロンプトを既定値にリセットしますか？</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>カスタム プロンプトを既定のプロンプトに置き換えますか？</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>送信される情報</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>アプリ: %1 (エンジン %2)
+OS: %3 %4 | アーキテクチャ: %5
+チャネル: %6 | パッケージ: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

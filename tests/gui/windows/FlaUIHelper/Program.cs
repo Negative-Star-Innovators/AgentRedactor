@@ -283,6 +283,8 @@ namespace FlaUIHelper
                     {
                         case "click":
                             return Click(automation, args);
+                        case "select-combo":
+                            return SelectComboItem(automation, args);
                         case "set-text":
                             return SetText(automation, args);
                         case "add-keyword":
@@ -566,11 +568,96 @@ namespace FlaUIHelper
             return window;
         }
 
+        private static bool _autoNavigating = false;
+
+        private static readonly System.Collections.Generic.HashSet<string> SettingsControlIds =
+            new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal)
+            {
+                "RequirePasswordCheck", "EnableLoggingCheck", "ShowSensitiveCheck",
+                "OpenLogBtn", "OpenFolderBtn", "ClearLogsBtn", "SettingsLanguageCombo",
+                "SettingsStartOnBootToggle", "SettingsCheckUpdatesButton", "SettingsBackButton",
+            };
+
+        private static readonly System.Collections.Generic.HashSet<string> HomeControlIds =
+            new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal)
+            {
+                "ProfileList", "ProfileNameBox", "PortBox", "UrlBox", "ApiKeyBox",
+                "SaveProfileBtn", "AddProfileBtn", "RemoveProfileBtn", "AddRegexBtn",
+                "NewRegexBox", "AddKeywordBtn", "NewKeywordBox", "UseOpenAISwitch",
+                "ConfidenceThresholdBox", "CaseSensitiveCheck", "ShowKeyCheck",
+                "ClearStatisticsBtn", "ClearMatchesBtn", "StatsBlock", "MatchesList",
+                "PromptTextBox", "PromptSaveBtn", "PromptResetBtn", "PromptEnableCheck",
+            };
+
+        private static bool IsHomeOnlyControlId(string id)
+        {
+            if (HomeControlIds.Contains(id)) return true;
+            return id.StartsWith("Keyword", System.StringComparison.Ordinal)
+                || id.StartsWith("Regex", System.StringComparison.Ordinal)
+                || id.StartsWith("PiiType", System.StringComparison.Ordinal)
+                || id.StartsWith("PiiCheckBox", System.StringComparison.Ordinal);
+        }
+
         private static AutomationElement FindByAutomationId(Window window, string id)
+        {
+            if (!_autoNavigating && id != "SettingsButton" && id != "SettingsBackButton")
+            {
+                try
+                {
+                    var present = window.FindFirstDescendant(x => x.ByAutomationId(id));
+                    if (present == null)
+                    {
+                        if (SettingsControlIds.Contains(id)) TryOpenSettingsPage(window);
+                        else if (IsHomeOnlyControlId(id)) TryOpenHomePage(window);
+                    }
+                }
+                catch
+                {
+                    // Best-effort navigation only; fall through to normal retry find.
+                }
+            }
+            return FindByAutomationIdRaw(window, id, ControlFindTimeout);
+        }
+
+        private static AutomationElement FindByAutomationIdRaw(Window window, string id, TimeSpan timeout)
         {
             return Retry.WhileNull(() =>
                 window.FindFirstDescendant(x => x.ByAutomationId(id)),
-                ControlFindTimeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
+                timeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
+        }
+
+        private static void TryOpenSettingsPage(Window window)
+        {
+            if (window.FindFirstDescendant(x => x.ByAutomationId("SettingsLanguageCombo")) != null) return;
+            var btn = window.FindFirstDescendant(x => x.ByAutomationId("SettingsButton"));
+            if (btn == null) return;
+            _autoNavigating = true;
+            try
+            {
+                InvokeElement(btn);
+                FindByAutomationIdRaw(window, "SettingsLanguageCombo", TimeSpan.FromSeconds(8));
+            }
+            finally
+            {
+                _autoNavigating = false;
+            }
+        }
+
+        private static void TryOpenHomePage(Window window)
+        {
+            if (window.FindFirstDescendant(x => x.ByAutomationId("ProfileNameBox")) != null) return;
+            var btn = window.FindFirstDescendant(x => x.ByAutomationId("SettingsBackButton"));
+            if (btn == null) return;
+            _autoNavigating = true;
+            try
+            {
+                InvokeElement(btn);
+                FindByAutomationIdRaw(window, "ProfileNameBox", TimeSpan.FromSeconds(8));
+            }
+            finally
+            {
+                _autoNavigating = false;
+            }
         }
 
         private static AutomationElement FindByName(Window window, string name)
@@ -2760,6 +2847,61 @@ namespace FlaUIHelper
             var element = FindByAutomationId(window, id);
             if (element == null) throw new InvalidOperationException($"Control '{id}' not found.");
             InvokeElement(element);
+            Thread.Sleep(SettleDelayMs);
+            Console.WriteLine("OK");
+            return 0;
+        }
+
+        private static int SelectComboItem(UIA3Automation automation, string[] args)
+        {
+            string id = GetArg(args, "--id");
+            string itemText = GetArg(args, "--value");
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(itemText)) return 1;
+            var window = PrepareWindow(automation);
+            var comboEl = FindByAutomationId(window, id);
+            if (comboEl == null) throw new InvalidOperationException($"Control '{id}' not found.");
+
+            bool expanded = false;
+            try
+            {
+                if (comboEl.Patterns.ExpandCollapse.IsSupported)
+                {
+                    comboEl.Patterns.ExpandCollapse.Pattern.Expand();
+                    expanded = true;
+                }
+            }
+            catch { }
+            if (!expanded)
+            {
+                try { comboEl.Click(); } catch { }
+            }
+            Thread.Sleep(300);
+
+            AutomationElement item = null;
+            for (int attempt = 0; attempt < 20 && item == null; attempt++)
+            {
+                item = comboEl.FindFirstDescendant(x => x.ByControlType(ControlType.ListItem).And(x.ByName(itemText)))
+                    ?? window.FindFirstDescendant(x => x.ByControlType(ControlType.ListItem).And(x.ByName(itemText)))
+                    ?? automation.GetDesktop().FindFirstDescendant(x => x.ByControlType(ControlType.ListItem).And(x.ByName(itemText)));
+                if (item == null) Thread.Sleep(100);
+            }
+            if (item == null)
+            {
+                var visible = window.FindAllDescendants(x => x.ByControlType(ControlType.ListItem))
+                    .Take(25).Select(x => x.Name).ToArray();
+                try { if (comboEl.Patterns.ExpandCollapse.IsSupported) comboEl.Patterns.ExpandCollapse.Pattern.Collapse(); } catch { }
+                throw new InvalidOperationException(
+                    $"Dropdown item '{itemText}' not found for '{id}'. Candidate ListItem names: {string.Join(" | ", visible)}");
+            }
+
+            if (item.Patterns.SelectionItem.IsSupported)
+            {
+                item.Patterns.SelectionItem.Pattern.Select();
+            }
+            else
+            {
+                item.Click();
+            }
             Thread.Sleep(SettleDelayMs);
             Console.WriteLine("OK");
             return 0;

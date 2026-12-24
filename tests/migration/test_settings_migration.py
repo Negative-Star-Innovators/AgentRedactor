@@ -24,15 +24,16 @@ FIXTURES = Path(__file__).parent / "fixtures" / "settings"
 APP_DEFAULTS = {
     "app_language": "",
     "logging_enabled": False,
-    "settings_version": 2,
+    "settings_version": 3,
     "start_on_boot": True,
 }
 
 
-def _v1_fixtures() -> list[Path]:
+def _migration_fixtures() -> list[Path]:
     return sorted(
         p
-        for p in FIXTURES.glob("v1_*.json")
+        for pattern in ("v1_*.json", "v2_*.json")
+        for p in FIXTURES.glob(pattern)
         if not p.name.endswith(".expected.json")
     )
 
@@ -41,8 +42,8 @@ def _expected_path(fixture: Path) -> Path:
     return fixture.with_name(fixture.name.replace(".json", ".expected.json"))
 
 
-@pytest.mark.parametrize("fixture", _v1_fixtures(), ids=lambda p: p.name)
-def test_v1_fixture_migrates_to_v2(fixture: Path, run_selftest, tmp_path):
+@pytest.mark.parametrize("fixture", _migration_fixtures(), ids=lambda p: p.name)
+def test_older_fixture_migrates_to_current(fixture: Path, run_selftest, tmp_path):
     expected_path = _expected_path(fixture)
     assert expected_path.is_file(), f"missing expected-output fixture {expected_path}"
 
@@ -55,12 +56,12 @@ def test_v1_fixture_migrates_to_v2(fixture: Path, run_selftest, tmp_path):
     migrated = json.loads((tmp_path / "settings.json").read_text(encoding="utf-8"))
     expected = json.loads(expected_path.read_text(encoding="utf-8"))
     assert migrated == expected
-    assert migrated["settings_version"] == 2
+    assert migrated["settings_version"] == 3
     assert "verbose_logging" not in migrated
 
 
-def test_v2_fixture_is_left_untouched(run_selftest, tmp_path):
-    fixture = FIXTURES / "v2_defaults.json"
+def test_v3_fixture_is_left_untouched(run_selftest, tmp_path):
+    fixture = FIXTURES / "v3_defaults.json"
     original_bytes = fixture.read_bytes()
     shutil.copy(fixture, tmp_path / "settings.json")
 
@@ -107,7 +108,7 @@ def test_wrong_typed_values_do_not_crash(run_selftest, tmp_path):
     assert "SETTINGS_MIGRATION_OK" in result.stdout
 
     repaired = json.loads((tmp_path / "settings.json").read_text(encoding="utf-8"))
-    assert repaired["settings_version"] == 2
+    assert repaired["settings_version"] == 3
     assert repaired["logging_enabled"] is False
     assert repaired["app_language"] == ""
 

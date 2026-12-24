@@ -79,8 +79,16 @@
       <translation>Logfichieren</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Astellungen</translation>
+      <source>Language</source>
+      <translation>Sprooch</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Aktualiséierungen</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Ewechhuelen</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Astellungen</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Problem mellen</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Zréck</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Prompt mam Dateschutzhiwäis an Ufroen abannen</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Gëtt als Systeminstruktioun geschéckt, fir datt d'KI Plazhaler versteet a richteg benotzt. De Standard-Prompt ass op Englesch.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Prompt späicheren</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Op Standard zrécksetzen</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Start op Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Sprooch</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Systemstandard</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versioun %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Fehler</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>De Motor huet de Profil refuséiert. Kuckt de Motorlog fir Detailer.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>De Profil konnt net gespäichert ginn, well d'Engine vun Agent Redactor net reagéiert. Maacht Agent Redactor zou an erëm op, a probéiert et dann nach eng Kéier.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Sidd Dir sécher? Dës Operatioun kann net réckgängeg gemaach ginn.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>De Prompt konnt net gespäichert ginn. D'Engine huet d'Aktualiséierung net ugeholl.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>De Prompt-Text däerf net eidel sinn. Benotzt „Op Standard zrécksetzen“, fir de Standard-Prompt erëmhierzestellen.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Prompt op Standard zrécksetzen?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Äre benotzerdefinéierte Prompt duerch de Standard-Prompt ersetzen?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Informatiounen, déi geschéckt ginn</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>App: %1 (Engine %2)
+OS: %3 %4 | Arch: %5
+Kanal: %6 | Pak: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

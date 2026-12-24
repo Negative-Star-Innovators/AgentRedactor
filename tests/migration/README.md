@@ -14,10 +14,13 @@ pointing at a temp dir seeded with a fixture `settings.json`, then asserts on
 exit code, the `SETTINGS_MIGRATION_OK` stdout marker, and the resulting file:
 
 - **v1 fixtures** (`fixtures/settings/v1_*.json` + matching `.expected.json`):
-  an unversioned (schema v1) file is migrated to schema v2 —
-  `settings_version == 2`, `verbose_logging` renamed to `logging_enabled`,
+  an unversioned (schema v1) file is migrated to the current schema —
+  `settings_version == 3`, `verbose_logging` renamed to `logging_enabled`,
   every other key preserved. Compared against the fixture's `.expected.json`.
-- **v2 fixture** (`fixtures/settings/v2_defaults.json`): a current-schema file
+- **v2 fixtures** (`fixtures/settings/v2_*.json` + matching `.expected.json`): a v2 file
+  is migrated to schema v3 (`settings_version == 3` and `prompt_enabled` added to
+  profiles that lacked it).
+- **v3 fixture** (`fixtures/settings/v3_defaults.json`): a current-schema file
   (a snapshot of the defaults exactly as the app writes them) must be left
   **byte-identical** — the app must not rewrite it.
 - **Corrupt JSON**: a truncated file is backed up to
@@ -108,7 +111,7 @@ The full self-release upgrade E2E:
    and statistics. The protected case also unlocks, locks, saves a global
    setting while locked, and unlocks again before checking all fields.
 7. Runs `--selftest-migrate-settings` on the upgraded install and asserts the
-   seeded settings survived (`settings_version == 2`, values preserved, no
+   seeded settings survived (`settings_version == 3`, values preserved, no
    `verbose_logging`).
 
 It is **opt-in** and skipped unless `AGENTREDACTOR_UPGRADE_TEST=1`:
@@ -145,7 +148,7 @@ Follow `windows/AGENTS.md`, section **"Changing the settings schema"**:
    post-migration form as `v<N>_<short_description>.expected.json`. The
    parametrized test in `test_settings_migration.py` picks up every
    `v1_*`/`v<N>_*` pair automatically.
-3. Refresh the current-defaults snapshot (`v2_defaults.json`, renamed to the
+3. Refresh the current-defaults snapshot (`v3_defaults.json`, renamed to the
    new schema version) — `scripts/new-release.ps1` regenerates a per-version
    snapshot (`v<Version>.json`) automatically when a Release exe is present.
 

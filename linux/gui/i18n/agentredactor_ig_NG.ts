@@ -79,8 +79,16 @@
       <translation>Logs</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Ntọala</translation>
+      <source>Language</source>
+      <translation>Asụsụ</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Mmelite</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Ntụziaka (Prompt)</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Wepụ</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Ntọala</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Kpesa nsogbu</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>N'azụ</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Tinye ntụziaka ọkwa nzuzo n'ime arịrịọ</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>A na-eziga ya dị ka ntụziaka sistemụ ka AI ghọta ebe njide ma jiri ha mee ihe nke ọma. Ntụziaka ndabere dị n'asụsụ Bekee.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Chekwaa ntụziaka</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Tọgharịa na ndabere</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Bido na buut</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Asụsụ</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Nke ndabere nke usoro</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Ụdị %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Mmehie</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Injin ahụ jụrụ profaịlụ. Lelee ndekọ engine maka nkọwa.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Enweghị ike ichekwa profaịlụ ahụ n'ihi na injin Agent Redactor anaghị azaghachi. Mechie ma mepee Agent Redactor ọzọ, wee nwaa ọzọ.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Ị doro anya? Ọrụ a adịghị agbanwe agbanwe.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Enweghị ike ichekwa ntụziaka ahụ. Injin anabataghị mmelite ahụ.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Ederede ntụziaka enweghị ike ịbụ oghere. Jiri "Tọgharịa na ndabere" weghachite ntụziaka ndabere.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Tọgharịa ntụziaka na ndabere?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Dochie ntụziaka ahaziri gị na ntụziaka ndabere?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Ozi a ga-ezipu</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Ngwa: %1 (injin %2)
+OS: %3 %4 | Arch: %5
+Ọwa: %6 | Ngwugwu: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

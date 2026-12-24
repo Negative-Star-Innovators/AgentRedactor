@@ -79,8 +79,16 @@
       <translation>Mga Log</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Settings</translation>
+      <source>Language</source>
+      <translation>Wika</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Mga Update</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Alisin</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Settings</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Mag-ulat ng problema</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Bumalik</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Isama ang prompt ng abiso sa privacy sa mga kahilingan</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Ipinapadala bilang tagubilin ng system upang maunawaan ng AI ang mga placeholder at magamit ang mga ito nang tama. Ang default na prompt ay nasa Ingles.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>I-save ang prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>I-reset sa default</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Magsimula sa Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Wika</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>System default</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Bersyon %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Error</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Tinanggihan ng makina ang profile. Suriin ang log ng engine para sa mga detalye.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Hindi ma-save ang profile dahil hindi tumutugon ang engine ng Agent Redactor. Isara at buksan muli ang Agent Redactor, pagkatapos ay subukan muli.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Sigurado ka ba? Permanenteng operasyon ito.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Hindi ma-save ang prompt. Hindi tinanggap ng engine ang update.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Hindi maaaring walang laman ang text ng prompt. Gamitin ang "I-reset sa default" upang maibalik ang default na prompt.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>I-reset ang prompt sa default?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Palitan ang iyong custom na prompt ng default na prompt?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Impormasyong ipapadala</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

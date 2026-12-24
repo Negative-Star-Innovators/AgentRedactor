@@ -751,4 +751,14 @@ Tasha: {5} | Kunshi: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Lambar shaida: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kwafi lambar</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Ba a aika rahoto ba: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Umarni (Prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Haɗa umarnin sanarwar keɓantawa a cikin buƙatu</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Ana aika shi azaman umarnin tsari don AI ya fahimci wuraren ajiya kuma ya yi amfani da su daidai. Umarnin tsoho yana cikin Turanci.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Ajiye umarni</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Sake saita zuwa tsoho</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>A sake saita umarni zuwa tsoho?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>A maye gurbin umarninka na keɓaɓɓe da umarnin tsoho?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Rubutun umarni ba zai iya zama fanko ba. Yi amfani da "Sake saita zuwa tsoho" don dawo da umarnin tsoho.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Ba a iya ajiye umarnin ba. Injin bai karɓi sabuntawar ba.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Ba a iya ajiye bayanan martabar ba saboda injin Agent Redactor ba ya amsawa. Rufe ka sake buɗe Agent Redactor, sannan ka sake gwadawa."</value></data>
 </root>

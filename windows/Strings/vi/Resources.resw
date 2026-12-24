@@ -751,4 +751,14 @@ Kênh: {5} | Gói: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Mã tham chiếu: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Sao chép mã</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Chưa gửi được báo cáo: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Câu lệnh (Prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Bao gồm câu lệnh thông báo quyền riêng tư trong các yêu cầu</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Được gửi dưới dạng chỉ dẫn hệ thống để AI hiểu các trình giữ chỗ và sử dụng chúng chính xác. Câu lệnh mặc định bằng tiếng Anh.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Lưu câu lệnh</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Đặt lại về mặc định</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Đặt lại câu lệnh về mặc định?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Thay thế câu lệnh tùy chỉnh của bạn bằng câu lệnh mặc định?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Nội dung câu lệnh không được để trống. Hãy dùng "Đặt lại về mặc định" để khôi phục câu lệnh mặc định.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Không thể lưu câu lệnh. Công cụ xử lý không chấp nhận bản cập nhật.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Không thể lưu hồ sơ vì công cụ xử lý Agent Redactor không phản hồi. Hãy đóng và mở lại Agent Redactor, sau đó thử lại.</value></data>
 </root>

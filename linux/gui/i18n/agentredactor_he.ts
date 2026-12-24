@@ -79,8 +79,16 @@
       <translation>יומנים</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>הגדרות</translation>
+      <source>Language</source>
+      <translation>שפה</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>עדכונים</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>הנחיה (Prompt)</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>הסר</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>הגדרות</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>דווח על בעיה</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>חזור</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>כלול הנחיית הודעת פרטיות בבקשות</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>נשלח כהנחיית מערכת כדי שהבינה המלאכותית תבין מצייני מיקום ותשתמש בהם כראוי. הנחיית ברירת המחדל היא באנגלית.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>שמור הנחיה</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>אפס לברירת המחדל</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>התחל באתחול</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>שפה</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>ברירת מחדל של המערכת</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>גרסה %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>שגיאה</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>המנוע דחה את הפרופיל. עיין ביומן המנוע לפרטים.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>לא ניתן היה לשמור את הפרופיל מכיוון שמנוע Agent Redactor אינו מגיב. סגור ופתח מחדש את Agent Redactor, ולאחר מכן נסה שוב.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>האם אתה בטוח? פעולה זו היא קבועה.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>לא ניתן היה לשמור את ההנחיה. המנוע לא קיבל את העדכון.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>טקסט ההנחיה אינו יכול להיות ריק. השתמש ב"אפס לברירת המחדל" כדי לשחזר את הנחיית ברירת המחדל.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>לאפס את ההנחיה לברירת המחדל?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>להחליף את ההנחיה המותאמת אישית בהנחיית ברירת המחדל?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>מידע שיישלח</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>יישום: %1 (מנוע %2)
+מערכת הפעלה: %3 %4 | ארכיטקטורה: %5
+ערוץ: %6 | חבילה: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

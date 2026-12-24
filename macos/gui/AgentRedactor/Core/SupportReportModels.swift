@@ -78,6 +78,7 @@ struct SupportBuildMetadata {
     }
 
     var displayText: String {
-        "App version: \(appVersion)\nEngine version: \(engineVersion)\nOS: macOS \(osVersion)\nArchitecture: \(arch)\nChannel: \(channel)\nPackage: \(package)"
+        LocFormat("SupportReport_BuildFormat.Text", appVersion, engineVersion, "macOS",
+                  osVersion, arch, channel, package)
     }
 }

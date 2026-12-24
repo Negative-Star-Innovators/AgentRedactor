@@ -79,8 +79,16 @@
       <translation>लॉग</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>सेटिंग्स</translation>
+      <source>Language</source>
+      <translation>भाषा</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>अपडेट</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>प्रॉम्प्ट</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>हटाएँ</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>सेटिंग्स</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>समस्या की रिपोर्ट करें</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>पीछे</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>अनुरोधों में गोपनीयता सूचना प्रॉम्प्ट शामिल करें</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>इसे सिस्टम निर्देश के रूप में भेजा जाता है ताकि AI प्लेसहोल्डर्स को समझ सके और उनका सही उपयोग कर सके। डिफ़ॉल्ट प्रॉम्प्ट अंग्रेज़ी में है।</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>प्रॉम्प्ट सहेजें</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>डिफ़ॉल्ट पर रीसेट करें</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>बूट पर प्रारंभ करें</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>भाषा</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>सिस्टम डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>संस्करण %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>त्रुटि</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>इंजन ने प्रोफ़ाइल को अस्वीकार कर दिया. विवरण के लिए इंजन लॉग की जाँच करें।</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>प्रोफ़ाइल सहेजी नहीं जा सकी क्योंकि Agent Redactor इंजन जवाब नहीं दे रहा है। Agent Redactor को बंद करके फिर से खोलें, और फिर से प्रयास करें।</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>क्या आप निश्चित हैं? यह कार्रवाई स्थायी है।</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>प्रॉम्प्ट सहेजा नहीं जा सका। इंजन ने अपडेट स्वीकार नहीं किया।</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>प्रॉम्प्ट टेक्स्ट खाली नहीं हो सकता। डिफ़ॉल्ट प्रॉम्प्ट पुनर्स्थापित करने के लिए "डिफ़ॉल्ट पर रीसेट करें" का उपयोग करें।</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>प्रॉम्प्ट को डिफ़ॉल्ट पर रीसेट करें?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>क्या आप अपने कस्टम प्रॉम्प्ट को डिफ़ॉल्ट प्रॉम्प्ट से बदलना चाहते हैं?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>भेजी जाने वाली जानकारी</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>ऐप: %1 (इंजन %2)
+OS: %3 %4 | आर्किटेक्चर: %5
+चैनल: %6 | पैकेज: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

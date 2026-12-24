@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Tidak, jangan tanya lagi</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Jalankan saat login</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Kebijakan Privasi</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Pembaruan dikelola oleh App Store.</value></data>
 </root>

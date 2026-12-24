@@ -94,6 +94,9 @@ struct ApiKeyProfileModel: Identifiable, Equatable {
     /// True when the API key edit is the masked placeholder ("abc...****"),
     /// meaning "keep the stored key" on PUT.
     var apiKeyIsMaskedPlaceholder: Bool = false
+    var promptEnabled: Bool = true
+    var promptCustom: String = ""
+    var effectivePrompt: String = ""
 
     var json: [String: Any] {
         var body: [String: Any] = [
@@ -109,6 +112,8 @@ struct ApiKeyProfileModel: Identifiable, Equatable {
             "keywords": keywords.map { $0.json },
             "stats": stats.json,
             "enabled": enabled,
+            "prompt_enabled": promptEnabled,
+            "prompt_custom": promptCustom,
         ]
         // POST /profiles must omit "id" entirely: ApiKeyProfile::FromJson only
         // generates a UUID when the key is absent, and an explicit empty id
@@ -125,7 +130,7 @@ struct ApiKeyProfileModel: Identifiable, Equatable {
         guard let dict = raw as? [String: Any] else { return nil }
         guard let id = dict["id"] as? String else { return nil }
         let apiKey = dict["api_key"] as? String ?? ""
-        return ApiKeyProfileModel(
+        var model = ApiKeyProfileModel(
             id: id,
             alias: dict["alias"] as? String ?? "",
             upstreamUrl: (dict["upstream_url"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines),
@@ -140,6 +145,10 @@ struct ApiKeyProfileModel: Identifiable, Equatable {
             enabled: dict["enabled"] as? Bool ?? true,
             proxyRunning: dict["proxyRunning"] as? Bool ?? false,
             apiKeyIsMaskedPlaceholder: apiKey.contains("...****"))
+        model.promptEnabled = dict["prompt_enabled"] as? Bool ?? true
+        model.promptCustom = dict["prompt_custom"] as? String ?? ""
+        model.effectivePrompt = dict["effective_prompt"] as? String ?? model.promptCustom
+        return model
     }
 }
 

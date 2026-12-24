@@ -79,8 +79,16 @@
       <translation>Lokit</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Asetukset</translation>
+      <source>Language</source>
+      <translation>Kieli</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Päivitykset</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Kehote</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Poista</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Asetukset</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Ilmoita ongelmasta</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Takaisin</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Sisällytä tietosuojailmoituskehote pyyntöihin</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Lähetetään järjestelmäohjeena, jotta tekoäly ymmärtää paikkamerkit ja käyttää niitä oikein. Oletuskehote on englanniksi.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Tallenna kehote</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Palauta oletusasetukset</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Aloita Bootista</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Kieli</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Järjestelmän oletus</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versio %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Virhe</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Moottori hylkäsi profiilin. Katso tarkemmat tiedot moottorin lokista.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profiilia ei voitu tallentaa, koska Agent Redactor -moottori ei vastaa. Sulje ja avaa Agent Redactor uudelleen ja yritä sitten uudelleen.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Oletko varma? Tämä toiminto on pysyvä.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Kehotetta ei voitu tallentaa. Moottori ei hyväksynyt päivitystä.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Kehoteteksti ei voi olla tyhjä. Palauta oletuskehote valitsemalla Palauta oletusasetukset.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Palautetaanko kehote oletukseksi?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Korvataanko mukautettu kehote oletuskehotteella?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Lähetettävät tiedot</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Sovellus: %1 (moottori %2)
+Käyttöjärjestelmä: %3 %4 | Arkkitehtuuri: %5
+Kanava: %6 | Paketti: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

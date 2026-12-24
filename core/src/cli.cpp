@@ -2,11 +2,14 @@
 #include "cli.h"
 #include "utils.h"
 #include "constants.h"
+#include "api_key_profile.h"
 
 #include <chrono>
 #include <cstdlib>
 #include <cwctype>
 #include <filesystem>
+#include <fstream>
+#include <iostream>
 #include <regex>
 #include <sstream>
 #include <iomanip>
@@ -162,7 +165,9 @@ struct CliOptions {
     std::optional<std::wstring> port;        // profiles add --port
     std::optional<std::wstring> upstreamUrl; // profiles add --upstream-url
     std::optional<std::wstring> apiKey;      // profiles add --api-key
+    std::optional<std::wstring> file;        // prompt set --file
     bool ignoreCase = false;
+    bool all = false;                        // prompt ... --all
 };
 
 bool ParseOptions(const std::vector<std::wstring>& args, CliOptions& opts, std::wstring& error) {
@@ -193,6 +198,10 @@ bool ParseOptions(const std::vector<std::wstring>& args, CliOptions& opts, std::
         r = flagged(L"--api-key", opts.apiKey);
         if (r < 0) return false;
         if (r > 0) continue;
+        r = flagged(L"--file", opts.file);
+        if (r < 0) return false;
+        if (r > 0) continue;
+        if (a == L"--all") { opts.all = true; continue; }
         if (a == L"--ignore-case") { opts.ignoreCase = true; continue; }
         if (!a.empty() && a[0] == L'-' && a != L"-") {
             error = L"unknown option: " + a;
@@ -1233,6 +1242,144 @@ int CmdKeywords(const Ctx& ctx) {
 }
 
 // ---------------------------------------------------------------------------
+// prompt
+// ---------------------------------------------------------------------------
+
+int CmdPrompt(const Ctx& ctx) {
+    constexpr size_t kMaxPromptBytes = 64 * 1024;
+    if (ctx.opts.positional.size() < 2) {
+        ctx.Error(L"usage: agentredactor prompt enable|disable|get|set|reset ... [--profile P | --all]");
+        return 2;
+    }
+    const std::wstring action = WideLower(ctx.opts.positional[1]);
+
+    if (ctx.opts.all && ctx.opts.profile) {
+        ctx.Error(L"--all cannot be combined with --profile");
+        return 2;
+    }
+
+    if (action == L"get") {
+        if (ctx.opts.all) {
+            ctx.Error(L"--all is only supported for prompt enable, disable, set, and reset");
+            return 2;
+        }
+        if (ctx.opts.file) {
+            ctx.Error(L"--file is only valid for prompt set");
+            return 2;
+        }
+        if (!ctx.NoExtraArgs(2)) return 2;
+        json status;
+        if (!ctx.Gate(status)) return 1;
+        json profile;
+        if (!ctx.SelectProfile(profile)) return 1;
+        std::wstring text = JStr(profile, "effective_prompt");
+        if (text.empty()) {
+            const std::wstring custom = JStr(profile, "prompt_custom");
+            text = custom.empty() ? ApiKeyProfile::DefaultPrompt() : custom;
+        }
+        ctx.Print(text);
+        return 0;
+    }
+
+    if (action == L"enable" || action == L"disable" || action == L"reset") {
+        if (ctx.opts.file) {
+            ctx.Error(L"--file is only valid for prompt set");
+            return 2;
+        }
+        if (!ctx.NoExtraArgs(2)) return 2;
+    } else if (action == L"set") {
+        if (ctx.opts.file) {
+            if (ctx.opts.positional.size() > 2) {
+                ctx.Error(L"--file cannot be combined with inline prompt text");
+                return 2;
+            }
+        } else {
+            if (ctx.opts.positional.size() < 3) {
+                ctx.Error(L"usage: agentredactor prompt set (<text> | --file <path>) [--profile P | --all]");
+                return 2;
+            }
+            if (!ctx.NoExtraArgs(3)) return 2;
+        }
+    } else {
+        ctx.Error(L"unknown prompt action: " + action + L" (enable|disable|get|set|reset)");
+        return 2;
+    }
+
+    // Resolve set text before Gate() so bad input never triggers a consent prompt.
+    std::string setTextUtf8;
+    if (action == L"set") {
+        std::string raw;
+        if (ctx.opts.file) {
+            const std::wstring& path = *ctx.opts.file;
+            if (path == L"-") {
+                std::ostringstream ss;
+                ss << std::cin.rdbuf();
+                raw = ss.str();
+            } else {
+                std::ifstream in(std::filesystem::path(path), std::ios::binary);
+                if (!in) {
+                    ctx.Error(L"cannot read prompt file: " + path);
+                    return 1;
+                }
+                std::ostringstream ss;
+                ss << in.rdbuf();
+                raw = ss.str();
+            }
+        } else {
+            raw = Utils::WideToUtf8(ctx.opts.positional[2]);
+        }
+        if (raw.size() >= 3 && static_cast<unsigned char>(raw[0]) == 0xEF &&
+            static_cast<unsigned char>(raw[1]) == 0xBB && static_cast<unsigned char>(raw[2]) == 0xBF) {
+            raw.erase(0, 3);
+        }
+        if (raw.size() > kMaxPromptBytes) {
+            ctx.Error(L"prompt exceeds maximum size of 64 KiB");
+            return 2;
+        }
+        if (Trim(Utils::Utf8ToWide(raw)).empty()) {
+            ctx.Error(L"prompt text must not be empty (use prompt reset to restore the default or prompt disable to turn it off)");
+            return 2;
+        }
+        setTextUtf8 = Utils::WideToUtf8(Utils::Utf8ToWide(raw));
+    }
+
+    json status;
+    if (!ctx.Gate(status)) return 1;
+
+    json targets = json::array();
+    if (ctx.opts.all) {
+        json allProfiles;
+        if (!ctx.t.get(L"/profiles", allProfiles) || !allProfiles.is_array()) {
+            ctx.Error(L"could not read profiles from the engine");
+            return 1;
+        }
+        if (allProfiles.empty()) {
+            ctx.Error(L"no profiles configured (create one in the GUI first)");
+            return 1;
+        }
+        targets = allProfiles;
+    } else {
+        json profile;
+        if (!ctx.SelectProfile(profile)) return 1;
+        targets.push_back(std::move(profile));
+    }
+
+    const bool enableValue = (action == L"enable");
+    for (auto& profile : targets) {
+        if (action == L"enable" || action == L"disable") {
+            profile["prompt_enabled"] = enableValue;
+        } else if (action == L"set") {
+            profile["prompt_custom"] = setTextUtf8;
+        } else if (action == L"reset") {
+            profile["prompt_custom"] = std::string();
+        }
+        if (!ctx.PutProfile(profile)) return 1;
+    }
+    ctx.Print(L"ok");
+    return 0;
+}
+
+// ---------------------------------------------------------------------------
 // usage
 // ---------------------------------------------------------------------------
 
@@ -1386,6 +1533,14 @@ void PrintUsage(const Ctx& ctx) {
     ctx.Print(L"              private_address, private_date, private_email, private_person,");
     ctx.Print(L"              private_phone, private_url, secret");
     ctx.Print(L"");
+    ctx.Print(L"prompt notice (profile-scoped, enabled by default):");
+    ctx.Print(L"  prompt enable | disable [--profile P | --all]");
+    ctx.Print(L"  prompt get [--profile P]            prints the effective prompt text");
+    ctx.Print(L"  prompt set (<text> | --file <path>) [--profile P | --all]");
+    ctx.Print(L"              --file - reads UTF-8 text from stdin");
+    ctx.Print(L"  prompt reset [--profile P | --all]  restores the built-in default prompt");
+    ctx.Print(L"              set --all / reset --all overwrite every profile's custom prompt");
+    ctx.Print(L"");
     if (ctx.t.unlockWithPassword) {
         ctx.Print(L"security (typed master password):");
         ctx.Print(L"  password enable         enable master password protection");
@@ -1412,6 +1567,7 @@ void PrintUsage(const Ctx& ctx) {
     ctx.Print(L"  --upstream-url U profiles add: upstream endpoint");
     ctx.Print(L"  --api-key K     profiles add: API key");
     ctx.Print(L"  --ignore-case   keywords add/remove: case-insensitive matching");
+    ctx.Print(L"  --all           prompt enable/disable/set/reset: apply to all profiles");
     ctx.Print(L"");
     ctx.Print(L"shell note: quote patterns containing { } [ ] etc. so the shell does not");
     ctx.Print(L"  expand or misinterpret them, e.g. agentredactor regex add 'sk-[a-zA-Z0-9]{20,}'");
@@ -1460,6 +1616,12 @@ int AgentRedactor::RunCli(const std::vector<std::wstring>& args,
         PrintUsage(ctx);
         return 0;
     }
+    if (ctx.opts.all || ctx.opts.file) {
+        if (cmd != L"prompt") {
+            ctx.Error(L"--all and --file are only valid for the prompt command");
+            return 2;
+        }
+    }
     if (cmd == L"status") return CmdStatus(ctx);
     if (cmd == L"languages") return CmdLanguages(ctx);
     if (cmd == L"password") return CmdPassword(ctx);
@@ -1468,6 +1630,7 @@ int AgentRedactor::RunCli(const std::vector<std::wstring>& args,
     if (cmd == L"profiles") return CmdProfiles(ctx);
     if (cmd == L"regex") return CmdRegex(ctx);
     if (cmd == L"keywords") return CmdKeywords(ctx);
+    if (cmd == L"prompt") return CmdPrompt(ctx);
     if (cmd == L"pii-types") return CmdPiiTypes(ctx);
     if (cmd == L"download-model") return CmdDownloadModel(ctx);
 #if defined(__linux__)

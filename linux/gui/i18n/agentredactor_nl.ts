@@ -79,8 +79,16 @@
       <translation>Logboeken</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Instellingen</translation>
+      <source>Language</source>
+      <translation>Taal</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Updates</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Verwijderen</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Instellingen</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Probleem melden</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Terug</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Prompt voor privacyverklaring opnemen in aanvragen</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Wordt verzonden als systeeminstructie zodat de AI tijdelijke aanduidingen begrijpt en correct gebruikt. De standaardprompt is in het Engels.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Prompt opslaan</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Standaardwaarden herstellen</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Begin bij opstarten</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Taal</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Systeemstandaard</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versie %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Fout</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>De motor heeft het profiel afgewezen. Controleer het motorlogboek voor meer informatie.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Het profiel kon niet worden opgeslagen omdat de engine van Agent Redactor niet reageert. Sluit Agent Redactor, open de app opnieuw en probeer het dan nogmaals.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Weet u het zeker? Deze bewerking is permanent.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Kan de prompt niet opslaan. De engine heeft de update niet geaccepteerd.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>De prompttekst mag niet leeg zijn. Gebruik Standaardwaarden herstellen om de standaardprompt terug te zetten.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Prompt terugzetten naar standaard?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Uw aangepaste prompt vervangen door de standaardprompt?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Informatie die wordt verzonden</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>App: %1 (engine %2)
+OS: %3 %4 | Architectuur: %5
+Kanaal: %6 | Pakket: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

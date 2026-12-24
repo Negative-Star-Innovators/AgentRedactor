@@ -1,12 +1,11 @@
 import SwiftUI
 
-/// Root shell, Windows/Linux unified-layout parity: a profile sidebar and a
-/// single scrolling page whose cards all belong to the selected profile
-/// (proxy settings, AI detection, regex, keywords, statistics, session
-/// redactions), followed by the global cards (logs, settings). The per-tab
-/// navigation experiment was replaced by this layout so the profile
-/// selection and its content are always visible together — the binding can
-/// never be hidden by a scrolled-out sidebar section.
+/// Root shell: a profile sidebar (with Settings above Report a problem at the
+/// bottom) and a detail pane showing either the selected profile's HomePage
+/// or the global Settings view (logs, language, start on login, password,
+/// updates, privacy policy). While Settings is open the profile sidebar is
+/// collapsed (detailOnly) and the sidebar toggle is held closed, matching the
+/// Windows full-window Settings view; Back or a profile switch restores it.
 struct RootView: View {
     @EnvironmentObject var appState: AppState
     @ObservedObject private var loc = LocalizationManager.shared
@@ -15,9 +14,11 @@ struct RootView: View {
     #endif
     @State private var profilePendingRemoval: ApiKeyProfileModel?
     @State private var showSupportReport = false
+    @State private var showingSettings = false
+    @State private var splitViewVisibility: NavigationSplitViewVisibility = .doubleColumn
 
     var body: some View {
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $splitViewVisibility) {
             VStack(spacing: 0) {
                 HStack {
                     LocText("HomePage_ProfilesHeader.Text")
@@ -59,6 +60,20 @@ struct RootView: View {
                 }
                 Divider()
                 Button {
+                    showingSettings = true
+                } label: {
+                    Label {
+                        LocText("SettingsPage_Title.Text")
+                    } icon: {
+                        Image(systemName: "gearshape")
+                    }
+                }
+                .buttonStyle(.borderless)
+                .padding(.horizontal)
+                .padding(.top, 6)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("settings.open")
+                Button {
                     showSupportReport = true
                 } label: {
                     Label {
@@ -86,11 +101,26 @@ struct RootView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 4)
                     }
-                    HomePage()
+                    if showingSettings {
+                        SettingsPage(onBack: { showingSettings = false })
+                    } else {
+                        HomePage()
+                    }
                 }
                 .padding(20)
                 .frame(maxWidth: 720, alignment: .top)
                 .frame(maxWidth: .infinity)
+            }
+        }
+        .onChange(of: appState.selectedProfileID) { _, _ in
+            showingSettings = false
+        }
+        .onChange(of: showingSettings) { _, isOpen in
+            splitViewVisibility = isOpen ? .detailOnly : .doubleColumn
+        }
+        .onChange(of: splitViewVisibility) { _, visibility in
+            if showingSettings && visibility != .detailOnly {
+                splitViewVisibility = .detailOnly
             }
         }
         .overlay {

@@ -79,8 +79,16 @@
       <translation>บันทึก</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>การตั้งค่า</translation>
+      <source>Language</source>
+      <translation>ภาษา</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>การอัปเดต</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>พรอมต์</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>ลบ</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>การตั้งค่า</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>รายงานปัญหา</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>กลับ</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>รวมพรอมต์ประกาศความเป็นส่วนตัวไว้ในคำขอ</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>ส่งเป็นคำสั่งระบบเพื่อให้ AI เข้าใจตัวยึดตำแหน่งและใช้งานอย่างถูกต้อง พรอมต์เริ่มต้นเป็นภาษาอังกฤษ</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>บันทึกพรอมต์</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>รีเซ็ตเป็นค่าเริ่มต้น</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>เริ่มที่บูท</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>ภาษา</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>ค่าเริ่มต้นของระบบ</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>เวอร์ชัน %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>ข้อผิดพลาด</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>เครื่องยนต์ปฏิเสธโปรไฟล์ ตรวจสอบบันทึกเครื่องยนต์เพื่อดูรายละเอียด</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>ไม่สามารถบันทึกโปรไฟล์ได้เนื่องจากเอ็นจินของ Agent Redactor ไม่ตอบสนอง ปิดแล้วเปิด Agent Redactor ใหม่อีกครั้ง จากนั้นลองอีกครั้ง</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>คุณแน่ใจหรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>ไม่สามารถบันทึกพรอมต์ได้ เอ็นจินไม่ยอมรับการอัปเดต</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>ข้อความพรอมต์ต้องไม่ว่างเปล่า ใช้ "รีเซ็ตเป็นค่าเริ่มต้น" เพื่อกู้คืนพรอมต์เริ่มต้น</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>รีเซ็ตพรอมต์เป็นค่าเริ่มต้นหรือไม่</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>แทนที่พรอมต์แบบกำหนดเองของคุณด้วยพรอมต์เริ่มต้นหรือไม่</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>ข้อมูลที่จะถูกส่ง</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>แอป: %1 (เอนจิน %2)
+OS: %3 %4 | สถาปัตยกรรม: %5
+แชนเนล: %6 | แพ็กเกจ: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

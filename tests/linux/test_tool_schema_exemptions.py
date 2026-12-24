@@ -153,28 +153,37 @@ def test_tool_machinery_exempt_tool_data_redacted():
         assert tools["Task"]["input_schema"]["properties"]["prompt"]["enum"] == ["Bash", "pear"], \
             "declaration enum values redacted"
         assert chat["tool_choice"]["function"]["name"] == "Task"
-        hist_call = chat["messages"][1]["tool_calls"][0]
+        # The proxy prepends its system prompt notice when the client sent no
+        # system message, so look up chat messages by role/field, not position.
+        hist_call = next(m for m in chat["messages"] if "tool_calls" in m)["tool_calls"][0]
         assert hist_call["function"]["name"] == "Bash", "history function.name redacted"
         args = hist_call["function"]["arguments"].lower()
         assert "pear" not in args, f"keyword leaked inside arguments: {args!r}"
-        tool_msg = chat["messages"][2]
+        tool_msg = next(m for m in chat["messages"] if m.get("role") == "tool")
         assert tool_msg["name"] == "Bash", "tool message name redacted"
         assert "Pear" not in tool_msg["content"] and "Jack" not in tool_msg["content"], \
             f"tool result content leaked: {tool_msg['content']!r}"
-        user = chat["messages"][0]["content"]
+        user = next(m for m in chat["messages"] if m.get("role") == "user")["content"]
         assert "Pear" not in user and "sk-abc123" not in user, f"user content leaked: {user!r}"
 
         # --- Anthropic shape ---
         a_tools = {t["name"]: t for t in anthropic["tools"]}
         assert set(a_tools) == {"Task"}
         assert anthropic["tool_choice"]["name"] == "Task"
-        tool_use = anthropic["messages"][1]["content"][0]
+        tool_use_block = next(
+            m["content"][0] for m in anthropic["messages"]
+            if isinstance(m.get("content"), list) and m["content"]
+            and m["content"][0].get("type") == "tool_use")
+        tool_use = tool_use_block
         assert tool_use["name"] == "Bash", "tool_use name redacted"
         assert tool_use["id"] == "toolu_1"
         tool_use_input = json.dumps(tool_use["input"]).lower()
         assert "pear" not in tool_use_input, f"keyword leaked inside tool_use input: {tool_use_input!r}"
         assert "sk-ghi789" not in json.dumps(tool_use["input"])
-        tool_result = anthropic["messages"][2]["content"][0]
+        tool_result = next(
+            m["content"][0] for m in anthropic["messages"]
+            if isinstance(m.get("content"), list) and m["content"]
+            and m["content"][0].get("type") == "tool_result")
         assert tool_result["tool_use_id"] == "toolu_1"
         assert "Pear" not in json.dumps(tool_result["content"]), "tool_result content leaked"
 

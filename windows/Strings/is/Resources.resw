@@ -751,4 +751,14 @@ Rás: {5} | Pakki: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Tilvísun: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Afrita tilvísun</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Skýrslan var ekki send: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Kvaðning</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Hafa kvaðningu um persónuverndartilkynningu með í beiðnum</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Sent sem kerfisleiðbeining svo gervigreindin skilji frátökumerki og noti þau rétt. Sjálfgefin kvaðning er á ensku.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Vista kvaðningu</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Endurstilla á sjálfgefið</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Endurstilla kvaðningu á sjálfgefið?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Skipta út sérsniðnu kvaðningunni þinni fyrir sjálfgefnu kvaðninguna?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Texti kvaðningar má ekki vera tómur. Notaðu „Endurstilla á sjálfgefið“ til að endurheimta sjálfgefnu kvaðninguna.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Ekki tókst að vista kvaðninguna. Vélin samþykkti ekki uppfærsluna.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Ekki tókst að vista sniðið vegna þess að vél Agent Redactor svarar ekki. Lokaðu og opnaðu Agent Redactor aftur og reyndu síðan aftur.</value></data>
 </root>

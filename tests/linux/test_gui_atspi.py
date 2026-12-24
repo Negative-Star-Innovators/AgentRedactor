@@ -28,6 +28,7 @@ against an isolated config dir (model weights are shared from
 from __future__ import annotations
 
 import asyncio
+import ctypes
 import os
 import socket
 import subprocess
@@ -49,7 +50,7 @@ for _p in (str(_tests_root), str(_tests_root / "gui"), str(_tests_root / "linux"
 
 from config_factory import create_settings  # noqa: E402
 from gui_process import _find_free_port, _kill_existing_agent_redactor, _wait_for_port  # noqa: E402
-from gui_atspi import ENGINE_BIN, AtspiGui, require_atspi, wait_until  # noqa: E402
+from gui_atspi import ENGINE_BIN, Atspi, AtspiGui, require_atspi, wait_until  # noqa: E402
 from mock_llm import MockLLM  # noqa: E402
 from upgrade_profile import api  # noqa: E402
 
@@ -629,6 +630,90 @@ async def test_pii_master_switch(
 # ---------------------------------------------------------------------------
 # 5. Logging
 # ---------------------------------------------------------------------------
+
+
+@pytest.mark.asyncio
+async def test_settings_page_separate_cards_and_back_hides_sidebar(gui: GuiContext) -> None:
+    app = gui.app
+    app._ensure_settings_open()
+    app.panel("Language", timeout=10)
+    app.panel("Logs", timeout=10)
+    app.panel("Updates", timeout=10)
+    assert app.find_all("panel", "Settings") == []
+    assert app.find_all("button", "Settings", showing=True) == []
+
+    app.press_until(
+        "Back closes Settings and restores sidebar",
+        lambda: app.find("button", "Back", timeout=5),
+        lambda: len(app.find_all("button", "Settings", showing=True)) > 0
+        and len(app.find_all("panel", "Updates", showing=True)) == 0,
+        timeout=20,
+        interval=1.0,
+    )
+
+
+@pytest.mark.asyncio
+async def test_settings_language_dropdown_stays_open_after_release(gui: GuiContext) -> None:
+    """A mouse press/hold/release on the Settings Language combo keeps its popup open."""
+    app = gui.app
+    app._ensure_settings_open()
+    card = app.panel("Language", timeout=10)
+    combo = app.find("combo box", within=card, timeout=10)
+    ext = combo.get_extents(Atspi.CoordType.SCREEN)
+    cx, cy = ext.x + ext.width // 2, ext.y + ext.height // 2
+
+    def popup_open() -> bool:
+        try:
+            return bool(combo.get_state_set().contains(Atspi.StateType.EXPANDED))
+        except Exception:
+            return False
+
+    x11 = ctypes.cdll.LoadLibrary("libX11.so.6")
+    xtst = ctypes.cdll.LoadLibrary("libXtst.so.6")
+    x11.XOpenDisplay.restype = ctypes.c_void_p
+    dpy = x11.XOpenDisplay(None)
+    assert dpy
+    xtst.XTestFakeMotionEvent.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_ulong]
+    xtst.XTestFakeButtonEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_int, ctypes.c_ulong]
+    x11.XFlush.argtypes = [ctypes.c_void_p]
+
+    xtst.XTestFakeMotionEvent(dpy, -1, cx, cy, 0)
+    x11.XFlush(dpy)
+    time.sleep(0.1)
+    xtst.XTestFakeButtonEvent(dpy, 1, 1, 0)
+    x11.XFlush(dpy)
+    try:
+        wait_until(
+            "Language popup opened on mouse press",
+            popup_open,
+            lambda on: on is True,
+            timeout=5.0,
+            interval=0.2,
+        )
+        time.sleep(0.6)  # beyond Qt's 400ms opening-release guard
+    finally:
+        xtst.XTestFakeButtonEvent(dpy, 1, 0, 0)
+        x11.XFlush(dpy)
+
+    wait_until(
+        "Language popup open after mouse release",
+        popup_open,
+        lambda on: on is True,
+        timeout=5.0,
+        interval=0.2,
+    )
+    time.sleep(0.3)
+    assert popup_open(), "Language popup did not stay open after mouse release"
+    assert combo.get_name() == "English"
+
+    app.press_named("Back")
+    wait_until(
+        "Settings closed after closing dropdown",
+        lambda: len(app.find_all("button", "Settings", showing=True)) > 0,
+        lambda closed: closed,
+        timeout=10,
+    )
+    x11.XCloseDisplay(ctypes.c_void_p(dpy))
 
 
 @pytest.mark.asyncio

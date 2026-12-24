@@ -500,8 +500,14 @@ namespace winrt::AgentRedactor::implementation
             });
             app->SetLocalizationReloadCallback([this]() {
                 LOG(L"[MainWindow] Localization reload callback invoked");
-                this->DispatcherQueue().TryEnqueue([this]() {
-                    this->ReloadLocalization();
+                this->DispatcherQueue().TryEnqueue(Microsoft::UI::Dispatching::DispatcherQueuePriority::Low, [this]() {
+                    try {
+                        this->ReloadLocalization();
+                    } catch (const std::exception& e) {
+                        LOG(L"[MainWindow] ReloadLocalization exception: " + ::AgentRedactor::Utils::Utf8ToWide(e.what()));
+                    } catch (...) {
+                        LOG(L"[MainWindow] ReloadLocalization unknown exception");
+                    }
                 });
             });
             app->SetOnModelDownloadStatus([this]() {

@@ -79,8 +79,16 @@
       <translation>Dzienniki</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Ustawienia</translation>
+      <source>Language</source>
+      <translation>Język</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Aktualizacje</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Usuń</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Ustawienia</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Zgłoś problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Wstecz</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Dołączaj prompt z informacją o prywatności do żądań</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Wysyłany jako instrukcja systemowa, aby AI rozumiało symbole zastępcze i poprawnie ich używało. Domyślny prompt jest w języku angielskim.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Zapisz prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Przywróć domyślny</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Zacznij od rozruchu</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Język</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Domyślny systemowy</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Wersja %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Błąd</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Silnik odrzucił profil. Sprawdź dziennik silnika, aby uzyskać szczegółowe informacje.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Nie udało się zapisać profilu, ponieważ silnik Agent Redactor nie odpowiada. Zamknij i ponownie otwórz Agent Redactor, a następnie spróbuj ponownie.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Czy na pewno? Ta operacja jest nieodwracalna.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Nie udało się zapisać promptu. Silnik nie zaakceptował aktualizacji.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Treść promptu nie może być pusta. Użyj opcji „Przywróć domyślny”, aby przywrócić domyślny prompt.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Przywrócić domyślny prompt?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Zastąpić niestandardowy prompt promptem domyślnym?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Informacje, które zostaną wysłane</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Aplikacja: %1 (silnik %2)
+System: %3 %4 | Arch.: %5
+Kanał: %6 | Pakiet: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

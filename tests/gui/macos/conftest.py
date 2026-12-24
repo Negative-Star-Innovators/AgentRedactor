@@ -34,7 +34,10 @@ def prepare_isolated_app(tmp_path: Path) -> Path:
 def app(tmp_path: Path):
     if not SOURCE_APP.is_dir():
         pytest.skip(f"development app not built: {SOURCE_APP}")
-    subprocess.run(["bash", str(HELPER_BUILD)], check=True, capture_output=True, timeout=120)
+    build_result = subprocess.run(["bash", str(HELPER_BUILD)], capture_output=True, text=True, timeout=120)
+    if build_result.returncode != 0:
+        raise RuntimeError(
+            f"AccessibilityHelper build failed:\n{build_result.stdout}\n{build_result.stderr}")
     process = MacAppProcess(prepare_isolated_app(tmp_path), tmp_path / "config")
     try:
         process.start()

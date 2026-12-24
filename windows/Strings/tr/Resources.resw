@@ -751,4 +751,14 @@ Kanal: {5} | Paket: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referans: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Referansı kopyala</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Rapor gönderilemedi: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>İstem (Prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>İsteklere gizlilik bildirimi istemini dahil et</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Yapay zekanın yer tutucuları anlaması ve doğru kullanması için sistem yönergesi olarak gönderilir. Varsayılan istem İngilizcedir.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>İstemi kaydet</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Varsayılana sıfırla</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>İstem varsayılana sıfırlansın mı?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Özel isteminiz varsayılan istemle değiştirilsin mi?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>İstem metni boş olamaz. Varsayılan istemi geri yüklemek için "Varsayılana sıfırla" seçeneğini kullanın.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>İstem kaydedilemedi. Motor güncellemeyi kabul etmedi.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Agent Redactor motoru yanıt vermediği için profil kaydedilemedi. Agent Redactor'ı kapatıp yeniden açın, ardından tekrar deneyin.</value></data>
 </root>

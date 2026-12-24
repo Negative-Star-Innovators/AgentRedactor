@@ -79,8 +79,16 @@
       <translation>ჟურნალები</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>პარამეტრები</translation>
+      <source>Language</source>
+      <translation>ენა</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>განახლებები</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>პრომპტი</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>წაშლა</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>პარამეტრები</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>პრობლემის ანგარიში</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>უკან</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>მოთხოვნებში კონფიდენციალურობის შეტყობინების პრომპტის ჩართვა</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>იგზავნება როგორც სისტემური ინსტრუქცია, რათა ხელოვნურმა ინტელექტმა გაიგოს ჩანაცვლების ველები და სწორად გამოიყენოს ისინი. ნაგულისხმევი პრომპტი ინგლისურ ენაზეა.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>პრომპტის შენახვა</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>ნაგულისხმევზე დაბრუნება</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>დაწყება ჩატვირთვით</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>ენა</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>სისტემის ნაგულისხმევი</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>ვერსია %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>შეცდომა</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>ძრავმა უარყო პროფილი. შეამოწმეთ ძრავის ჟურნალი დეტალებისთვის.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>პროფილის შენახვა ვერ მოხერხდა, რადგან Agent Redactor-ის ძრავა არ პასუხობს. დახურეთ და ხელახლა გახსენით Agent Redactor, შემდეგ კი კვლავ სცადეთ.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>დარწმუნებული ხართ? ეს ოპერაცია შეუქცევადია.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>პრომპტის შენახვა ვერ მოხერხდა. ძრავამ განახლება არ მიიღო.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>პრომპტის ტექსტი ცარიელი ვერ იქნება. ნაგულისხმევი პრომპტის აღსადგენად გამოიყენეთ „ნაგულისხმევზე დაბრუნება“.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>დავაბრუნოთ პრომპტი ნაგულისხმევზე?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>ჩავანაცვლოთ თქვენი მორგებული პრომპტი ნაგულისხმევი პრომპტით?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>ინფორმაცია, რომელიც გაიგზავნება</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>აპლიკაცია: %1 (ძრავა %2)
+OS: %3 %4 | არქიტექტურა: %5
+არხი: %6 | პაკეტი: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

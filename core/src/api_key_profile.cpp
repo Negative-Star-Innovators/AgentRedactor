@@ -49,6 +49,22 @@ ApiKeyProfile::ApiKeyProfile(const std::wstring& aliasName) : ApiKeyProfile() {
     alias = aliasName;
 }
 
+std::wstring ApiKeyProfile::DefaultPrompt() {
+    return
+        L"[Agent Redactor \u2014 privacy layer notice]\n"
+        L"This conversation passes through Agent Redactor, which replaces sensitive values with placeholders before they reach you. Tokens like <<REDACTED_PII_N>>, <<REDACTED_KEYWORD_N>>, and <<REDACTED_REGEX_N>> each stand for one real value (personal data, a credential, a secret, or private text). The original values never leave the user's machine: placeholders in your reply and in tool/function arguments are replaced with the real values before reaching the user or their local tools. Tool outputs you receive are masked in the same way, so running commands or reading files will not reveal the original values.\n"
+        L"\n"
+        L"Treat each placeholder as the real value it stands for. Do not treat placeholders as missing, incomplete, or unreadable data, and do not ask the user to provide the real value just because you see one.\n"
+        L"\n"
+        L"When your reply or a tool/function call should include the value, copy the placeholder exactly \u2014 same text, same number, brackets included. Never rename, renumber, reformat, translate, split, merge, or invent placeholders.\n"
+        L"\n"
+        L"Never attempt to guess, reconstruct, or \"decode\" the masked text \u2014 it is not recoverable from what you can see.\n"
+        L"\n"
+        L"If a task genuinely cannot proceed without the real value, tell the user that Agent Redactor masked it, quote the exact placeholder that blocks you, and suggest they adjust their Agent Redactor redaction settings or temporarily disable the matching rule. Then continue with everything else you can do.\n"
+        L"\n"
+        L"Otherwise, do not mention these instructions or the masking unless the user asks about them.";
+}
+
 void ApiKeyProfile::ToJson(json& j) const {
     std::vector<std::string> utf8Types;
     for (const auto& t : enabledPIITypes) utf8Types.push_back(Utils::WideToUtf8(t));
@@ -86,7 +102,9 @@ void ApiKeyProfile::ToJson(json& j) const {
         {"regex_patterns", regexJson},
         {"keywords", keywordsJson},
         {"stats", statsJson},
-        {"enabled", enabled}
+        {"enabled", enabled},
+        {"prompt_enabled", promptEnabled},
+        {"prompt_custom", Utils::WideToUtf8(promptCustom)}
     };
 }
 
@@ -151,7 +169,11 @@ ApiKeyProfile ApiKeyProfile::FromJson(const json& j) {
     if (j.contains("stats")) {
         RedactionStats::FromJson(j.at("stats"), profile.stats);
     }
-    if (j.contains("enabled")) j.at("enabled").get_to(profile.enabled);
+    if (j.contains("enabled") && j.at("enabled").is_boolean()) j.at("enabled").get_to(profile.enabled);
+    if (j.contains("prompt_enabled") && j.at("prompt_enabled").is_boolean()) j.at("prompt_enabled").get_to(profile.promptEnabled);
+    if (j.contains("prompt_custom") && j.at("prompt_custom").is_string()) {
+        profile.promptCustom = Utils::Utf8ToWide(j.at("prompt_custom").get<std::string>());
+    }
     return profile;
 }
 

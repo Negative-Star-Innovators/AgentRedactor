@@ -118,6 +118,8 @@ private:
         SessionState& session, std::map<std::wstring, std::wstring>& fragmentMap);
     std::wstring UnredactAll(const std::wstring& text, const RedactionState& state);
     bool IsSSE(const std::vector<std::pair<std::wstring, std::wstring>>& headers);
+    void ApplyPromptNotice(const ApiKeyProfile& profile, const std::string& method,
+        const std::wstring& path, nlohmann::json& jsonBody);
     void UpdateStats(const ApiKeyProfile& profile, size_t piiCount, size_t regexCount, size_t keywordCount);
 
     PIIDetector* detector_;
@@ -140,6 +142,19 @@ private:
     void SavePersistedCountersLocked();
     std::filesystem::path stateFilePath_;
     std::mutex stateFileMutex_;
+
+    // Per-profile prompt notice idempotency and bounded cleanup queue. Keeps
+    // only prompt text (never PII or message content), in memory only. When a
+    // profile's injected prompt changes or is disabled, the previously sent
+    // text is queued for removal from the system field for a few turns in case
+    // a client persisted the proxy-modified system prompt.
+    struct PromptTombstone {
+        std::string text;
+        int remainingRequests = 3;
+    };
+    std::mutex promptMutex_;
+    std::unordered_map<std::wstring, std::vector<PromptTombstone>> promptTombstones_;
+    std::unordered_map<std::wstring, std::string> lastInjectedPrompt_;
     std::map<std::wstring, PersistedCounters> persistedCounters_;
     bool stateLoaded_ = false;
 

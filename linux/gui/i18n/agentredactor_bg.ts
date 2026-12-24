@@ -79,8 +79,16 @@
       <translation>Логове</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Настройки</translation>
+      <source>Language</source>
+      <translation>Език</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Актуализации</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Промпт</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Премахване</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Настройки</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Докладване на проблем</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Назад</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Включване на промпт за известие за поверителност в заявките</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Изпраща се като системна инструкция, за да може ИИ да разбира заместителите и да ги използва правилно. Промптът по подразбиране е на английски език.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Запазване на промпта</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Възстановяване по подразбиране</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Стартирайте при зареждане</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Език</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Системна по подразбиране</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Версия %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Грешка</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Двигателят отхвърли профила. Проверете дневника на двигателя за подробности.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Профилът не можа да бъде запазен, тъй като двигателят на Agent Redactor не отговаря. Затворете и отворете отново Agent Redactor, след което опитайте пак.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Сигурни ли сте? Тази операция е необратима.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Промптът не можа да бъде запазен. Двигателят не прие актуализацията.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Текстът на промпта не може да бъде празен. Използвайте „Възстановяване по подразбиране“, за да възстановите промпта по подразбиране.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Възстановяване на промпта по подразбиране?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Да се замени ли персонализираният промпт с промпта по подразбиране?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Информация, която ще бъде изпратена</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Приложение: %1 (двигател %2)
+ОС: %3 %4 | Арх.: %5
+Канал: %6 | Пакет: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

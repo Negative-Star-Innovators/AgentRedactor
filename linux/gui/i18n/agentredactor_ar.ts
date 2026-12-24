@@ -79,8 +79,16 @@
       <translation>سجلات</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>إعدادات</translation>
+      <source>Language</source>
+      <translation>لغة</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>التحديثات</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>الموجه (Prompt)</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>يزيل</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>إعدادات</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>الإبلاغ عن مشكلة</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>خلف</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>تضمين موجه إشعار الخصوصية في الطلبات</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>يُرسل كتعليمات نظام حتى يفهم الذكاء الاصطناعي العناصر النائبة ويستخدمها بشكل صحيح. الموجه الافتراضي باللغة الإنجليزية.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>حفظ الموجه</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>إعادة تعيين إلى الافتراضي</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>البدء في التمهيد</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>لغة</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>الافتراضي للنظام</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>الإصدار %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>خطأ</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>رفض المحرك الملف الشخصي. تحقق من سجل المحرك للحصول على التفاصيل.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>تعذر حفظ الملف الشخصي لأن محرك Agent Redactor لا يستجيب. أغلق Agent Redactor وأعد فتحه، ثم حاول مرة أخرى.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>هل أنت متأكد؟ هذه العملية دائمة.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>تعذر حفظ الموجه. لم يقبل المحرك التحديث.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>لا يمكن أن يكون نص الموجه فارغًا. استخدم "إعادة تعيين إلى الافتراضي" لاستعادة الموجه الافتراضي.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>هل تريد إعادة تعيين الموجه إلى الافتراضي؟</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>هل تريد استبدال موجهك المخصص بالموجه الافتراضي؟</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>المعلومات التي سيتم إرسالها</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>التطبيق: %1 (المحرك %2)
+نظام التشغيل: %3 %4 | البنية: %5
+القناة: %6 | الحزمة: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

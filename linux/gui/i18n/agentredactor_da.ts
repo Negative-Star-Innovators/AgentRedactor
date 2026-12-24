@@ -79,8 +79,16 @@
       <translation>Logfiler</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Indstillinger</translation>
+      <source>Language</source>
+      <translation>Sprog</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Opdateringer</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Fjern</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Indstillinger</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Rapportér et problem</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Tilbage</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Medtag prompt med privatlivsmeddelelse i anmodninger</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Sendes som en systeminstruktion, så AI'en forstår pladsholdere og bruger dem korrekt. Standardprompten er på engelsk.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Gem prompt</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Nulstil til standard</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Start ved Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Sprog</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Systemstandard</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Version %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Fejl</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Motoren afviste profilen. Tjek motorloggen for detaljer.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profilen kunne ikke gemmes, fordi motoren i Agent Redactor ikke svarer. Luk og genåbn Agent Redactor, og prøv derefter igen.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Er du sikker? Denne handling kan ikke fortrydes.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Prompten kunne ikke gemmes. Motoren accepterede ikke opdateringen.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Promptteksten må ikke være tom. Brug Nulstil til standard for at gendanne standardprompten.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Vil du nulstille prompten til standard?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Vil du erstatte din brugerdefinerede prompt med standardprompten?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Oplysninger, der sendes</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>App: %1 (motor %2)
+OS: %3 %4 | Arkitektur: %5
+Kanal: %6 | Pakke: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

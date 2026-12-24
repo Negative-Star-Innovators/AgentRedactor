@@ -751,4 +751,14 @@
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Анықтама нөмірі: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Нөмірді көшіру</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Есеп жіберілмеді: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Промпт</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Сұрауларға құпиялылық туралы ескерту промптын қосу</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>ЖИ толтырғыштарды түсініп, оларды дұрыс пайдалануы үшін жүйелік нұсқаулық ретінде жіберіледі. Әдепкі промпт ағылшын тілінде.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Промптты сақтау</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Әдепкіге қалпына келтіру</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Промптты әдепкі қалпына келтіру керек пе?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Теңшелетін промптты әдепкі промптпен ауыстыру керек пе?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Промпт мәтіні бос болмауы керек. Әдепкі промптты қалпына келтіру үшін «Әдепкіге қалпына келтіру» түймесін пайдаланыңыз.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Промптты сақтау мүмкін болмады. Қозғалтқыш жаңартуды қабылдамады.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Agent Redactor қозғалтқышы жауап бермегендіктен профильді сақтау мүмкін болмады. Agent Redactor бағдарламасын жауып, қайта ашыңыз, содан кейін қайталап көріңіз.</value></data>
 </root>

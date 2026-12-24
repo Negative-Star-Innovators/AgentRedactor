@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Mba, ịjụla ọzọ</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Malite mgbe ị na-abanye</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Iwu Nzuzo</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>A na-ejikwa mmelite site na App Store.</value></data>
 </root>

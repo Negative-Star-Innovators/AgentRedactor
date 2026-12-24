@@ -751,4 +751,14 @@ Kanal: {5} | Paket: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenca: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopiraj referencu</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Izveštaj nije poslat: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Uključi prompt sa obaveštenjem o privatnosti u zahteve</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Šalje se kao sistemsko uputstvo kako bi VI razumeo čuvare mesta i pravilno ih koristio. Podrazumevani prompt je na engleskom jeziku.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Sačuvaj prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Vrati na podrazumevano</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Vratiti prompt na podrazumevano?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Zameniti prilagođeni prompt podrazumevanim promptom?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Tekst prompta ne može biti prazan. Koristite „Vrati na podrazumevano“ da biste vratili podrazumevani prompt.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Čuvanje prompta nije uspelo. Mehanizam nije prihvatio ažuriranje.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Nije moguće sačuvati profil jer mehanizam aplikacije Agent Redactor ne reaguje. Zatvorite i ponovo otvorite Agent Redactor, pa pokušajte ponovo.</value></data>
 </root>

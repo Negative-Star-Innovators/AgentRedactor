@@ -79,8 +79,16 @@
       <translation>Protokolle</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Einstellungen</translation>
+      <source>Language</source>
+      <translation>Sprache</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Updates</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Prompt</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Entfernen</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Einstellungen</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Problem melden</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Zurück</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Datenschutzhinweis-Prompt in Anfragen einfügen</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Wird als Systemanweisung gesendet, damit die KI Platzhalter versteht und richtig verwendet. Der Standard-Prompt ist auf Englisch.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Prompt speichern</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Auf Standard zurücksetzen</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Beginnen Sie beim Booten</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Sprache</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Systemstandard</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Version %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Fehler</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Die Engine hat das Profil abgelehnt. Weitere Informationen finden Sie im Motorprotokoll.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Das Profil konnte nicht gespeichert werden, da die Engine von Agent Redactor nicht reagiert. Schließen Sie Agent Redactor, öffnen Sie die App erneut und versuchen Sie es dann noch einmal.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Sind Sie sicher? Dieser Vorgang ist dauerhaft.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Der Prompt konnte nicht gespeichert werden. Die Engine hat die Aktualisierung nicht akzeptiert.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Der Prompt-Text darf nicht leer sein. Verwenden Sie „Auf Standard zurücksetzen“, um den Standard-Prompt wiederherzustellen.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Prompt auf Standard zurücksetzen?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Ihren benutzerdefinierten Prompt durch den Standard-Prompt ersetzen?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Informationen, die gesendet werden</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>App: %1 (Engine %2)
+OS: %3 %4 | Arch: %5
+Kanal: %6 | Paket: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

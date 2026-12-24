@@ -751,4 +751,14 @@ Kanāls: {5} | Pakotne: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Atsauce: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopēt atsauci</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Ziņojums netika nosūtīts: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Uzvedne</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Iekļaut pieprasījumos konfidencialitātes paziņojuma uzvedni</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Tiek nosūtīta kā sistēmas instrukcija, lai MI saprastu vietturus un pareizi tos izmantotu. Noklusējuma uzvedne ir angļu valodā.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Saglabāt uzvedni</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Atiestatīt uz noklusējumu</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Vai atiestatīt uzvedni uz noklusējumu?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Vai aizstāt jūsu pielāgoto uzvedni ar noklusējuma uzvedni?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Uzvednes teksts nedrīkst būt tukšs. Izmantojiet “Atiestatīt uz noklusējumu”, lai atjaunotu noklusējuma uzvedni.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Neizdevās saglabāt uzvedni. Dzinējs nepieņēma atjauninājumu.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Neizdevās saglabāt profilu, jo Agent Redactor dzinējs nereaģē. Aizveriet un vēlreiz atveriet Agent Redactor, pēc tam mēģiniet vēlreiz.</value></data>
 </root>

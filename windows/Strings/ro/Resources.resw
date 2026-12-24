@@ -751,4 +751,14 @@ Canal: {5} | Pachet: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referință: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Copiază referința</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Raport netrimis: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Include promptul privind notificarea de confidențialitate în solicitări</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Trimis ca instrucțiune de sistem pentru ca AI să înțeleagă substituenții și să îi utilizeze corect. Promptul implicit este în limba engleză.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Salvează promptul</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Resetează la implicit</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Resetați promptul la valoarea implicită?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Înlocuiți promptul personalizat cu promptul implicit?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Textul promptului nu poate fi gol. Folosiți „Resetează la implicit” pentru a restaura promptul implicit.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Nu s-a putut salva promptul. Motorul nu a acceptat actualizarea.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profilul nu a putut fi salvat deoarece motorul Agent Redactor nu răspunde. Închideți și redeschideți Agent Redactor, apoi încercați din nou.</value></data>
 </root>

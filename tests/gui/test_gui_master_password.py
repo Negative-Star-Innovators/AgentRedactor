@@ -142,9 +142,10 @@ async def test_gui_hello_enable_direct(
 
     toggle_require_password()
     assert get_require_password_state()
-    # No lock overlay: the page content is visible (not covered/collapsed).
+    # No lock overlay: the Settings page content (toggled above) is visible
+    # (not covered/collapsed).
     text = _page_text()
-    assert "test-profile" in text, text
+    assert "Password" in text, text
     assert "Unlock" not in text, text
 
     # `password disable` is now gated by a Windows Hello verification that

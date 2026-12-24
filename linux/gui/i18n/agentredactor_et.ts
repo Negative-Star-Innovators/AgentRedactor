@@ -79,8 +79,16 @@
       <translation>Logid</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Seaded</translation>
+      <source>Language</source>
+      <translation>Keel</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Värskendused</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Viip</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Eemalda</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Seaded</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Teata probleemist</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Tagasi</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Kaasa päringutesse privaatsusteate viip</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Saadetakse süsteemijuhisena, et tehisintellekt mõistaks kohatäiteid ja kasutaks neid õigesti. Vaikeviip on inglise keeles.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Salvesta viip</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Taasta vaikeväärtus</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Alustage alglaadimisest</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Keel</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Süsteemi vaikimisi</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versioon %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Viga</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Mootor lükkas profiili tagasi. Vaadake üksikasju mootori logist.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Profiili ei saanud salvestada, kuna Agent Redactori mootor ei reageeri. Sulgege ja avage Agent Redactor uuesti ning proovige siis uuesti.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Kas olete kindel? See toiming on püsiv.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Viipa ei saanud salvestada. Mootor ei võtnud värskendust vastu.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Viiba tekst ei tohi olla tühi. Vaikeviiba taastamiseks kasutage valikut „Taasta vaikeväärtus“.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Kas taastada vaikeviip?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Kas asendada teie kohandatud viip vaikeviibaga?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Saadetav teave</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Rakendus: %1 (mootor %2)
+OS: %3 %4 | Arhitektuur: %5
+Kanal: %6 | Pakett: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

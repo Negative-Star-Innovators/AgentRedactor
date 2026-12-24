@@ -751,4 +751,14 @@ Kanal: {5} | Pakke: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referanse: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopier referanse</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Rapporten ble ikke sendt: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Ledetekst</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Inkluder ledetekst for personvernmerknad i forespørsler</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Sendes som en systeminstruksjon slik at KI-en forstår plassholdere og bruker dem riktig. Standard ledetekst er på engelsk.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Lagre ledetekst</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Tilbakestill til standard</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Tilbakestille ledetekst til standard?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Erstatte den egendefinerte ledeteksten med standard ledetekst?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Ledeteksten kan ikke være tom. Bruk Tilbakestill til standard for å gjenopprette standard ledetekst.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Kunne ikke lagre ledeteksten. Motoren godtok ikke oppdateringen.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Kunne ikke lagre profilen fordi motoren i Agent Redactor ikke svarer. Lukk og åpne Agent Redactor på nytt, og prøv deretter igjen.</value></data>
 </root>

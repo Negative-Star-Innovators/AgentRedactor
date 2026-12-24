@@ -79,8 +79,16 @@
       <translation>Žurnāli</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Iestatījumi</translation>
+      <source>Language</source>
+      <translation>Valoda</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Atjauninājumi</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Uzvedne</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Noņemt</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Iestatījumi</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Ziņot par problēmu</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Atpakaļ</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Iekļaut pieprasījumos konfidencialitātes paziņojuma uzvedni</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Tiek nosūtīta kā sistēmas instrukcija, lai MI saprastu vietturus un pareizi tos izmantotu. Noklusējuma uzvedne ir angļu valodā.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Saglabāt uzvedni</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Atiestatīt uz noklusējumu</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Sāciet ar sāknēšanu</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Valoda</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Sistēmas noklusējums</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versija %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Kļūda</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Dzinējs profilu noraidīja. Sīkāku informāciju skatiet dzinēja žurnālā.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Neizdevās saglabāt profilu, jo Agent Redactor dzinējs nereaģē. Aizveriet un vēlreiz atveriet Agent Redactor, pēc tam mēģiniet vēlreiz.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Vai esat pārliecināts? Šī darbība ir neatgriezeniska.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Neizdevās saglabāt uzvedni. Dzinējs nepieņēma atjauninājumu.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Uzvednes teksts nedrīkst būt tukšs. Izmantojiet “Atiestatīt uz noklusējumu”, lai atjaunotu noklusējuma uzvedni.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Vai atiestatīt uzvedni uz noklusējumu?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Vai aizstāt jūsu pielāgoto uzvedni ar noklusējuma uzvedni?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Informācija, kas tiks nosūtīta</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Lietotne: %1 (dzinējs %2)
+OS: %3 %4 | Arhitektūra: %5
+Kanāls: %6 | Pakotne: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

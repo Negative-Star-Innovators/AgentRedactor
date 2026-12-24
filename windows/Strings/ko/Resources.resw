@@ -751,4 +751,14 @@ OS: {2} {3} | 아키텍처: {4}
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>참조 번호: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>참조 번호 복사</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>보고서 전송 실패: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>프롬프트</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>요청에 개인정보 보호 고지 프롬프트 포함</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>AI가 자리 표시자를 이해하고 올바르게 사용할 수 있도록 시스템 지침으로 전송됩니다. 기본 프롬프트는 영어로 되어 있습니다.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>프롬프트 저장</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>기본값으로 재설정</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>프롬프트를 기본값으로 재설정하시겠습니까?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>사용자 지정 프롬프트를 기본 프롬프트로 바꾸시겠습니까?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>프롬프트 텍스트는 비워 둘 수 없습니다. 기본 프롬프트를 복원하려면 '기본값으로 재설정'을 사용하세요.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>프롬프트를 저장할 수 없습니다. 엔진이 업데이트를 수락하지 않았습니다.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Agent Redactor 엔진이 응답하지 않아 프로필을 저장할 수 없습니다. Agent Redactor를 닫았다가 다시 연 다음, 다시 시도하세요.</value></data>
 </root>

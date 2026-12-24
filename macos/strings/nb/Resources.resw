@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nei, ikke spør igjen</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Start ved pålogging</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Personvernerklæring</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Oppdateringer administreres av App Store.</value></data>
 </root>

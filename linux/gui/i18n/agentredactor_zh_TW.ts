@@ -79,8 +79,16 @@
       <translation>記錄</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>設定</translation>
+      <source>Language</source>
+      <translation>語言</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>更新</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>提示詞</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>移除</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>設定</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>報告問題</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>返回</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>在請求中包含隱私權聲明提示詞</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>作為系統指令傳送，讓 AI 理解預留位置並正確使用。預設提示詞為英文。</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>儲存提示詞</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>重設為預設值</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>開機啟動</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>語言</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>系統預設</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>版本 %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>錯誤</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>引擎拒絕了該設定檔。檢查引擎日誌以了解詳細資訊。</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>無法儲存設定檔，因為 Agent Redactor 引擎沒有回應。請關閉並重新開啟 Agent Redactor，然後再試一次。</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>是否確定？此操作無法復原。</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>無法儲存提示詞。引擎未接受此更新。</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>提示詞文字不能為空白。請使用「重設為預設值」來還原預設提示詞。</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>將提示詞重設為預設值？</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>要以預設提示詞取代您的自訂提示詞嗎？</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>將傳送的資訊</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>應用程式：%1（引擎 %2）
+系統：%3 %4 | 架構：%5
+通道：%6 | 套件：%7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

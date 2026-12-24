@@ -20,7 +20,7 @@ Two executables are built from this folder (both land in `build\<Platform>\Relea
   on quit; the engine also launches directly without a console when the GUI
   CreateProcesses it).
   The same binary is also the CLI: `agentredactor <subcommand>` (status,
-  get/set, profiles, regex, keywords, unlock, password) talks to
+  get/set, profiles, regex, keywords, prompt, password) talks to
   the running engine over the control API — see "CLI" below.
 
 Key sources:
@@ -93,6 +93,10 @@ agentredactor regex remove <n|pattern> [--profile P]
 agentredactor keywords list [--profile P]
 agentredactor keywords add <text> [--ignore-case] [--profile P]
 agentredactor keywords remove <n|text> [--ignore-case] [--profile P]
+agentredactor prompt enable|disable [--profile P | --all]
+agentredactor prompt get [--profile P]
+agentredactor prompt set (<text> | --file <path>) [--profile P | --all]
+agentredactor prompt reset [--profile P | --all]
 agentredactor password enable | disable       Windows-Hello protection
 agentredactor download-model                  download the AI model weights (first run; shows progress)
 ```
@@ -115,7 +119,17 @@ Global keys: `start-on-boot`, `logging`, `show-sensitive`,
 NOT get/set keys either — they are owned by the `pii-types` command. Profile
 keys:
 `alias`, `upstream-url`, `api-key`, `port`, `confidence-threshold`,
-`use-ai-model`. `--profile P` selects by list number, id, or
+`use-ai-model`. The `prompt` command group manages the per-profile privacy
+prompt notice (`prompt_enabled` default true, `prompt_custom` empty =
+follow `ApiKeyProfile::DefaultPrompt()`); `prompt get` prints the effective
+prompt, `--file -` reads UTF-8 stdin (BOM stripped), and `--all` applies to
+every profile (mutually exclusive with `--profile`; only valid on
+`prompt`). `PUT /profiles/<id>` preserves omitted prompt fields, skips
+`RequestProxyRestart()` for prompt-only diffs, and `GET /profiles` adds a
+computed `effective_prompt` field for GUIs. `ProxyEngine::ApplyPromptNotice`
+injects into the system field AFTER `RedactJsonStrings` (idempotent exact
+full-prompt check + per-profile in-memory old-prompt tombstone with 3-turn
+TTL, system field only; prompt fields are not in `ComputeConfigHash`). `--profile P` selects by list number, id, or
 alias (optional when only one profile exists). `onnx-provider` and profile
 `enabled` remain engine/GUI-only for now (not exposed on the CLI); profile
 `enabled` no longer appears in `status` / `profiles list` output either.
@@ -399,11 +413,15 @@ Key pieces of the self-release channel:
 |------|-----------|
 | Startup / tray-only launch | `App.cpp`, `../core/include/constants.h` (`RegisterStartupTask`) |
 | Main window sizing | `MainWindow.cpp` |
-| Home page UI layout | `HomePage.xaml`, `HomePage.cpp` |
-| Settings / start-on-boot | `SettingsPage.xaml`, `SettingsPage.cpp`, `AppState.cpp` |
+| Home page UI layout | `HomePage.xaml`, `HomePage.cpp` (per-profile cards incl. Prompt card at bottom; sidebar `SettingsButton` above `ReportProblemBtn` navigates to `SettingsPage`) |
+| Global Settings page | `SettingsPage.xaml`, `SettingsPage.cpp` (fresh page: Language, Start on Boot immediate via `RegisterStartupTask`/`UnregisterStartupTask`, Windows Hello password reusing the real `RequirePassword` Hello flow, full Logs card, Updates; Back via `SettingsBackButton`). Tray menu Language/Start-on-Boot remain. |
 | Proxy engine | `../core/src/proxy_engine.cpp`, `../core/src/http_server.cpp` |
 | Settings persistence | `../core/src/settings_manager.cpp`, `../core/src/migrations/settings_migrator.cpp` |
 | Per-user config dir | `%APPDATA%\AgentRedactor` — `settings.json` plus per-user state files such as `redaction_state.json` (placeholder label counters, no PII). Report-a-problem logs come from `agent_redactor.log` records tagged `[standard]` (current session) and the newest archived `sessions/*.log` (previous session), taking the last 100 records; `WriteLogLine` indents continuation lines so record headers are unambiguous. Tag rules (`core/include/logging.h`): `LOG`/`LOGF` write `[standard]` when `logging_enabled` is on (default for normal/redacted lines — headers via `MaskHeadersForLog`, URL query values via `MaskUrlQueryValues`); `LOG_SENSITIVE`/`LOG_SENSITIVEF` write `[sensitive]` ONLY when both `logging_enabled` and Show sensitive are on (hard-gated in `Utils::LogSensitiveMessage`; never in reports — used for raw keys, raw client bodies, raw matched PII, stage texts before full redaction, and setting string values other than `appLanguage`/`onnxProvider`, alongside a standard twin); `LOG_LOCAL` and `LOG_LIFECYCLE` write `[local-only]` (excluded from reports — lifecycle lines and per-chunk/label-ID debug spam). Only the engine rotates `agent_redactor.log` into `sessions/` at startup (GUI calls `InitializeLogging(..., false)`). Delete-all-logs (`DELETE /logs` -> `ClearLogs` -> `Utils::ClearLogFiles`) deletes `agent_redactor.log` and `sessions/*.log`; report preview uses `GET /support/diagnostics`. Keep any new per-user state file in this dir so clean/uninstall flows and the GUI-test `%APPDATA%` backup cover it automatically. |
+
+## Prompt notice injection & schema v3
+
+Per-profile `promptEnabled` / `promptCustom` (`ApiKeyProfile`) power the system-level privacy notice. Schema version 3 adds `prompt_enabled` to existing profile objects via `Migrate2To3`. `settings.json` stores `prompt_enabled` and `prompt_custom` (empty string = use `ApiKeyProfile::DefaultPrompt()`); GUI prompt checkboxes save `prompt_enabled` on click (text edits use Save prompt); control API `/profiles` also returns `effective_prompt` for GUIs. Prompt injection runs after JSON redaction in `ProxyEngine::ProcessRequest`, only on chat POST paths (`/messages`, `/chat/completions`, `/responses`, Gemini `:generateContent`/`:streamGenerateContent` — Gemini support is implemented and tested against mock SSE but unadvertised until live-verified). Streaming unredact trigger `needsUnredaction` checks session label maps, not a `<<REDACTED_` substring search (which false-positives on prompts/text mentioning that prefix).
 
 ## Changing the settings schema
 
@@ -535,6 +553,7 @@ Each test:
   from this list, so adding a new language only requires a new `Strings/<tag>/Resources.resw`
   file, a matching `packaging/AgentRedactor.<tag>.wxl`, and an entry in `SUPPORTED_LANGUAGES`.
 - The tray Language submenu shows a checkmark next to the active language and automatically restarts the app when a different language is selected.
+- In-session language changes run through `AppState::SetLanguage` -> `MainWindow::ReloadLocalization` (posted at `DispatcherQueuePriority::Low` with a `try/catch` guard). `SettingsPage`'s `ComboLanguage.Items` are built once and must never be cleared/replaced during localization: native names are locale-invariant, `LocalizeStaticUI` only updates item 0's text and leaves `SelectedItem` untouched (`Items().Clear()` during dropdown close/selection commit throws a stowed `0xc000027b` / `0x8000ffff` inside `Microsoft.UI.Xaml.dll` after `ReloadLocalization` returns).
 - Right-to-left (RTL) layout is supported for Arabic (`ar-SA`), Hebrew (`he-IL`), and Urdu (`ur-PK`). The app sets `FlowDirection="RightToLeft"` on the main window frame and on each page when the current language is RTL.
 - To regenerate all `.resw` and `.wxl` files (including the existing German file), run:
   ```powershell

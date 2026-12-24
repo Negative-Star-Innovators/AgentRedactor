@@ -751,4 +751,14 @@
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Номер обращения: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Копировать номер</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Отчёт не отправлен: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Промпт</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Включать промпт с уведомлением о конфиденциальности в запросы</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Отправляется как системная инструкция, чтобы ИИ понимал заполнители и использовал их правильно. Промпт по умолчанию — на английском языке.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Сохранить промпт</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Сбросить по умолчанию</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Сбросить промпт к значению по умолчанию?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Заменить ваш пользовательский промпт на промпт по умолчанию?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Текст промпта не может быть пустым. Используйте «Сбросить по умолчанию», чтобы восстановить исходный промпт.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Не удалось сохранить промпт. Движок не принял обновление.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Не удалось сохранить профиль, так как движок Agent Redactor не отвечает. Закройте и снова откройте Agent Redactor, затем повторите попытку.</value></data>
 </root>

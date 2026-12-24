@@ -79,8 +79,16 @@
       <translation>Αρχεία καταγραφής</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Ρυθμίσεις</translation>
+      <source>Language</source>
+      <translation>Γλώσσα</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Ενημερώσεις</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>Προτροπή</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>Αφαίρεση</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Ρυθμίσεις</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Αναφορά προβλήματος</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>Πίσω</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>Συμπερίληψη προτροπής ειδοποίησης απορρήτου στα αιτήματα</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>Αποστέλλεται ως οδηγία συστήματος ώστε η ΤΝ να κατανοεί τα σύμβολα κράτησης θέσης και να τα χρησιμοποιεί σωστά. Η προεπιλεγμένη προτροπή είναι στα αγγλικά.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>Αποθήκευση προτροπής</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>Επαναφορά προεπιλογής</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>Ξεκινήστε από την εκκίνηση</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Γλώσσα</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Προεπιλογή συστήματος</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Έκδοση %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>Σφάλμα</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>Ο κινητήρας απέρριψε το προφίλ. Ελέγξτε το αρχείο καταγραφής του κινητήρα για λεπτομέρειες.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Δεν ήταν δυνατή η αποθήκευση του προφίλ επειδή η μηχανή του Agent Redactor δεν αποκρίνεται. Κλείστε και ανοίξτε ξανά το Agent Redactor και, στη συνέχεια, προσπαθήστε ξανά.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>Είστε σίγουροι; Αυτή η λειτουργία είναι μόνιμη.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>Δεν ήταν δυνατή η αποθήκευση της προτροπής. Η μηχανή δεν αποδέχτηκε την ενημέρωση.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>Το κείμενο της προτροπής δεν μπορεί να είναι κενό. Χρησιμοποιήστε «Επαναφορά προεπιλογής» για να επαναφέρετε την προεπιλεγμένη προτροπή.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>Επαναφορά της προτροπής στην προεπιλογή;</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>Αντικατάσταση της προσαρμοσμένης προτροπής σας με την προεπιλεγμένη προτροπή;</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>Πληροφορίες που θα αποσταλούν</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>Εφαρμογή: %1 (μηχανή %2)
+ΛΣ: %3 %4 | Αρχιτεκτονική: %5
+Κανάλι: %6 | Πακέτο: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

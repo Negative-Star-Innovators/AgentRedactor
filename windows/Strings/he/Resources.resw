@@ -751,4 +751,14 @@
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>אסמכתא: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>העתק אסמכתא</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>הדיווח לא נשלח: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>הנחיה (Prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>כלול הנחיית הודעת פרטיות בבקשות</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>נשלח כהנחיית מערכת כדי שהבינה המלאכותית תבין מצייני מיקום ותשתמש בהם כראוי. הנחיית ברירת המחדל היא באנגלית.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>שמור הנחיה</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>אפס לברירת המחדל</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>לאפס את ההנחיה לברירת המחדל?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>להחליף את ההנחיה המותאמת אישית בהנחיית ברירת המחדל?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>טקסט ההנחיה אינו יכול להיות ריק. השתמש ב"אפס לברירת המחדל" כדי לשחזר את הנחיית ברירת המחדל.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>לא ניתן היה לשמור את ההנחיה. המנוע לא קיבל את העדכון.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>לא ניתן היה לשמור את הפרופיל מכיוון שמנוע Agent Redactor אינו מגיב. סגור ופתח מחדש את Agent Redactor, ולאחר מכן נסה שוב.</value></data>
 </root>

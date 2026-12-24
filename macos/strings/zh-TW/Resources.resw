@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>不，不再詢問</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>登入時啟動</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>隱私權政策</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>更新項目由 App Store 管理。</value></data>
 </root>

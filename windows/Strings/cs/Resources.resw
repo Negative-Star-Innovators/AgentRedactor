@@ -751,4 +751,14 @@ Kanál: {5} | Balíček: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referenční číslo: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopírovat referenci</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Hlášení nebylo odesláno: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Výzva (prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Zahrnout do požadavků výzvu s upozorněním na ochranu soukromí</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Odesílá se jako systémová instrukce, aby AI rozuměla zástupným symbolům a správně je používala. Výchozí výzva je v angličtině.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Uložit výzvu</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Obnovit výchozí</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Obnovit výchozí výzvu?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Nahradit vlastní výzvu výchozí výzvou?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Text výzvy nesmí být prázdný. Pro obnovení výchozí výzvy použijte Obnovit výchozí.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Výzvu se nepodařilo uložit. Engine aktualizaci nepřijal.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profil se nepodařilo uložit, protože engine Agent Redactor neodpovídá. Zavřete a znovu otevřete Agent Redactor a poté to zkuste znovu.</value></data>
 </root>

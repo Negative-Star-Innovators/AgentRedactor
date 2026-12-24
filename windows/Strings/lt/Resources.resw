@@ -751,4 +751,14 @@ Kanalas: {5} | Paketas: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Nuorodos numeris: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Kopijuoti numerį</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Pranešimas neišsiųstas: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Raginimas</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Įtraukti privatumo pranešimo raginimą į užklausas</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Siunčiama kaip sistemos instrukcija, kad DI suprastų vietos rezervavimo ženklus ir tinkamai juos naudotų. Numatytasis raginimas yra anglų kalba.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Įrašyti raginimą</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Atkurti numatytąjį</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Atkurti numatytąjį raginimą?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Pakeisti jūsų tinkintą raginimą numatytuoju raginimu?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Raginimo tekstas negali būti tuščias. Norėdami atkurti numatytąjį raginimą, naudokite „Atkurti numatytąjį“.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Nepavyko įrašyti raginimo. Variklis nepriėmė atnaujinimo.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Nepavyko įrašyti profilio, nes „Agent Redactor“ variklis neatsako. Uždarykite ir vėl atidarykite „Agent Redactor“, tada bandykite dar kartą.</value></data>
 </root>

@@ -751,4 +751,14 @@ Saluran: {5} | Paket: {6}</value></data>
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Referensi: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Salin referensi</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Laporan tidak terkirim: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Prompt</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Sertakan prompt pemberitahuan privasi dalam permintaan</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Dikirim sebagai instruksi sistem agar AI memahami placeholder dan menggunakannya dengan benar. Prompt default menggunakan bahasa Inggris.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Simpan prompt</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Atur ulang ke default</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Atur ulang prompt ke default?</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Ganti prompt kustom Anda dengan prompt default?</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Teks prompt tidak boleh kosong. Gunakan "Atur ulang ke default" untuk memulihkan prompt default.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Tidak dapat menyimpan prompt. Mesin tidak menerima pembaruan.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profil tidak dapat disimpan karena mesin Agent Redactor tidak merespons. Tutup lalu buka kembali Agent Redactor, kemudian coba lagi.</value></data>
 </root>

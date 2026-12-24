@@ -79,8 +79,16 @@
       <translation>로그</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>설정</translation>
+      <source>Language</source>
+      <translation>언어</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>업데이트</translation>
+    </message>
+    <message>
+      <source>Prompt</source>
+      <translation>프롬프트</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -179,8 +187,32 @@
       <translation>제거</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>설정</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>문제 보고</translation>
+    </message>
+    <message>
+      <source>Back</source>
+      <translation>뒤로</translation>
+    </message>
+    <message>
+      <source>Include privacy notice prompt in requests</source>
+      <translation>요청에 개인정보 보호 고지 프롬프트 포함</translation>
+    </message>
+    <message>
+      <source>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</source>
+      <translation>AI가 자리 표시자를 이해하고 올바르게 사용할 수 있도록 시스템 지침으로 전송됩니다. 기본 프롬프트는 영어로 되어 있습니다.</translation>
+    </message>
+    <message>
+      <source>Save prompt</source>
+      <translation>프롬프트 저장</translation>
+    </message>
+    <message>
+      <source>Reset to default</source>
+      <translation>기본값으로 재설정</translation>
     </message>
     <message>
       <source>Show API key</source>
@@ -239,12 +271,12 @@
       <translation>부팅 시 시작</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>언어</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>시스템 기본값</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>버전 %1</translation>
     </message>
     <message>
       <source>Master Password</source>
@@ -415,8 +447,8 @@
       <translation>오류</translation>
     </message>
     <message>
-      <source>The engine rejected the profile. Check the engine log for details.</source>
-      <translation>엔진이 프로필을 거부했습니다. 자세한 내용은 엔진 로그를 확인하세요.</translation>
+      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
+      <translation>Agent Redactor 엔진이 응답하지 않아 프로필을 저장할 수 없습니다. Agent Redactor를 닫았다가 다시 연 다음, 다시 시도하세요.</translation>
     </message>
     <message>
       <source>Profile %1</source>
@@ -433,6 +465,22 @@
     <message>
       <source>Are you sure? This operation is permanent.</source>
       <translation>계속하시겠습니까? 이 작업은 되돌릴 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>Could not save the prompt. The engine did not accept the update.</source>
+      <translation>프롬프트를 저장할 수 없습니다. 엔진이 업데이트를 수락하지 않았습니다.</translation>
+    </message>
+    <message>
+      <source>Prompt text cannot be empty. Use Reset to default to restore the default prompt.</source>
+      <translation>프롬프트 텍스트는 비워 둘 수 없습니다. 기본 프롬프트를 복원하려면 '기본값으로 재설정'을 사용하세요.</translation>
+    </message>
+    <message>
+      <source>Reset prompt to default?</source>
+      <translation>프롬프트를 기본값으로 재설정하시겠습니까?</translation>
+    </message>
+    <message>
+      <source>Replace your custom prompt with the default prompt?</source>
+      <translation>사용자 지정 프롬프트를 기본 프롬프트로 바꾸시겠습니까?</translation>
     </message>
     <message>
       <source>Proxy URL copied to clipboard</source>
@@ -585,6 +633,14 @@
     <message>
       <source>Information that will be sent</source>
       <translation>전송될 정보</translation>
+    </message>
+    <message>
+      <source>App: %1 (engine %2)
+OS: %3 %4 | Arch: %5
+Channel: %6 | Package: %7</source>
+      <translation>앱: %1 (엔진 %2)
+OS: %3 %4 | 아키텍처: %5
+채널: %6 | 패키지: %7</translation>
     </message>
     <message>
       <source>Email address (optional, only for replies about this report)</source>

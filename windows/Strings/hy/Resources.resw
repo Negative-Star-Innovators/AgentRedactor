@@ -751,4 +751,14 @@
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Հղման համար՝ {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Պատճենել համարը</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Զեկույցը չուղարկվեց՝ {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Հուշում (Prompt)</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Հարցումներում ներառել գաղտնիության ծանուցման հուշումը</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Ուղարկվում է որպես համակարգային հրահանգ, որպեսզի ԱԲ-ն հասկանա տեղապահները և ճիշտ օգտագործի դրանք։ Լռելյայն հուշումը անգլերեն է։</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Պահպանել հուշումը</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Վերականգնել լռելյայնը</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Վերականգնե՞լ լռելյայն հուշումը։</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Փոխարինե՞լ ձեր հարմարեցված հուշումը լռելյայն հուշմամբ։</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Հուշման տեքստը չի կարող դատարկ լինել։ Լռելյայն հուշումը վերականգնելու համար օգտագործեք «Վերականգնել լռելյայնը»։</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Հնարավոր չեղավ պահպանել հուշումը։ Շարժիչը չընդունեց թարմացումը։</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Պրոֆիլը հնարավոր չեղավ պահպանել, քանի որ Agent Redactor-ի շարժիչը չի արձագանքում։ Փակեք և նորից բացեք Agent Redactor-ը, ապա կրկին փորձեք։</value></data>
 </root>

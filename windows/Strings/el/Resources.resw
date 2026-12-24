@@ -751,4 +751,14 @@
   <data name="SupportReport_ReferenceFormat.Text" xml:space="preserve"><value>Κωδικός αναφοράς: {0}</value></data>
   <data name="SupportReport_CopyReference.Content" xml:space="preserve"><value>Αντιγραφή κωδικού</value></data>
   <data name="SupportReport_Error.Text" xml:space="preserve"><value>Η αναφορά δεν στάλθηκε: {0}</value></data>
+<data name="Prompt_Title.Text" xml:space="preserve"><value>Προτροπή</value></data>
+<data name="Prompt_EnableCheck.Content" xml:space="preserve"><value>Συμπερίληψη προτροπής ειδοποίησης απορρήτου στα αιτήματα</value></data>
+<data name="Prompt_Hint.Text" xml:space="preserve"><value>Αποστέλλεται ως οδηγία συστήματος ώστε η ΤΝ να κατανοεί τα σύμβολα κράτησης θέσης και να τα χρησιμοποιεί σωστά. Η προεπιλεγμένη προτροπή είναι στα αγγλικά.</value></data>
+<data name="Prompt_SaveButton.Content" xml:space="preserve"><value>Αποθήκευση προτροπής</value></data>
+<data name="Prompt_ResetToDefault" xml:space="preserve"><value>Επαναφορά προεπιλογής</value></data>
+<data name="Prompt_ResetTitle.Text" xml:space="preserve"><value>Επαναφορά της προτροπής στην προεπιλογή;</value></data>
+<data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Αντικατάσταση της προσαρμοσμένης προτροπής σας με την προεπιλεγμένη προτροπή;</value></data>
+<data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Το κείμενο της προτροπής δεν μπορεί να είναι κενό. Χρησιμοποιήστε «Επαναφορά προεπιλογής» για να επαναφέρετε την προεπιλεγμένη προτροπή.</value></data>
+<data name="Prompt_SaveError.Text" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της προτροπής. Η μηχανή δεν αποδέχτηκε την ενημέρωση.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση του προφίλ επειδή η μηχανή του Agent Redactor δεν αποκρίνεται. Κλείστε και ανοίξτε ξανά το Agent Redactor και, στη συνέχεια, προσπαθήστε ξανά.</value></data>
 </root>

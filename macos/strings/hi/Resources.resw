@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>नहीं, फिर न पूछें</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>लॉग इन पर शुरू करें</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>गोपनीयता नीति</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>अपडेट App Store द्वारा प्रबंधित किए जाते हैं।</value></data>
 </root>

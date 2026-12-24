@@ -11,7 +11,7 @@ namespace AgentRedactor {
 // src/migrations/settings_migrator.cpp, and add a fixture under
 // tests/migration/fixtures/settings/ (see "Changing the settings schema" in
 // AGENTS.md).
-inline constexpr int SETTINGS_SCHEMA_VERSION = 2;
+inline constexpr int SETTINGS_SCHEMA_VERSION = 3;
 
 namespace SettingsMigrator {
 
