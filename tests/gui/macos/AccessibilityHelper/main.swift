@@ -70,9 +70,7 @@ func findIdentifier(_ pid: pid_t, _ identifier: String) -> AXUIElement? {
 
 func checkboxValue(_ element: AXUIElement) -> Bool? {
     guard let v = attribute(element, kAXValueAttribute) else { return nil }
-    if let b = v as? Bool { return b }
     if let n = v as? NSNumber { return n.boolValue }
-    if let i = v as? Int { return i != 0 }
     return nil
 }
 
@@ -184,7 +182,7 @@ func run(_ arguments: [String]) throws {
         }
         try activate(pid)
         Thread.sleep(forTimeInterval: 0.2)
-        let targetValue = desired ? kCFBooleanTrue : kCFBooleanFalse
+        let targetValue: CFTypeRef = desired ? (true as CFTypeRef) : (false as CFTypeRef)
         var matched = false
         for attempt in 0..<6 {
             guard let element = findIdentifier(pid, arguments[3]) else {
