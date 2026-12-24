@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>לא, אל תשאל שוב</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>הפעלה בכניסה למערכת</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>מדיניות פרטיות</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>העדכונים מנוהלים על ידי ה-App Store.</value></data>
 </root>

@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nie, už sa nepýtať</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Spustiť pri prihlásení</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Zásady ochrany osobných údajov</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Aktualizácie spravuje App Store.</value></data>
 </root>

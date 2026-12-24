@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ei, älä kysy uudelleen</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Käynnistä kirjauduttaessa</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Tietosuojakäytäntö</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Päivityksiä hallinnoi App Store.</value></data>
 </root>

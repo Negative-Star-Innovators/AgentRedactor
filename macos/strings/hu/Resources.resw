@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nem, ne kérdezze újra</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Indítás bejelentkezéskor</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Adatvédelmi szabályzat</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>A frissítéseket az App Store kezeli.</value></data>
 </root>

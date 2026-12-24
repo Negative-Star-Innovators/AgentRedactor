@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Não, não voltar a perguntar</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Iniciar ao iniciar sessão</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Política de Privacidade</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>As atualizações são gerenciadas pela App Store.</value></data>
 </root>

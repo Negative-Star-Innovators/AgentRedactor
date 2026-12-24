@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>არა, აღარ კითხო</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>გაშვება სისტემაში შესვლისას</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>კონფიდენციალურობის პოლიტიკა</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>განახლებებს მართავს App Store.</value></data>
 </root>

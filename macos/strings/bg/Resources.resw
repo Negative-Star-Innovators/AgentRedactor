@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Не, не питай отново</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Стартиране при влизане</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Политика за поверителност</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Актуализациите се управляват от App Store.</value></data>
 </root>

@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Le, tistaqsinix mill-ġdid</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Ibda meta tadħol</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Politika tal-Privatezza</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>L-aġġornamenti huma ġestiti mill-App Store.</value></data>
 </root>

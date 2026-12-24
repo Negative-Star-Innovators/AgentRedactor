@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Jo, mos pyet më</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Nis kur hyn</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Politika e Privatësisë</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Përditësimet menaxhohen nga App Store.</value></data>
 </root>

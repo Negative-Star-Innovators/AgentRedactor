@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>ไม่ ไม่ต้องถามอีก</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>เริ่มเมื่อเข้าสู่ระบบ</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>นโยบายความเป็นส่วนตัว</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>การอัปเดตได้รับการจัดการโดย App Store</value></data>
 </root>

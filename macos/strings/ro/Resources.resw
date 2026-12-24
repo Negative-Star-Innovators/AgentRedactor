@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Nu, nu mai întreba</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Pornește la autentificare</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Politica de confidențialitate</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Actualizările sunt gestionate de App Store.</value></data>
 </root>

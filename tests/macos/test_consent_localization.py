@@ -10,6 +10,7 @@ KEYS = {
     "MacOpenAtLogin_NotNowButton",
     "MacOpenAtLogin_EnableButton",
     "MacSettings_PrivacyPolicy",
+    "MacSettings_UpdatesAppStoreManaged",
 }
 
 
@@ -40,18 +41,3 @@ def test_consent_and_privacy_localizations_match_every_catalog() -> None:
     assert manifest["MacOpenAtLogin_PromptTitle"]["en"] == "Start Agent Redactor on login?"
     assert manifest["MacOpenAtLogin_NotNowButton"]["en"] == "No, Don’t Ask Again"
     assert manifest["MacOpenAtLogin_EnableButton"]["en"] == "Start on Login"
-
-
-def test_appstore_updates_string_consistent_across_mac_sources() -> None:
-    key = "MacSettings_UpdatesAppStoreManaged"
-    en_text = "Updates are managed by the App Store."
-    root = ET.parse(ROOT / "macos/strings/en/Resources.resw").getroot()
-    resw_vals = [d.findtext("value") for d in root.iter("data") if d.attrib.get("name") == key]
-    manifest = json.loads(
-        (ROOT / "macos/gui/AgentRedactor/strings-manifest.json").read_text(encoding="utf-8"))
-    catalog = json.loads(
-        (ROOT / "macos/gui/AgentRedactor/Localizable.xcstrings").read_text(encoding="utf-8"))
-    assert resw_vals == [en_text]
-    assert manifest[key] == {"en": en_text}
-    unit = catalog["strings"][key]["localizations"]["en"]["stringUnit"]
-    assert unit == {"state": "translated", "value": en_text}

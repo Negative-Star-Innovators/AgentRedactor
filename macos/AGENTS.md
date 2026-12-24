@@ -49,8 +49,8 @@ open macos/build/AgentRedactor.app
   start on login (reusing `TrayMenu_*` keys), `MasterPasswordCard`,
   `LogsCard`, and `UpdatesCard` — always present: non-APPSTORE builds show the
   `settings.check-updates` button, APPSTORE builds show no button and a
-  store-managed note (`MacSettings_UpdatesAppStoreManaged` in `macos/strings/en/`
-  + manifest/xcstrings `en`, English fallback until translated; Windows MSIX uses
+  store-managed note (`MacSettings_UpdatesAppStoreManaged` translated in all 53
+  `macos/strings/<tag>/` overlays + manifest/xcstrings; Windows MSIX uses
   `SettingsPage_Updates_StoreManaged`). `HomePage` is per-profile
   cards plus `PromptCard` (`UI/Home/PromptCard.swift`) at the bottom.
   `ApiKeyProfileModel` round-trips `prompt_enabled`, `prompt_custom`, and

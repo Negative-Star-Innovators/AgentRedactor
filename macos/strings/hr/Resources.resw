@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ne, ne pitaj ponovno</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Pokreni pri prijavi</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Pravila o privatnosti</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Ažuriranjima upravlja App Store.</value></data>
 </root>

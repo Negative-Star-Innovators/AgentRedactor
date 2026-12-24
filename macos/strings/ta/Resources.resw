@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>வேண்டாம், மீண்டும் கேட்காதீர்கள்</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>உள்நுழையும் போது தொடங்கு</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>தனியுரிமைக் கொள்கை</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>புதுப்பிப்புகள் App Store ஆல் நிர்வகிக்கப்படுகின்றன.</value></data>
 </root>

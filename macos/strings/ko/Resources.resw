@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>아니요, 다시 묻지 않음</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>로그인 시 시작</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>개인정보 처리방침</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>업데이트는 App Store에서 관리합니다.</value></data>
 </root>

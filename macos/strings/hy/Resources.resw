@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Ոչ, այլևս չհարցնել</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Գործարկել մուտք գործելիս</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Գաղտնիության քաղաքականություն</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Թարմացումները կառավարվում են App Store-ի կողմից։</value></data>
 </root>

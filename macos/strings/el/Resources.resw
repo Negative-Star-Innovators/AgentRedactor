@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Όχι, μην ρωτήσεις ξανά</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Εκκίνηση κατά τη σύνδεση</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Πολιτική απορρήτου</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Η διαχείριση των ενημερώσεων γίνεται από το App Store.</value></data>
 </root>

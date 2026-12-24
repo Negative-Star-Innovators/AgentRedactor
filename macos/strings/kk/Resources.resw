@@ -32,4 +32,5 @@
   <data name="MacOpenAtLogin_NotNowButton" xml:space="preserve"><value>Жоқ, енді сурама</value></data>
   <data name="MacOpenAtLogin_EnableButton" xml:space="preserve"><value>Жүйеге кіргенде іске қосу</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Құпиялылық саясаты</value></data>
+<data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Жаңартуларды App Store басқарады.</value></data>
 </root>
