@@ -22,7 +22,7 @@ def selected_profile(app: MacAppProcess) -> dict:
 
 
 def test_keyword_and_regex_rules(app: MacAppProcess) -> None:
-    gui_driver.click(app.pid, "keywords.new.case-sensitive")
+    gui_driver.set_checked(app.pid, "keywords.new.case-sensitive", False)
     gui_driver.set_text(app.pid, "keywords.new.text", "Project Chimera")
     gui_driver.click(app.pid, "keywords.add")
     gui_driver.wait_until(

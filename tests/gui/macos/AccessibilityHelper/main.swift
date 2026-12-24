@@ -132,7 +132,7 @@ func run(_ arguments: [String]) throws {
     try requireAccessibility()
     let command = arguments[1]
     var pid: pid_t = 0
-    if ["wait-window", "window-count", "activate", "click", "click-title", "set-text", "get-text", "select-popup", "exists", "close-window", "dump"].contains(command) {
+    if ["wait-window", "window-count", "activate", "click", "click-title", "set-text", "get-text", "select-popup", "set-checked", "exists", "close-window", "dump"].contains(command) {
         guard arguments.count >= 3, let parsed = Int32(arguments[2]) else {
             throw HelperError.invalidArguments
         }
@@ -176,6 +176,31 @@ func run(_ arguments: [String]) throws {
             throw HelperError.elementNotFound(arguments.count == 4 ? arguments[3] : "identifier")
         }
         try press(element, arguments[3])
+    case "set-checked":
+        // Idempotent checkbox set: verify value after each press and only press
+        // again when still not at desired value. Avoids double-toggling when AX
+        // returns an error despite having applied the toggle.
+        guard arguments.count == 5, let desired = Bool(arguments[4]) else {
+            throw HelperError.invalidArguments
+        }
+        var matched = false
+        for _ in 0..<5 {
+            guard let element = findIdentifier(pid, arguments[3]) else {
+                throw HelperError.elementNotFound(arguments[3])
+            }
+            if checkboxValue(element) == desired {
+                matched = true
+                break
+            }
+            _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
+            Thread.sleep(forTimeInterval: 0.15)
+            _ = AXUIElementPerformAction(element, kAXPressAction as CFString)
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+        guard matched else {
+            throw HelperError.actionFailed(arguments[3], AXError(rawValue: -25200))
+        }
+        print("OK")
     case "click-title":
         guard arguments.count == 4 else { throw HelperError.invalidArguments }
         guard let element = find(windows(application(pid: pid)), matching: {
