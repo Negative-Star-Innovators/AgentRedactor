@@ -553,6 +553,7 @@ Each test:
   from this list, so adding a new language only requires a new `Strings/<tag>/Resources.resw`
   file, a matching `packaging/AgentRedactor.<tag>.wxl`, and an entry in `SUPPORTED_LANGUAGES`.
 - The tray Language submenu shows a checkmark next to the active language and automatically restarts the app when a different language is selected.
+- In-session language changes run through `AppState::SetLanguage` -> `MainWindow::ReloadLocalization` (posted at `DispatcherQueuePriority::Low` with a `try/catch` guard). `SettingsPage`'s `ComboLanguage.Items` are built once and must never be cleared/replaced during localization: native names are locale-invariant, `LocalizeStaticUI` only updates item 0's text and leaves `SelectedItem` untouched (`Items().Clear()` during dropdown close/selection commit throws a stowed `0xc000027b` / `0x8000ffff` inside `Microsoft.UI.Xaml.dll` after `ReloadLocalization` returns).
 - Right-to-left (RTL) layout is supported for Arabic (`ar-SA`), Hebrew (`he-IL`), and Urdu (`ur-PK`). The app sets `FlowDirection="RightToLeft"` on the main window frame and on each page when the current language is RTL.
 - To regenerate all `.resw` and `.wxl` files (including the existing German file), run:
   ```powershell

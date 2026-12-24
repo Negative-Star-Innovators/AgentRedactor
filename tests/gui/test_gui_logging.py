@@ -22,6 +22,7 @@ from windows.gui_driver import (
     get_is_enabled,
     get_log_text,
     save_profile,
+    select_combo_item,
     set_api_key,
     set_enable_logging,
     set_show_sensitive,
@@ -317,6 +318,48 @@ async def _wait_for_profile_prompt_enabled(enabled: bool, timeout: float = 15.0)
             return True
         await asyncio.sleep(0.5)
     return False
+
+
+async def _wait_for_app_language(tag: str, timeout: float = 15.0) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        path = _settings_path()
+        if path.exists():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                if data.get("app_language", "") == tag:
+                    return True
+            except (OSError, json.JSONDecodeError):
+                pass
+        await asyncio.sleep(0.25)
+    return False
+
+
+@pytest.mark.asyncio
+async def test_gui_language_dropdown_switch_no_crash(gui_app: GuiAppProcess) -> None:
+    """Selecting languages from the open Settings ComboBox dropdown must not crash WinUI."""
+    click("SettingsButton")
+    assert get_is_enabled("SettingsLanguageCombo") is True
+
+    for tag, native_name in [
+        ("de", "Deutsch"), ("fr", "Français"), ("es", "Español"),
+        ("en", "English"), ("it", "Italiano"), ("en", "English"),
+    ]:
+        select_combo_item("SettingsLanguageCombo", native_name)
+        assert gui_app.process is not None and gui_app.process.poll() is None, (
+            f"GUI process exited right after selecting {tag} from ComboLanguage"
+        )
+        assert await _wait_for_app_language(tag), (
+            f"app_language did not persist to {tag} after dropdown selection; "
+            f"process poll={gui_app.process.poll() if gui_app.process else None}"
+        )
+        assert gui_app.process is not None and gui_app.process.poll() is None, (
+            f"GUI process crashed during localization reload after {tag}"
+        )
+        await asyncio.sleep(0.4)
+
+    click("SettingsBackButton")
+    assert get_is_enabled("PromptSaveBtn") is True
 
 
 @pytest.mark.asyncio

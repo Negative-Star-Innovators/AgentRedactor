@@ -419,6 +419,11 @@ def click(automation_id: str) -> None:
     _run_helper("click", "--id", automation_id)
 
 
+def select_combo_item(automation_id: str, value: str) -> None:
+    """Expand a ComboBox dropdown and select its ListItem by visible text via SelectionItem pattern."""
+    _run_helper("select-combo", "--id", automation_id, "--value", value)
+
+
 def set_text(automation_id: str, value: str) -> None:
     _run_helper("set-text", "--id", automation_id, "--value", value)
 

@@ -63,29 +63,26 @@ namespace winrt::AgentRedactor::implementation
         Title().Text(::AgentRedactor::LocString(L"SettingsPage_Title/Text").c_str());
         LanguageLabel().Text(::AgentRedactor::LocString(L"TrayMenu_Language").c_str());
 
+        // Native language names are locale-invariant: build items once and
+        // never clear/replace items on language switch. Clearing Items while
+        // the dropdown selection commit / popup close is still in flight throws
+        // a stowed E_UNEXPECTED (0xc000027b) on XAML's next layout pass.
         updatingLanguageCombo_ = true;
-        std::wstring selectedTag;
-        if (auto selected = ComboLanguage().SelectedItem().try_as<Controls::ComboBoxItem>()) {
-            selectedTag = unbox_value<hstring>(selected.Tag());
-        }
-        ComboLanguage().Items().Clear();
-        auto addLangItem = [&](const std::wstring& tag, const std::wstring& displayName) {
-            Controls::ComboBoxItem item;
-            item.Tag(winrt::box_value(tag));
-            item.Content(winrt::box_value(displayName));
-            ComboLanguage().Items().Append(item);
-        };
-        addLangItem(L"", ::AgentRedactor::LocString(L"SettingsPage_Language_SystemDefault"));
-        for (const auto& lang : ::AgentRedactor::SUPPORTED_LANGUAGES) {
-            addLangItem(lang.tag, lang.nativeName);
+        if (ComboLanguage().Items().Size() == 0) {
+            auto addLangItem = [&](const std::wstring& tag, const std::wstring& displayName) {
+                Controls::ComboBoxItem item;
+                item.Tag(winrt::box_value(tag));
+                item.Content(winrt::box_value(displayName));
+                ComboLanguage().Items().Append(item);
+            };
+            addLangItem(L"", ::AgentRedactor::LocString(L"SettingsPage_Language_SystemDefault"));
+            for (const auto& lang : ::AgentRedactor::SUPPORTED_LANGUAGES) {
+                addLangItem(lang.tag, lang.nativeName);
+            }
+        } else if (auto first = ComboLanguage().Items().GetAt(0).try_as<Controls::ComboBoxItem>()) {
+            first.Content(winrt::box_value(::AgentRedactor::LocString(L"SettingsPage_Language_SystemDefault")));
         }
         updatingLanguageCombo_ = false;
-
-        if (!selectedTag.empty()) {
-            loading_ = true;
-            SyncLanguageSelection();
-            loading_ = false;
-        }
 
         ToggleStartOnBoot().Header(winrt::box_value(::AgentRedactor::LocString(L"TrayMenu_StartOnBoot")));
         PasswordTitle().Text(::AgentRedactor::LocString(L"HomePage_Password_Title/Text").c_str());

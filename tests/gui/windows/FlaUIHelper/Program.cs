@@ -283,6 +283,8 @@ namespace FlaUIHelper
                     {
                         case "click":
                             return Click(automation, args);
+                        case "select-combo":
+                            return SelectComboItem(automation, args);
                         case "set-text":
                             return SetText(automation, args);
                         case "add-keyword":
@@ -2845,6 +2847,61 @@ namespace FlaUIHelper
             var element = FindByAutomationId(window, id);
             if (element == null) throw new InvalidOperationException($"Control '{id}' not found.");
             InvokeElement(element);
+            Thread.Sleep(SettleDelayMs);
+            Console.WriteLine("OK");
+            return 0;
+        }
+
+        private static int SelectComboItem(UIA3Automation automation, string[] args)
+        {
+            string id = GetArg(args, "--id");
+            string itemText = GetArg(args, "--value");
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(itemText)) return 1;
+            var window = PrepareWindow(automation);
+            var comboEl = FindByAutomationId(window, id);
+            if (comboEl == null) throw new InvalidOperationException($"Control '{id}' not found.");
+
+            bool expanded = false;
+            try
+            {
+                if (comboEl.Patterns.ExpandCollapse.IsSupported)
+                {
+                    comboEl.Patterns.ExpandCollapse.Pattern.Expand();
+                    expanded = true;
+                }
+            }
+            catch { }
+            if (!expanded)
+            {
+                try { comboEl.Click(); } catch { }
+            }
+            Thread.Sleep(300);
+
+            AutomationElement item = null;
+            for (int attempt = 0; attempt < 20 && item == null; attempt++)
+            {
+                item = comboEl.FindFirstDescendant(x => x.ByControlType(ControlType.ListItem).And(x.ByName(itemText)))
+                    ?? window.FindFirstDescendant(x => x.ByControlType(ControlType.ListItem).And(x.ByName(itemText)))
+                    ?? automation.GetDesktop().FindFirstDescendant(x => x.ByControlType(ControlType.ListItem).And(x.ByName(itemText)));
+                if (item == null) Thread.Sleep(100);
+            }
+            if (item == null)
+            {
+                var visible = window.FindAllDescendants(x => x.ByControlType(ControlType.ListItem))
+                    .Take(25).Select(x => x.Name).ToArray();
+                try { if (comboEl.Patterns.ExpandCollapse.IsSupported) comboEl.Patterns.ExpandCollapse.Pattern.Collapse(); } catch { }
+                throw new InvalidOperationException(
+                    $"Dropdown item '{itemText}' not found for '{id}'. Candidate ListItem names: {string.Join(" | ", visible)}");
+            }
+
+            if (item.Patterns.SelectionItem.IsSupported)
+            {
+                item.Patterns.SelectionItem.Pattern.Select();
+            }
+            else
+            {
+                item.Click();
+            }
             Thread.Sleep(SettleDelayMs);
             Console.WriteLine("OK");
             return 0;
