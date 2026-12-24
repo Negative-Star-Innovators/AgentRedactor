@@ -760,4 +760,5 @@ Tasha: {5} | Kunshi: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>A maye gurbin umarninka na keɓaɓɓe da umarnin tsoho?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Rubutun umarni ba zai iya zama fanko ba. Yi amfani da "Sake saita zuwa tsoho" don dawo da umarnin tsoho.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Ba a iya ajiye umarnin ba. Injin bai karɓi sabuntawar ba.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Ba a iya ajiye bayanan martabar ba saboda injin Agent Redactor ba ya amsawa. Rufe ka sake buɗe Agent Redactor, sannan ka sake gwadawa."</value></data>
 </root>

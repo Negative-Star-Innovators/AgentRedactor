@@ -760,4 +760,5 @@
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Замінити ваш власний промпт стандартним?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Текст промпта не може бути порожнім. Скористайтеся кнопкою «Скинути до стандартного», щоб відновити стандартний промпт.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Не вдалося зберегти промпт. Рушій не прийняв оновлення.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Не вдалося зберегти профіль, оскільки рушій Agent Redactor не відповідає. Закрийте та знову відкрийте Agent Redactor, а потім повторіть спробу.</value></data>
 </root>

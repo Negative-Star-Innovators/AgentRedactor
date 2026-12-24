@@ -760,4 +760,5 @@ Kanaal: {5} | Paket: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Vervang jou pasgemaakte opdrag met die verstekopdrag?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Opdragteks mag nie leeg wees nie. Gebruik "Stel terug na verstek" om die verstekopdrag te herstel.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Kon nie die opdrag stoor nie. Die enjin het nie die opdatering aanvaar nie.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Die profiel kon nie gestoor word nie omdat die enjin van Agent Redactor nie reageer nie. Maak Agent Redactor toe en maak dit weer oop, en probeer dan weer.</value></data>
 </root>

@@ -760,4 +760,5 @@ OS: {2} {3} | Arch: {4}
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Dochie ntụziaka ahaziri gị na ntụziaka ndabere?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Ederede ntụziaka enweghị ike ịbụ oghere. Jiri "Tọgharịa na ndabere" weghachite ntụziaka ndabere.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Enweghị ike ichekwa ntụziaka ahụ. Injin anabataghị mmelite ahụ.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Enweghị ike ichekwa profaịlụ ahụ n'ihi na injin Agent Redactor anaghị azaghachi. Mechie ma mepee Agent Redactor ọzọ, wee nwaa ọzọ.</value></data>
 </root>

@@ -760,4 +760,5 @@ Saluran: {5} | Pakej: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Gantikan prompt tersuai anda dengan prompt lalai?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Teks prompt tidak boleh kosong. Gunakan "Tetapkan semula ke lalai" untuk memulihkan prompt lalai.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Tidak dapat menyimpan prompt. Enjin tidak menerima kemas kini.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profil tidak dapat disimpan kerana enjin Agent Redactor tidak bertindak balas. Tutup dan buka semula Agent Redactor, kemudian cuba lagi.</value></data>
 </root>

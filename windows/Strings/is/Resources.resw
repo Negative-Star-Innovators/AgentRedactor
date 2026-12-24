@@ -760,4 +760,5 @@ Rás: {5} | Pakki: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Skipta út sérsniðnu kvaðningunni þinni fyrir sjálfgefnu kvaðninguna?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Texti kvaðningar má ekki vera tómur. Notaðu „Endurstilla á sjálfgefið“ til að endurheimta sjálfgefnu kvaðninguna.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Ekki tókst að vista kvaðninguna. Vélin samþykkti ekki uppfærsluna.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Ekki tókst að vista sniðið vegna þess að vél Agent Redactor svarar ekki. Lokaðu og opnaðu Agent Redactor aftur og reyndu síðan aftur.</value></data>
 </root>

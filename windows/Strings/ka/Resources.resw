@@ -760,4 +760,5 @@ OS: {2} {3} | არქიტექტურა: {4}
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>ჩავანაცვლოთ თქვენი მორგებული პრომპტი ნაგულისხმევი პრომპტით?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>პრომპტის ტექსტი ცარიელი ვერ იქნება. ნაგულისხმევი პრომპტის აღსადგენად გამოიყენეთ „ნაგულისხმევზე დაბრუნება“.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>პრომპტის შენახვა ვერ მოხერხდა. ძრავამ განახლება არ მიიღო.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>პროფილის შენახვა ვერ მოხერხდა, რადგან Agent Redactor-ის ძრავა არ პასუხობს. დახურეთ და ხელახლა გახსენით Agent Redactor, შემდეგ კი კვლავ სცადეთ.</value></data>
 </root>

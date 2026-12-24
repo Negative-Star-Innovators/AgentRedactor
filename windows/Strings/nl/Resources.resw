@@ -760,4 +760,5 @@ Kanaal: {5} | Pakket: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Uw aangepaste prompt vervangen door de standaardprompt?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>De prompttekst mag niet leeg zijn. Gebruik Standaardwaarden herstellen om de standaardprompt terug te zetten.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Kan de prompt niet opslaan. De engine heeft de update niet geaccepteerd.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Het profiel kon niet worden opgeslagen omdat de engine van Agent Redactor niet reageert. Sluit Agent Redactor, open de app opnieuw en probeer het dan nogmaals.</value></data>
 </root>

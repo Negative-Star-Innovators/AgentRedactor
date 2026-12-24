@@ -760,4 +760,5 @@
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Да се замени ли персонализираният промпт с промпта по подразбиране?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Текстът на промпта не може да бъде празен. Използвайте „Възстановяване по подразбиране“, за да възстановите промпта по подразбиране.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Промптът не можа да бъде запазен. Двигателят не прие актуализацията.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Профилът не можа да бъде запазен, тъй като двигателят на Agent Redactor не отговаря. Затворете и отворете отново Agent Redactor, след което опитайте пак.</value></data>
 </root>

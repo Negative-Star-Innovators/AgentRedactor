@@ -760,4 +760,5 @@
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>是否用默认提示词替换您的自定义提示词？</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>提示词文本不能为空。请使用“恢复默认”来还原默认提示词。</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>无法保存提示词。引擎未接受此更新。</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>无法保存配置文件，因为 Agent Redactor 引擎无响应。请关闭并重新打开 Agent Redactor，然后再试一次。</value></data>
 </root>

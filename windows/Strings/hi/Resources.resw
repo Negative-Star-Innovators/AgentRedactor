@@ -760,4 +760,5 @@ OS: {2} {3} | आर्किटेक्चर: {4}
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>क्या आप अपने कस्टम प्रॉम्प्ट को डिफ़ॉल्ट प्रॉम्प्ट से बदलना चाहते हैं?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>प्रॉम्प्ट टेक्स्ट खाली नहीं हो सकता। डिफ़ॉल्ट प्रॉम्प्ट पुनर्स्थापित करने के लिए "डिफ़ॉल्ट पर रीसेट करें" का उपयोग करें।</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>प्रॉम्प्ट सहेजा नहीं जा सका। इंजन ने अपडेट स्वीकार नहीं किया।</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>प्रोफ़ाइल सहेजी नहीं जा सकी क्योंकि Agent Redactor इंजन जवाब नहीं दे रहा है। Agent Redactor को बंद करके फिर से खोलें, और फिर से प्रयास करें।</value></data>
 </root>

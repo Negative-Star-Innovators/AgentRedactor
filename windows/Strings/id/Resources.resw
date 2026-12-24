@@ -760,4 +760,5 @@ Saluran: {5} | Paket: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Ganti prompt kustom Anda dengan prompt default?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Teks prompt tidak boleh kosong. Gunakan "Atur ulang ke default" untuk memulihkan prompt default.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Tidak dapat menyimpan prompt. Mesin tidak menerima pembaruan.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profil tidak dapat disimpan karena mesin Agent Redactor tidak merespons. Tutup lalu buka kembali Agent Redactor, kemudian coba lagi.</value></data>
 </root>

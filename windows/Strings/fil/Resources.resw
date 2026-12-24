@@ -760,4 +760,5 @@ Channel: {5} | Package: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Palitan ang iyong custom na prompt ng default na prompt?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Hindi maaaring walang laman ang text ng prompt. Gamitin ang "I-reset sa default" upang maibalik ang default na prompt.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Hindi ma-save ang prompt. Hindi tinanggap ng engine ang update.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Hindi ma-save ang profile dahil hindi tumutugon ang engine ng Agent Redactor. Isara at buksan muli ang Agent Redactor, pagkatapos ay subukan muli.</value></data>
 </root>

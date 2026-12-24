@@ -760,4 +760,5 @@
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Փոխարինե՞լ ձեր հարմարեցված հուշումը լռելյայն հուշմամբ։</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Հուշման տեքստը չի կարող դատարկ լինել։ Լռելյայն հուշումը վերականգնելու համար օգտագործեք «Վերականգնել լռելյայնը»։</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Հնարավոր չեղավ պահպանել հուշումը։ Շարժիչը չընդունեց թարմացումը։</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Պրոֆիլը հնարավոր չեղավ պահպանել, քանի որ Agent Redactor-ի շարժիչը չի արձագանքում։ Փակեք և նորից բացեք Agent Redactor-ը, ապա կրկին փորձեք։</value></data>
 </root>

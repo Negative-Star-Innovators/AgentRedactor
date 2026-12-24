@@ -760,4 +760,5 @@
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>هل تريد استبدال موجهك المخصص بالموجه الافتراضي؟</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>لا يمكن أن يكون نص الموجه فارغًا. استخدم "إعادة تعيين إلى الافتراضي" لاستعادة الموجه الافتراضي.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>تعذر حفظ الموجه. لم يقبل المحرك التحديث.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>تعذر حفظ الملف الشخصي لأن محرك Agent Redactor لا يستجيب. أغلق Agent Redactor وأعد فتحه، ثم حاول مرة أخرى.</value></data>
 </root>

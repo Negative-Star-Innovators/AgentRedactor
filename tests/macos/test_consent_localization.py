@@ -41,3 +41,33 @@ def test_consent_and_privacy_localizations_match_every_catalog() -> None:
     assert manifest["MacOpenAtLogin_PromptTitle"]["en"] == "Start Agent Redactor on login?"
     assert manifest["MacOpenAtLogin_NotNowButton"]["en"] == "No, Don’t Ask Again"
     assert manifest["MacOpenAtLogin_EnableButton"]["en"] == "Start on Login"
+
+
+def test_supportreport_and_saveprofile_error_translations_synced() -> None:
+    def resw(path):
+        root = ET.parse(path).getroot()
+        return {d.attrib["name"]: d.findtext("value") for d in root.iter("data")}
+
+    manifest = json.loads(
+        (ROOT / "macos/gui/AgentRedactor/strings-manifest.json").read_text(encoding="utf-8"))
+    catalog = json.loads(
+        (ROOT / "macos/gui/AgentRedactor/Localizable.xcstrings").read_text(encoding="utf-8"))
+    win_en = resw(ROOT / "windows/Strings/en/Resources.resw")
+    langs = sorted(p.name for p in (ROOT / "windows/Strings").iterdir() if p.is_dir())
+
+    keys = sorted(k for k in manifest if k.startswith("SupportReport_")
+                  and k != "SupportReport_BuildFormat.Text")
+    assert len(keys) == 24
+    for key in keys:
+        for lang in langs:
+            expected = win_en[key] if lang == "en" else resw(
+                ROOT / "windows/Strings" / lang / "Resources.resw")[key]
+            assert manifest[key][lang] == expected, (key, lang)
+            unit = catalog["strings"][key]["localizations"][lang]["stringUnit"]
+            assert unit["value"] == expected and unit["state"] == "translated", (key, lang)
+
+    ekey = "Error_SaveProfileFailed"
+    for lang in langs:
+        expected = resw(ROOT / "windows/Strings" / lang / "Resources.resw")[ekey]
+        assert expected and manifest[ekey][lang] == expected
+        assert catalog["strings"][ekey]["localizations"][lang]["stringUnit"]["value"] == expected

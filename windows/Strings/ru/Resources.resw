@@ -760,4 +760,5 @@
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Заменить ваш пользовательский промпт на промпт по умолчанию?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Текст промпта не может быть пустым. Используйте «Сбросить по умолчанию», чтобы восстановить исходный промпт.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Не удалось сохранить промпт. Движок не принял обновление.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Не удалось сохранить профиль, так как движок Agent Redactor не отвечает. Закройте и снова откройте Agent Redactor, затем повторите попытку.</value></data>
 </root>

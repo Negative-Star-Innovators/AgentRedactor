@@ -760,4 +760,5 @@ Canal: {5} | Pachet: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Înlocuiți promptul personalizat cu promptul implicit?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Textul promptului nu poate fi gol. Folosiți „Resetează la implicit” pentru a restaura promptul implicit.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Nu s-a putut salva promptul. Motorul nu a acceptat actualizarea.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profilul nu a putut fi salvat deoarece motorul Agent Redactor nu răspunde. Închideți și redeschideți Agent Redactor, apoi încercați din nou.</value></data>
 </root>

@@ -760,4 +760,5 @@ OS: {2} {3} | アーキテクチャ: {4}
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>カスタム プロンプトを既定のプロンプトに置き換えますか？</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>プロンプトのテキストを空にすることはできません。既定のプロンプトを復元するには「既定値にリセット」を使用してください。</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>プロンプトを保存できませんでした。エンジンが更新を受け入れませんでした。</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Agent Redactor エンジンが応答しないため、プロファイルを保存できませんでした。Agent Redactor を閉じて再度開いてから、もう一度お試しください。</value></data>
 </root>

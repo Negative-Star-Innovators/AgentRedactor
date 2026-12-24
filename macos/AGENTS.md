@@ -72,7 +72,11 @@ open macos/build/AgentRedactor.app
   catalog formatting rather than committing unrelated generator normalization.
   Mac-only strings use the `Mac*` prefix and live in `macos/strings/`.
   The 53-language list in `Localization/Languages.swift` stays in sync with
-  `SUPPORTED_LANGUAGES` in `core/include/constants.h`.
+  `SUPPORTED_LANGUAGES` in `core/include/constants.h`. `SupportReport_*` keys
+  (all except macOS's distinct `SupportReport_BuildFormat.Text` layout, which
+  stays en-only) and `Error_SaveProfileFailed` carry all 53 languages in the
+  manifest and xcstrings; keep non-en `SupportReport_*` values in sync with
+  `windows/Strings/<tag>/Resources.resw` when those strings change.
 - Master password: the GUI gates the engine's typed-password flow with
   LocalAuthentication and stores the secret in a device-only Keychain item.
   Touch ID never replaces the engine-side secret. Keychain failures are

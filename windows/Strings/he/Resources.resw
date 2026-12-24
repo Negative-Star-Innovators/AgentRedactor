@@ -760,4 +760,5 @@
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>להחליף את ההנחיה המותאמת אישית בהנחיית ברירת המחדל?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>טקסט ההנחיה אינו יכול להיות ריק. השתמש ב"אפס לברירת המחדל" כדי לשחזר את הנחיית ברירת המחדל.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>לא ניתן היה לשמור את ההנחיה. המנוע לא קיבל את העדכון.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>לא ניתן היה לשמור את הפרופיל מכיוון שמנוע Agent Redactor אינו מגיב. סגור ופתח מחדש את Agent Redactor, ולאחר מכן נסה שוב.</value></data>
 </root>

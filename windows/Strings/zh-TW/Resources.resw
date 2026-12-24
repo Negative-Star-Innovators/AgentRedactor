@@ -760,4 +760,5 @@
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>要以預設提示詞取代您的自訂提示詞嗎？</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>提示詞文字不能為空白。請使用「重設為預設值」來還原預設提示詞。</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>無法儲存提示詞。引擎未接受此更新。</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>無法儲存設定檔，因為 Agent Redactor 引擎沒有回應。請關閉並重新開啟 Agent Redactor，然後再試一次。</value></data>
 </root>

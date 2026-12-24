@@ -760,4 +760,5 @@ Chaneli: {5} | Kifurushi: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Je, ungependa kubadilisha maelekezo yako maalum na maelekezo chaguo-msingi?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Maandishi ya maelekezo hayawezi kuwa tupu. Tumia "Weka upya kwenye chaguo-msingi" ili kurejesha maelekezo chaguo-msingi.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Haikuweza kuhifadhi maelekezo. Injini haikukubali sasisho.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Wasifu haukuweza kuhifadhiwa kwa sababu injini ya Agent Redactor haijibu. Funga kisha ufungue tena Agent Redactor, halafu ujaribu tena.</value></data>
 </root>

@@ -760,4 +760,5 @@ Kanál: {5} | Balík: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Nahradiť vašu vlastnú výzvu predvolenou výzvou?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Text výzvy nemôže byť prázdny. Na obnovenie predvolenej výzvy použite Obnoviť predvolené.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Výzvu sa nepodarilo uložiť. Jadro aktualizáciu neprijalo.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profil sa nepodarilo uložiť, pretože jadro Agent Redactor neodpovedá. Zatvorte a znova otvorte Agent Redactor a potom to skúste znova.</value></data>
 </root>

@@ -760,4 +760,5 @@
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Αντικατάσταση της προσαρμοσμένης προτροπής σας με την προεπιλεγμένη προτροπή;</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Το κείμενο της προτροπής δεν μπορεί να είναι κενό. Χρησιμοποιήστε «Επαναφορά προεπιλογής» για να επαναφέρετε την προεπιλεγμένη προτροπή.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της προτροπής. Η μηχανή δεν αποδέχτηκε την ενημέρωση.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση του προφίλ επειδή η μηχανή του Agent Redactor δεν αποκρίνεται. Κλείστε και ανοίξτε ξανά το Agent Redactor και, στη συνέχεια, προσπαθήστε ξανά.</value></data>
 </root>

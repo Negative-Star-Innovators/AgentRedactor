@@ -760,4 +760,5 @@ Canale: {5} | Pacchetto: {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Sostituire il prompt personalizzato con il prompt predefinito?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Il testo del prompt non può essere vuoto. Usa «Ripristina predefinito» per ripristinare il prompt predefinito.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Impossibile salvare il prompt. Il motore non ha accettato l'aggiornamento.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Impossibile salvare il profilo perché il motore di Agent Redactor non risponde. Chiudi e riapri Agent Redactor, quindi riprova.</value></data>
 </root>

@@ -760,4 +760,5 @@ OS: {2} {3} | آرکیٹیکچر: {4}
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>کیا آپ اپنے کسٹم پرامپٹ کو ڈیفالٹ پرامپٹ سے تبدیل کرنا چاہتے ہیں؟</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>پرامپٹ کا متن خالی نہیں ہو سکتا۔ ڈیفالٹ پرامپٹ بحال کرنے کے لیے "ڈیفالٹ پر ری سیٹ کریں" استعمال کریں۔</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>پرامپٹ محفوظ نہیں ہو سکا۔ انجن نے اپ ڈیٹ قبول نہیں کی۔</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>پروفائل محفوظ نہیں ہو سکی کیونکہ Agent Redactor انجن جواب نہیں دے رہا ہے۔ Agent Redactor کو بند کر کے دوبارہ کھولیں، پھر دوبارہ کوشش کریں۔</value></data>
 </root>

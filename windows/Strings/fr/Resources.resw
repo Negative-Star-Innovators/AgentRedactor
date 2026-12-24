@@ -760,4 +760,5 @@ Canal : {5} | Paquet : {6}</value></data>
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>Remplacer votre prompt personnalisé par le prompt par défaut ?</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Le texte du prompt ne peut pas être vide. Utilisez « Réinitialiser par défaut » pour restaurer le prompt par défaut.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Impossible d'enregistrer le prompt. Le moteur n'a pas accepté la mise à jour.</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>Impossible d'enregistrer le profil car le moteur d'Agent Redactor ne répond pas. Fermez et rouvrez Agent Redactor, puis réessayez.</value></data>
 </root>

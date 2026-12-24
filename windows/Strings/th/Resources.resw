@@ -760,4 +760,5 @@ OS: {2} {3} | สถาปัตยกรรม: {4}
 <data name="Prompt_ResetMessage.Text" xml:space="preserve"><value>แทนที่พรอมต์แบบกำหนดเองของคุณด้วยพรอมต์เริ่มต้นหรือไม่</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>ข้อความพรอมต์ต้องไม่ว่างเปล่า ใช้ "รีเซ็ตเป็นค่าเริ่มต้น" เพื่อกู้คืนพรอมต์เริ่มต้น</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>ไม่สามารถบันทึกพรอมต์ได้ เอ็นจินไม่ยอมรับการอัปเดต</value></data>
+<data name="Error_SaveProfileFailed" xml:space="preserve"><value>ไม่สามารถบันทึกโปรไฟล์ได้เนื่องจากเอ็นจินของ Agent Redactor ไม่ตอบสนอง ปิดแล้วเปิด Agent Redactor ใหม่อีกครั้ง จากนั้นลองอีกครั้ง</value></data>
 </root>
