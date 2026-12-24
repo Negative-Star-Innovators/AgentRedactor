@@ -766,7 +766,7 @@ void MainWindow::retranslateUi() {
     settingsTitleLabel_->setText(tr("Settings"));
     findChild<QPushButton*>(QStringLiteral("settingsBackButton"))->setText(tr("Back"));
     promptEnabledCheck_->setText(tr("Include privacy notice prompt in requests"));
-    promptHintLabel_->setText(tr("Sent as a system instruction so the AI understands placeholders and uses them correctly. The prompt itself is always in English."));
+    promptHintLabel_->setText(tr("Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English."));
     promptSaveBtn_->setText(tr("Save prompt"));
     promptResetBtn_->setText(tr("Reset to default"));
     promptEdit_->setAccessibleName(tr("Prompt"));

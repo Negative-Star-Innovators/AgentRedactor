@@ -30,7 +30,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sent as a system instruction so the AI understands placeholders and uses them correctly. The prompt itself is always in English."
+            "value" : "Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English."
           }
         }
       }

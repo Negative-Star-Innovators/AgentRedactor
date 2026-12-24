@@ -717,7 +717,7 @@
     <value>Include privacy notice prompt in requests</value>
   </data>
   <data name="Prompt_Hint.Text" xml:space="preserve">
-    <value>Sent as a system instruction so the AI understands placeholders and uses them correctly. The prompt itself is always in English.</value>
+    <value>Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English.</value>
   </data>
   <data name="Prompt_SaveButton.Content" xml:space="preserve">
     <value>Save prompt</value>

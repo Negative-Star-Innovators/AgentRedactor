@@ -8699,7 +8699,7 @@
     "en": "Include privacy notice prompt in requests"
   },
   "Prompt_Hint.Text": {
-    "en": "Sent as a system instruction so the AI understands placeholders and uses them correctly. The prompt itself is always in English."
+    "en": "Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English."
   },
   "Prompt_ResetMessage.Text": {
     "en": "Replace your custom prompt with the default prompt?"

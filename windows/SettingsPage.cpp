@@ -75,7 +75,7 @@ namespace winrt::AgentRedactor::implementation
             item.Content(winrt::box_value(displayName));
             ComboLanguage().Items().Append(item);
         };
-        addLangItem(L"", ::AgentRedactor::LocString(L"SettingsPage_Language_SystemDefault/Content"));
+        addLangItem(L"", ::AgentRedactor::LocString(L"SettingsPage_Language_SystemDefault"));
         for (const auto& lang : ::AgentRedactor::SUPPORTED_LANGUAGES) {
             addLangItem(lang.tag, lang.nativeName);
         }
