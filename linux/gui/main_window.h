@@ -10,6 +10,7 @@
 // QEvent::LanguageChange).
 
 #include <QMainWindow>
+#include <QList>
 
 #include <array>
 
@@ -25,6 +26,8 @@ class QCheckBox;
 class QCloseEvent;
 class QComboBox;
 class QDialog;
+class QGroupBox;
+class QSplitter;
 class QLabel;
 class QLineEdit;
 class QListWidget;
@@ -151,12 +154,15 @@ private:
     TranslatorLoader* translator_ = nullptr;
 
     // Central lock stack: page 0 = content, page 1 = lock overlay. The right
-    // pane switches independently between main cards and Settings page so
-    // the profile sidebar stays visible and lock indices are never shared.
+    // pane switches between main cards and Settings; the profile sidebar is
+    // hidden while Settings is open (Back restores it and the saved sizes).
     QStackedLayout* centralStack_ = nullptr;
     QStackedWidget* rightStack_ = nullptr;
     QWidget* settingsPage_ = nullptr;
     QLabel* settingsTitleLabel_ = nullptr;
+    QWidget* sidebarPanel_ = nullptr;
+    QSplitter* mainSplitter_ = nullptr;
+    QList<int> splitterSizesBeforeSettings_;
 
     // Sidebar
     QLabel* profilesHeader_ = nullptr;
@@ -229,11 +235,12 @@ private:
     QCheckBox* showSensitiveCheck_ = nullptr;
     QLabel* logsDisclaimerLabel_ = nullptr;
 
-    // Global settings card (on the Settings stack page)
+    // Global Settings cards (on the Settings stack page)
     QCheckBox* startOnBootCheck_ = nullptr;
-    QLabel* languageLabel_ = nullptr;
     QComboBox* languageCombo_ = nullptr;
     QPushButton* checkUpdatesBtn_ = nullptr;
+    QLabel* updatesVersionLabel_ = nullptr;
+    QLabel* updatesStoreLabel_ = nullptr;
 
     // Prompt notice card (per-profile, bottom of main page)
     QCheckBox* promptEnabledCheck_ = nullptr;

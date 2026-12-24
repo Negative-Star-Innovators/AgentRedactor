@@ -79,8 +79,12 @@
       <translation>Žurnalai</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Nustatymai</translation>
+      <source>Language</source>
+      <translation>Kalba</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Naujinimai</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Pašalinti</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Nustatymai</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Pranešti apie problemą</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Pradėkite nuo įkrovos</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Kalba</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Sistemos numatytoji</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versija %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Naujinimus valdo Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

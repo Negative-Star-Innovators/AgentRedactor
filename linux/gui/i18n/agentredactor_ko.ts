@@ -79,8 +79,12 @@
       <translation>로그</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>설정</translation>
+      <source>Language</source>
+      <translation>언어</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>업데이트</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>제거</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>설정</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>문제 보고</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>부팅 시 시작</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>언어</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>시스템 기본값</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>버전 %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>업데이트는 Microsoft Store에서 관리합니다.</translation>
     </message>
     <message>
       <source>Master Password</source>

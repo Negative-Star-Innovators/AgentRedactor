@@ -79,8 +79,12 @@
       <translation>لاگز</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>ترتیبات</translation>
+      <source>Language</source>
+      <translation>زبان</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>اپڈیٹس</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>ہٹائیں</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>ترتیبات</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>مسئلے کی رپورٹ کریں</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>بوٹ پر شروع کریں۔</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>زبان</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>سسٹم طے شدہ</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>ورژن %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>اپڈیٹس Microsoft Store کے ذریعے منظم ہوتی ہیں۔</translation>
     </message>
     <message>
       <source>Master Password</source>

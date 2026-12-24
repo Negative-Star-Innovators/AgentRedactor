@@ -79,8 +79,12 @@
       <translation>Logs</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Settings</translation>
+      <source>Language</source>
+      <translation>Lingwa</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Aġġornamenti</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Neħħi</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Settings</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Irrapporta problema</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Ibda fuq Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Lingwa</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Default tas-sistema</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Verżjoni %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>L-aġġornamenti huma mmaniġġjati mill-Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

@@ -79,8 +79,12 @@
       <translation>Qeydlər</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Parametrlər</translation>
+      <source>Language</source>
+      <translation>Dil</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Yeniləmələr</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Sil</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Parametrlər</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Problem barədə hesabat ver</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Boot-da başlayın</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Dil</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Sistem standartı</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versiya %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Yeniləmələr Microsoft Store tərəfindən idarə olunur.</translation>
     </message>
     <message>
       <source>Master Password</source>

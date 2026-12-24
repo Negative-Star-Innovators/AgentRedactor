@@ -79,8 +79,12 @@
       <translation>लॉग</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>सेटिंग्स</translation>
+      <source>Language</source>
+      <translation>भाषा</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>अपडेट</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>हटाएँ</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>सेटिंग्स</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>समस्या की रिपोर्ट करें</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>बूट पर प्रारंभ करें</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>भाषा</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>सिस्टम डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>संस्करण %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>अपडेट Microsoft Store द्वारा प्रबंधित किए जाते हैं।</translation>
     </message>
     <message>
       <source>Master Password</source>

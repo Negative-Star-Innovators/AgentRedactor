@@ -79,8 +79,12 @@
       <translation>Логове</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Настройки</translation>
+      <source>Language</source>
+      <translation>Език</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Актуализации</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Премахване</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Настройки</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Докладване на проблем</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Стартирайте при зареждане</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Език</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Системна по подразбиране</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Версия %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Актуализациите се управляват от Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

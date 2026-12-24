@@ -79,8 +79,12 @@
       <translation>Kumbukumbu</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Mipangilio</translation>
+      <source>Language</source>
+      <translation>Lugha</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Sasisho</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Ondoa</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Mipangilio</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Ripoti tatizo</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Anza kwenye Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Lugha</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Chaguo-msingi cha mfumo</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Toleo %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Sasisho zinadhibitiwa na Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

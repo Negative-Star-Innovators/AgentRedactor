@@ -79,8 +79,12 @@
       <translation>Журналдар</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Параметрлер</translation>
+      <source>Language</source>
+      <translation>Тіл</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Жаңартулар</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Жою</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Параметрлер</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Мәселе туралы есеп беру</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Жүктеуде бастаңыз</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Тіл</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Жүйе әдепкі</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Нұсқа %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Жаңартуларды Microsoft Store басқарады.</translation>
     </message>
     <message>
       <source>Master Password</source>

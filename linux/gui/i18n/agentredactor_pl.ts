@@ -79,8 +79,12 @@
       <translation>Dzienniki</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Ustawienia</translation>
+      <source>Language</source>
+      <translation>Język</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Aktualizacje</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Usuń</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Ustawienia</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Zgłoś problem</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Zacznij od rozruchu</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Język</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Domyślny systemowy</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Wersja %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Aktualizacjami zarządza Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

@@ -632,6 +632,26 @@ async def test_pii_master_switch(
 
 
 @pytest.mark.asyncio
+async def test_settings_page_separate_cards_and_back_hides_sidebar(gui: GuiContext) -> None:
+    app = gui.app
+    app._ensure_settings_open()
+    app.panel("Language", timeout=10)
+    app.panel("Logs", timeout=10)
+    app.panel("Updates", timeout=10)
+    assert app.find_all("panel", "Settings") == []
+    assert app.find_all("button", "Settings", showing=True) == []
+
+    app.press_named("Back", timeout=15)
+    wait_until(
+        "sidebar Settings button restored after Back",
+        lambda: len(app.find_all("button", "Settings", showing=True)),
+        lambda count: count > 0,
+        timeout=15,
+    )
+    assert app.find_all("panel", "Updates", showing=True) == []
+
+
+@pytest.mark.asyncio
 async def test_logging_toggle_controls_request_log(
     gui: GuiContext, client: aiohttp.ClientSession, mock_llm: MockLLM
 ) -> None:

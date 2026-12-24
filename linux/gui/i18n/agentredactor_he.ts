@@ -79,8 +79,12 @@
       <translation>יומנים</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>הגדרות</translation>
+      <source>Language</source>
+      <translation>שפה</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>עדכונים</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>הסר</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>הגדרות</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>דווח על בעיה</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>התחל באתחול</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>שפה</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>ברירת מחדל של המערכת</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>גרסה %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>העדכונים מנוהלים על ידי Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

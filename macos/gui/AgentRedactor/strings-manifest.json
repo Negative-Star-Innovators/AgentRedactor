@@ -7317,6 +7317,9 @@
     "zh-CN": "隐私政策",
     "zh-TW": "隱私權政策"
   },
+  "MacSettings_UpdatesAppStoreManaged": {
+    "en": "Updates are managed by the App Store."
+  },
   "MacSettings_StartOnLogin": {
     "af": "Maak oop by aanmelding",
     "ar": "الفتح عند تسجيل الدخول",

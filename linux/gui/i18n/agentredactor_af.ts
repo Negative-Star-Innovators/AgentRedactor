@@ -79,8 +79,12 @@
       <translation>Loglêers</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Instellings</translation>
+      <source>Language</source>
+      <translation>Taal</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Opdaterings</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Verwyder</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Instellings</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Rapporteer 'n probleem</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Begin op Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Taal</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Stelselverstek</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Weergawe %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Opdaterings word deur die Microsoft Store bestuur.</translation>
     </message>
     <message>
       <source>Master Password</source>

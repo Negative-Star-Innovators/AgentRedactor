@@ -79,8 +79,12 @@
       <translation>Logy</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Nastavenia</translation>
+      <source>Language</source>
+      <translation>Jazyk</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Aktualizácie</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Odstrániť</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Nastavenia</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Nahlásiť problém</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Začnite pri zavádzaní</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Jazyk</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Predvolené systémom</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Verzia %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Aktualizácie spravuje Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

@@ -79,8 +79,12 @@
       <translation>பதிவுகள்</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>அமைப்புகள்</translation>
+      <source>Language</source>
+      <translation>மொழி</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>புதுப்பிப்புகள்</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>அகற்று</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>அமைப்புகள்</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>சிக்கல் அறிக்கை அனுப்பு</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>துவக்கத்தில் தொடங்கவும்</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>மொழி</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>கணினி இயல்புநிலை</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>பதிப்பு %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>புதுப்பிப்புகள் Microsoft Store மூலம் நிர்வகிக்கப்படுகின்றன.</translation>
     </message>
     <message>
       <source>Master Password</source>

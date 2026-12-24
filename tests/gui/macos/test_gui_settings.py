@@ -48,6 +48,13 @@ def test_detection_logging_and_language(app: MacAppProcess) -> None:
         lambda profile: profile.get("use_openai_model") is False)
 
     gui_driver.click(app.pid, "settings.open")
+    gui_driver.wait_until(
+        "Settings title shown", lambda: gui_driver.exists(app.pid, "settings.title"),
+        lambda shown: shown)
+    gui_driver.wait_until(
+        "Updates card check button shown on non-Store build",
+        lambda: gui_driver.exists(app.pid, "settings.check-updates"),
+        lambda shown: shown)
     gui_driver.click(app.pid, "logging.enabled")
     gui_driver.wait_until(
         "logging enabled", lambda: app.api("GET", "/settings"),
@@ -57,6 +64,13 @@ def test_detection_logging_and_language(app: MacAppProcess) -> None:
     gui_driver.wait_until(
         "German language saved", lambda: app.api("GET", "/settings"),
         lambda settings: settings.get("appLanguage") == "de")
+
+    gui_driver.click(app.pid, "settings.back")
+    gui_driver.wait_until(
+        "profile page restored after Settings Back",
+        lambda: gui_driver.exists(app.pid, "prompt.enabled"),
+        lambda shown: shown)
+    assert not gui_driver.exists(app.pid, "settings.title")
 
 
 def test_unlock_restores_sensitive_fields_before_gui_save(app: MacAppProcess) -> None:

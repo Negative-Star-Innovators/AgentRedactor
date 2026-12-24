@@ -79,8 +79,12 @@
       <translation>Loggar</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Inställningar</translation>
+      <source>Language</source>
+      <translation>Språk</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Uppdateringar</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Ta bort</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Inställningar</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Rapportera ett problem</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Börja på Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Språk</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Systemstandard</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Version %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Uppdateringar hanteras av Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

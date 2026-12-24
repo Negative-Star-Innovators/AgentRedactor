@@ -79,8 +79,12 @@
       <translation>บันทึก</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>การตั้งค่า</translation>
+      <source>Language</source>
+      <translation>ภาษา</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>การอัปเดต</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>ลบ</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>การตั้งค่า</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>รายงานปัญหา</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>เริ่มที่บูท</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>ภาษา</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>ค่าเริ่มต้นของระบบ</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>เวอร์ชัน %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>การอัปเดตได้รับการจัดการโดย Microsoft Store</translation>
     </message>
     <message>
       <source>Master Password</source>

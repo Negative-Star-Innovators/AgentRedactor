@@ -79,8 +79,12 @@
       <translation>Logfichieren</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Astellungen</translation>
+      <source>Language</source>
+      <translation>Sprooch</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Aktualiséierungen</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Ewechhuelen</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Astellungen</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Problem mellen</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Start op Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Sprooch</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Systemstandard</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versioun %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Updates ginn iwwer de Microsoft Store geréiert.</translation>
     </message>
     <message>
       <source>Master Password</source>

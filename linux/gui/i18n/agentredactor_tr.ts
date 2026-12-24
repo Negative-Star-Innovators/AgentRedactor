@@ -79,8 +79,12 @@
       <translation>Günlükler</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Ayarlar</translation>
+      <source>Language</source>
+      <translation>Dil</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Güncelleştirmeler</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Kaldır</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Ayarlar</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Sorun bildir</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Önyüklemede Başlat</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Dil</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Sistem varsayılanı</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Sürüm %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Güncelleştirmeler Microsoft Store tarafından yönetilir.</translation>
     </message>
     <message>
       <source>Master Password</source>

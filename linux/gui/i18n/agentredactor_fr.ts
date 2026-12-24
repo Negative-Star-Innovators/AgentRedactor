@@ -79,8 +79,12 @@
       <translation>Journaux</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Paramètres</translation>
+      <source>Language</source>
+      <translation>Langue</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Mises à jour</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Supprimer</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Paramètres</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Signaler un problème</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Démarrer au démarrage</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Langue</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Paramètre système</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Version %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Les mises à jour sont gérées par le Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

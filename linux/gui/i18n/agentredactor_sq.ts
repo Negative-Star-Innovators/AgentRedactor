@@ -79,8 +79,12 @@
       <translation>Regjistrat</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Cilësimet</translation>
+      <source>Language</source>
+      <translation>Gjuha</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Përditësime</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Hiq</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Cilësimet</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Raporto një problem</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Filloni në Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Gjuha</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Parazgjedhja e sistemit</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versioni %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Përditësimet menaxhohen nga Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

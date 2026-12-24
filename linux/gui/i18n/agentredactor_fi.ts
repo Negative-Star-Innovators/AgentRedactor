@@ -79,8 +79,12 @@
       <translation>Lokit</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Asetukset</translation>
+      <source>Language</source>
+      <translation>Kieli</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Päivitykset</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Poista</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Asetukset</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Ilmoita ongelmasta</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Aloita Bootista</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Kieli</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Järjestelmän oletus</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versio %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Microsoft Store hallinnoi päivityksiä.</translation>
     </message>
     <message>
       <source>Master Password</source>

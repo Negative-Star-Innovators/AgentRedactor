@@ -234,9 +234,11 @@ void MainWindow::buildUi() {
     auto* contentLayout = new QHBoxLayout(content);
 
     auto* splitter = new QSplitter(content);
+    mainSplitter_ = splitter;
 
     // Sidebar: profile list + add/remove
     auto* sidebar = new QWidget(splitter);
+    sidebarPanel_ = sidebar;
     sidebar->setObjectName(QStringLiteral("sidebar"));
     auto* sidebarLayout = new QVBoxLayout(sidebar);
     profilesHeader_ = new QLabel(sidebar);
@@ -604,7 +606,7 @@ void MainWindow::buildUi() {
 
     // ---- Global Settings page in the right-pane stack (built by MainWindow
     // so tr() context stays "MainWindow" and existing .ts translations apply
-    // unchanged). Left sidebar stays visible. ----
+    // unchanged). Sidebar is hidden while Settings is open; Back restores it. ----
     settingsPage_ = new QWidget(rightStack_);
     settingsPage_->setObjectName(QStringLiteral("settingsPage"));
     auto* settingsOuter = new QVBoxLayout(settingsPage_);
@@ -637,34 +639,28 @@ void MainWindow::buildUi() {
     settingsCardsLayout->setContentsMargins(24, 16, 24, 24);
     settingsCardsLayout->setSpacing(16);
 
-    // Language + Start on Boot card (reuses settingsCard objectName).
-    QVBoxLayout* settingsLayout;
-    auto* settingsCard = makeCard(QString(), settingsLayout, settingsHost);
-    settingsCard->setObjectName(QStringLiteral("settingsCard"));
-    startOnBootCheck_ = new QCheckBox(settingsCard);
-    connect(startOnBootCheck_, &QCheckBox::toggled, this, &MainWindow::onStartOnBootToggled);
-    settingsLayout->addWidget(startOnBootCheck_);
-
-    auto* langRow = new QHBoxLayout;
-    languageLabel_ = new QLabel(settingsCard);
-    languageCombo_ = new QComboBox(settingsCard);
+    // Language card (one card per setting group, same order as Windows).
+    QVBoxLayout* languageLayout;
+    auto* languageCard = makeCard(QString(), languageLayout, settingsHost);
+    languageCard->setObjectName(QStringLiteral("languageCard"));
+    languageCombo_ = new QComboBox(languageCard);
     languageCombo_->addItem(QString(), QString()); // "System default" (retranslateUi)
     for (const auto& lang : SUPPORTED_LANGUAGES) {
         languageCombo_->addItem(QString::fromStdWString(lang.nativeName),
             QString::fromStdWString(lang.tag));
     }
     connect(languageCombo_, &QComboBox::activated, this, &MainWindow::onLanguageSelected);
-    langRow->addWidget(languageLabel_);
-    langRow->addWidget(languageCombo_, 1);
-    settingsLayout->addLayout(langRow);
-    if (AppUpdateManager::IsSelfRelease()) {
-        checkUpdatesBtn_ = new QPushButton(settingsCard);
-        connect(checkUpdatesBtn_, &QPushButton::clicked, this, [this] {
-            updateMgr_->CheckForUpdates(true);
-        });
-        settingsLayout->addWidget(checkUpdatesBtn_, 0, Qt::AlignLeft);
-    }
-    settingsCardsLayout->addWidget(settingsCard);
+    languageLayout->addWidget(languageCombo_);
+    settingsCardsLayout->addWidget(languageCard);
+
+    // Start on Boot card (toggle-only card, like Windows/macOS).
+    QVBoxLayout* bootLayout;
+    auto* bootCard = makeCard(QString(), bootLayout, settingsHost);
+    bootCard->setObjectName(QStringLiteral("startOnBootCard"));
+    startOnBootCheck_ = new QCheckBox(bootCard);
+    connect(startOnBootCheck_, &QCheckBox::toggled, this, &MainWindow::onStartOnBootToggled);
+    bootLayout->addWidget(startOnBootCheck_);
+    settingsCardsLayout->addWidget(bootCard);
 
     // Password card (moved from main page).
     QVBoxLayout* passwordLayout;
@@ -704,6 +700,25 @@ void MainWindow::buildUi() {
     logsLayout->addWidget(logsDisclaimerLabel_);
     settingsCardsLayout->addWidget(logsCard);
 
+    // Updates card (mirrors Windows: Check button only for Velopack self-release;
+    // otherwise states that the store manages updates and has no button).
+    QVBoxLayout* updatesLayout;
+    auto* updatesCard = makeCard(QString(), updatesLayout, settingsHost);
+    updatesCard->setObjectName(QStringLiteral("updatesCard"));
+    updatesVersionLabel_ = new QLabel(updatesCard);
+    updatesLayout->addWidget(updatesVersionLabel_);
+    checkUpdatesBtn_ = new QPushButton(updatesCard);
+    checkUpdatesBtn_->setObjectName(QStringLiteral("settingsCheckUpdatesButton"));
+    checkUpdatesBtn_->setVisible(AppUpdateManager::IsSelfRelease());
+    connect(checkUpdatesBtn_, &QPushButton::clicked, this, [this] {
+        if (updateMgr_) updateMgr_->CheckForUpdates(true);
+    });
+    updatesLayout->addWidget(checkUpdatesBtn_, 0, Qt::AlignLeft);
+    updatesStoreLabel_ = makeHint(updatesCard);
+    updatesStoreLabel_->setVisible(!AppUpdateManager::IsSelfRelease());
+    updatesLayout->addWidget(updatesStoreLabel_);
+    settingsCardsLayout->addWidget(updatesCard);
+
     settingsCardsLayout->addStretch();
     settingsScroll->setWidget(settingsHost);
     settingsOuter->addWidget(settingsScroll);
@@ -726,7 +741,8 @@ void MainWindow::retranslateUi() {
     findChild<QGroupBox*>(QStringLiteral("statsCard"))->setTitle(tr("Statistics"));
     findChild<QGroupBox*>(QStringLiteral("matchesCard"))->setTitle(tr("Session Redactions"));
     findChild<QGroupBox*>(QStringLiteral("logsCard"))->setTitle(tr("Logs"));
-    findChild<QGroupBox*>(QStringLiteral("settingsCard"))->setTitle(tr("Settings"));
+    findChild<QGroupBox*>(QStringLiteral("languageCard"))->setTitle(tr("Language"));
+    findChild<QGroupBox*>(QStringLiteral("updatesCard"))->setTitle(tr("Updates"));
     findChild<QGroupBox*>(QStringLiteral("promptCard"))->setTitle(tr("Prompt"));
 
     aliasLabel_->setText(tr("Name:"));
@@ -789,9 +805,11 @@ void MainWindow::retranslateUi() {
     findChild<QPushButton*>(QStringLiteral("openFolderBtn"))->setText(tr("Open folder"));
     findChild<QPushButton*>(QStringLiteral("clearLogsBtn"))->setText(tr("Delete all logs"));
     startOnBootCheck_->setText(tr("Start on Boot"));
-    languageLabel_->setText(tr("Language"));
+    languageCombo_->setAccessibleName(tr("Language"));
     languageCombo_->setItemText(0, tr("System default"));
-    if (checkUpdatesBtn_) checkUpdatesBtn_->setText(tr("Check for updates"));
+    updatesVersionLabel_->setText(tr("Version %1").arg(QStringLiteral(AR_VERSION_STRING)));
+    checkUpdatesBtn_->setText(tr("Check for updates"));
+    updatesStoreLabel_->setText(tr("Updates are managed by the Microsoft Store."));
     unlockBox_->setPlaceholderText(tr("Master Password"));
     findChild<QPushButton*>(QStringLiteral("unlockBtn"))->setText(tr("Unlock"));
     if (auto* t = findChild<QLabel*>(QStringLiteral("lockTitle")))
@@ -1310,7 +1328,7 @@ json* MainWindow::selectedProfile() {
 void MainWindow::onProfileSelectionChanged() {
     if (!loading_) {
         loadProfileIntoForm(profileList_->currentRow());
-        if (rightStack_) rightStack_->setCurrentIndex(0);
+        onCloseSettings();
     }
 }
 
@@ -1495,6 +1513,10 @@ void MainWindow::onRemoveProfile() {
 
 void MainWindow::onOpenSettings() {
     if (rightStack_ && settingsPage_) {
+        if (sidebarPanel_ && !sidebarPanel_->isHidden()) {
+            if (mainSplitter_) splitterSizesBeforeSettings_ = mainSplitter_->sizes();
+            sidebarPanel_->setVisible(false);
+        }
         rightStack_->setCurrentWidget(settingsPage_);
     }
 }
@@ -1502,6 +1524,12 @@ void MainWindow::onOpenSettings() {
 void MainWindow::onCloseSettings() {
     if (rightStack_) {
         rightStack_->setCurrentIndex(0);
+    }
+    if (sidebarPanel_ && sidebarPanel_->isHidden()) {
+        sidebarPanel_->setVisible(true);
+        if (mainSplitter_ && !splitterSizesBeforeSettings_.isEmpty()) {
+            mainSplitter_->setSizes(splitterSizesBeforeSettings_);
+        }
     }
 }
 

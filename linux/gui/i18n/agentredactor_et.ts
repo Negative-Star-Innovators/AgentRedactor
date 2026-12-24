@@ -79,8 +79,12 @@
       <translation>Logid</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Seaded</translation>
+      <source>Language</source>
+      <translation>Keel</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Värskendused</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Eemalda</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Seaded</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Teata probleemist</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Alustage alglaadimisest</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Keel</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Süsteemi vaikimisi</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versioon %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Värskendusi haldab Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

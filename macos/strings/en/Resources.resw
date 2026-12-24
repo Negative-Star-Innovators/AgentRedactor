@@ -38,7 +38,8 @@
   <data name="MacProfileScope_Label" xml:space="preserve"><value>Profile:</value></data>
   <data name="MacQuit_KeepEngine_Message" xml:space="preserve"><value>Quit Agent Redactor? The engine keeps running in the background.</value></data>
   <data name="MacSettings_PrivacyPolicy" xml:space="preserve"><value>Privacy Policy</value></data>
-  <data name="MacSettings_StartOnLogin" xml:space="preserve"><value>Open at Login</value></data>
+  <data name="MacSettings_UpdatesAppStoreManaged" xml:space="preserve"><value>Updates are managed by the App Store.</value></data>
+<data name="MacSettings_StartOnLogin" xml:space="preserve"><value>Open at Login</value></data>
   <data name="MacStats_Format" xml:space="preserve"><value>Requests: {0}   PII: {1}   Regex: {2}   Keywords: {3}</value></data>
   <data name="MacUpdate_ApplyUnavailable" xml:space="preserve"><value>Restart-to-apply is not available in this build yet. Re-download the app to update.</value></data>
   <data name="MacValidation_EnableLoggingFirst" xml:space="preserve"><value>Enable logging first.</value></data>

@@ -79,8 +79,12 @@
       <translation>Protokolle</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Einstellungen</translation>
+      <source>Language</source>
+      <translation>Sprache</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Updates</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Entfernen</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Einstellungen</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Problem melden</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Beginnen Sie beim Booten</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Sprache</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Systemstandard</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Version %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Updates werden über den Microsoft Store verwaltet.</translation>
     </message>
     <message>
       <source>Master Password</source>

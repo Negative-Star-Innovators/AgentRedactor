@@ -79,8 +79,12 @@
       <translation>ログ</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>設定</translation>
+      <source>Language</source>
+      <translation>言語</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>更新</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>削除</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>設定</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>問題を報告</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>ブート時に開始</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>言語</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>システム既定</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>バージョン %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>更新は Microsoft Store によって管理されます。</translation>
     </message>
     <message>
       <source>Master Password</source>

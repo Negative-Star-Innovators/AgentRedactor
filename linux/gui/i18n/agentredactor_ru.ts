@@ -79,8 +79,12 @@
       <translation>Журналы</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Настройки</translation>
+      <source>Language</source>
+      <translation>Язык</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Обновления</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Удалить</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Настройки</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Сообщить о проблеме</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Начать при загрузке</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Язык</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Системный по умолчанию</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Версия %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Обновлениями управляет Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

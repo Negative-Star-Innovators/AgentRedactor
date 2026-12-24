@@ -79,8 +79,12 @@
       <translation>Registos</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Definições</translation>
+      <source>Language</source>
+      <translation>Idioma</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Atualizações</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Remover</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Definições</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Reportar um problema</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Comece na inicialização</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Idioma</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Predefinição do sistema</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versão %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>As atualizações são geridas pela Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

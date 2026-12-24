@@ -22,6 +22,10 @@ struct SettingsPage: View {
                 }
                 .buttonStyle(.borderless)
                 .accessibilityIdentifier("settings.back")
+                LocText("SettingsPage_Title.Text")
+                    .font(.title2)
+                    .fontWeight(.bold)
+                    .accessibilityIdentifier("settings.title")
                 Spacer()
             }
             Link(destination: URL(string: "https://agentredactor.negativestarinnovators.com/privacy.html")!) {
@@ -33,9 +37,7 @@ struct SettingsPage: View {
             StartOnLoginCard()
             MasterPasswordCard()
             LogsCard()
-            #if !APPSTORE
             UpdatesCard()
-            #endif
         }
     }
 }
@@ -123,11 +125,14 @@ private struct StartOnLoginCard: View {
 
 // MARK: - Updates
 
-#if !APPSTORE
+/// Always shown: non-Store builds get the Check for updates button; App Store
+/// builds show a store-managed note with no button (Windows MSIX parity).
 private struct UpdatesCard: View {
     @EnvironmentObject var appState: AppState
+    #if !APPSTORE
     @State private var checking = false
     @State private var alert: ErrorAlert?
+    #endif
 
     private var versionText: String {
         LocFormat("SettingsPage_Updates_CurrentVersion",
@@ -138,6 +143,7 @@ private struct UpdatesCard: View {
         Card("SettingsPage_Updates_Header") {
             VStack(alignment: .leading, spacing: 10) {
                 Text(versionText).foregroundStyle(.secondary)
+                #if !APPSTORE
                 Button {
                     Task { await check() }
                 } label: {
@@ -151,16 +157,26 @@ private struct UpdatesCard: View {
                     }
                 }
                 .disabled(checking)
+                .accessibilityIdentifier("settings.check-updates")
+                #else
+                Text(LocString("MacSettings_UpdatesAppStoreManaged"))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("settings.store-managed")
+                #endif
             }
         }
+        #if !APPSTORE
         .alert(item: $alert) { item in
             Alert(
                 title: Text(LocString(item.titleKey)),
                 message: Text(item.message),
                 dismissButton: .default(Text(LocString("Dialog_OKButton"))))
         }
+        #endif
     }
 
+    #if !APPSTORE
     private func check() async {
         checking = true
         defer { checking = false }
@@ -173,8 +189,8 @@ private struct UpdatesCard: View {
             alert = ErrorAlert(titleKey: "SettingsPage_Updates_Header", message: error.surfacedMessage)
         }
     }
+    #endif
 }
-#endif
 
 // MARK: - Master password
 

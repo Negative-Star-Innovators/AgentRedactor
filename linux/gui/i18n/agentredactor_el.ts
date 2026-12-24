@@ -79,8 +79,12 @@
       <translation>Αρχεία καταγραφής</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Ρυθμίσεις</translation>
+      <source>Language</source>
+      <translation>Γλώσσα</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Ενημερώσεις</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Αφαίρεση</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Ρυθμίσεις</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Αναφορά προβλήματος</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Ξεκινήστε από την εκκίνηση</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Γλώσσα</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Προεπιλογή συστήματος</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Έκδοση %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Οι ενημερώσεις διαχειρίζονται από το Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

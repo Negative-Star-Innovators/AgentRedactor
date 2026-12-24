@@ -79,8 +79,12 @@
       <translation>Logfiler</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Indstillinger</translation>
+      <source>Language</source>
+      <translation>Sprog</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Opdateringer</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Fjern</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Indstillinger</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Rapportér et problem</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Start ved Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Sprog</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Systemstandard</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Version %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Opdateringer administreres af Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

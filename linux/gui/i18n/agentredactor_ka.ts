@@ -79,8 +79,12 @@
       <translation>ჟურნალები</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>პარამეტრები</translation>
+      <source>Language</source>
+      <translation>ენა</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>განახლებები</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>წაშლა</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>პარამეტრები</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>პრობლემის ანგარიში</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>დაწყება ჩატვირთვით</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>ენა</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>სისტემის ნაგულისხმევი</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>ვერსია %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>განახლებებს მართავს Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

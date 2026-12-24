@@ -79,8 +79,12 @@
       <translation>Žurnāli</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Iestatījumi</translation>
+      <source>Language</source>
+      <translation>Valoda</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Atjauninājumi</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Noņemt</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Iestatījumi</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Ziņot par problēmu</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Sāciet ar sāknēšanu</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Valoda</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Sistēmas noklusējums</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versija %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Atjauninājumus pārvalda Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

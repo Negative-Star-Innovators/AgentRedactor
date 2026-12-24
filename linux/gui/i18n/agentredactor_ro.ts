@@ -79,8 +79,12 @@
       <translation>Jurnale</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Setări</translation>
+      <source>Language</source>
+      <translation>Limbă</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Actualizări</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Elimină</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Setări</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Raportează o problemă</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Începeți la Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Limbă</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Implicit sistem</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versiunea %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Actualizările sunt gestionate de Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

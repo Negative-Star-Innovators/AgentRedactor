@@ -79,8 +79,12 @@
       <translation>Skrár</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Stillingar</translation>
+      <source>Language</source>
+      <translation>Tungumál</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Uppfærslur</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Fjarlægja</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Stillingar</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Tilkynna vandamál</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Byrjaðu á Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Tungumál</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Sjálfgefið af kerfi</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Útgáfa %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Microsoft Store sér um uppfærslur.</translation>
     </message>
     <message>
       <source>Master Password</source>

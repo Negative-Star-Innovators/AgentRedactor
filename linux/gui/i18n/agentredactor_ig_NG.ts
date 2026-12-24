@@ -79,8 +79,12 @@
       <translation>Logs</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Ntọala</translation>
+      <source>Language</source>
+      <translation>Asụsụ</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Mmelite</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Wepụ</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Ntọala</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Kpesa nsogbu</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Bido na buut</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Asụsụ</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Nke ndabere nke usoro</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Ụdị %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Microsoft Store na-elekọta mmelite.</translation>
     </message>
     <message>
       <source>Master Password</source>

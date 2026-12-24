@@ -79,8 +79,12 @@
       <translation>سجلات</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>إعدادات</translation>
+      <source>Language</source>
+      <translation>لغة</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>التحديثات</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>يزيل</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>إعدادات</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>الإبلاغ عن مشكلة</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>البدء في التمهيد</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>لغة</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>الافتراضي للنظام</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>الإصدار %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>تتم إدارة التحديثات بواسطة Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

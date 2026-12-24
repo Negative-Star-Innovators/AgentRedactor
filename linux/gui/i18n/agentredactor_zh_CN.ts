@@ -79,8 +79,12 @@
       <translation>日志</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>设置</translation>
+      <source>Language</source>
+      <translation>语言</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>更新</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>移除</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>设置</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>报告问题</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>开机启动</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>语言</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>系统默认</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>版本 %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>更新由 Microsoft Store 管理。</translation>
     </message>
     <message>
       <source>Master Password</source>

@@ -79,8 +79,12 @@
       <translation>Mga Log</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Settings</translation>
+      <source>Language</source>
+      <translation>Wika</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Mga Update</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Alisin</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Settings</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Mag-ulat ng problema</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Magsimula sa Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Wika</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>System default</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Bersyon %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Ang mga update ay pinamamahalaan ng Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

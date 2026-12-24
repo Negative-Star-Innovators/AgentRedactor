@@ -45867,6 +45867,16 @@
         }
       }
     },
+    "MacSettings_UpdatesAppStoreManaged" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates are managed by the App Store."
+          }
+        }
+      }
+    },
     "MacSettings_StartOnLogin" : {
       "extractionState" : "stale",
       "localizations" : {

@@ -79,8 +79,12 @@
       <translation>Log</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Pengaturan</translation>
+      <source>Language</source>
+      <translation>Bahasa</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Pembaruan</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Hapus</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Pengaturan</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Laporkan masalah</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Mulai saat Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Bahasa</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Default sistem</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Versi %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Pembaruan dikelola oleh Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

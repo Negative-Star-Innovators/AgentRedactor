@@ -41,10 +41,17 @@ open macos/build/AgentRedactor.app
 - Settings & prompt layout: global Settings is a detail-pane view in
   `RootView` (sidebar `settings.open` button above Report a problem;
   `settings.back` button or selecting a profile returns to HomePage).
-  It holds a near-top Privacy Policy `Link` (`settings.privacy-policy`;
+  While Settings is open `RootView` sets `splitViewVisibility` to `.detailOnly`
+  (and holds it closed) so the profile sidebar is hidden like Windows.
+  Top bar has `settings.back` + bold `settings.title` (`SettingsPage_Title.Text`).
+  Content holds a near-top Privacy Policy `Link` (`settings.privacy-policy`;
   required above fold for App Store rule 5.1.1(i) easy access), language,
   start on login (reusing `TrayMenu_*` keys), `MasterPasswordCard`,
-  `LogsCard`, and `UpdatesCard` (non-Store). `HomePage` is per-profile
+  `LogsCard`, and `UpdatesCard` — always present: non-APPSTORE builds show the
+  `settings.check-updates` button, APPSTORE builds show no button and a
+  store-managed note (`MacSettings_UpdatesAppStoreManaged` in `macos/strings/en/`
+  + manifest/xcstrings `en`, English fallback until translated; Windows MSIX uses
+  `SettingsPage_Updates_StoreManaged`). `HomePage` is per-profile
   cards plus `PromptCard` (`UI/Home/PromptCard.swift`) at the bottom.
   `ApiKeyProfileModel` round-trips `prompt_enabled`, `prompt_custom`, and
   server-computed `effective_prompt` on every profile PUT. On all GUI

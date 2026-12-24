@@ -79,8 +79,12 @@
       <translation>Nhật ký</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Cài đặt</translation>
+      <source>Language</source>
+      <translation>Ngôn ngữ</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Cập nhật</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Xóa</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Cài đặt</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Báo cáo sự cố</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Bắt đầu khi khởi động</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Ngôn ngữ</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Mặc định hệ thống</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Phiên bản %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Bản cập nhật do Microsoft Store quản lý.</translation>
     </message>
     <message>
       <source>Master Password</source>

@@ -79,8 +79,12 @@
       <translation>Журнали</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Налаштування</translation>
+      <source>Language</source>
+      <translation>Мова</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Оновлення</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Видалити</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Налаштування</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Повідомити про проблему</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Почніть із завантаження</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Мова</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Системна за замовчуванням</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Версія %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Оновленнями керує Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

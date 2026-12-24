@@ -79,8 +79,12 @@
       <translation>Naplók</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Beállítások</translation>
+      <source>Language</source>
+      <translation>Nyelv</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Frissítések</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Eltávolítás</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Beállítások</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Probléma jelentése</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Indítsa el a Boot-on</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Nyelv</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Rendszer alapértelmezett</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Verzió %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>A frissítéseket a Microsoft Store kezeli.</translation>
     </message>
     <message>
       <source>Master Password</source>

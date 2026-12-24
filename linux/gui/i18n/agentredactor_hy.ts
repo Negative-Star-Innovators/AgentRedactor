@@ -79,8 +79,12 @@
       <translation>Մատյաններ</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Կարգավորումներ</translation>
+      <source>Language</source>
+      <translation>Լեզու</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Թարմացումներ</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Հեռացնել</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Կարգավորումներ</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Զեկուցել խնդրի մասին</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Սկսեք Boot-ից</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Լեզու</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Համակարգային լռելյայն</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Տարբերակ %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Թարմացումները կառավարվում են Microsoft Store-ի կողմից։</translation>
     </message>
     <message>
       <source>Master Password</source>

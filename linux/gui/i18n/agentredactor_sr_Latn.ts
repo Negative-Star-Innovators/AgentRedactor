@@ -79,8 +79,12 @@
       <translation>Dnevnici</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Podešavanja</translation>
+      <source>Language</source>
+      <translation>Jezik</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Ažuriranja</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Ukloni</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Podešavanja</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Prijavi problem</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Počnite pri pokretanju</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Jezik</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Sistemsko podrazumevano</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Verzija %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Ažuriranjima upravlja Microsoft Store.</translation>
     </message>
     <message>
       <source>Master Password</source>

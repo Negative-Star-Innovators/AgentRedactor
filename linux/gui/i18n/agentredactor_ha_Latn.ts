@@ -79,8 +79,12 @@
       <translation>Logs</translation>
     </message>
     <message>
-      <source>Settings</source>
-      <translation>Saituna</translation>
+      <source>Language</source>
+      <translation>Harshe</translation>
+    </message>
+    <message>
+      <source>Updates</source>
+      <translation>Sabuntawa</translation>
     </message>
     <message>
       <source>Prompt</source>
@@ -183,6 +187,10 @@
       <translation>Cire</translation>
     </message>
     <message>
+      <source>Settings</source>
+      <translation>Saituna</translation>
+    </message>
+    <message>
       <source>Report a problem</source>
       <translation>Ba da rahoton matsala</translation>
     </message>
@@ -263,12 +271,16 @@
       <translation>Fara a kan Boot</translation>
     </message>
     <message>
-      <source>Language</source>
-      <translation>Harshe</translation>
-    </message>
-    <message>
       <source>System default</source>
       <translation>Tsohuwar tsarin</translation>
+    </message>
+    <message>
+      <source>Version %1</source>
+      <translation>Sigar %1</translation>
+    </message>
+    <message>
+      <source>Updates are managed by the Microsoft Store.</source>
+      <translation>Microsoft Store ne ke sarrafa sabuntawa.</translation>
     </message>
     <message>
       <source>Master Password</source>
