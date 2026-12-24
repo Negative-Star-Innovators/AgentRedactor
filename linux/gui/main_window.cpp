@@ -1,5 +1,6 @@
 #include "main_window.h"
 
+#include <QAbstractItemView>
 #include <QApplication>
 #include <QCheckBox>
 #include <QClipboard>
@@ -19,7 +20,9 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMessageBox>
+#include <QMouseEvent>
 #include <QPlainTextEdit>
+#include <QProxyStyle>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QScreen>
@@ -105,6 +108,70 @@ public:
 
 protected:
     void reject() override { /* ignore Escape and any external dismiss request */ }
+};
+
+// Menu-style combo popups (SH_ComboBox_Popup=1 on Linux Qt styles) ignore
+// maxVisibleItems, grow a 53-item language menu to full screen height over the
+// combo, and close on release once Qt's 400ms press guard expires or a >9px
+// drift cancels it. Use a bounded list below the combo and consume the release
+// belonging to the opening press so only a later click selects/closes.
+class ComboListPopupStyle : public QProxyStyle {
+public:
+    explicit ComboListPopupStyle(QObject* parent = nullptr) : QProxyStyle() {
+        setParent(parent);
+    }
+
+    int styleHint(StyleHint hint, const QStyleOption* option = nullptr,
+        const QWidget* widget = nullptr, QStyleHintReturn* returnData = nullptr) const override {
+        if (hint == QStyle::SH_ComboBox_Popup) return 0;
+        return QProxyStyle::styleHint(hint, option, widget, returnData);
+    }
+};
+
+class LanguageComboBox : public QComboBox {
+public:
+    explicit LanguageComboBox(QWidget* parent = nullptr) : QComboBox(parent) {
+        setStyle(new ComboListPopupStyle(this));
+        setMaxVisibleItems(10);
+    }
+
+    void showPopup() override {
+        QComboBox::showPopup();
+        openingReleasePending_ = false;
+        attachPopupFilters();
+    }
+
+    void hidePopup() override {
+        openingReleasePending_ = false;
+        QComboBox::hidePopup();
+    }
+
+protected:
+    void mousePressEvent(QMouseEvent* event) override {
+        QComboBox::mousePressEvent(event);
+        if (event->button() == Qt::LeftButton && view()->isVisible()) {
+            openingReleasePending_ = true;
+            attachPopupFilters();
+        }
+    }
+
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if (event->type() == QEvent::MouseButtonPress) {
+            openingReleasePending_ = false;
+        } else if (event->type() == QEvent::MouseButtonRelease && openingReleasePending_) {
+            return true;
+        }
+        return QComboBox::eventFilter(watched, event);
+    }
+
+private:
+    void attachPopupFilters() {
+        if (QWidget* container = view()->window()) container->installEventFilter(this);
+        view()->installEventFilter(this);
+        view()->viewport()->installEventFilter(this);
+    }
+
+    bool openingReleasePending_ = false;
 };
 
 } // namespace
@@ -643,7 +710,8 @@ void MainWindow::buildUi() {
     QVBoxLayout* languageLayout;
     auto* languageCard = makeCard(QString(), languageLayout, settingsHost);
     languageCard->setObjectName(QStringLiteral("languageCard"));
-    languageCombo_ = new QComboBox(languageCard);
+    languageCombo_ = new LanguageComboBox(languageCard);
+    languageCombo_->setObjectName(QStringLiteral("languageCombo"));
     languageCombo_->addItem(QString(), QString()); // "System default" (retranslateUi)
     for (const auto& lang : SUPPORTED_LANGUAGES) {
         languageCombo_->addItem(QString::fromStdWString(lang.nativeName),
