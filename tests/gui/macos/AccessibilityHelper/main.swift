@@ -205,7 +205,7 @@ func run(_ arguments: [String]) throws {
             Thread.sleep(forTimeInterval: 0.25)
         }
         guard matched else {
-            throw HelperError.actionFailed(arguments[3], AXError(rawValue: -25200))
+            throw HelperError.actionFailed(arguments[3], AXError(rawValue: -25200)!)
         }
         print("OK")
     case "click-title":
