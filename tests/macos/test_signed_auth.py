@@ -57,6 +57,17 @@ def authenticate(app: MacAppProcess) -> None:
         + gui_driver.dump(app.pid))
 
 
+def open_settings(app: MacAppProcess) -> None:
+    text = gui_driver.dump(app.pid)
+    if "settings.master-password.enable" in text or "settings.master-password.disable" in text:
+        return
+    gui_driver.click(app.pid, "settings.open")
+    gui_driver.wait_until(
+        "settings master-password control ready", lambda: gui_driver.dump(app.pid),
+        lambda dump: "settings.master-password.enable" in dump or "settings.master-password.disable" in dump)
+    time.sleep(0.5)
+
+
 def dismiss_first_launch_login_prompt(app: MacAppProcess) -> None:
     gui_driver.wait_until(
         "first-launch login sheet", lambda: gui_driver.dump(app.pid),
@@ -65,10 +76,7 @@ def dismiss_first_launch_login_prompt(app: MacAppProcess) -> None:
     gui_driver.wait_until(
         "login prompt dismissed", lambda: gui_driver.dump(app.pid),
         lambda text: "AXSheet" not in text)
-    gui_driver.wait_until(
-        "master-password control ready", lambda: gui_driver.dump(app.pid),
-        lambda text: "settings.master-password.enable" in text)
-    time.sleep(0.5)
+    time.sleep(0.3)
 
 
 def dismiss_first_launch_login_prompt_if_present(app: MacAppProcess, timeout: float = 6.0) -> bool:
@@ -96,6 +104,7 @@ def test_signed_password_lifecycle(tmp_path: Path) -> None:
         app.wait_for_engine()
         gui_driver.wait_window(app.pid)
         dismiss_first_launch_login_prompt_if_present(app)
+        open_settings(app)
         gui_driver.click(app.pid, "settings.master-password.enable")
         try:
             gui_driver.wait_until(
@@ -135,6 +144,7 @@ def test_signed_password_lifecycle(tmp_path: Path) -> None:
         authenticate(app)
         wait_unlocked(app, True)
 
+        open_settings(app)
         gui_driver.click(app.pid, "settings.master-password.disable")
         authenticate(app)
         gui_driver.wait_until(
