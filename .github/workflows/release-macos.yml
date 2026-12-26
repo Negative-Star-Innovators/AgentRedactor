@@ -41,11 +41,12 @@ on:
       APPLE_TEAM_ID:
         required: false
 
-# Rapid pushes to the same PR cancel the superseded run. Tag pushes get their
+# Rapid pushes to the same PR cancel the superseded run; main merges queue so
+# they never cancel each other's in-flight candidates. Tag pushes get their
 # own group per ref, so a release in flight is never cancelled.
 concurrency:
   group: release-macos-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # Publishing uploads to the R2 bucket (R2 is the only release host; no GitHub
 # release is created).

@@ -110,6 +110,9 @@ open macos/build/AgentRedactor.app
   Platform-selective CI uses `scripts/ci_platform_changes.py`; shared code,
   models, translations, common tests, version files, and workflow changes
   build every platform. Protected environments gate signing and publication.
+- `tests-macos-fast.yml` runs only the CLI, migration, and SwiftUI Accessibility
+  GUI suites on a dev build with no packaging, signing, or `environment` gate.
+  It is an ungated parallel signal and does not replace the release E2Es.
 - `release-macos-store.yml` builds an unsigned sandboxed Store app and PKG on
   PRs. Its protected `macos-appstore` environment gates Apple Distribution
   signing and signed Store tests. Store artifacts are retained for manual
