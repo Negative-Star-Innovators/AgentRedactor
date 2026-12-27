@@ -439,8 +439,31 @@ namespace winrt::AgentRedactor::implementation
             std::wstring pkgId = JStr(m, "id");
             bool selected = (pkgId == selectedPackageId_);
 
+            Grid rowGrid;
+            rowGrid.Padding(ThicknessHelper::FromLengths(2, 2, 2, 2));
+            rowGrid.Background(BrushFrom(dark ? 45 : 248, dark ? 45 : 248, dark ? 45 : 248));
+            rowGrid.CornerRadius(Microsoft::UI::Xaml::CornerRadius(6));
+
+            auto c0 = ColumnDefinition(); c0.Width(GridLength{ 0, GridUnitType::Auto }); rowGrid.ColumnDefinitions().Append(c0);
+            auto c1 = ColumnDefinition(); c1.Width(GridLength{ 1, GridUnitType::Star }); rowGrid.ColumnDefinitions().Append(c1);
+            auto c2 = ColumnDefinition(); c2.Width(GridLength{ 0, GridUnitType::Auto }); rowGrid.ColumnDefinitions().Append(c2);
+
+            CheckBox enableCb;
+            enableCb.IsChecked(isEnabled);
+            enableCb.VerticalAlignment(VerticalAlignment::Center);
+            SetAutoId(enableCb, L"PkgEnable_" + pkgId);
+            bool builtin = m.value("builtin", false);
+            enableCb.Click([this, pkgId](IInspectable const& s, RoutedEventArgs const&) {
+                auto cb = s.try_as<CheckBox>();
+                if (!cb) return;
+                TogglePackageEnabled(pkgId, cb.IsChecked().GetBoolean());
+            });
+            Grid::SetColumn(enableCb, 0);
+            rowGrid.Children().Append(enableCb);
+
             Button row;
-            row.Padding(ThicknessHelper::FromLengths(4, 4, 4, 4));
+            row.Padding(ThicknessHelper::FromLengths(6, 4, 6, 4));
+            row.Margin(ThicknessHelper::FromLengths(4, 0, 4, 0));
             row.HorizontalAlignment(HorizontalAlignment::Stretch);
             row.HorizontalContentAlignment(HorizontalAlignment::Stretch);
             row.CornerRadius(Microsoft::UI::Xaml::CornerRadius(6));
@@ -450,28 +473,8 @@ namespace winrt::AgentRedactor::implementation
             row.BorderBrush(BrushFrom(dark ? 80 : 210, dark ? 80 : 210, dark ? 80 : 210));
             row.BorderThickness(ThicknessHelper::FromUniformLength(1));
 
-            Grid g;
-            auto c0 = ColumnDefinition(); c0.Width(GridLength{ 0, GridUnitType::Auto }); g.ColumnDefinitions().Append(c0);
-            auto c1 = ColumnDefinition(); c1.Width(GridLength{ 1, GridUnitType::Star }); g.ColumnDefinitions().Append(c1);
-            auto c2 = ColumnDefinition(); c2.Width(GridLength{ 0, GridUnitType::Auto }); g.ColumnDefinitions().Append(c2);
-
-            CheckBox enableCb;
-            enableCb.IsChecked(isEnabled);
-            enableCb.VerticalAlignment(VerticalAlignment::Center);
-            SetAutoId(enableCb, L"PkgEnable_" + pkgId);
-            bool builtin = m.value("builtin", false);
-            // Capture weak self to read checkbox state safely at click time.
-            enableCb.Click([this, pkgId](IInspectable const& s, RoutedEventArgs const&) {
-                auto cb = s.try_as<CheckBox>();
-                if (!cb) return;
-                TogglePackageEnabled(pkgId, cb.IsChecked().GetBoolean());
-            });
-            Grid::SetColumn(enableCb, 0);
-            g.Children().Append(enableCb);
-
             StackPanel textCol;
             textCol.Spacing(1);
-            textCol.Margin(ThicknessHelper::FromLengths(4, 0, 4, 0));
             TextBlock title;
             title.Text(PackageDisplayName(m));
             title.FontWeight(Windows::UI::Text::FontWeights::SemiBold());
@@ -489,8 +492,17 @@ namespace winrt::AgentRedactor::implementation
             sub.TextTrimming(TextTrimming::CharacterEllipsis);
             sub.Foreground(BrushFrom(dark ? 230 : 40, dark ? 230 : 40, dark ? 230 : 40));
             textCol.Children().Append(sub);
-            Grid::SetColumn(textCol, 1);
-            g.Children().Append(textCol);
+
+            SetAutoId(row, L"PkgRow_" + pkgId);
+            row.Content(textCol);
+            row.Click([this, pkgId](IInspectable const&, RoutedEventArgs const&) {
+                if (selectedPackageId_ == pkgId) return;
+                selectedPackageId_ = pkgId;
+                RenderPackageList();
+                LoadPackageDetail();
+            });
+            Grid::SetColumn(row, 1);
+            rowGrid.Children().Append(row);
 
             StackPanel arrows;
             arrows.Orientation(Orientation::Vertical);
@@ -511,19 +523,10 @@ namespace winrt::AgentRedactor::implementation
             arrows.Children().Append(upBtn);
             arrows.Children().Append(downBtn);
             Grid::SetColumn(arrows, 2);
-            g.Children().Append(arrows);
+            rowGrid.Children().Append(arrows);
 
-            SetAutoId(row, L"PkgRow_" + pkgId);
-            row.Content(g);
-            row.Click([this, pkgId](IInspectable const&, RoutedEventArgs const&) {
-                if (selectedPackageId_ == pkgId) return;
-                selectedPackageId_ = pkgId;
-                RenderPackageList();
-                LoadPackageDetail();
-            });
-
-            if (isEnabled) EnabledPackagesPanel().Children().Append(row);
-            else DisabledPackagesPanel().Children().Append(row);
+            if (isEnabled) EnabledPackagesPanel().Children().Append(rowGrid);
+            else DisabledPackagesPanel().Children().Append(rowGrid);
         }
     }
 

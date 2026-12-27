@@ -48,6 +48,7 @@ namespace winrt::AgentRedactor::implementation
         void SaveDirtyDiscardResetLocal();
         void DiscardProxy_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void DiscardPrompt_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+        void RecomputeFormDirty();
         void UpdateDirtyIndicators();
         void SelectTopTab(int index);
         void UpdateTopTabVisuals();
@@ -87,6 +88,7 @@ namespace winrt::AgentRedactor::implementation
         bool loadingPrompt_ = false;
         bool formDirty_ = false;
         bool promptDirty_ = false;
+        std::wstring loadedAlias_, loadedPort_, loadedUrl_, loadedPrompt_;
         bool quickStartExpanded_ = true;
         bool quickStartLoaded_ = false;
         bool settingsNavigated_ = false;

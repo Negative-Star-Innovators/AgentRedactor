@@ -705,8 +705,7 @@ namespace FlaUIHelper
                 TimeSpan.FromSeconds(6), TimeSpan.FromMilliseconds(250)).Result;
             if (row != null)
             {
-                BringIntoView(row);
-                try { row.Click(); } catch { InvokeElement(row); }
+                InvokeElement(row);
                 Thread.Sleep(400);
             }
         }

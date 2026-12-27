@@ -56,6 +56,8 @@ nlohmann::json MakeBody(std::initializer_list<std::pair<const std::string, nlohm
 
 } // namespace
 
+
+
 namespace winrt::AgentRedactor::implementation
 {
     HomePage::HomePage()
@@ -114,20 +116,17 @@ namespace winrt::AgentRedactor::implementation
             }
         });
         PortBox().TextChanged([this](IInspectable const&, TextChangedEventArgs const&) {
-            if (!loadingProfileForm_) { formDirty_ = true; UpdateDirtyIndicators(); }
+            if (!loadingProfileForm_) RecomputeFormDirty();
             UpdateProxyStatus();
         });
         ProfileNameBox().TextChanged([this](IInspectable const&, TextChangedEventArgs const&) {
-            if (!loadingProfileForm_) { formDirty_ = true; UpdateDirtyIndicators(); }
+            if (!loadingProfileForm_) RecomputeFormDirty();
         });
         UrlBox().TextChanged([this](IInspectable const&, TextChangedEventArgs const&) {
-            if (!loadingProfileForm_) { formDirty_ = true; UpdateDirtyIndicators(); }
+            if (!loadingProfileForm_) RecomputeFormDirty();
         });
         ApiKeyBox().PasswordChanged([this](IInspectable const&, RoutedEventArgs const&) {
-            if (!loadingProfileForm_ && std::wstring(ApiKeyBox().Password().c_str()) != programmaticApiKey_) {
-                formDirty_ = true;
-                UpdateDirtyIndicators();
-            }
+            if (!loadingProfileForm_) RecomputeFormDirty();
         });
 
         SettingsInnerFrame().Navigate(xaml_typename<AgentRedactor::SettingsPage>());
@@ -347,6 +346,9 @@ namespace winrt::AgentRedactor::implementation
         auto& p = *opt;
         loadingProfileForm_ = true;
         formDirty_ = false;
+        loadedAlias_ = p.alias;
+        loadedPort_ = std::to_wstring(p.port);
+        loadedUrl_ = p.upstreamUrl;
         ProfileNameBox().Text(p.alias);
         PortBox().Text(std::to_wstring(p.port));
         UrlBox().Text(p.upstreamUrl);
@@ -614,6 +616,9 @@ namespace winrt::AgentRedactor::implementation
             return false;
         }
         formDirty_ = false;
+        loadedAlias_ = alias;
+        loadedPort_ = std::to_wstring(port);
+        loadedUrl_ = url;
         programmaticApiKey_ = apiKey;
         SyncCachedProfiles();
         LoadProfileList();
@@ -657,6 +662,7 @@ namespace winrt::AgentRedactor::implementation
         loadingPrompt_ = true;
         PromptEnableCheck().IsChecked(opt->promptEnabled);
         PromptTextBox().Text(opt->EffectivePrompt());
+        loadedPrompt_ = std::wstring(PromptTextBox().Text().c_str());
         PromptErrorText().Visibility(Visibility::Collapsed);
         loadingPrompt_ = false;
         promptDirty_ = false;
@@ -683,10 +689,22 @@ namespace winrt::AgentRedactor::implementation
         SyncCachedProfiles();
     }
 
+    void HomePage::RecomputeFormDirty()
+    {
+        if (loadingProfileForm_) return;
+        std::wstring alias = ProfileNameBox().Text().c_str();
+        std::wstring port = PortBox().Text().c_str();
+        std::wstring url = UrlBox().Text().c_str();
+        std::wstring key = ApiKeyBox().Password().c_str();
+        formDirty_ = (alias != loadedAlias_) || (port != loadedPort_)
+            || (url != loadedUrl_) || (key != programmaticApiKey_);
+        UpdateDirtyIndicators();
+    }
+
     void HomePage::PromptTextBox_TextChanged(IInspectable const&, TextChangedEventArgs const&)
     {
         if (loadingPrompt_) return;
-        promptDirty_ = true;
+        promptDirty_ = (std::wstring(PromptTextBox().Text().c_str()) != loadedPrompt_);
         UpdateDirtyIndicators();
     }
 
@@ -709,6 +727,7 @@ namespace winrt::AgentRedactor::implementation
             return false;
         }
         promptDirty_ = false;
+        loadedPrompt_ = std::wstring(PromptTextBox().Text().c_str());
         PromptErrorText().Visibility(Visibility::Collapsed);
         SyncCachedProfiles();
         UpdateDirtyIndicators();

@@ -37,9 +37,15 @@ def test_gui_top_tabs_shell_and_settings(gui_app: GuiAppProcess) -> None:
     assert get_is_enabled("UrlBox") is True
 
 
-def test_gui_builtin_package_toggle_and_dry_run(gui_app: GuiAppProcess) -> None:
+def _ensure_cloud_enabled() -> None:
     select_package(CLOUD_PKG)
-    assert get_is_checked(f"PkgEnable_{CLOUD_PKG}") is True
+    if not get_is_checked(f"PkgEnable_{CLOUD_PKG}"):
+        click(f"PkgEnable_{CLOUD_PKG}")
+        assert get_is_checked(f"PkgEnable_{CLOUD_PKG}") is True
+
+
+def test_gui_builtin_package_toggle_and_dry_run(gui_app: GuiAppProcess) -> None:
+    _ensure_cloud_enabled()
 
     click("TestRulesHeaderBtn")
     sample = "prefix AKIA1234567890ABCDEF suffix"
@@ -69,8 +75,7 @@ def test_gui_builtin_package_toggle_and_dry_run(gui_app: GuiAppProcess) -> None:
 
 
 def test_gui_allowlist_add_and_dry_run(gui_app: GuiAppProcess) -> None:
-    select_package(CLOUD_PKG)
-    assert get_is_checked(f"PkgEnable_{CLOUD_PKG}") is True
+    _ensure_cloud_enabled()
 
     click_rules_subtab("Allowlist")
     if not get_is_checked("AllowlistMasterToggle"):
