@@ -37,7 +37,7 @@ func children(_ element: AXUIElement) -> [AXUIElement] {
 func windows(_ application: AXUIElement) -> [AXUIElement] {
     var result = (attribute(application, kAXWindowsAttribute) as? [AXUIElement]) ?? []
     for w in result {
-        if let sheets = attribute(w, kAXSheetsAttribute) as? [AXUIElement] {
+        if let sheets = attribute(w, "AXSheets") as? [AXUIElement] {
             result.append(contentsOf: sheets)
         }
     }
