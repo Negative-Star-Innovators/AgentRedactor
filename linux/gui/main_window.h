@@ -148,7 +148,6 @@ private:
     void onAddAllowlistFromForm();
     void onRunTestRules();
     void onToggleDisabledPackagesGroup();
-    void onToggleTestRulesPanel();
     bool isRulesRowEditing() const;
     QString packageDisplayName(const json& meta) const;
     QString packageDescriptionText(const json& meta) const;
@@ -270,6 +269,7 @@ private:
     QWidget* rulesPage_ = nullptr;
     QPushButton* rulesPackagesSubBtn_ = nullptr;
     QPushButton* rulesAllowlistSubBtn_ = nullptr;
+    QPushButton* rulesTestSubBtn_ = nullptr;
     QStackedWidget* rulesSubStack_ = nullptr;
     int rulesSubTab_ = 0;
 
@@ -301,6 +301,9 @@ private:
     QCheckBox* newRuleCaseCheck_ = nullptr;
     QCheckBox* newRuleWholeWordCheck_ = nullptr;
     QPushButton* addRuleBtn_ = nullptr;
+    QPushButton* addRuleToggleBtn_ = nullptr;
+    QWidget* addCard_ = nullptr;
+    bool addRuleExpanded_ = false;
     QLabel* rulesStatusLabel_ = nullptr;
 
     QCheckBox* allowMasterCheck_ = nullptr;
@@ -315,8 +318,6 @@ private:
     QWidget* allowRowsWidget_ = nullptr;
     QVBoxLayout* allowRowsLayout_ = nullptr;
 
-    QPushButton* testRulesToggleBtn_ = nullptr;
-    QWidget* testRulesBody_ = nullptr;
     QPlainTextEdit* testInputEdit_ = nullptr;
     QCheckBox* testIncludeAiCheck_ = nullptr;
     QPushButton* testRunBtn_ = nullptr;
@@ -330,6 +331,5 @@ private:
     json allowlistEntries_ = json::array();
     bool allowlistEnabled_ = true;
     bool disabledPackagesExpanded_ = false;
-    bool testRulesExpanded_ = false;
     bool rulesLoading_ = false;
 };

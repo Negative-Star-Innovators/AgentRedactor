@@ -519,6 +519,15 @@ class AtspiGui:
             return
         self._press_bar_button("rulesSubTabBar", 0)
 
+    def ensure_add_rule_form(self) -> None:
+        self.ensure_custom_rules_package()
+        if self.find_all(name="New rule value"):
+            return
+        self.press_named("Add rule", role="button", timeout=10)
+        wait_until("Add rule form expanded",
+                   lambda: self.find_all(name="New rule value"),
+                   lambda nodes: len(nodes) > 0)
+
     def _custom_item(self, plist: Any, name: str) -> Any:
         for i in range(plist.get_child_count()):
             it = plist.get_child_at_index(i)
@@ -738,7 +747,7 @@ class AtspiGui:
             self.press_refound(lambda: self.find("button", label, within=card, timeout=3))
 
     def add_keyword(self, text: str, case_sensitive: bool = False) -> None:
-        self.ensure_custom_rules_package()
+        self.ensure_add_rule_form()
         card = self.panel("Add rule")
         self._press_rule_radio(card, "Keyword")
         self.set_field("New rule value", text, within=card)
@@ -870,7 +879,7 @@ class AtspiGui:
         )
 
     def add_regex(self, pattern: str) -> None:
-        self.ensure_custom_rules_package()
+        self.ensure_add_rule_form()
         card = self.panel("Add rule")
         self._press_rule_radio(card, "Regex")
         self.set_field("New rule value", pattern, within=card)
