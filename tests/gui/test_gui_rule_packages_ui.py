@@ -47,7 +47,7 @@ def _ensure_cloud_enabled() -> None:
 def test_gui_builtin_package_toggle_and_dry_run(gui_app: GuiAppProcess) -> None:
     _ensure_cloud_enabled()
 
-    click("TestRulesHeaderBtn")
+    click_rules_subtab("Test")
     sample = "prefix AKIA1234567890ABCDEF suffix"
     set_text("TestInputBox", sample)
     click("TestRunBtn")
@@ -61,9 +61,11 @@ def test_gui_builtin_package_toggle_and_dry_run(gui_app: GuiAppProcess) -> None:
     assert "AKIA1234567890ABCDEF" not in out
     assert "<<REDACTED_" in out
 
+    click_rules_subtab("Packages")
     click(f"PkgEnable_{CLOUD_PKG}")
     assert get_is_checked(f"PkgEnable_{CLOUD_PKG}") is False
 
+    click_rules_subtab("Test")
     click("TestRunBtn")
     deadline = time.monotonic() + 10
     while time.monotonic() < deadline:
@@ -88,7 +90,7 @@ def test_gui_allowlist_add_and_dry_run(gui_app: GuiAppProcess) -> None:
     click("AllowlistAddBtn")
     time.sleep(1.5)
 
-    click("TestRulesHeaderBtn")
+    click_rules_subtab("Test")
     set_text("TestInputBox", f"{keep_value} and {redact_value}")
     click("TestRunBtn")
     deadline = time.monotonic() + 10

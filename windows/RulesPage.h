@@ -18,6 +18,7 @@ namespace winrt::AgentRedactor::implementation
 
         void PackagesTab_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void AllowlistTab_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+        void TestRulesTab_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void NewPackage_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void ImportPackage_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void ExportPackage_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
@@ -32,6 +33,8 @@ namespace winrt::AgentRedactor::implementation
         void RenderRuleRows();
         void RenderAllowlistRows();
         void UpdateSubTabVisibility();
+        void UpdateAddRuleToggleUi();
+        void RefreshDescBoxTheme();
         void UpdateAddFormForType();
         void UpdateAllowAddFormForType();
         void ShowStatus(std::wstring text);
@@ -63,10 +66,11 @@ namespace winrt::AgentRedactor::implementation
         winrt::fire_and_forget ExportFlowAsync();
 
         bool loadingUi_ = false;
-        bool rulesSubTabPackages_ = true;
+        int rulesSubTab_ = 0;
         bool allowIsRegex_ = false;
         bool newIsRegex_ = false;
-        bool testExpanded_ = false;
+        bool addRuleExpanded_ = false;
+        bool detailDescReadonly_ = true;
 
         std::wstring profileId_;
         std::wstring selectedPackageId_;

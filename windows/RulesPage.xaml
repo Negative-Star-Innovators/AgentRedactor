@@ -10,20 +10,27 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Top bar of Rules area: sub-tabs, scope, package toolbar -->
-        <Grid Grid.Row="0" Margin="0,0,0,10">
-            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left" VerticalAlignment="Center">
+        <Grid Grid.Row="0" Margin="0,0,0,10" ColumnSpacing="10" HorizontalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                 <Button x:Name="PackagesSubTabBtn" Content="Packages" Padding="14,6"
                     AutomationProperties.AutomationId="RulesSubTab_Packages"/>
                 <Button x:Name="AllowlistSubTabBtn" Content="Allowlist" Padding="14,6"
                     AutomationProperties.AutomationId="RulesSubTab_Allowlist"/>
-                <TextBlock x:Name="ScopeText" FontSize="12" Opacity="0.75" VerticalAlignment="Center" Margin="10,0,0,0"
-                    TextTrimming="CharacterEllipsis"/>
+                <Button x:Name="TestRulesSubTabBtn" Content="Test rules" Padding="14,6"
+                    AutomationProperties.AutomationId="RulesSubTab_Test"/>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <TextBlock Grid.Column="1" x:Name="ScopeText" FontSize="12" Opacity="0.75"
+                VerticalAlignment="Center" TextWrapping="Wrap" Margin="4,0,4,0"/>
+            <StackPanel Grid.Column="2" x:Name="PackageToolbarPanel" Orientation="Horizontal"
+                Spacing="8" VerticalAlignment="Center">
                 <Button x:Name="NewPackageBtn" Content="New package" Padding="12,5"
                     AutomationProperties.AutomationId="NewPackageBtn"/>
                 <Button x:Name="ImportPackageBtn" Content="Import..." Padding="12,5"
@@ -36,9 +43,9 @@
         <!-- Main content -->
         <Grid Grid.Row="1">
             <!-- Packages master-detail -->
-            <Grid x:Name="PackagesPanel">
+            <Grid x:Name="PackagesPanel" HorizontalAlignment="Stretch">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="270"/>
+                    <ColumnDefinition Width="280"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
@@ -52,26 +59,30 @@
                         <TextBox x:Name="PkgSearchBox" PlaceholderText="Search packages or rules"
                             Margin="0,0,0,6" AutomationProperties.AutomationId="PackageSearchBox"/>
                         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                            <StackPanel>
+                            <StackPanel HorizontalAlignment="Stretch">
                                 <TextBlock x:Name="EnabledGroupHeader" FontSize="12" FontWeight="SemiBold" Opacity="0.7" Margin="2,4,2,4"/>
-                                <StackPanel x:Name="EnabledPackagesPanel" Spacing="4"/>
+                                <StackPanel x:Name="EnabledPackagesPanel" Spacing="4" HorizontalAlignment="Stretch"/>
                                 <Button x:Name="DisabledGroupHeaderBtn" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                                     Background="Transparent" BorderThickness="0" Padding="2,8"
                                     AutomationProperties.AutomationId="DisabledPackagesGroupHeader"/>
-                                <StackPanel x:Name="DisabledPackagesPanel" Spacing="4"/>
+                                <StackPanel x:Name="DisabledPackagesPanel" Spacing="4" HorizontalAlignment="Stretch"/>
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>
                 </Border>
 
                 <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel Spacing="12" Padding="2" HorizontalAlignment="Stretch">
+                    <StackPanel Spacing="10" Padding="2" HorizontalAlignment="Stretch">
                         <!-- Selected package header -->
-                        <Border CornerRadius="8" BorderThickness="1" Padding="14" x:Name="PkgDetailHeaderCard">
+                        <Border CornerRadius="8" BorderThickness="1" Padding="12" x:Name="PkgDetailHeaderCard">
                             <StackPanel Spacing="6">
-                                <Grid>
-                                    <TextBlock x:Name="DetailPkgTitle" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,8,0"/>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" VerticalAlignment="Center">
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" x:Name="DetailPkgTitle" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                         <Button x:Name="DetailRenameBtn" Content="Rename" Padding="8,3" FontSize="12"
                                             AutomationProperties.AutomationId="RenamePackageBtn"/>
                                         <Button x:Name="DetailDuplicateBtn" Content="Duplicate" Padding="8,3" FontSize="12"
@@ -82,22 +93,21 @@
                                 </Grid>
                                 <TextBlock x:Name="DetailPkgMetaText" FontSize="12" Opacity="0.7" TextWrapping="Wrap"/>
                                 <TextBox x:Name="DetailPkgDescBox" PlaceholderText="Description" IsReadOnly="True"
-                                    AutomationProperties.AutomationId="PackageDescriptionBox"/>
+                                    TextWrapping="Wrap" AutomationProperties.AutomationId="PackageDescriptionBox"/>
                                 <Button x:Name="DetailResetPkgBtn" Content="Reset to default" HorizontalAlignment="Left" Padding="10,4"
                                     AutomationProperties.AutomationId="ResetPackageBtn"/>
                             </StackPanel>
                         </Border>
 
-                        <!-- Rules header -->
-                        <TextBlock x:Name="RulesSectionTitle" FontSize="14" FontWeight="SemiBold"/>
+                        <!-- Rules count header -->
+                        <TextBlock x:Name="RulesSectionTitle" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
 
-                        <!-- Dynamic rule rows -->
-                        <StackPanel x:Name="RulesRowsPanel" Spacing="8"/>
-
-                        <!-- Add rule form -->
-                        <Border CornerRadius="8" BorderThickness="1" Padding="14" x:Name="AddRuleCard">
+                        <!-- Collapsible Add rule bar at top of rule list -->
+                        <Button x:Name="AddRuleToggleBtn" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                            Padding="10,6" AutomationProperties.AutomationId="AddRuleToggleBtn"/>
+                        <Border CornerRadius="8" BorderThickness="1" Padding="12" x:Name="AddRuleCard" Visibility="Collapsed">
                             <StackPanel Spacing="8">
-                                <TextBlock x:Name="AddToLabel" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="AddToLabel" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                 <StackPanel Orientation="Horizontal" Spacing="16">
                                     <RadioButton x:Name="NewTypeKeywordRadio" Content="Keyword" IsChecked="True" GroupName="NewRuleType"
                                         AutomationProperties.AutomationId="NewRuleTypeKeyword"/>
@@ -107,24 +117,32 @@
                                 <Grid ColumnSpacing="8">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="200"/>
+                                        <ColumnDefinition Width="170"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="NewRuleValueBox" PlaceholderText="Pattern / keyword"
+                                    <TextBox x:Name="NewRuleValueBox" PlaceholderText="Pattern / keyword" MinWidth="0"
                                         Grid.Column="0" AutomationProperties.AutomationId="NewRuleValueBox"/>
-                                    <TextBox x:Name="NewRuleNameBox" PlaceholderText="Name (optional)"
+                                    <TextBox x:Name="NewRuleNameBox" PlaceholderText="Name (optional)" MinWidth="0"
                                         Grid.Column="1" AutomationProperties.AutomationId="NewRuleNameBox"/>
                                 </Grid>
-                                <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-                                    <CheckBox x:Name="NewRuleCaseCheck" Content="Case sensitive"
-                                        AutomationProperties.AutomationId="NewRuleCaseCheck"/>
-                                    <CheckBox x:Name="NewRuleWholeWordCheck" Content="Whole word"
-                                        AutomationProperties.AutomationId="NewRuleWholeWordCheck"/>
-                                    <Button x:Name="AddRuleBtn" Content="Add" Padding="20,5" Style="{StaticResource AccentButtonStyle}"
-                                        HorizontalAlignment="Right" Margin="24,0,0,0"
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                                        <CheckBox x:Name="NewRuleCaseCheck" Content="Case sensitive"
+                                            AutomationProperties.AutomationId="NewRuleCaseCheck"/>
+                                        <CheckBox x:Name="NewRuleWholeWordCheck" Content="Whole word"
+                                            AutomationProperties.AutomationId="NewRuleWholeWordCheck"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" x:Name="AddRuleBtn" Content="Add" Padding="20,5" Style="{StaticResource AccentButtonStyle}"
                                         AutomationProperties.AutomationId="AddRuleBtn"/>
-                                </StackPanel>
+                                </Grid>
                             </StackPanel>
                         </Border>
+
+                        <!-- Dynamic rule rows -->
+                        <StackPanel x:Name="RulesRowsPanel" Spacing="8" HorizontalAlignment="Stretch"/>
 
                         <TextBlock x:Name="RulesStatusText" FontSize="12" Opacity="0.8" TextWrapping="Wrap" Margin="4,0,0,0"/>
                     </StackPanel>
@@ -132,13 +150,10 @@
             </Grid>
 
             <!-- Allowlist panel -->
-            <Grid x:Name="AllowlistPanel" Visibility="Collapsed">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
+            <Grid x:Name="AllowlistPanel" Visibility="Collapsed" HorizontalAlignment="Stretch">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Spacing="12" Padding="2" HorizontalAlignment="Stretch">
-                        <Border CornerRadius="8" BorderThickness="1" Padding="14" x:Name="AllowIntroCard">
+                        <Border CornerRadius="8" BorderThickness="1" Padding="12" x:Name="AllowIntroCard">
                             <StackPanel Spacing="6">
                                 <TextBlock x:Name="AllowIntroText" TextWrapping="Wrap" FontSize="13"/>
                                 <TextBlock x:Name="AllowOverlapHintText" TextWrapping="Wrap" FontSize="12" Opacity="0.75"/>
@@ -148,10 +163,10 @@
                         <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
                             <CheckBox x:Name="AllowMasterCheck" Content="Enable allowlist for this profile"
                                 AutomationProperties.AutomationId="AllowlistMasterToggle"/>
-                            <TextBlock x:Name="AllowOffStatusText" FontSize="12" Foreground="#D9534F" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="AllowOffStatusText" FontSize="12" Foreground="#D9534F" VerticalAlignment="Center" TextWrapping="Wrap"/>
                         </StackPanel>
 
-                        <Border CornerRadius="8" BorderThickness="1" Padding="14" x:Name="AllowAddCard">
+                        <Border CornerRadius="8" BorderThickness="1" Padding="12" x:Name="AllowAddCard">
                             <StackPanel Spacing="8">
                                 <StackPanel Orientation="Horizontal" Spacing="16">
                                     <RadioButton x:Name="AllowTypeKeywordRadio" Content="Keyword" IsChecked="True" GroupName="AllowType"
@@ -162,52 +177,64 @@
                                 <Grid ColumnSpacing="8">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="200"/>
+                                        <ColumnDefinition Width="170"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="AllowNewValueBox" Grid.Column="0" PlaceholderText="Text or regex to keep unredacted"
+                                    <TextBox x:Name="AllowNewValueBox" Grid.Column="0" MinWidth="0" PlaceholderText="Text or regex to keep unredacted"
                                         AutomationProperties.AutomationId="AllowlistNewValueBox"/>
-                                    <TextBox x:Name="AllowNewNameBox" Grid.Column="1" PlaceholderText="Note (optional)"
+                                    <TextBox x:Name="AllowNewNameBox" Grid.Column="1" MinWidth="0" PlaceholderText="Note (optional)"
                                         AutomationProperties.AutomationId="AllowlistNewNameBox"/>
                                 </Grid>
-                                <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
-                                    <CheckBox x:Name="AllowNewCaseCheck" Content="Case sensitive"
-                                        AutomationProperties.AutomationId="AllowNewCaseCheck"/>
-                                    <CheckBox x:Name="AllowNewWholeCheck" IsChecked="True" Content="Whole word"
-                                        AutomationProperties.AutomationId="AllowNewWholeCheck"/>
-                                    <Button x:Name="AllowAddBtn" Content="Add" Padding="20,5" Style="{StaticResource AccentButtonStyle}"
-                                        Margin="24,0,0,0" AutomationProperties.AutomationId="AllowlistAddBtn"/>
-                                </StackPanel>
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                                        <CheckBox x:Name="AllowNewCaseCheck" Content="Case sensitive"
+                                            AutomationProperties.AutomationId="AllowNewCaseCheck"/>
+                                        <CheckBox x:Name="AllowNewWholeCheck" IsChecked="True" Content="Whole word"
+                                            AutomationProperties.AutomationId="AllowNewWholeCheck"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" x:Name="AllowAddBtn" Content="Add" Padding="20,5" Style="{StaticResource AccentButtonStyle}"
+                                        AutomationProperties.AutomationId="AllowlistAddBtn"/>
+                                </Grid>
                             </StackPanel>
                         </Border>
 
-                        <StackPanel x:Name="AllowRowsPanel" Spacing="8"/>
+                        <StackPanel x:Name="AllowRowsPanel" Spacing="8" HorizontalAlignment="Stretch"/>
                     </StackPanel>
                 </ScrollViewer>
             </Grid>
-        </Grid>
 
-        <!-- Local dry-run test panel (always below current sub-tab) -->
-        <Border Grid.Row="2" CornerRadius="8" BorderThickness="1" Padding="12" Margin="0,12,0,0" x:Name="TestPanelBorder">
-            <StackPanel Spacing="8">
-                <Button x:Name="TestPanelHeaderBtn" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                    Background="Transparent" BorderThickness="0" Padding="4"
-                    AutomationProperties.AutomationId="TestRulesHeaderBtn"/>
-                <StackPanel x:Name="TestPanelContent" Visibility="Collapsed" Spacing="8">
-                    <TextBox x:Name="TestInputBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" MaxHeight="160"
+            <!-- Test rules third sub-tab panel (full pane height) -->
+            <Border x:Name="TestPanelBorder" Grid.Row="1" Visibility="Collapsed" CornerRadius="8"
+                BorderThickness="1" Padding="16" HorizontalAlignment="Stretch">
+                <Grid RowSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" x:Name="TestPageTitle" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBox Grid.Row="1" x:Name="TestInputBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="180"
+                        FontFamily="Consolas" FontSize="13" ScrollViewer.VerticalScrollBarVisibility="Auto"
                         AutomationProperties.AutomationId="TestInputBox"/>
-                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
                         <CheckBox x:Name="TestIncludeAiCheck" Content="Include AI model detections"
                             AutomationProperties.AutomationId="TestIncludeAiCheck"/>
                         <Button x:Name="TestRunBtn" Content="Run test" Style="{StaticResource AccentButtonStyle}"
                             AutomationProperties.AutomationId="TestRunBtn"/>
                         <Button x:Name="TestCopyBtn" Content="Copy" AutomationProperties.AutomationId="TestCopyBtn"/>
                     </StackPanel>
-                    <TextBox x:Name="TestOutputBox" AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="True" MinHeight="60" MaxHeight="160"
+                    <TextBox Grid.Row="3" x:Name="TestOutputBox" AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="True" MinHeight="90"
+                        FontFamily="Consolas" FontSize="13" ScrollViewer.VerticalScrollBarVisibility="Auto"
                         AutomationProperties.AutomationId="TestOutputBox"/>
-                    <TextBlock x:Name="TestSummaryText" FontSize="12" TextWrapping="Wrap"
+                    <TextBlock Grid.Row="4" x:Name="TestSummaryText" FontSize="12" TextWrapping="Wrap"
                         AutomationProperties.AutomationId="TestSummaryText"/>
-                </StackPanel>
-            </StackPanel>
-        </Border>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

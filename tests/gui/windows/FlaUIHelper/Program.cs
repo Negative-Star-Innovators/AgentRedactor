@@ -586,9 +586,8 @@ namespace FlaUIHelper
             new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal)
             {
                 "RulesSubTab_Packages", "NewPackageBtn", "ImportPackageBtn", "ExportPackageBtn",
-                "PackageSearchBox", "NewRuleValueBox", "NewRuleNameBox", "AddRuleBtn",
+                "PackageSearchBox", "NewRuleValueBox", "NewRuleNameBox", "AddRuleBtn", "AddRuleToggleBtn",
                 "NewRuleCaseCheck", "NewRuleWholeWordCheck", "NewRuleTypeKeyword", "NewRuleTypeRegex",
-                "TestInputBox", "TestOutputBox", "TestRunBtn", "TestSummaryText", "TestRulesHeaderBtn",
                 "DisabledPackagesGroupHeader", "RenamePackageBtn", "DuplicatePackageBtn", "DeletePackageBtn",
                 "ResetPackageBtn", "PackageDescriptionBox",
             };
@@ -601,9 +600,23 @@ namespace FlaUIHelper
                 "AllowlistAddBtn", "RulesSubTab_Allowlist",
             };
 
+        private static readonly System.Collections.Generic.HashSet<string> TestRulesControlIds =
+            new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal)
+            {
+                "TestInputBox", "TestOutputBox", "TestRunBtn", "TestCopyBtn",
+                "TestSummaryText", "TestIncludeAiCheck", "RulesSubTab_Test",
+            };
+
+        private static bool IsAddRuleFormId(string id)
+        {
+            return id == "NewRuleValueBox" || id == "NewRuleNameBox" || id == "AddRuleBtn"
+                || id == "NewRuleCaseCheck" || id == "NewRuleWholeWordCheck"
+                || id == "NewRuleTypeKeyword" || id == "NewRuleTypeRegex";
+        }
+
         private static bool IsHomeOnlyControlId(string id)
         {
-            if (RulesControlIds.Contains(id) || AllowlistControlIds.Contains(id)) return true;
+            if (RulesControlIds.Contains(id) || AllowlistControlIds.Contains(id) || TestRulesControlIds.Contains(id)) return true;
             if (id.StartsWith("Keyword", System.StringComparison.Ordinal)
                 || id.StartsWith("Regex", System.StringComparison.Ordinal)
                 || id.StartsWith("RuleValue_", System.StringComparison.Ordinal)
@@ -635,10 +648,19 @@ namespace FlaUIHelper
                     try
                     {
                         if (SettingsControlIds.Contains(id)) TryOpenSettingsPage(window);
+                        else if (TestRulesControlIds.Contains(id)) EnsureTestRulesTab(window);
+                        else if (IsAddRuleFormId(id)) EnsureAddRuleForm(window);
+                        else if (AllowlistControlIds.Contains(id)
+                            || id.StartsWith("AllowEnabled_", System.StringComparison.Ordinal)
+                            || id.StartsWith("AllowName_", System.StringComparison.Ordinal)
+                            || id.StartsWith("AllowValue_", System.StringComparison.Ordinal)) EnsureAllowlistTab(window);
                         else if (id.StartsWith("Keyword", System.StringComparison.Ordinal)
                             || id.StartsWith("Regex", System.StringComparison.Ordinal)
+                            || id.StartsWith("RuleIgnoreCase_", System.StringComparison.Ordinal)
+                            || id.StartsWith("PkgEnable_", System.StringComparison.Ordinal)
+                            || id.StartsWith("PkgRow_", System.StringComparison.Ordinal)
+                            || id.StartsWith("PkgMove", System.StringComparison.Ordinal)
                             || RulesControlIds.Contains(id)) EnsureRulesTab(window);
-                        else if (AllowlistControlIds.Contains(id)) EnsureAllowlistTab(window);
                         else if (id == "UseOpenAISwitch" || id == "ConfidenceThresholdBox"
                             || id.StartsWith("PiiCheckBox", System.StringComparison.Ordinal)
                             || id.StartsWith("PiiType", System.StringComparison.Ordinal)) TrySelectTopTab(window, "TopTab_AIDetection");
@@ -689,6 +711,24 @@ namespace FlaUIHelper
             TrySelectRulesSubTab(window, "RulesSubTab_Allowlist");
         }
 
+        private static void EnsureTestRulesTab(Window window)
+        {
+            TrySelectTopTab(window, "TopTab_Rules");
+            TrySelectRulesSubTab(window, "RulesSubTab_Test");
+        }
+
+        private static void EnsureAddRuleForm(Window window)
+        {
+            EnsureRulesTab(window);
+            if (window.FindFirstDescendant(x => x.ByAutomationId("NewRuleValueBox")) != null) return;
+            var toggle = window.FindFirstDescendant(x => x.ByAutomationId("AddRuleToggleBtn"));
+            if (toggle != null)
+            {
+                InvokeElement(toggle);
+                Thread.Sleep(250);
+            }
+        }
+
         private static void TrySelectRulesSubTab(Window window, string subBtnId)
         {
             var btn = window.FindFirstDescendant(x => x.ByAutomationId(subBtnId));
@@ -708,6 +748,7 @@ namespace FlaUIHelper
                 InvokeElement(row);
                 Thread.Sleep(400);
             }
+            EnsureAddRuleForm(window);
         }
 
         private static void TryOpenSettingsPage(Window window)
@@ -1205,7 +1246,7 @@ namespace FlaUIHelper
                 Keyboard.Type(newText);
                 Thread.Sleep(TypeDelayMs);
             }
-            var focusOther = FindByAutomationIdRaw(window, "NewRuleValueBox", TimeSpan.FromSeconds(3));
+            var focusOther = FindByAutomationIdRaw(window, "PackageSearchBox", TimeSpan.FromSeconds(3));
             if (focusOther != null)
             {
                 FocusElement(focusOther);
@@ -1433,7 +1474,7 @@ namespace FlaUIHelper
                 Keyboard.Type(newText);
                 Thread.Sleep(TypeDelayMs);
             }
-            var focusOther = FindByAutomationIdRaw(window, "NewRuleValueBox", TimeSpan.FromSeconds(3));
+            var focusOther = FindByAutomationIdRaw(window, "PackageSearchBox", TimeSpan.FromSeconds(3));
             if (focusOther != null)
             {
                 FocusElement(focusOther);

@@ -128,12 +128,14 @@ namespace winrt::AgentRedactor::implementation
 
         PackagesSubTabBtn().Click({ this, &RulesPage::PackagesTab_Click });
         AllowlistSubTabBtn().Click({ this, &RulesPage::AllowlistTab_Click });
+        TestRulesSubTabBtn().Click({ this, &RulesPage::TestRulesTab_Click });
         NewPackageBtn().Click({ this, &RulesPage::NewPackage_Click });
         ImportPackageBtn().Click({ this, &RulesPage::ImportPackage_Click });
         ExportPackageBtn().Click({ this, &RulesPage::ExportPackage_Click });
 
         PackagesPanel().Visibility(Visibility::Visible);
         AllowlistPanel().Visibility(Visibility::Collapsed);
+        TestPanelBorder().Visibility(Visibility::Collapsed);
 
         PkgSearchBox().TextChanged([this](IInspectable const&, TextChangedEventArgs const&) {
             if (!loadingUi_) RenderPackageList();
@@ -196,6 +198,10 @@ namespace winrt::AgentRedactor::implementation
             UpdateAddFormForType();
         });
         AddRuleBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { AddRuleFromForm(); });
+        AddRuleToggleBtn().Click([this](IInspectable const&, RoutedEventArgs const&) {
+            addRuleExpanded_ = !addRuleExpanded_;
+            UpdateAddRuleToggleUi();
+        });
         NewRuleValueBox().KeyDown([this](IInspectable const&, KeyRoutedEventArgs const& e) {
             if (e.Key() == Windows::System::VirtualKey::Enter) AddRuleFromForm();
         });
@@ -223,11 +229,6 @@ namespace winrt::AgentRedactor::implementation
             }
         });
 
-        TestPanelHeaderBtn().Click([this](IInspectable const&, RoutedEventArgs const&) {
-            testExpanded_ = !testExpanded_;
-            TestPanelContent().Visibility(testExpanded_ ? Visibility::Visible : Visibility::Collapsed);
-            TestPanelHeaderBtn().Content(box_value((testExpanded_ ? L"\u25BC  " : L"\u25B6  ") + LS(L"Test_PanelTitle")));
-        });
         TestRunBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { RunDryTest(); });
         TestCopyBtn().Click([this](IInspectable const&, RoutedEventArgs const&) {
             Windows::ApplicationModel::DataTransfer::DataPackage data;
@@ -262,11 +263,14 @@ namespace winrt::AgentRedactor::implementation
             b.Background(BrushFrom(dark ? 32 : 255, dark ? 32 : 255, dark ? 32 : 255));
             b.BorderBrush(BrushFrom(dark ? 68 : 224, dark ? 68 : 224, dark ? 68 : 224));
         }
-        for (auto& tb : { PkgSearchBox(), DetailPkgDescBox(), NewRuleValueBox(), NewRuleNameBox(), AllowNewValueBox(), AllowNewNameBox(), TestInputBox(), TestOutputBox() }) {
+        for (auto& tb : { PkgSearchBox(), NewRuleValueBox(), NewRuleNameBox(), AllowNewValueBox(), AllowNewNameBox(), TestInputBox(), TestOutputBox() }) {
             ThemeTb(tb, dark);
         }
-        SetAccentButton(PackagesSubTabBtn(), rulesSubTabPackages_, dark);
-        SetAccentButton(AllowlistSubTabBtn(), !rulesSubTabPackages_, dark);
+        RefreshDescBoxTheme();
+        UpdateAddRuleToggleUi();
+        SetAccentButton(PackagesSubTabBtn(), rulesSubTab_ == 0, dark);
+        SetAccentButton(AllowlistSubTabBtn(), rulesSubTab_ == 1, dark);
+        SetAccentButton(TestRulesSubTabBtn(), rulesSubTab_ == 2, dark);
     }
 
     bool RulesPage::ApiGet(std::wstring path, nlohmann::json& out)
@@ -326,6 +330,7 @@ namespace winrt::AgentRedactor::implementation
         if (nv != profileId_) {
             profileId_ = nv;
             selectedPackageId_ = L"";
+            addRuleExpanded_ = false;
         }
         RefreshFromEngine();
     }
@@ -356,6 +361,7 @@ namespace winrt::AgentRedactor::implementation
     {
         PackagesSubTabBtn().Content(box_value(LS(L"Rules_PackagesTab")));
         AllowlistSubTabBtn().Content(box_value(LS(L"Rules_AllowlistTab")));
+        TestRulesSubTabBtn().Content(box_value(LS(L"Test_PanelTitle")));
         NewPackageBtn().Content(box_value(LS(L"Rules_NewPackageButton")));
         ImportPackageBtn().Content(box_value(LS(L"Rules_ImportButton")));
         ExportPackageBtn().Content(box_value(LS(L"Rules_ExportButton")));
@@ -364,7 +370,7 @@ namespace winrt::AgentRedactor::implementation
         DetailDuplicateBtn().Content(box_value(LS(L"Rules_DuplicateAsCustomLabel")));
         DetailDeletePkgBtn().Content(box_value(LS(L"Rules_DeletePackageLabel")));
         DetailResetPkgBtn().Content(box_value(LS(L"Prompt_ResetToDefault")));
-        RulesSectionTitle().Text(LS(L"Rules_PackagesTab"));
+        RulesSectionTitle().Text(LF(L"Rules_RuleCountFormat", { std::to_wstring(detailRulesJson_.size()) }));
         NewTypeKeywordRadio().Content(box_value(LS(L"Rules_KeywordType")));
         NewTypeRegexRadio().Content(box_value(LS(L"Rules_RegexType")));
         NewRuleNameBox().PlaceholderText(LS(L"Rules_NameOptionalPlaceholder"));
@@ -385,7 +391,8 @@ namespace winrt::AgentRedactor::implementation
         TestCopyBtn().Content(box_value(LS(L"HomePage_CopyButton/Content")));
         TestInputBox().PlaceholderText(LS(L"Test_InputPlaceholder"));
         TestOutputBox().PlaceholderText(LS(L"Test_OutputPlaceholder"));
-        TestPanelHeaderBtn().Content(box_value((testExpanded_ ? L"\u25BC  " : L"\u25B6  ") + LS(L"Test_PanelTitle")));
+        TestPageTitle().Text(LS(L"Test_PanelTitle"));
+        UpdateAddRuleToggleUi();
 
         ScopeText().Text(LF(L"Rules_ScopeFormat", { SelectedProfileAlias() }));
         UpdateSubTabVisibility();
@@ -396,22 +403,64 @@ namespace winrt::AgentRedactor::implementation
 
     void RulesPage::PackagesTab_Click(IInspectable const&, RoutedEventArgs const&)
     {
-        rulesSubTabPackages_ = true;
+        rulesSubTab_ = 0;
         UpdateSubTabVisibility();
     }
 
     void RulesPage::AllowlistTab_Click(IInspectable const&, RoutedEventArgs const&)
     {
-        rulesSubTabPackages_ = false;
+        rulesSubTab_ = 1;
+        UpdateSubTabVisibility();
+    }
+
+    void RulesPage::TestRulesTab_Click(IInspectable const&, RoutedEventArgs const&)
+    {
+        rulesSubTab_ = 2;
         UpdateSubTabVisibility();
     }
 
     void RulesPage::UpdateSubTabVisibility()
     {
-        PackagesPanel().Visibility(rulesSubTabPackages_ ? Visibility::Visible : Visibility::Collapsed);
-        AllowlistPanel().Visibility(rulesSubTabPackages_ ? Visibility::Collapsed : Visibility::Visible);
-        SetAccentButton(PackagesSubTabBtn(), rulesSubTabPackages_, IsDarkMode());
-        SetAccentButton(AllowlistSubTabBtn(), !rulesSubTabPackages_, IsDarkMode());
+        PackagesPanel().Visibility(rulesSubTab_ == 0 ? Visibility::Visible : Visibility::Collapsed);
+        AllowlistPanel().Visibility(rulesSubTab_ == 1 ? Visibility::Visible : Visibility::Collapsed);
+        TestPanelBorder().Visibility(rulesSubTab_ == 2 ? Visibility::Visible : Visibility::Collapsed);
+        PackageToolbarPanel().Visibility(rulesSubTab_ == 0 ? Visibility::Visible : Visibility::Collapsed);
+        bool dark = IsDarkMode();
+        SetAccentButton(PackagesSubTabBtn(), rulesSubTab_ == 0, dark);
+        SetAccentButton(AllowlistSubTabBtn(), rulesSubTab_ == 1, dark);
+        SetAccentButton(TestRulesSubTabBtn(), rulesSubTab_ == 2, dark);
+    }
+
+    void RulesPage::UpdateAddRuleToggleUi()
+    {
+        bool dark = IsDarkMode();
+        AddRuleCard().Visibility(addRuleExpanded_ ? Visibility::Visible : Visibility::Collapsed);
+        AddRuleToggleBtn().Content(box_value(std::wstring(addRuleExpanded_ ? L"\u25BC  " : L"\u25B6  ") + L"Add rule"));
+        AddRuleToggleBtn().Background(BrushFrom(dark ? 40 : 250, dark ? 40 : 250, dark ? 40 : 250));
+        AddRuleToggleBtn().Foreground(BrushFrom(dark ? 240 : 26, dark ? 240 : 26, dark ? 240 : 26));
+        AddRuleToggleBtn().BorderBrush(BrushFrom(dark ? 70 : 215, dark ? 70 : 215, dark ? 70 : 215));
+        AddRuleToggleBtn().BorderThickness(ThicknessHelper::FromUniformLength(1));
+    }
+
+    void RulesPage::RefreshDescBoxTheme()
+    {
+        bool dark = IsDarkMode();
+        DetailPkgDescBox().IsReadOnly(detailDescReadonly_);
+        if (detailDescReadonly_) {
+            auto transparent = BrushFrom(0, 0, 0, 0);
+            DetailPkgDescBox().Background(transparent);
+            DetailPkgDescBox().BorderBrush(transparent);
+            DetailPkgDescBox().BorderThickness(ThicknessHelper::FromUniformLength(0));
+            DetailPkgDescBox().Padding(ThicknessHelper::FromLengths(0, 2, 0, 2));
+            auto res = DetailPkgDescBox().Resources();
+            for (auto key : { L"TextControlBackground", L"TextControlBackgroundPointerOver", L"TextControlBackgroundFocused",
+                              L"TextControlBorderBrush", L"TextControlBorderBrushPointerOver", L"TextControlBorderBrushFocused" }) {
+                res.Insert(box_value(key), transparent);
+            }
+        } else {
+            DetailPkgDescBox().Padding(ThicknessHelper::FromLengths(10, 6, 10, 6));
+            ThemeTb(DetailPkgDescBox(), dark);
+        }
     }
 
     void RulesPage::LoadPackages(bool keepSelection)
@@ -423,10 +472,12 @@ namespace winrt::AgentRedactor::implementation
         if (keepSelection && !selectedPackageId_.empty()) {
             for (const auto& m : packagesJson_) if (JStr(m, "id") == selectedPackageId_) found = true;
         }
+        std::wstring prevSelection = selectedPackageId_;
         if (!found) {
             if (!packagesJson_.empty()) selectedPackageId_ = JStr(packagesJson_[0], "id");
             else selectedPackageId_.clear();
         }
+        if (selectedPackageId_ != prevSelection) addRuleExpanded_ = false;
         RenderPackageList();
         LoadPackageDetail();
     }
@@ -461,9 +512,11 @@ namespace winrt::AgentRedactor::implementation
             bool selected = (pkgId == selectedPackageId_);
 
             Grid rowGrid;
-            rowGrid.Padding(ThicknessHelper::FromLengths(2, 2, 2, 2));
+            rowGrid.Padding(ThicknessHelper::FromLengths(4, 2, 2, 2));
             rowGrid.Background(BrushFrom(dark ? 45 : 248, dark ? 45 : 248, dark ? 45 : 248));
             rowGrid.CornerRadius(Microsoft::UI::Xaml::CornerRadius(6));
+            rowGrid.HorizontalAlignment(HorizontalAlignment::Stretch);
+            rowGrid.ColumnSpacing(4);
 
             auto c0 = ColumnDefinition(); c0.Width(GridLength{ 0, GridUnitType::Auto }); rowGrid.ColumnDefinitions().Append(c0);
             auto c1 = ColumnDefinition(); c1.Width(GridLength{ 1, GridUnitType::Star }); rowGrid.ColumnDefinitions().Append(c1);
@@ -472,6 +525,7 @@ namespace winrt::AgentRedactor::implementation
             CheckBox enableCb;
             enableCb.IsChecked(isEnabled);
             enableCb.VerticalAlignment(VerticalAlignment::Center);
+            enableCb.MinWidth(28);
             SetAutoId(enableCb, L"PkgEnable_" + pkgId);
             bool builtin = m.value("builtin", false);
             enableCb.Click([this, pkgId](IInspectable const& s, RoutedEventArgs const&) {
@@ -484,7 +538,7 @@ namespace winrt::AgentRedactor::implementation
 
             Button row;
             row.Padding(ThicknessHelper::FromLengths(6, 4, 6, 4));
-            row.Margin(ThicknessHelper::FromLengths(4, 0, 4, 0));
+            row.Margin(ThicknessHelper::FromUniformLength(0));
             row.HorizontalAlignment(HorizontalAlignment::Stretch);
             row.HorizontalContentAlignment(HorizontalAlignment::Stretch);
             row.CornerRadius(Microsoft::UI::Xaml::CornerRadius(6));
@@ -497,10 +551,11 @@ namespace winrt::AgentRedactor::implementation
             StackPanel textCol;
             textCol.Spacing(1);
             TextBlock title;
-            title.Text(PackageDisplayName(m));
+            std::wstring dispName = PackageDisplayName(m);
+            title.Text(dispName);
             title.FontWeight(Windows::UI::Text::FontWeights::SemiBold());
             title.FontSize(13);
-            title.TextTrimming(TextTrimming::CharacterEllipsis);
+            title.TextWrapping(TextWrapping::Wrap);
             title.Foreground(BrushFrom(dark ? 255 : 26, dark ? 255 : 26, dark ? 255 : 26));
             textCol.Children().Append(title);
 
@@ -510,14 +565,16 @@ namespace winrt::AgentRedactor::implementation
             sub.Text(LF(L"Rules_UsedByFormat", { std::to_wstring(m.value("enabledProfileCount", 0)) }) + L"  |  " + badges);
             sub.FontSize(10);
             sub.Opacity(0.7);
-            sub.TextTrimming(TextTrimming::CharacterEllipsis);
+            sub.TextWrapping(TextWrapping::Wrap);
             sub.Foreground(BrushFrom(dark ? 230 : 40, dark ? 230 : 40, dark ? 230 : 40));
             textCol.Children().Append(sub);
 
             SetAutoId(row, L"PkgRow_" + pkgId);
             row.Content(textCol);
+            ToolTipService::SetToolTip(row, box_value(hstring(dispName)));
             row.Click([this, pkgId](IInspectable const&, RoutedEventArgs const&) {
                 if (selectedPackageId_ == pkgId) return;
+                if (selectedPackageId_ != pkgId) addRuleExpanded_ = false;
                 selectedPackageId_ = pkgId;
                 RenderPackageList();
                 LoadPackageDetail();
@@ -527,18 +584,19 @@ namespace winrt::AgentRedactor::implementation
 
             StackPanel arrows;
             arrows.Orientation(Orientation::Vertical);
+            arrows.Spacing(2);
             Button upBtn;
             upBtn.FontSize(10);
             upBtn.Padding(ThicknessHelper::FromLengths(4, 0, 4, 0));
             upBtn.Content(box_value(L"\u25B2"));
-            upBtn.MinWidth(24); upBtn.MinHeight(18);
+            upBtn.MinWidth(24); upBtn.MaxWidth(26); upBtn.MinHeight(18);
             SetAutoId(upBtn, L"PkgMoveUp_" + pkgId);
             upBtn.Click([this, pkgId](IInspectable const&, RoutedEventArgs const&) { MovePackage(pkgId, -1); });
             Button downBtn;
             downBtn.FontSize(10);
             downBtn.Padding(ThicknessHelper::FromLengths(4, 0, 4, 0));
             downBtn.Content(box_value(L"\u25BC"));
-            downBtn.MinWidth(24); downBtn.MinHeight(18);
+            downBtn.MinWidth(24); downBtn.MaxWidth(26); downBtn.MinHeight(18);
             SetAutoId(downBtn, L"PkgMoveDown_" + pkgId);
             downBtn.Click([this, pkgId](IInspectable const&, RoutedEventArgs const&) { MovePackage(pkgId, 1); });
             arrows.Children().Append(upBtn);
@@ -576,8 +634,9 @@ namespace winrt::AgentRedactor::implementation
         loadingUi_ = true;
         bool builtin = meta.value("builtin", false);
         detailDescOrig_ = PackageDisplayDesc(meta);
-        DetailPkgDescBox().IsReadOnly(builtin);
+        detailDescReadonly_ = builtin;
         DetailPkgDescBox().Text(detailDescOrig_);
+        RefreshDescBoxTheme();
         loadingUi_ = false;
 
         DetailRenameBtn().Visibility(builtin ? Visibility::Collapsed : Visibility::Visible);
@@ -586,6 +645,8 @@ namespace winrt::AgentRedactor::implementation
         DetailResetPkgBtn().Visibility((builtin && meta.value("customized", false)) ? Visibility::Visible : Visibility::Collapsed);
 
         AddToLabel().Text(LF(L"Rules_AddToLabelFormat", { PackageDisplayName(meta) }));
+        RulesSectionTitle().Text(LF(L"Rules_RuleCountFormat", { std::to_wstring(detailRulesJson_.size()) }));
+        UpdateAddRuleToggleUi();
         RenderRuleRows();
     }
 
@@ -613,7 +674,8 @@ namespace winrt::AgentRedactor::implementation
 
             Border card;
             card.CornerRadius(Microsoft::UI::Xaml::CornerRadius(6));
-            card.Padding(ThicknessHelper::FromUniformLength(8));
+            card.Padding(ThicknessHelper::FromUniformLength(10));
+            card.HorizontalAlignment(HorizontalAlignment::Stretch);
             card.Background(BrushFrom(dark ? 40 : 250, dark ? 40 : 250, dark ? 40 : 250));
             card.BorderBrush(BrushFrom(dark ? 65 : 225, dark ? 65 : 225, dark ? 65 : 225));
             card.BorderThickness(ThicknessHelper::FromUniformLength(1));
@@ -622,14 +684,19 @@ namespace winrt::AgentRedactor::implementation
             auto r0 = RowDefinition(); r0.Height(GridLength{ 0, GridUnitType::Auto }); g.RowDefinitions().Append(r0);
             auto r1 = RowDefinition(); r1.Height(GridLength{ 0, GridUnitType::Auto }); g.RowDefinitions().Append(r1);
 
-            StackPanel topRow;
-            topRow.Orientation(Orientation::Horizontal);
-            topRow.Spacing(8);
-            topRow.VerticalAlignment(VerticalAlignment::Center);
+            Grid topGrid;
+            topGrid.ColumnSpacing(8);
+            topGrid.VerticalAlignment(VerticalAlignment::Center);
+            for (GridUnitType t : { GridUnitType::Auto, GridUnitType::Auto, GridUnitType::Star, GridUnitType::Auto, GridUnitType::Auto }) {
+                auto cd = ColumnDefinition();
+                cd.Width(GridLength{ t == GridUnitType::Star ? 1.0 : 0.0, t });
+                topGrid.ColumnDefinitions().Append(cd);
+            }
 
             CheckBox enCb;
             enCb.IsChecked(r.value("enabledForProfile", r.value("enabled", true)));
             enCb.VerticalAlignment(VerticalAlignment::Center);
+            enCb.MinWidth(26);
             SetAutoId(enCb, isKw ? L"KeywordCheckBox_" + rid : L"RegexCheckBox_" + rid);
             if (r.value("overriddenForProfile", false)) {
                 ToolTipService::SetToolTip(enCb, box_value(LS(L"Rules_OverrideHint")));
@@ -647,21 +714,25 @@ namespace winrt::AgentRedactor::implementation
                     ShowStatus(JStr(out, "message"));
                 }
             });
-            topRow.Children().Append(enCb);
+            Grid::SetColumn(enCb, 0);
+            topGrid.Children().Append(enCb);
 
             TextBlock typeTb;
             typeTb.Text(isKw ? LS(L"Rules_KeywordType") : LS(L"Rules_RegexType"));
             typeTb.FontSize(12);
             typeTb.Opacity(0.75);
             typeTb.VerticalAlignment(VerticalAlignment::Center);
-            typeTb.MinWidth(58);
+            typeTb.MinWidth(54);
             typeTb.Foreground(BrushFrom(dark ? 240 : 40, dark ? 240 : 40, dark ? 240 : 40));
-            topRow.Children().Append(typeTb);
+            Grid::SetColumn(typeTb, 1);
+            topGrid.Children().Append(typeTb);
 
             TextBox nameBox;
-            nameBox.Width(190);
+            nameBox.HorizontalAlignment(HorizontalAlignment::Stretch);
+            nameBox.MinWidth(80);
+            nameBox.Margin(ThicknessHelper::FromUniformLength(0));
             nameBox.Text(nm);
-            nameBox.PlaceholderText(LS(L"Rules_UnnamedLabel"));
+            nameBox.PlaceholderText(LS(L"Rules_NameOptionalPlaceholder"));
             nameBox.MinHeight(28);
             nameBox.VerticalAlignment(VerticalAlignment::Center);
             SetAutoId(nameBox, L"RuleName_" + rid);
@@ -682,9 +753,14 @@ namespace winrt::AgentRedactor::implementation
                     loadingUi_ = false;
                 }
             });
-            topRow.Children().Append(nameBox);
+            Grid::SetColumn(nameBox, 2);
+            topGrid.Children().Append(nameBox);
 
-            // Options controls inline on top row
+            StackPanel optionsPanel;
+            optionsPanel.Orientation(Orientation::Horizontal);
+            optionsPanel.Spacing(10);
+            optionsPanel.VerticalAlignment(VerticalAlignment::Center);
+
             if (isKw) {
                 Button caseBtn;
                 bool cs = r.value("case_sensitive", true);
@@ -692,6 +768,7 @@ namespace winrt::AgentRedactor::implementation
                 caseBtn.MinHeight(28);
                 caseBtn.Padding(ThicknessHelper::FromLengths(8, 2, 8, 2));
                 SetAutoId(caseBtn, L"KeywordCaseButton_" + rid);
+                ToolTipService::SetToolTip(caseBtn, box_value(LS(L"Rules_CaseSensitiveLabel")));
                 caseBtn.Click([this, rid, caseBtn](IInspectable const&, RoutedEventArgs const&) {
                     std::wstring cur = std::wstring(unbox_value<hstring>(caseBtn.Content()).c_str());
                     bool next = (cur != LS(L"Common_Yes"));
@@ -703,7 +780,7 @@ namespace winrt::AgentRedactor::implementation
                         ShowStatus(JStr(out, "message"));
                     }
                 });
-                topRow.Children().Append(caseBtn);
+                optionsPanel.Children().Append(caseBtn);
 
                 CheckBox ww;
                 ww.Content(box_value(LS(L"Rules_WholeWordLabel")));
@@ -720,7 +797,7 @@ namespace winrt::AgentRedactor::implementation
                         ShowStatus(JStr(out, "message"));
                     }
                 });
-                topRow.Children().Append(ww);
+                optionsPanel.Children().Append(ww);
             } else {
                 CheckBox ic;
                 ic.Content(box_value(LS(L"Rules_IgnoreCaseLabel")));
@@ -741,15 +818,16 @@ namespace winrt::AgentRedactor::implementation
                         std::wstring serverVal = JStr(out.value("rule", nlohmann::json::object()), "value");
                         if (serverVal.empty()) serverVal = nextPat;
                         ruleValueOrig_[rid] = serverVal;
-                        // Update the value box in row without full rebuild via Tag lookup below
                         RefreshRuleValueBox(rid, serverVal);
                     } else {
                         ic.IsChecked(!on);
                         ShowStatus(JStr(out, "message"));
                     }
                 });
-                topRow.Children().Append(ic);
+                optionsPanel.Children().Append(ic);
             }
+            Grid::SetColumn(optionsPanel, 3);
+            topGrid.Children().Append(optionsPanel);
 
             Button delBtn;
             delBtn.Content(box_value(L"\uE74D"));
@@ -768,16 +846,19 @@ namespace winrt::AgentRedactor::implementation
                     ShowStatus(JStr(out, "message"));
                 }
             });
-            topRow.Children().Append(delBtn);
+            Grid::SetColumn(delBtn, 4);
+            topGrid.Children().Append(delBtn);
 
-            Grid::SetRow(topRow, 0);
-            g.Children().Append(topRow);
+            Grid::SetRow(topGrid, 0);
+            g.Children().Append(topGrid);
 
             TextBox valBox;
+            valBox.HorizontalAlignment(HorizontalAlignment::Stretch);
+            valBox.TextWrapping(TextWrapping::Wrap);
             valBox.Text(val);
             valBox.FontFamily(Microsoft::UI::Xaml::Media::FontFamily(L"Consolas"));
             valBox.FontSize(13);
-            valBox.Margin(ThicknessHelper::FromLengths(0, 6, 0, 0));
+            valBox.Margin(ThicknessHelper::FromLengths(0, 8, 0, 0));
             SetAutoId(valBox, isKw ? L"KeywordTextBox_" + rid : L"RegexTextBox_" + rid);
             ThemeTb(valBox, dark);
             valBox.LostFocus([this, rid, valBox](IInspectable const&, RoutedEventArgs const&) {
@@ -1141,7 +1222,8 @@ namespace winrt::AgentRedactor::implementation
 
             Border card;
             card.CornerRadius(Microsoft::UI::Xaml::CornerRadius(6));
-            card.Padding(ThicknessHelper::FromUniformLength(8));
+            card.Padding(ThicknessHelper::FromUniformLength(10));
+            card.HorizontalAlignment(HorizontalAlignment::Stretch);
             card.Background(BrushFrom(dark ? 40 : 250, dark ? 40 : 250, dark ? 40 : 250));
             card.BorderBrush(BrushFrom(dark ? 65 : 225, dark ? 65 : 225, dark ? 65 : 225));
             card.BorderThickness(ThicknessHelper::FromUniformLength(1));
@@ -1150,30 +1232,40 @@ namespace winrt::AgentRedactor::implementation
             auto r0 = RowDefinition(); r0.Height(GridLength{ 0, GridUnitType::Auto }); g.RowDefinitions().Append(r0);
             auto r1 = RowDefinition(); r1.Height(GridLength{ 0, GridUnitType::Auto }); g.RowDefinitions().Append(r1);
 
-            StackPanel top;
-            top.Orientation(Orientation::Horizontal);
-            top.Spacing(8);
-            top.VerticalAlignment(VerticalAlignment::Center);
+            Grid topGrid;
+            topGrid.ColumnSpacing(8);
+            topGrid.VerticalAlignment(VerticalAlignment::Center);
+            for (GridUnitType t : { GridUnitType::Auto, GridUnitType::Auto, GridUnitType::Star, GridUnitType::Auto, GridUnitType::Auto }) {
+                auto cd = ColumnDefinition();
+                cd.Width(GridLength{ t == GridUnitType::Star ? 1.0 : 0.0, t });
+                topGrid.ColumnDefinitions().Append(cd);
+            }
 
             CheckBox enCb;
             enCb.IsChecked(e.value("enabled", true));
+            enCb.MinWidth(26);
+            enCb.VerticalAlignment(VerticalAlignment::Center);
             SetAutoId(enCb, L"AllowEnabled_" + eid);
             enCb.Click([this, eid](IInspectable const& s, RoutedEventArgs const&) {
                 auto cb = s.try_as<CheckBox>();
                 if (!cb) return;
                 AllowUpdateFlowAsync(eid, MakeBody({{"enabled", cb.IsChecked().GetBoolean()}}), false);
             });
-            top.Children().Append(enCb);
+            Grid::SetColumn(enCb, 0);
+            topGrid.Children().Append(enCb);
 
             TextBlock typeTb;
             typeTb.Text(isKw ? LS(L"Rules_KeywordType") : LS(L"Rules_RegexType"));
-            typeTb.MinWidth(58);
+            typeTb.MinWidth(54);
             typeTb.Opacity(0.75);
             typeTb.VerticalAlignment(VerticalAlignment::Center);
-            top.Children().Append(typeTb);
+            Grid::SetColumn(typeTb, 1);
+            topGrid.Children().Append(typeTb);
 
             TextBox nameBox;
-            nameBox.Width(180);
+            nameBox.HorizontalAlignment(HorizontalAlignment::Stretch);
+            nameBox.MinWidth(80);
+            nameBox.Margin(ThicknessHelper::FromUniformLength(0));
             nameBox.Text(nm);
             nameBox.PlaceholderText(LS(L"Allowlist_NotePlaceholder"));
             nameBox.MinHeight(28);
@@ -1185,7 +1277,13 @@ namespace winrt::AgentRedactor::implementation
                 if (allowNameOrig_[eid] == nv) return;
                 AllowUpdateFlowAsync(eid, MakeBody({{"name", ::AgentRedactor::Utils::WideToUtf8(nv)}}), false);
             });
-            top.Children().Append(nameBox);
+            Grid::SetColumn(nameBox, 2);
+            topGrid.Children().Append(nameBox);
+
+            StackPanel optionsPanel;
+            optionsPanel.Orientation(Orientation::Horizontal);
+            optionsPanel.Spacing(10);
+            optionsPanel.VerticalAlignment(VerticalAlignment::Center);
 
             if (isKw) {
                 Button caseBtn;
@@ -1193,11 +1291,12 @@ namespace winrt::AgentRedactor::implementation
                 caseBtn.Content(box_value(cs ? LS(L"Common_Yes") : LS(L"Common_No")));
                 caseBtn.MinHeight(28);
                 SetAutoId(caseBtn, L"AllowCase_" + eid);
+                ToolTipService::SetToolTip(caseBtn, box_value(LS(L"Rules_CaseSensitiveLabel")));
                 caseBtn.Click([this, eid, caseBtn](IInspectable const&, RoutedEventArgs const&) {
                     bool next = unbox_value<hstring>(caseBtn.Content()) != LS(L"Common_Yes");
                     AllowUpdateFlowAsync(eid, MakeBody({{"case_sensitive", next}}), true);
                 });
-                top.Children().Append(caseBtn);
+                optionsPanel.Children().Append(caseBtn);
 
                 CheckBox ww;
                 ww.Content(box_value(LS(L"Rules_WholeWordLabel")));
@@ -1208,7 +1307,7 @@ namespace winrt::AgentRedactor::implementation
                 ww.Click([this, eid, ww](IInspectable const&, RoutedEventArgs const&) {
                     AllowUpdateFlowAsync(eid, MakeBody({{"whole_word", ww.IsChecked().GetBoolean()}}), true);
                 });
-                top.Children().Append(ww);
+                optionsPanel.Children().Append(ww);
             } else {
                 CheckBox ic;
                 ic.Content(box_value(LS(L"Rules_IgnoreCaseLabel")));
@@ -1224,8 +1323,10 @@ namespace winrt::AgentRedactor::implementation
                     std::wstring nextPat = on ? (std::wstring(L"(?i)") + bare) : bare;
                     AllowUpdateFlowAsync(eid, MakeBody({{"value", ::AgentRedactor::Utils::WideToUtf8(nextPat)}}), true);
                 });
-                top.Children().Append(ic);
+                optionsPanel.Children().Append(ic);
             }
+            Grid::SetColumn(optionsPanel, 3);
+            topGrid.Children().Append(optionsPanel);
 
             Button delBtn;
             delBtn.Content(box_value(L"\uE74D"));
@@ -1235,16 +1336,19 @@ namespace winrt::AgentRedactor::implementation
             delBtn.Click([this, eid](IInspectable const&, RoutedEventArgs const&) {
                 AllowDeleteFlowAsync(eid);
             });
-            top.Children().Append(delBtn);
+            Grid::SetColumn(delBtn, 4);
+            topGrid.Children().Append(delBtn);
 
-            Grid::SetRow(top, 0);
-            g.Children().Append(top);
+            Grid::SetRow(topGrid, 0);
+            g.Children().Append(topGrid);
 
             TextBox valBox;
+            valBox.HorizontalAlignment(HorizontalAlignment::Stretch);
+            valBox.TextWrapping(TextWrapping::Wrap);
             valBox.Text(val);
             valBox.FontFamily(Microsoft::UI::Xaml::Media::FontFamily(L"Consolas"));
             valBox.FontSize(13);
-            valBox.Margin(ThicknessHelper::FromLengths(0, 6, 0, 0));
+            valBox.Margin(ThicknessHelper::FromLengths(8, 8, 0, 0));
             SetAutoId(valBox, L"AllowValue_" + eid);
             ThemeTb(valBox, dark);
             valBox.LostFocus([this, eid, valBox](IInspectable const&, RoutedEventArgs const&) {
@@ -1503,7 +1607,7 @@ namespace winrt::AgentRedactor::implementation
                     lifetime->ShowStatus(L"Skipped");
                 } else {
                     lifetime->selectedPackageId_ = newId;
-                    lifetime->rulesSubTabPackages_ = true;
+                    lifetime->rulesSubTab_ = 0;
                     lifetime->UpdateSubTabVisibility();
                 }
                 lifetime->LoadPackages(true);
