@@ -67,11 +67,18 @@ def test_password_enable_and_locked_session_gate(engine: CliEngine) -> None:
         # With stdin=DEVNULL the prompt hits EOF and every gated command fails
         # fast instead of hanging.
         for args in (("get", "logging"), ("get", "api-key"), ("set", "logging", "false"),
-                     ("regex", "list"), ("keywords", "list"), ("pii-types", "list"),
+                     ("packages", "list"), ("rules", "list", "user.custom.default"),
+                     ("allowlist", "list"), ("pii-types", "list"),
                      ("profiles", "list"), ("get", "confidence-threshold")):
             r = engine.run_cli(*args)
             assert r.returncode == 1, (args, r.stdout)
             assert "master password required" in r.stdout, (args, r.stdout)
+
+        # Retired legacy stubs are non-mutating exit-2 redirects (ungated, no prompt).
+        for args in (("regex", "list"), ("keywords", "list")):
+            r = engine.run_cli(*args)
+            assert r.returncode == 2, (args, r.returncode, r.stdout)
+            assert "replaced by" in r.stdout, (args, r.stdout)
 
         # A wrong piped password is rejected.
         r = engine.run_cli("get", "logging", input="wrong-pw\n")

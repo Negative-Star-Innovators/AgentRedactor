@@ -531,7 +531,7 @@ void MainWindow::onToggleDisabledPackagesGroup() {
     retranslateRulesUi();
     renderPackageList();
     json out;
-    appState_->client().PutJson(L"/settings/ui", json{{"disabled_packages_expanded", disabledPackagesExpanded_}}, &out);
+    appState_->client().PutJson(L"/settings/ui", json{{"disabled_packages_expanded", disabledPackagesExpanded_}}, out);
 }
 
 void MainWindow::onToggleTestRulesPanel() {
@@ -692,7 +692,7 @@ void MainWindow::renderRuleRows() {
             ic->setChecked(v.rfind("(?i)", 0) == 0);
             ic->setAccessibleName(tr("Regex ignore case"));
             rowLayout->addWidget(ic);
-            connect(ic, &QCheckBox::toggled, this, [this, valueBox, pkgCopy, ridCopy](bool on) {
+            connect(ic, &QCheckBox::toggled, this, [this, ic, valueBox, pkgCopy, ridCopy](bool on) {
                 if (rulesLoading_) return;
                 std::string cur = valueBox->text().toStdString();
                 std::string bare = cur.rfind("(?i)", 0) == 0 ? cur.substr(4) : cur;
@@ -1203,14 +1203,14 @@ void MainWindow::onAddAllowlistFromForm() {
     if (!nm.empty()) body["name"] = nm;
 
     json out;
-    bool ok = appState_->client().PostJson(L"/profiles/" + rulesProfileWid() + L"/allowlist", body, &out);
+    bool ok = appState_->client().PostJson(L"/profiles/" + rulesProfileWid() + L"/allowlist", body, out);
     if (!ok && out.value("error", std::string()) == "broad_allow_entry") {
         const auto answer = QMessageBox::warning(this, tr("Allowlist entry is very broad"),
             tr("This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?"),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (answer == QMessageBox::Yes) {
             body["confirmBroad"] = true;
-            ok = appState_->client().PostJson(L"/profiles/" + rulesProfileWid() + L"/allowlist", body, &out);
+            ok = appState_->client().PostJson(L"/profiles/" + rulesProfileWid() + L"/allowlist", body, out);
         }
     }
     if (ok) {

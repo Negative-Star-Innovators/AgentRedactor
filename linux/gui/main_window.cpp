@@ -567,7 +567,7 @@ void MainWindow::buildUi() {
     useAiCheck_->setObjectName(QStringLiteral("useAiSwitch"));
     connect(useAiCheck_, &QCheckBox::toggled, this, [this](bool on) {
         if (!loading_) useAiCheck_->setText(on ? tr("On") : tr("Off"));
-        autosaveAi();
+        saveAiSettings();
     });
     detectionLayout->addWidget(useAiCheck_, 0, Qt::AlignLeft);
     detectionSlowLabel_ = makeHint(detectionCard);
