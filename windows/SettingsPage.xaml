@@ -7,19 +7,19 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid x:Name="RootGrid" Padding="24">
+    <Grid x:Name="RootGrid" Padding="22,16,22,16" HorizontalAlignment="Stretch">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="0,0,0,14" HorizontalAlignment="Stretch">
             <Button x:Name="BtnBack" Padding="16,4" Visibility="Collapsed" AutomationProperties.AutomationId="SettingsBackButton"/>
             <TextBlock x:Name="Title" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center"/>
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel Spacing="16" MaxWidth="680" HorizontalAlignment="Stretch">
+            <StackPanel Spacing="16" HorizontalAlignment="Stretch">
 
                 <Border x:Name="LanguageCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
                     <StackPanel Spacing="8">

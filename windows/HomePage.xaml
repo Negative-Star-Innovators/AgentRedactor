@@ -72,7 +72,22 @@
         <Grid x:Name="ContentHostGrid" Grid.Row="1" Grid.Column="1">
             <!-- 0: Proxy -->
             <ScrollViewer x:Name="PanelProxy" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Padding="22" Spacing="14" MaxWidth="880" HorizontalAlignment="Stretch">
+                <StackPanel Padding="22,16,22,16" Spacing="14" HorizontalAlignment="Stretch">
+                    <Border x:Name="QuickStartBorder" CornerRadius="8" BorderThickness="1" Padding="16">
+                        <StackPanel Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="QuickStartToggleBtn" Padding="8,3" Content="&#x25BC;"
+                                    AutomationProperties.AutomationId="QuickStartToggleBtn"/>
+                                <TextBlock x:Name="QuickStartTitle" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel x:Name="QuickStartContentPanel" Spacing="4">
+                                <TextBlock x:Name="QuickStartStep1" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="QuickStartStep2" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="QuickStartStep3" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
                     <Border x:Name="ProfileCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
                         <StackPanel Spacing="8">
                             <TextBlock x:Name="ApiProxyTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,4"/>
@@ -128,21 +143,6 @@
                         </StackPanel>
                     </Border>
 
-                    <Border x:Name="QuickStartBorder" CornerRadius="8" BorderThickness="1" Padding="16">
-                        <StackPanel Spacing="8">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button x:Name="QuickStartToggleBtn" Padding="8,3" Content="&#x25BC;"
-                                    AutomationProperties.AutomationId="QuickStartToggleBtn"/>
-                                <TextBlock x:Name="QuickStartTitle" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                            </StackPanel>
-                            <StackPanel x:Name="QuickStartContentPanel" Spacing="4">
-                                <TextBlock x:Name="QuickStartStep1" TextWrapping="Wrap"/>
-                                <TextBlock x:Name="QuickStartStep2" TextWrapping="Wrap"/>
-                                <TextBlock x:Name="QuickStartStep3" TextWrapping="Wrap"/>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
                     <Border x:Name="PromptCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
                         <StackPanel Spacing="10">
                             <TextBlock x:Name="PromptTitle" FontSize="16" FontWeight="SemiBold"/>
@@ -167,12 +167,12 @@
 
             <!-- 1: Rules -->
             <Grid x:Name="PanelRules" Visibility="Collapsed">
-                <local:RulesPage x:Name="RulesTabView"/>
+                <local:RulesPage x:Name="RulesTabView" HorizontalAlignment="Stretch"/>
             </Grid>
 
             <!-- 2: AI Detection -->
             <ScrollViewer x:Name="PanelAI" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Padding="22" Spacing="14" MaxWidth="880" HorizontalAlignment="Stretch">
+                <StackPanel Padding="22,16,22,16" Spacing="14" HorizontalAlignment="Stretch">
                     <Border x:Name="SecurityCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
                         <StackPanel>
                             <TextBlock x:Name="DetectionTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,4"/>
@@ -203,7 +203,7 @@
 
             <!-- 3: Activity -->
             <ScrollViewer x:Name="PanelActivity" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Padding="22" Spacing="14" MaxWidth="980" HorizontalAlignment="Stretch">
+                <StackPanel Padding="22,16,22,16" Spacing="14" HorizontalAlignment="Stretch">
                     <Border x:Name="StatusCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
                         <StackPanel Spacing="8">
                             <Grid>
@@ -242,7 +242,7 @@
 
             <!-- 4: Global Settings -->
             <Grid x:Name="PanelSettings" Visibility="Collapsed">
-                <Frame x:Name="SettingsInnerFrame"/>
+                <Frame x:Name="SettingsInnerFrame" HorizontalAlignment="Stretch"/>
             </Grid>
         </Grid>
     </Grid>

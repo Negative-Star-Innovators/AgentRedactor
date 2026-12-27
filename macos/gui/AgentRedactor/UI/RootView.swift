@@ -269,8 +269,7 @@ struct RootView: View {
                 }
             }
             .padding(20)
-            .frame(maxWidth: 980, alignment: .top)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
         }
     }
 

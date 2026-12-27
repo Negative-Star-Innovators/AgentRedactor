@@ -57,7 +57,23 @@ SolidColorBrush BrushFrom(unsigned char r, unsigned char g, unsigned char b, uns
 }
 
 void ThemeTb(TextBox const& tb, bool dark) {
-    tb.Foreground(BrushFrom(dark ? 255 : 26, dark ? 255 : 26, dark ? 255 : 26));
+    auto bg = BrushFrom(dark ? 24 : 255, dark ? 24 : 255, dark ? 24 : 255);
+    auto fg = BrushFrom(dark ? 245 : 26, dark ? 245 : 26, dark ? 245 : 26);
+    auto border = BrushFrom(dark ? 95 : 190, dark ? 95 : 190, dark ? 95 : 190);
+    auto accentBorder = BrushFrom(dark ? 80 : 0, dark ? 150 : 120, dark ? 220 : 215);
+    tb.Background(bg);
+    tb.Foreground(fg);
+    tb.BorderBrush(border);
+    auto res = tb.Resources();
+    res.Insert(box_value(L"TextControlBackground"), bg);
+    res.Insert(box_value(L"TextControlBackgroundPointerOver"), bg);
+    res.Insert(box_value(L"TextControlBackgroundFocused"), bg);
+    res.Insert(box_value(L"TextControlForeground"), fg);
+    res.Insert(box_value(L"TextControlForegroundPointerOver"), fg);
+    res.Insert(box_value(L"TextControlForegroundFocused"), fg);
+    res.Insert(box_value(L"TextControlBorderBrush"), border);
+    res.Insert(box_value(L"TextControlBorderBrushPointerOver"), border);
+    res.Insert(box_value(L"TextControlBorderBrushFocused"), accentBorder);
 }
 
 std::wstring SanitizeFileStem(std::wstring s) {
@@ -72,18 +88,18 @@ std::wstring SanitizeFileStem(std::wstring s) {
     return out;
 }
 
-void SetAccentButton(Button const& btn, bool accent) {
-    bool dark = false;
-    HKEY hKey;
-    DWORD value = 1, size = sizeof(value);
-    if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", 0, KEY_READ, &hKey) == ERROR_SUCCESS) {
-        RegQueryValueExW(hKey, L"AppsUseLightTheme", nullptr, nullptr, reinterpret_cast<LPBYTE>(&value), &size);
-        RegCloseKey(hKey);
-    }
-    dark = (value == 0);
-    auto normalBg = dark ? Windows::UI::ColorHelper::FromArgb(255, 42, 42, 42) : Windows::UI::ColorHelper::FromArgb(255, 255, 255, 255);
-    auto selBg = dark ? Windows::UI::ColorHelper::FromArgb(255, 60, 95, 150) : Windows::UI::ColorHelper::FromArgb(255, 210, 228, 255);
-    btn.Background(SolidColorBrush(accent ? selBg : normalBg));
+void SetAccentButton(Button const& btn, bool accent, bool dark) {
+    auto bg = accent
+        ? BrushFrom(dark ? 60 : 210, dark ? 95 : 228, dark ? 150 : 255)
+        : BrushFrom(dark ? 48 : 255, dark ? 48 : 255, dark ? 48 : 255);
+    auto fg = BrushFrom(accent ? (dark ? 255 : 20) : (dark ? 240 : 26),
+                        accent ? (dark ? 255 : 20) : (dark ? 240 : 26),
+                        accent ? (dark ? 255 : 20) : (dark ? 240 : 26));
+    btn.Background(bg);
+    btn.Foreground(fg);
+    btn.BorderBrush(BrushFrom(accent ? (dark ? 95 : 70) : (dark ? 85 : 200), accent ? (dark ? 140 : 120) : (dark ? 85 : 200), accent ? (dark ? 210 : 215) : (dark ? 85 : 200)));
+    btn.BorderThickness(ThicknessHelper::FromUniformLength(1));
+    btn.HorizontalContentAlignment(HorizontalAlignment::Center);
 }
 
 std::wstring FormatImportErrors(const nlohmann::json& out) {
@@ -246,6 +262,11 @@ namespace winrt::AgentRedactor::implementation
             b.Background(BrushFrom(dark ? 32 : 255, dark ? 32 : 255, dark ? 32 : 255));
             b.BorderBrush(BrushFrom(dark ? 68 : 224, dark ? 68 : 224, dark ? 68 : 224));
         }
+        for (auto& tb : { PkgSearchBox(), DetailPkgDescBox(), NewRuleValueBox(), NewRuleNameBox(), AllowNewValueBox(), AllowNewNameBox(), TestInputBox(), TestOutputBox() }) {
+            ThemeTb(tb, dark);
+        }
+        SetAccentButton(PackagesSubTabBtn(), rulesSubTabPackages_, dark);
+        SetAccentButton(AllowlistSubTabBtn(), !rulesSubTabPackages_, dark);
     }
 
     bool RulesPage::ApiGet(std::wstring path, nlohmann::json& out)
@@ -389,8 +410,8 @@ namespace winrt::AgentRedactor::implementation
     {
         PackagesPanel().Visibility(rulesSubTabPackages_ ? Visibility::Visible : Visibility::Collapsed);
         AllowlistPanel().Visibility(rulesSubTabPackages_ ? Visibility::Collapsed : Visibility::Visible);
-        SetAccentButton(PackagesSubTabBtn(), rulesSubTabPackages_);
-        SetAccentButton(AllowlistSubTabBtn(), !rulesSubTabPackages_);
+        SetAccentButton(PackagesSubTabBtn(), rulesSubTabPackages_, IsDarkMode());
+        SetAccentButton(AllowlistSubTabBtn(), !rulesSubTabPackages_, IsDarkMode());
     }
 
     void RulesPage::LoadPackages(bool keepSelection)

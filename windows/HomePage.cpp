@@ -38,14 +38,36 @@ void ThemeContentDialogLocal(ContentDialog const& dialog, bool dark)
     dialog.BorderBrush(SolidColorBrush(border));
 }
 
+void ApplyTextControlResources(Microsoft::UI::Xaml::FrameworkElement const& el, bool dark)
+{
+    auto bg = SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 24 : 255, dark ? 24 : 255, dark ? 24 : 255));
+    auto fg = SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 245 : 26, dark ? 245 : 26, dark ? 245 : 26));
+    auto border = SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 95 : 190, dark ? 95 : 190, dark ? 95 : 190));
+    auto accentBorder = SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 80 : 0, dark ? 150 : 120, dark ? 220 : 215));
+    auto res = el.Resources();
+    res.Insert(box_value(L"TextControlBackground"), bg);
+    res.Insert(box_value(L"TextControlBackgroundPointerOver"), bg);
+    res.Insert(box_value(L"TextControlBackgroundFocused"), bg);
+    res.Insert(box_value(L"TextControlForeground"), fg);
+    res.Insert(box_value(L"TextControlForegroundPointerOver"), fg);
+    res.Insert(box_value(L"TextControlForegroundFocused"), fg);
+    res.Insert(box_value(L"TextControlBorderBrush"), border);
+    res.Insert(box_value(L"TextControlBorderBrushPointerOver"), border);
+    res.Insert(box_value(L"TextControlBorderBrushFocused"), accentBorder);
+}
+
 void ThemeTextBoxLocal(TextBox const& box, bool dark)
 {
-    box.Foreground(SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 255 : 26, dark ? 255 : 26, dark ? 255 : 26)));
+    box.Background(SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 24 : 255, dark ? 24 : 255, dark ? 24 : 255)));
+    box.Foreground(SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 245 : 26, dark ? 245 : 26, dark ? 245 : 26)));
+    ApplyTextControlResources(box, dark);
 }
 
 void ThemePasswordBoxLocal(PasswordBox const& box, bool dark)
 {
-    box.Foreground(SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 255 : 26, dark ? 255 : 26, dark ? 255 : 26)));
+    box.Background(SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 24 : 255, dark ? 24 : 255, dark ? 24 : 255)));
+    box.Foreground(SolidColorBrush(Windows::UI::ColorHelper::FromArgb(255, dark ? 245 : 26, dark ? 245 : 26, dark ? 245 : 26)));
+    ApplyTextControlResources(box, dark);
 }
 
 nlohmann::json MakeBody(std::initializer_list<std::pair<const std::string, nlohmann::json>> kv) {

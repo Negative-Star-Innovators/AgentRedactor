@@ -6,7 +6,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid x:Name="RootGrid" Padding="16" Background="#F5F5F5">
+    <Grid x:Name="RootGrid" Padding="22,16,22,16" Background="#F5F5F5" HorizontalAlignment="Stretch">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -65,7 +65,7 @@
                 </Border>
 
                 <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel Spacing="12" Padding="2">
+                    <StackPanel Spacing="12" Padding="2" HorizontalAlignment="Stretch">
                         <!-- Selected package header -->
                         <Border CornerRadius="8" BorderThickness="1" Padding="14" x:Name="PkgDetailHeaderCard">
                             <StackPanel Spacing="6">
@@ -137,7 +137,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel Spacing="12" Padding="2" MaxWidth="980" HorizontalAlignment="Stretch">
+                    <StackPanel Spacing="12" Padding="2" HorizontalAlignment="Stretch">
                         <Border CornerRadius="8" BorderThickness="1" Padding="14" x:Name="AllowIntroCard">
                             <StackPanel Spacing="6">
                                 <TextBlock x:Name="AllowIntroText" TextWrapping="Wrap" FontSize="13"/>

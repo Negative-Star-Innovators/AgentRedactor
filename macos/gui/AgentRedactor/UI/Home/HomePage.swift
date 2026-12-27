@@ -8,8 +8,8 @@ struct HomePage: View {
     var body: some View {
         VStack(spacing: 16) {
             if let profile = appState.selectedProfile {
-                ProfileEditorCard(profile: profile)
                 QuickStartCard()
+                ProfileEditorCard(profile: profile)
                 PromptCard(profile: profile)
             } else {
                 SelectProfileHint()

@@ -404,7 +404,7 @@ void MainWindow::buildUi() {
     auto autosaveAi = [this] { saveAiSettings(); };
 
     // ================= Page 0: Proxy tab =================
-    // Order per spec: Proxy card, collapsible QuickStart instructions, Prompt card.
+    // Order: collapsible QuickStart instructions above Proxy card, then Prompt card.
     QVBoxLayout* proxyCardsLayout = nullptr;
     auto* proxyHost = makePageHost(proxyCardsLayout, mainTabsStack_);
 
@@ -466,7 +466,6 @@ void MainWindow::buildUi() {
     profileBtns->addWidget(discardProxyBtn_);
     profileBtns->addWidget(saveBtn_);
     profileLayout->addLayout(profileBtns);
-    proxyCardsLayout->addWidget(profileCard);
 
     portStatusTimer_ = new QTimer(this);
     portStatusTimer_->setSingleShot(true);
@@ -501,6 +500,7 @@ void MainWindow::buildUi() {
     quickBodyLayout->addWidget(quickStep3Label_);
     quickCardLayout->addWidget(quickStartBody_);
     proxyCardsLayout->addWidget(quickStartCard);
+    proxyCardsLayout->addWidget(profileCard);
 
     // Prompt card on Proxy tab.
     QVBoxLayout* promptLayout;
