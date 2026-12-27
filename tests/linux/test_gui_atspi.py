@@ -928,6 +928,7 @@ async def test_language_switch_retranslates_ui(gui: GuiContext) -> None:
 
     r = gui.cli("set", "app-language", "en")
     assert r.returncode == 0, r.stdout + r.stderr
+    app.open_top_tab("Proxy")
     wait_until("English UI restored", lambda: app.find_all("panel", "API Proxy"),
                lambda nodes: len(nodes) > 0, timeout=20)
     assert "test-profile" in app.profiles()

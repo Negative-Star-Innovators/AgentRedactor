@@ -892,6 +892,7 @@ namespace winrt::AgentRedactor::implementation
         }
         std::wstring nm = NewRuleNameBox().Text().c_str();
         if (!nm.empty()) body["name"] = ::AgentRedactor::Utils::WideToUtf8(nm);
+        if (!profileId_.empty()) body["profileId"] = ::AgentRedactor::Utils::WideToUtf8(profileId_);
 
         nlohmann::json out;
         int status = 0;

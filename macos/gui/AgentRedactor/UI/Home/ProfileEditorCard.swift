@@ -197,7 +197,9 @@ struct ProfileEditorCard: View {
             alias = d.alias
             portText = d.portText
             upstreamUrl = d.upstreamUrl
-            apiKey = d.apiKey
+            // A draft captured while locked can hold an empty masked placeholder;
+            // prefer the freshly decrypted masked key once unlocked.
+            apiKey = (d.apiKey.isEmpty && !profile.apiKeyMasked.isEmpty && !d.apiKeyLoaded) ? profile.apiKeyMasked : d.apiKey
             apiKeyLoaded = d.apiKeyLoaded
             lastFetchedKey = d.lastFetchedKey
             dirty = d.alias != profile.alias

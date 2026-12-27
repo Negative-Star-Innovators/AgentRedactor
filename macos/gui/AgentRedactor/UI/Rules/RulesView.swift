@@ -558,6 +558,7 @@ struct RulesView: View {
         if !newName.trimmingCharacters(in: .whitespaces).isEmpty {
             body["name"] = newName.trimmingCharacters(in: .whitespacesAndNewlines)
         }
+        if let pid = appState.selectedProfileID { body["profileId"] = pid }
         Task {
             switch await appState.addPackageRule(pkgId: pkgId, body: body) {
             case .success:

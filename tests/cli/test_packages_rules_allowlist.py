@@ -276,3 +276,42 @@ def test_case_in_pattern_and_capture_group_via_cli_and_dry_run(engine, echo_upst
     finally:
         engine.run_cli("rules", "remove", "Custom rules", rid1)
         engine.run_cli("rules", "remove", "Custom rules", rid2)
+
+
+
+def test_rule_add_scoped_to_profile_by_default(engine):
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        port2 = s.getsockname()[1]
+
+    r = engine.run_cli("profiles", "add", "ScopeP2", "--port", str(port2))
+    assert r.returncode == 0, r.stdout + r.stderr
+
+    profs = _ctl(engine, "GET", "/profiles")
+    p1 = next(p for p in profs if p["alias"] != "ScopeP2")
+    p2 = next(p for p in profs if p["alias"] == "ScopeP2")
+
+    added = _ctl(engine, "POST", "/packages/user.custom.default/rules", {
+        "type": "keyword", "value": "ScopeOnlyOne", "case_sensitive": False,
+        "profileId": p1["id"],
+    })
+    rule_id = added["rule"]["id"]
+
+    d1 = _ctl(engine, "GET", f"/packages/user.custom.default/rules?profile={p1['id']}")
+    d2 = _ctl(engine, "GET", f"/packages/user.custom.default/rules?profile={p2['id']}")
+    r1 = next(x for x in d1["rules"] if x["id"] == rule_id)
+    r2 = next(x for x in d2["rules"] if x["id"] == rule_id)
+    assert r1["enabledForProfile"] is True
+    assert r2["enabledForProfile"] is False
+
+    en = engine.run_cli("rules", "enable", "user.custom.default", rule_id, "--profile", "ScopeP2")
+    assert en.returncode == 0, en.stdout + en.stderr
+    d2_after = _ctl(engine, "GET", f"/packages/user.custom.default/rules?profile={p2['id']}")
+    assert next(x for x in d2_after["rules"] if x["id"] == rule_id)["enabledForProfile"] is True
+
+    # Explicit enabled flag (CLI default path) still sets base rule enabled for all.
+    cli_add = engine.run_cli("rules", "add", "user.custom.default", "keyword", "SharedDefaultKw")
+    assert cli_add.returncode == 0, cli_add.stdout + cli_add.stderr
+    d2_shared = _ctl(engine, "GET", f"/packages/user.custom.default/rules?profile={p2['id']}")
+    assert next(x for x in d2_shared["rules"] if x["value"] == "SharedDefaultKw")["enabledForProfile"] is True

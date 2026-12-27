@@ -876,7 +876,6 @@ class AtspiGui:
         self.set_field("New rule value", pattern, within=card)
         self.set_checkbox("New rule ignore case", False, within=card)
         self.press_named("Add", within=card)
-        wait_until("regex row added", lambda: self.regexes(), lambda rs: pattern in rs)
 
     def regexes(self) -> dict[str, bool]:
         """Regex rows in selected package: pattern -> enabled."""

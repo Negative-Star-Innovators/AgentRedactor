@@ -588,6 +588,10 @@ RuleResult SettingsManager::AddPackageRule(const std::wstring& packageId, const 
         if (!profile) return Err(404, "profile_not_found", "Profile not found");
     }
 
+    const bool explicitEnabled = body.contains("enabled");
+    const bool scopeToProfileOnly = (!explicitEnabled && !hasProfileOverride && profile != nullptr);
+    if (scopeToProfileOnly) r.enabled = false;
+
     if (lib->builtin) {
         json* ov = EnsureOverlayFor(settings_, packageId, true);
         (*ov)["addedRules"].push_back(PackRuleToJson(r, false));
@@ -596,9 +600,10 @@ RuleResult SettingsManager::AddPackageRule(const std::wstring& packageId, const 
         if (!entry->contains("rules") || !(*entry)["rules"].is_array()) (*entry)["rules"] = json::array();
         (*entry)["rules"].push_back(PackRuleToJson(r, true));
     }
-    if (profile && hasProfileOverride) {
+    if (profile && (hasProfileOverride || scopeToProfileOnly)) {
         if (!profile->contains("rule_overrides")) (*profile)["rule_overrides"] = json::object();
-        (*profile)["rule_overrides"][Utils::WideToUtf8(packageId + L"/" + r.id)] = body["enabledForProfile"].get<bool>();
+        (*profile)["rule_overrides"][Utils::WideToUtf8(packageId + L"/" + r.id)] =
+            hasProfileOverride ? body["enabledForProfile"].get<bool>() : true;
     }
     r.packageId = packageId;
     SaveSettings();

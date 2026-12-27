@@ -1034,6 +1034,7 @@ void MainWindow::onAddRuleFromForm() {
     }
     std::string nm = u8(newRuleNameBox_->text().trimmed());
     if (!nm.empty()) body["name"] = nm;
+    body["profileId"] = u8(selectedProfileId());
     json out;
     if (ruleApiPost(L"/packages/" + wpath(selectedPackageId_) + L"/rules", body, out)) {
         newRuleValueBox_->clear();
