@@ -642,7 +642,7 @@ async def test_settings_top_tab_cards_and_return_to_proxy(gui: GuiContext) -> No
     app.panel("Updates", timeout=10)
     assert "test-profile" in app.profiles()
 
-    app.press_named("Proxy", role="button")
+    app.open_top_tab("Proxy")
     wait_until(
         "Proxy top tab restores Proxy cards and hides Settings cards",
         lambda: len(app.find_all("panel", "API Proxy", showing=True)) > 0
@@ -706,7 +706,7 @@ async def test_settings_language_dropdown_stays_open_after_release(gui: GuiConte
     assert popup_open(), "Language popup did not stay open after mouse release"
     assert combo.get_name() == "English"
 
-    app.press_named("Proxy", role="button")
+    app.open_top_tab("Proxy")
     wait_until(
         "Settings closed after closing dropdown",
         lambda: len(app.find_all("panel", "Logs", showing=True)) == 0,
@@ -954,9 +954,10 @@ async def test_support_report_preview_and_cancel(gui: GuiContext, client: aiohtt
         preview_text,
         lambda text: "[Upstream] Request:" in text and "Channel: development" in text,
     )
-    app.press_named("Cancel")
-    wait_until(
+    app.press_until(
         "support report closed",
-        lambda: app.find_all(name="Information that will be sent"),
-        lambda nodes: len(nodes) == 0,
+        lambda: app.find("button", "Cancel", timeout=5),
+        lambda: len(app.find_all(name="Information that will be sent")) == 0,
+        timeout=25,
+        interval=1.0,
     )

@@ -494,7 +494,9 @@ class AtspiGui:
         out = []
         for node in _walk(bars[0]):
             try:
-                if _role_matches(node.get_role_name(), "button") and node is not bars[0]:
+                role = node.get_role_name()
+                # Qt maps checkable QPushButton to AT-SPI role "check box".
+                if (role == "check box" or _role_matches(role, "button")) and node is not bars[0]:
                     out.append(node)
             except Exception:
                 continue
@@ -987,18 +989,10 @@ class AtspiGui:
         self.press_named("Clear", within=card)
 
     def _ensure_settings_open(self) -> None:
-        try:
-            self.panel("Logs", timeout=0.5)
+        if self.find_all("panel", "Logs"):
             return
-        except Exception:
-            pass
-        self.press_until(
-            "Settings page open",
-            lambda: self.find("button", "Settings", timeout=10),
-            lambda: len(self.find_all("panel", "Logs", showing=True)) > 0,
-            timeout=20,
-            interval=1.0,
-        )
+        self.open_top_tab("Settings")
+        self.panel("Logs", timeout=15)
 
     def clear_logs(self) -> None:
         self._ensure_settings_open()
