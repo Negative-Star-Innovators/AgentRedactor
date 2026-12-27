@@ -1,5 +1,7 @@
 # Agent Redactor
 
+[![Emerging in Awesome AI Agents](https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da)](https://nipunaranasinghe.github.io/awesome-ai-agents/#emerging?q=AgentRedactor)
+
 A local privacy proxy for AI coding agents, with a desktop app on Windows,
 macOS, and Linux. It sits between your agents and their LLM endpoints, redacting
 PII (names, emails, phone numbers, secrets, and more) from outbound requests
