@@ -21,21 +21,30 @@ def test_profile_lifecycle_and_close_reopen(app: MacAppProcess) -> None:
     gui_driver.click(app.pid, "profiles.add")
     gui_driver.wait_until("profile added", lambda: app.api("GET", "/profiles"),
                           lambda profiles: len(profiles) == 2)
-    deadline = time.monotonic() + 25
+    time.sleep(1.0)
+    deadline = time.monotonic() + 30
     last_error = None
+    attempt = 0
+    confirmed = False
     while time.monotonic() < deadline:
         try:
-            gui_driver.click(app.pid, "profiles.remove")
+            if attempt % 2 == 0:
+                gui_driver.click(app.pid, "profiles.remove")
+            else:
+                gui_driver.click_mouse(app.pid, "profiles.remove")
         except RuntimeError as exc:
             last_error = exc
+        attempt += 1
         try:
-            gui_driver.click_title(app.pid, "Remove Profile")
+            gui_driver.click_title(app.pid, "Remove Profile", retry_window=1.0)
+            confirmed = True
             break
         except RuntimeError as exc:
             last_error = exc
-            time.sleep(0.5)
-    else:
-        raise AssertionError(f"Remove Profile confirmation never appeared: {last_error}\n" + gui_driver.dump(app.pid))
+    if not confirmed:
+        raise AssertionError(
+            f"Remove Profile confirmation never appeared after {attempt} attempts: {last_error}\n"
+            + gui_driver.dump(app.pid))
     gui_driver.wait_until("profile removed", lambda: app.api("GET", "/profiles"),
                           lambda profiles: len(profiles) == 1)
 

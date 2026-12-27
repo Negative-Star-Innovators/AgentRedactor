@@ -8,12 +8,13 @@ from typing import Any, Callable
 HELPER = Path(__file__).parent / "AccessibilityHelper" / "bin" / "agentredactor-gui-helper"
 
 
-def _run(*args: str, input_text: str | None = None, timeout: float = 45) -> str:
+def _run(*args: str, input_text: str | None = None, timeout: float = 45,
+         retry_window: float = 15) -> str:
     if not HELPER.is_file():
         raise FileNotFoundError(f"GUI helper not built: {HELPER}")
     retry_missing = bool(args) and args[0] in (
-        "click", "click-title", "set-text", "get-text", "select-popup", "set-checked")
-    deadline = time.monotonic() + 15
+        "click", "click-mouse", "click-title", "set-text", "get-text", "select-popup", "set-checked")
+    deadline = time.monotonic() + retry_window
     while True:
         result = subprocess.run(
             [str(HELPER), *args], input=input_text, capture_output=True,
@@ -64,12 +65,16 @@ def click(pid: int, identifier: str) -> None:
     _run("click", str(pid), identifier)
 
 
+def click_mouse(pid: int, identifier: str) -> None:
+    _run("click-mouse", str(pid), identifier)
+
+
 def set_checked(pid: int, identifier: str, checked: bool) -> None:
     _run("set-checked", str(pid), identifier, "true" if checked else "false")
 
 
-def click_title(pid: int, title: str) -> None:
-    _run("click-title", str(pid), title)
+def click_title(pid: int, title: str, retry_window: float = 15) -> None:
+    _run("click-title", str(pid), title, retry_window=retry_window)
 
 
 def set_text(pid: int, identifier: str, text: str) -> None:
