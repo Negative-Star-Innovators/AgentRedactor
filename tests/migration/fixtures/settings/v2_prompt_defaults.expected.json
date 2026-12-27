@@ -4,19 +4,35 @@
   "profiles": [
     {
       "alias": "Work",
+      "allowlist_enabled": true,
+      "enabled_package_ids": [
+        "user.custom.default"
+      ],
       "id": "p1",
+      "keywords": [],
       "port": 8080,
       "prompt_enabled": true,
+      "regex_patterns": [],
+      "rule_overrides": {},
+      "rule_packages_migrated": true,
       "upstream_url": "https://api.example.com/v1"
     },
     {
       "alias": "Custom toggle",
+      "allowlist_enabled": true,
+      "enabled_package_ids": [
+        "user.custom.default"
+      ],
       "id": "p2",
+      "keywords": [],
       "port": 8081,
       "prompt_enabled": false,
+      "regex_patterns": [],
+      "rule_overrides": {},
+      "rule_packages_migrated": true,
       "upstream_url": "https://api2.example.com/v1"
     }
   ],
-  "settings_version": 3,
+  "settings_version": 4,
   "start_on_boot": false
 }

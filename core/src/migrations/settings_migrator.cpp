@@ -42,6 +42,14 @@ void Migrate2To3(json& settings) {
     }
 }
 
+// 3 -> 4: rule packages + allowlist. Per-profile rule extraction and package
+// defaults run post-decryption in SettingsManager (legacy keywords/regex can be
+// _enc ciphertext here on password-protected installs). Keep this step minimal
+// so locked saves never touch encrypted blobs.
+void Migrate3To4(json& settings) {
+    (void)settings;
+}
+
 struct Migration {
     int fromVersion;
     MigrationStep apply;
@@ -53,6 +61,7 @@ struct Migration {
 const Migration kMigrations[] = {
     { 1, &Migrate1To2 },
     { 2, &Migrate2To3 },
+    { 3, &Migrate3To4 },
 };
 
 } // anonymous namespace

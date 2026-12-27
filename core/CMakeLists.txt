@@ -7,6 +7,15 @@
 cmake_minimum_required(VERSION 3.24)
 project(agentredactor-core LANGUAGES CXX)
 
+find_package(nlohmann_json CONFIG REQUIRED)
+option(AGENTREDACTOR_RULE_VALIDATOR_ONLY "Build only the lightweight rule-validator precheck tool" OFF)
+if (AGENTREDACTOR_RULE_VALIDATOR_ONLY)
+    add_executable(rule-validator src/rule_validator_main.cpp src/rule_core.cpp)
+    target_include_directories(rule-validator PRIVATE include)
+    target_link_libraries(rule-validator PRIVATE nlohmann_json::nlohmann_json)
+    return()
+endif()
+
 option(AGENTREDACTOR_HF_TOKENIZER "Use Hugging Face tokenizers through the native Rust adapter" ON)
 if (AGENTREDACTOR_HF_TOKENIZER)
     find_program(CARGO_EXECUTABLE cargo REQUIRED)
@@ -53,7 +62,6 @@ endif()
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(nlohmann_json CONFIG REQUIRED)
 find_package(Threads REQUIRED)
 
 # onnxruntime: no official CMake config on all platforms; locate via vcpkg or
@@ -79,6 +87,8 @@ set(AR_CORE_SOURCES
     src/proxy_engine.cpp
     src/redactor.cpp
     src/regex_engine.cpp
+    src/rule_core.cpp
+    src/settings_rules.cpp
     src/settings_manager.cpp
     src/utils.cpp
     src/migrations/settings_migrator.cpp
@@ -143,3 +153,7 @@ elseif (NOT WIN32)
     )
     target_compile_options(agentredactor-core PRIVATE -Wall -Wextra)
 endif()
+
+add_executable(rule-validator src/rule_validator_main.cpp src/rule_core.cpp)
+target_include_directories(rule-validator PRIVATE include)
+target_link_libraries(rule-validator PRIVATE nlohmann_json::nlohmann_json)

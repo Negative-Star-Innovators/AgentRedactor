@@ -54,7 +54,7 @@ struct CliTransport {
     std::function<bool(const std::wstring& path, json& out)> get;
     std::function<bool(const std::wstring& path, const json& body, json* out)> post;
     std::function<bool(const std::wstring& path, const json& body, json* out)> put;
-    std::function<bool(const std::wstring& path)> del;
+    std::function<bool(const std::wstring& path, json* out)> del;
     // Shows the in-process native consent prompt and, on success, unlocks the
     // engine session (POST /unlock). Windows: the Hello consent. macOS: the
     // OS-native user verification (Touch ID / Mac password, wired by the

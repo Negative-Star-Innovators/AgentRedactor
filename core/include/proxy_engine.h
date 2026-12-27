@@ -55,6 +55,7 @@ struct SessionState {
     int piiCounter = 0;
     int regexCounter = 0;
     int keywordCounter = 0;
+    std::shared_ptr<const CompiledRuleSet> compiledRules;
 };
 
 class ProxyEngine {
@@ -107,15 +108,20 @@ public:
     // upstream response.
     std::string RebuildSSE(const std::string& sseBody, const RedactionState& state);
 
+    nlohmann::json PreviewRedactText(const ApiKeyProfile& profile, const std::wstring& text, bool includeAiModel);
+
 private:
     size_t ComputeConfigHash(const ApiKeyProfile& profile);
     SessionState& GetSessionState(const std::wstring& profileId);
-    std::wstring ApplyForwardPropagation(const std::wstring& text, SessionState& session,
-        std::map<std::wstring, std::wstring>& fragPii,
-        std::map<std::wstring, std::wstring>& fragRegex,
-        std::map<std::wstring, std::wstring>& fragKeyword);
-    std::wstring RedactWithPIIModel(const std::wstring& text, const std::vector<std::wstring>& enabledTypes,
-        SessionState& session, std::map<std::wstring, std::wstring>& fragmentMap);
+    std::vector<CandidateSpan> BuildAiCandidates(const std::wstring& text, const ApiKeyProfile& profile,
+        bool includeAi, long long& piiModelUs);
+    std::wstring AssembleFromSelection(const std::wstring& text, const SpanSelection& selection,
+        SessionState& session, std::map<std::wstring, std::wstring>& fragPii,
+        std::map<std::wstring, std::wstring>& fragRegex, std::map<std::wstring, std::wstring>& fragKeyword);
+    std::wstring RedactFragmentUnified(const std::wstring& text, const ApiKeyProfile& profile,
+        SessionState& session, std::map<std::wstring, std::wstring>& fragPii,
+        std::map<std::wstring, std::wstring>& fragRegex, std::map<std::wstring, std::wstring>& fragKeyword,
+        long long& piiModelUs, long long& rulesUs);
     std::wstring UnredactAll(const std::wstring& text, const RedactionState& state);
     bool IsSSE(const std::vector<std::pair<std::wstring, std::wstring>>& headers);
     void ApplyPromptNotice(const ApiKeyProfile& profile, const std::string& method,

@@ -110,25 +110,22 @@ def chunk_engine(tmp_path_factory: pytest.TempPathFactory, mock_upstream: MockLL
     eng.stop()
 
 
-def _run_cli_and_wait_for_listener(engine: CliEngine, *args: str) -> None:
+def _run_cli_without_listener_restart(engine: CliEngine, *args: str) -> None:
+    """Rule edits apply without restarting proxy listeners (streams must not drop)."""
     log_path = engine.config_dir / "agent_redactor.log"
     log_offset = log_path.stat().st_size
     result = engine.run_cli(*args)
     assert result.returncode == 0, result.stdout + result.stderr
-    deadline = time.monotonic() + 30
-    while time.monotonic() < deadline:
-        with log_path.open("rb") as log_file:
-            log_file.seek(log_offset)
-            restarted = (
-                f"[EngineApp] Started proxy on port {engine.proxy_port}".encode()
-                in log_file.read())
-        if restarted and _wait_for_port(engine.proxy_port, timeout=0.2):
-            return
-        time.sleep(0.05)
-    raise AssertionError(
-        f"listener did not restart after {' '.join(args)}\n"
-        + _engine_diagnostics(engine.config_dir, engine.process))
-
+    time.sleep(0.5)
+    with log_path.open("rb") as log_file:
+        log_file.seek(log_offset)
+        restarted = (
+            f"[EngineApp] Started proxy on port {engine.proxy_port}".encode()
+            in log_file.read())
+    assert not restarted, f"rule edit unexpectedly restarted proxy listener: {' '.join(args)}"
+    assert _wait_for_port(engine.proxy_port, timeout=5), (
+        "proxy listener stopped after rule edit\n" + _engine_diagnostics(engine.config_dir, engine.process)
+    )
 
 def test_chunked_inference_window_and_accuracy(
     chunk_engine: CliEngine, pii_fixture: dict, mock_upstream: MockLLM
@@ -220,8 +217,8 @@ def test_tokenizer_reference_ids_and_offsets(chunk_engine: CliEngine, mock_upstr
 def test_anthropic_opaque_fields_preserved_and_siblings_redacted(
     chunk_engine: CliEngine, mock_upstream: MockLLM
 ) -> None:
-    _run_cli_and_wait_for_listener(chunk_engine, "regex", "add", r"sk-[a-z0-9-]+")
-    _run_cli_and_wait_for_listener(chunk_engine, "keywords", "add", "Pear")
+    _run_cli_without_listener_restart(chunk_engine, "rules", "add", "Custom rules", "regex", r"sk-[a-z0-9-]+")
+    _run_cli_without_listener_restart(chunk_engine, "rules", "add", "Custom rules", "keyword", "Pear")
 
     signature = "sig-Pear-sk-opaque123-" + "A" * 10000
     redacted_data = "data-Pear-sk-opaque456-" + "B" * 10000

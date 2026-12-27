@@ -371,6 +371,8 @@ bool HttpServer::SendResponse(SOCKET clientSocket, const HttpResponse& response)
         case 401: statusText = "Unauthorized"; break;
         case 403: statusText = "Forbidden"; break;
         case 404: statusText = "Not Found"; break;
+        case 409: statusText = "Conflict"; break;
+        case 413: statusText = "Payload Too Large"; break;
         case 500: statusText = "Internal Server Error"; break;
         case 502: statusText = "Bad Gateway"; break;
         case 503: statusText = "Service Unavailable"; break;

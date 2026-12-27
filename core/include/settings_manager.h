@@ -39,6 +39,40 @@ public:
     void SaveSettings();
     void LoadSettings();
 
+    std::optional<ApiKeyProfile> GetProxyProfileByPort(int port);
+    std::optional<ApiKeyProfile> GetEffectiveProfileById(const std::wstring& id);
+
+    RuleResult PackagesOverview(const std::wstring& profileId) const;
+    RuleResult PackageDetail(const std::wstring& packageId, const std::wstring& profileId) const;
+    RuleResult CreatePackage(const json& body);
+    RuleResult UpdatePackage(const std::wstring& packageId, const json& body);
+    RuleResult DeletePackage(const std::wstring& packageId);
+    RuleResult SetPackageEnabledForProfile(const std::wstring& profileId, const std::wstring& packageId, bool enabled);
+    RuleResult ReorderPackages(const json& body);
+    RuleResult ResetPackage(const std::wstring& packageId);
+    RuleResult AddPackageRule(const std::wstring& packageId, const json& body);
+    RuleResult UpdatePackageRule(const std::wstring& packageId, const std::wstring& ruleId, const json& body);
+    RuleResult SetPackageRuleEnabled(const std::wstring& packageId, const std::wstring& ruleId, const json& body);
+    RuleResult ClearPackageRuleOverride(const std::wstring& packageId, const std::wstring& ruleId, const std::wstring& profileId);
+    RuleResult BulkSetPackageRulesEnabled(const std::wstring& packageId, const json& body);
+    RuleResult DeletePackageRule(const std::wstring& packageId, const std::wstring& ruleId);
+    RuleResult ResetPackageRule(const std::wstring& packageId, const std::wstring& ruleId);
+    RuleResult ImportPackage(const json& body);
+    RuleResult ExportPackage(const std::wstring& packageId, bool includeCustomizations) const;
+
+    RuleResult GetAllowlist(const std::wstring& profileId) const;
+    RuleResult AddAllowlistEntry(const std::wstring& profileId, const json& body);
+    RuleResult UpdateAllowlistEntry(const std::wstring& profileId, const std::wstring& entryId, const json& body);
+    RuleResult DeleteAllowlistEntry(const std::wstring& profileId, const std::wstring& entryId);
+    RuleResult SetAllowlistEnabled(const std::wstring& profileId, bool enabled);
+    RuleResult ClearProfileStats(const std::wstring& profileId);
+
+    RuleResult UpdateProfileConnection(const std::wstring& id, const json& body, bool& portChanged);
+    RuleResult UpdateProfileAi(const std::wstring& id, const json& body);
+    RuleResult UpdateProfilePrompt(const std::wstring& id, const json& body);
+    RuleResult UpdateUiSettings(const json& body);
+    json GetUiSettings() const;
+
     bool IsMasterPasswordEnabled() const;
     bool IsUnlocked() const;
     bool IsHelloEnabled() const;
@@ -69,9 +103,16 @@ private:
     mutable std::shared_mutex mutex_;
     SecureStorage secureStorage_;
 
+    std::vector<ApiKeyProfile> proxyRuntimeProfiles_;
+
     void EncryptSensitiveFields();
     void DecryptSensitiveFields();
     void BackupCorruptSettingsFile();
+    bool PostDecryptMaintenanceLocked();
+    bool ExtractLegacyRulesAfterDecryptLocked();
+    std::vector<PackRule> ComputeEffectiveRulesLocked(const json& profileJson) const;
+    void RefreshProxySnapshotLocked();
+    json FindProfileJsonLocked(const std::wstring& id);
 };
 
 bool RunLockedSettingsSelfTest();

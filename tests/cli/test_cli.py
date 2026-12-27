@@ -153,144 +153,105 @@ def test_confidence_threshold_range(engine: CliEngine) -> None:
     assert "between 0 and 1" in r.stdout
 
 
-def test_regex_add_list_remove(engine: CliEngine) -> None:
+def test_rules_add_list_remove_in_custom_package(engine: CliEngine) -> None:
     pattern = r"\bZZ-\d{4}\b"
+    added_id = None
     try:
-        r = engine.run_cli("regex", "add", pattern)
+        r = engine.run_cli("rules", "add", "Custom rules", "regex", pattern)
         assert r.returncode == 0, r.stdout
 
-        r = engine.run_cli("regex", "list")
+        r = engine.run_cli("rules", "list", "Custom rules")
         assert r.returncode == 0
-        assert pattern in r.stdout
-        assert "[x]" in r.stdout
+        row = next(line for line in r.stdout.splitlines() if pattern in line)
+        added_id = row.split("\t")[0]
 
-        r = engine.run_cli("regex", "remove", "1")
+        r = engine.run_cli("rules", "remove", "Custom rules", added_id)
         assert r.returncode == 0, r.stdout
-
-        r = engine.run_cli("regex", "list")
-        assert "(none)" in r.stdout
+        r = engine.run_cli("rules", "list", "Custom rules")
+        assert pattern not in r.stdout
     finally:
-        engine.run_cli("regex", "remove", pattern)
+        if added_id:
+            engine.run_cli("rules", "remove", "Custom rules", added_id)
 
-
-def test_keywords_add_list_remove(engine: CliEngine) -> None:
+def test_keywords_add_list_remove_via_rules(engine: CliEngine) -> None:
+    added_id = None
     try:
-        r = engine.run_cli("keywords", "add", "TopSecret", "--ignore-case")
+        r = engine.run_cli("rules", "add", "Custom rules", "keyword", "TopSecret", "--ignore-case")
         assert r.returncode == 0, r.stdout
 
-        r = engine.run_cli("keywords", "list")
+        r = engine.run_cli("rules", "list", "Custom rules")
         assert r.returncode == 0
-        assert "TopSecret" in r.stdout
-        assert "(ignore case)" in r.stdout
+        row = next(line for line in r.stdout.splitlines() if "TopSecret" in line)
+        assert "(ignore case)" in row
+        added_id = row.split("\t")[0]
 
-        r = engine.run_cli("keywords", "remove", "TopSecret")
+        r = engine.run_cli("rules", "remove", "Custom rules", added_id)
         assert r.returncode == 0, r.stdout
-
-        r = engine.run_cli("keywords", "list")
-        assert "(none)" in r.stdout
+        r = engine.run_cli("rules", "list", "Custom rules")
+        assert "TopSecret" not in r.stdout
     finally:
-        engine.run_cli("keywords", "remove", "TopSecret")
+        if added_id:
+            engine.run_cli("rules", "remove", "Custom rules", added_id)
 
-
-def test_keywords_remove_honors_ignore_case_flag(engine: CliEngine) -> None:
-    """`keywords remove <text>` honors the user's case-sensitivity choice:
-    with --ignore-case it deletes the first ignore-case entry; without it the
-    first case-sensitive entry wins regardless of list order, falling back to
-    an ignore-case entry when no case-sensitive one exists. Previously the
-    flag was ignored and plain list order decided."""
-
-    def entry_lines(name: str) -> list[str]:
-        r = engine.run_cli("keywords", "list")
-        assert r.returncode == 0, r.stdout
-        return [line for line in r.stdout.splitlines() if name in line]
-
+def test_allowlist_remove_honors_ignore_case_flag(engine: CliEngine) -> None:
+    """allowlist remove --ignore-case selects an ignore-case keyword entry;
+    without the flag a case-sensitive entry is preferred when present."""
     try:
-        r = engine.run_cli("keywords", "add", "Dupe")
-        assert r.returncode == 0, r.stdout
-        r = engine.run_cli("keywords", "add", "Dupe", "--ignore-case")
-        assert r.returncode == 0, r.stdout
+        assert engine.run_cli("allowlist", "add", "Dupe", "--case-sensitive").returncode == 0
+        assert engine.run_cli("allowlist", "add", "Dupe", "--ignore-case").returncode == 0
 
-        # The flag selects the ignore-case entry even though the
-        # case-sensitive one comes first.
-        r = engine.run_cli("keywords", "remove", "Dupe", "--ignore-case")
+        r = engine.run_cli("allowlist", "remove", "Dupe", "--ignore-case")
         assert r.returncode == 0, r.stdout
-        lines = entry_lines("Dupe")
+        r = engine.run_cli("allowlist", "list")
+        lines = [l for l in r.stdout.splitlines() if "Dupe" in l]
         assert len(lines) == 1 and "(case-sensitive)" in lines[0], lines
 
-        # Without the flag the case-sensitive entry is removed.
-        r = engine.run_cli("keywords", "remove", "Dupe")
-        assert r.returncode == 0, r.stdout
-        assert entry_lines("Dupe") == []
+        assert engine.run_cli("allowlist", "remove", "Dupe").returncode == 0
+        r = engine.run_cli("allowlist", "list")
+        assert "Dupe" not in r.stdout
 
-        # Order-independence: with the ignore-case entry FIRST, a plain
-        # remove still takes the case-sensitive one.
-        r = engine.run_cli("keywords", "add", "Pear2", "--ignore-case")
-        assert r.returncode == 0, r.stdout
-        r = engine.run_cli("keywords", "add", "Pear2")
-        assert r.returncode == 0, r.stdout
-        r = engine.run_cli("keywords", "remove", "Pear2")
-        assert r.returncode == 0, r.stdout
-        lines = entry_lines("Pear2")
-        assert len(lines) == 1 and "(ignore case)" in lines[0], lines
-        r = engine.run_cli("keywords", "remove", "Pear2", "--ignore-case")
-        assert r.returncode == 0, r.stdout
-        assert entry_lines("Pear2") == []
-
-        # The flag with only a case-sensitive match fails with a hint.
-        r = engine.run_cli("keywords", "add", "Solo")
-        assert r.returncode == 0, r.stdout
-        r = engine.run_cli("keywords", "remove", "Solo", "--ignore-case")
-        assert r.returncode == 2, r.stdout
-        assert "no ignore-case entry" in r.stdout, r.stdout
-        assert "omit --ignore-case" in r.stdout, r.stdout
-        r = engine.run_cli("keywords", "remove", "Solo")
-        assert r.returncode == 0, r.stdout
+        # 1-based index removal targets row from current allowlist list.
+        assert engine.run_cli("allowlist", "add", "FirstAllow").returncode == 0
+        assert engine.run_cli("allowlist", "add", "SecondAllow").returncode == 0
+        r = engine.run_cli("allowlist", "list")
+        idx = next(int(l.split("\t")[0]) for l in r.stdout.splitlines() if "SecondAllow" in l)
+        assert engine.run_cli("allowlist", "remove", str(idx)).returncode == 0
+        r = engine.run_cli("allowlist", "list")
+        assert "SecondAllow" not in r.stdout and "FirstAllow" in r.stdout
     finally:
-        engine.run_cli("keywords", "remove", "Dupe")
-        engine.run_cli("keywords", "remove", "Dupe", "--ignore-case")
-        engine.run_cli("keywords", "remove", "Pear2")
-        engine.run_cli("keywords", "remove", "Pear2", "--ignore-case")
-        engine.run_cli("keywords", "remove", "Solo")
-
+        engine.run_cli("allowlist", "remove", "Dupe")
+        engine.run_cli("allowlist", "remove", "Dupe", "--ignore-case")
+        engine.run_cli("allowlist", "remove", "FirstAllow")
+        engine.run_cli("allowlist", "remove", "SecondAllow")
 
 def test_duplicate_keyword_and_regex_rejected(engine: CliEngine) -> None:
-    """Adding the same keyword (same text AND same case-sensitivity) or the
-    same regex pattern twice is rejected. The same keyword text with the other
-    case-sensitivity is a distinct entry and is allowed."""
+    """Exact duplicates within one package are rejected (exit 1); different
+    case sensitivity is distinct; brace-normalized patterns dedupe."""
+    engine.run_cli("packages", "delete", "DupTestPack")
+    r = engine.run_cli("packages", "create", "DupTestPack", "--no-enable")
+    assert r.returncode == 0, r.stdout
     try:
-        r = engine.run_cli("keywords", "add", "DupKw")
-        assert r.returncode == 0, r.stdout
-        r = engine.run_cli("keywords", "add", "DupKw")
-        assert r.returncode == 2, r.stdout
-        assert "keyword already exists" in r.stdout
-        # Same text with the other case-sensitivity: allowed, once.
-        r = engine.run_cli("keywords", "add", "DupKw", "--ignore-case")
-        assert r.returncode == 0, r.stdout
-        r = engine.run_cli("keywords", "add", "DupKw", "--ignore-case")
-        assert r.returncode == 2, r.stdout
+        assert engine.run_cli("rules", "add", "DupTestPack", "keyword", "DupKw").returncode == 0
+        r = engine.run_cli("rules", "add", "DupTestPack", "keyword", "DupKw")
+        assert r.returncode == 1 and "already exists" in r.stdout
+        assert engine.run_cli("rules", "add", "DupTestPack", "keyword", "DupKw", "--ignore-case").returncode == 0
 
-        r = engine.run_cli("regex", "add", r"dup-\d{3}")
-        assert r.returncode == 0, r.stdout
-        r = engine.run_cli("regex", "add", r"dup-\d{3}")
-        assert r.returncode == 2, r.stdout
-        assert "regex pattern already exists" in r.stdout
-        # A normalization-equivalent pattern ({,N} == {0,N}) is also a duplicate.
-        r = engine.run_cli("regex", "add", r"dupx-\d{,3}")
-        assert r.returncode == 0, r.stdout
-        r = engine.run_cli("regex", "add", r"dupx-\d{0,3}")
-        assert r.returncode == 2, r.stdout
+        assert engine.run_cli("rules", "add", "DupTestPack", "regex", r"dup-\d{3}").returncode == 0
+        assert engine.run_cli("rules", "add", "DupTestPack", "regex", r"dup-\d{3}").returncode == 1
+        assert engine.run_cli("rules", "add", "DupTestPack", "regex", r"dupx-\d{,3}").returncode == 0
+        assert engine.run_cli("rules", "add", "DupTestPack", "regex", r"dupx-\d{0,3}").returncode == 1
+
+        r = engine.run_cli("rules", "list", "DupTestPack")
+        assert r"dupx-\d{0,3}" in r.stdout  # {,N} stored normalized
     finally:
-        engine.run_cli("keywords", "remove", "DupKw")
-        engine.run_cli("keywords", "remove", "DupKw", "--ignore-case")
-        engine.run_cli("regex", "remove", r"dup-\d{3}")
-        engine.run_cli("regex", "remove", r"dupx-\d{0,3}")
-
+        engine.run_cli("packages", "delete", "DupTestPack")
 
 def test_remove_missing_entry(engine: CliEngine) -> None:
-    r = engine.run_cli("regex", "remove", "99")
-    assert r.returncode == 2
-    assert "out of range" in r.stdout
-
+    r = engine.run_cli("rules", "remove", "Custom rules", "nonexistent-rule-id")
+    assert r.returncode == 1
+    assert "not found" in r.stdout
+    r = engine.run_cli("allowlist", "remove", "nonexistent-allow-id")
+    assert r.returncode == 1
 
 def test_extra_positional_arguments_rejected(engine: CliEngine) -> None:
     """Commands take a fixed number of positional arguments. Extras used to be
@@ -306,12 +267,10 @@ def test_extra_positional_arguments_rejected(engine: CliEngine) -> None:
         ("profiles", "list", "extra"),
         ("profiles", "add", "somedummy", "8080"),
         ("profiles", "delete", "someid", "extra"),
-        ("regex", "list", "extra"),
-        ("regex", "add", "foo", "bar"),
-        ("regex", "remove", "1", "extra"),
-        ("keywords", "list", "extra"),
-        ("keywords", "add", "foo", "bar"),
-        ("keywords", "remove", "1", "extra"),
+        ("rules", "list", "pkg", "extra"),
+        ("rules", "add", "pkg", "regex", "foo", "bar"),
+        ("packages", "list", "extra"),
+        ("allowlist", "add", "foo", "extra"),
         ("pii-types", "list", "extra"),
         ("pii-types", "enable", "secret", "extra"),
         ("password", "disable", "extra"),
@@ -475,7 +434,7 @@ def test_password_hello_consent_gate(engine: CliEngine) -> None:
         # Reads and writes are gated behind a fresh Hello consent; with no one
         # answering the prompt the command fails fast with a hello error.
         for args in (("get", "logging"), ("get", "api-key"), ("set", "logging", "false"),
-                     ("regex", "list"), ("keywords", "list"), ("pii-types", "list"),
+                     ("packages", "list"), ("rules", "list", "Custom rules"), ("allowlist", "list"), ("pii-types", "list"),
                      ("profiles", "list"), ("get", "confidence-threshold")):
             r = engine.run_cli(*args)
             assert r.returncode == 1, (args, r.stdout)
@@ -523,7 +482,7 @@ def test_hello_suppress_prompt_flag_never_grants_access(engine: CliEngine) -> No
 
         # Every gated command fails; none succeeds via the flag.
         for args in (("get", "api-key"), ("get", "logging"), ("set", "logging", "false"),
-                     ("regex", "list"), ("keywords", "list"), ("pii-types", "list"),
+                     ("packages", "list"), ("rules", "list", "Custom rules"), ("allowlist", "list"), ("pii-types", "list"),
                      ("profiles", "list"), ("get", "confidence-threshold")):
             r = engine.run_cli(*args)
             assert r.returncode == 1, (args, r.stdout)
@@ -590,33 +549,38 @@ def test_set_upstream_url_validation(engine: CliEngine) -> None:
         assert msg in r.stdout, (bad, r.stdout)
 
 
-def test_regex_add_invalid_pattern_rejected(engine: CliEngine) -> None:
-    """An unparseable regex is rejected before it reaches the engine (the GUI
-    does the same via ValidateRegex)."""
-    r = engine.run_cli("regex", "add", r"([unclosed")
+def test_rules_add_invalid_pattern_rejected(engine: CliEngine) -> None:
+    """Invalid patterns fail locally with usage exit 2 before any password prompt."""
+    r = engine.run_cli("rules", "add", "Custom rules", "regex", r"([unclosed")
     assert r.returncode == 2, r.stdout
     assert "invalid regex" in r.stdout
 
-    r = engine.run_cli("regex", "add", "")
+    r = engine.run_cli("rules", "add", "Custom rules", "regex", "")
     assert r.returncode == 2, r.stdout
     assert "must not be empty" in r.stdout
 
+    for bad in ("foo(?i)bar", "a*", "(?i)"):
+        r = engine.run_cli("rules", "add", "Custom rules", "regex", bad)
+        assert r.returncode == 2, (bad, r.stdout)
 
-def test_regex_add_accepts_brace_shorthand(engine: CliEngine) -> None:
-    """The "{,N}" / "{,}" quantifier shorthand is accepted and normalized to
-    "{0,N}" / "{0,}" (valid in .NET/PCRE/JS Annex-B; std::regex rejects the
-    raw form) — matching the GUI's validation."""
-    for pattern in ("a[a-z]{,10}", "a[a-z]{,}", "a{1,3}"):
-        r = engine.run_cli("regex", "add", pattern)
-        assert r.returncode == 0, (pattern, r.stdout)
-
-    r = engine.run_cli("regex", "list")
-    assert r.returncode == 0, r.stdout
-    assert "a[a-z]{0,10}" in r.stdout, r.stdout
-    assert "a[a-z]{0,}" in r.stdout, r.stdout
-    assert "a{1,3}" in r.stdout, r.stdout
-
-
+def test_rules_add_accepts_brace_shorthand(engine: CliEngine) -> None:
+    patterns = ("a[a-z]{,10}", "a[a-z]{,}", "a{1,3}")
+    added = []
+    try:
+        for pattern in patterns:
+            r = engine.run_cli("rules", "add", "Custom rules", "regex", pattern)
+            assert r.returncode == 0, (pattern, r.stdout)
+        r = engine.run_cli("rules", "list", "Custom rules")
+        assert r.returncode == 0
+        assert "a[a-z]{0,10}" in r.stdout, r.stdout
+        assert "a[a-z]{0,}" in r.stdout, r.stdout
+        assert "a{1,3}" in r.stdout, r.stdout
+        for line in r.stdout.splitlines():
+            if any(p in line for p in ("a[a-z]{0,10}", "a[a-z]{0,}", "a{1,3}")):
+                added.append(line.split("\t")[0])
+    finally:
+        for rid in added:
+            engine.run_cli("rules", "remove", "Custom rules", rid)
 
 def test_profiles_add_returns_id_and_delete(engine: CliEngine) -> None:
     """profiles add prints the created profile's id; delete accepts ONLY the

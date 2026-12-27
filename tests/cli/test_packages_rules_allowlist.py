@@ -1,0 +1,278 @@
+"""Integration tests for package-native rules, allowlist, import/export, and dry-run."""
+
+from __future__ import annotations
+
+import http.server
+import json
+import threading
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+
+class _EchoUpstream:
+    def __init__(self):
+        self.last_user = ""
+        outer = self
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                n = int(self.headers.get("Content-Length", "0"))
+                body = json.loads(self.rfile.read(n).decode("utf-8"))
+                outer.last_user = body.get("messages", [{}])[-1].get("content", "") if body.get("messages") else ""
+                payload = json.dumps({"choices": [{"message": {"role": "assistant", "content": outer.last_user}}]}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+
+            def log_message(self, *a):
+                pass
+
+        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        self.port = self.srv.server_address[1]
+        self.url = f"http://127.0.0.1:{self.port}"
+        self.thread = threading.Thread(target=self.srv.serve_forever, daemon=True)
+        self.thread.start()
+
+    def close(self):
+        self.srv.shutdown()
+        self.srv.server_close()
+
+
+@pytest.fixture()
+def echo_upstream():
+    u = _EchoUpstream()
+    yield u
+    u.close()
+
+
+def _ctl(engine, method: str, path: str, body=None):
+    ctrl = json.loads((engine.config_dir / "control.json").read_text(encoding="utf-8"))
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{ctrl['port']}{path}",
+        data=data,
+        method=method,
+        headers={"Authorization": "Bearer " + ctrl["token"], "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        raw = resp.read().decode("utf-8")
+        return json.loads(raw) if raw else {}
+
+
+def _proxy_round_trip(engine, text: str) -> tuple[str, str]:
+    body = json.dumps({"model": "m", "stream": False, "messages": [{"role": "user", "content": text}]}).encode("utf-8")
+    req = urllib.request.Request(f"http://127.0.0.1:{engine.proxy_port}/v1/chat/completions",
+                                 data=body, method="POST", headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        j = json.loads(resp.read().decode("utf-8"))
+    return j["choices"][0]["message"]["content"], ""
+
+
+def _upstream_user(engine, text: str, upstream: _EchoUpstream | None = None) -> str:
+    body = json.dumps({"model": "m", "stream": False, "messages": [{"role": "user", "content": text}]}).encode("utf-8")
+    req = urllib.request.Request(f"http://127.0.0.1:{engine.proxy_port}/v1/chat/completions",
+                                 data=body, method="POST", headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        resp.read()
+    if upstream is not None:
+        return upstream.last_user
+    return ""
+
+
+def test_legacy_regex_and_keywords_are_stubs_without_mutation(engine) -> None:
+    before = _ctl(engine, "GET", "/packages")
+    for args in (("regex", "list"), ("regex", "add", "abc"), ("keywords", "list"),
+                 ("keywords", "add", "xyz")):
+        r = engine.run_cli(*args)
+        assert r.returncode == 2, (args, r.stdout)
+        assert "agentredactor rules" in r.stdout
+    after = _ctl(engine, "GET", "/packages")
+    assert before == after
+
+
+def test_custom_package_crud_per_profile_enable_and_builtin_protection(engine) -> None:
+    r = engine.run_cli("packages", "create", "TeamPack", "--description", "team terms")
+    assert r.returncode == 0, r.stdout
+    pkg_id = r.stdout.split("created package ")[1].split(" ")[0].strip()
+
+    assert engine.run_cli("rules", "add", "TeamPack", "keyword", "TeamSecretKw").returncode == 0
+    assert engine.run_cli("rules", "add", "TeamPack", "regex", r"ts-[0-9]{6}").returncode == 0
+    assert engine.run_cli("packages", "enable", "TeamPack", "--profile", "1").returncode == 0
+    r = engine.run_cli("rules", "list", "TeamPack", "--profile", "1")
+    assert r.returncode == 0 and "TeamSecretKw" in r.stdout
+
+    # Per-profile rule override: disable rule for profile 1 only.
+    r = engine.run_cli("rules", "disable", "TeamPack", "TeamSecretKw", "--profile", "1")
+    assert r.returncode == 0, r.stdout
+    r = engine.run_cli("rules", "list", "TeamPack", "--profile", "1")
+    row = next(l for l in r.stdout.splitlines() if "TeamSecretKw" in l)
+    assert "\tdisabled\t" in row, row
+    # Package default unaffected on a listing without profile.
+    r = engine.run_cli("rules", "list", "TeamPack")
+    row = next(l for l in r.stdout.splitlines() if "TeamSecretKw" in l)
+    assert "\tenabled\t" in row, row
+
+    r = engine.run_cli("packages", "create", "teampack")
+    assert r.returncode == 1 and "exists" in r.stdout
+
+    assert engine.run_cli("packages", "rename", pkg_id, "TeamPackRenamed").returncode == 0
+    assert engine.run_cli("packages", "rename", "TeamPackRenamed", "TeamPack").returncode == 0
+
+    r = engine.run_cli("packages", "delete", "com.agentredactor.packs.cloud-secrets")
+    assert r.returncode == 1
+
+    assert engine.run_cli("packages", "delete", pkg_id).returncode == 0
+    r = engine.run_cli("packages", "list")
+    assert pkg_id not in r.stdout
+
+
+def test_editable_builtin_package_overlay_and_reset(engine) -> None:
+    pkg = "com.agentredactor.packs.cloud-secrets"
+    assert engine.run_cli("packages", "enable", pkg, "--profile", "1").returncode == 0
+    assert engine.run_cli("rules", "add", pkg, "keyword", "CustomInBuiltinKw", "--name", "customrow").returncode == 0
+    r = engine.run_cli("rules", "list", pkg)
+    assert "CustomInBuiltinKw" in r.stdout
+
+    try:
+        pid = _ctl(engine, "GET", "/profiles")[0]["id"]
+        prev = _ctl(engine, "POST", f"/profiles/{pid}/test-redaction",
+                    {"text": "CustomInBuiltinKw here", "includeAiModel": False})
+        assert "CustomInBuiltinKw" not in prev["redactedText"], prev
+
+        assert engine.run_cli("packages", "reset", pkg).returncode == 0
+        r = engine.run_cli("rules", "list", pkg)
+        assert "CustomInBuiltinKw" not in r.stdout
+        assert "aws-access-key-id" in r.stdout
+    finally:
+        engine.run_cli("packages", "reset", pkg)
+        engine.run_cli("packages", "disable", pkg, "--profile", "1")
+
+
+def test_proxy_redaction_allowlist_and_dry_run_stats(engine, echo_upstream) -> None:
+    assert engine.run_cli("set", "upstream-url", echo_upstream.url).returncode == 0
+    assert engine.run_cli("set", "use-ai-model", "false").returncode == 0
+
+    added_ids = []
+    for args in (
+        ("rules", "add", "Custom rules", "keyword", "ProjectZeta", "--whole-word"),
+        ("rules", "add", "Custom rules", "regex", r"tok-[A-Z]{6}"),
+    ):
+        r = engine.run_cli(*args)
+        assert r.returncode == 0, r.stdout
+        added_ids.append(r.stdout.split("added rule ")[1].split(" ")[0])
+
+    try:
+        up = _upstream_user(engine, "ProjectZeta tok-ABCDEF ProjectZeta2 tok-abcdef", echo_upstream)
+        assert "ProjectZeta2" in up and "tok-abcdef" in up
+        assert "ProjectZeta " not in up and "ProjectZeta\n" not in up and "ProjectZeta" != up
+        # First two originals replaced by labels, rest preserved
+        assert up.count("<<REDACTED_KEYWORD_") == 1 and up.count("<<REDACTED_REGEX_") == 1, up
+
+        stats_before = _ctl(engine, "GET", "/profiles")[0]["stats"]
+        pid = _ctl(engine, "GET", "/profiles")[0]["id"]
+        prev = _ctl(engine, "POST", f"/profiles/{pid}/test-redaction",
+                    {"text": "ProjectZeta tok-ABCDEF ProjectZeta2", "includeAiModel": False})
+        stats_after = _ctl(engine, "GET", "/profiles")[0]["stats"]
+        assert stats_before == stats_after, (stats_before, stats_after)
+        assert "ProjectZeta2" in prev["redactedText"]
+
+        # Allowlist keyword spares ProjectZeta from redaction on live proxy.
+        r = engine.run_cli("allowlist", "add", "ProjectZeta")
+        assert r.returncode == 0, r.stdout
+        up2 = _upstream_user(engine, "ProjectZeta and tok-ABCDEF", echo_upstream)
+        assert "ProjectZeta" in up2 and "tok-ABCDEF" not in up2, up2
+
+        # Master allowlist toggle off restores redaction without deleting entries.
+        assert engine.run_cli("allowlist", "disable").returncode == 0
+        up3 = _upstream_user(engine, "ProjectZeta here", echo_upstream)
+        assert "ProjectZeta" not in up3, up3
+        assert engine.run_cli("allowlist", "enable").returncode == 0
+
+        # Broad allow entry requires --yes
+        r = engine.run_cli("allowlist", "add", "x")
+        assert r.returncode == 1 and "--yes" in r.stdout
+        assert engine.run_cli("allowlist", "add", "x", "--yes").returncode == 0
+    finally:
+        r = engine.run_cli("allowlist", "list")
+        for line in r.stdout.splitlines()[1:]:
+            parts = line.split("\t")
+            if len(parts) > 1:
+                engine.run_cli("allowlist", "remove", parts[1])
+        for rid in added_ids:
+            engine.run_cli("rules", "remove", "Custom rules", rid)
+        engine.run_cli("allowlist", "enable")
+
+
+def test_package_export_import_conflicts_and_round_trip(engine, tmp_path: Path) -> None:
+    assert engine.run_cli("packages", "create", "ExportMe", "--description", "desc").returncode == 0
+    assert engine.run_cli("rules", "add", "ExportMe", "keyword", "ExportKw", "--name", "Exp name").returncode == 0
+    assert engine.run_cli("rules", "add", "ExportMe", "regex", r"prefix=(exp[a-z]{4})", "--group", "1", "--name", "Grouped").returncode == 0
+
+    out_file = tmp_path / "exportme.arpkg.json"
+    r = engine.run_cli("packages", "export", "ExportMe", str(out_file))
+    assert r.returncode == 0, r.stdout
+    doc = json.loads(out_file.read_text(encoding="utf-8"))
+    assert doc["format"] == "agent-redactor-ruleset" and doc["format_version"] == 1
+    assert doc["name"] == "ExportMe"
+    assert any(x.get("name") == "Grouped" and x.get("group") == 1 for x in doc["rules"])
+
+    r = engine.run_cli("packages", "export", "ExportMe", str(out_file))
+    assert r.returncode == 1 and "--force" in r.stdout
+    assert engine.run_cli("packages", "export", "ExportMe", str(out_file), "--force").returncode == 0
+
+    r = engine.run_cli("packages", "import", str(out_file), "--on-conflict", "rename")
+    assert r.returncode == 0, r.stdout
+    r = engine.run_cli("packages", "list")
+    assert "ExportMe (2)" in r.stdout
+
+    count_before = len(engine.run_cli("packages", "list").stdout.splitlines())
+    r = engine.run_cli("packages", "import", str(out_file), "--on-conflict", "skip")
+    assert r.returncode == 0
+    assert len(engine.run_cli("packages", "list").stdout.splitlines()) == count_before
+
+    bad_doc = dict(doc)
+    bad_doc["name"] = "ShouldNeverImport"
+    bad_doc["id"] = "bad-package-import"
+    bad_doc["rules"] = [
+        {"id": "r1", "type": "keyword", "value": "Same"},
+        {"id": "r2", "type": "keyword", "value": "Same"},
+        {"id": "r3", "type": "regex", "value": "x*"},
+    ]
+    bad_file = tmp_path / "bad.arpkg.json"
+    bad_file.write_text(json.dumps(bad_doc), encoding="utf-8")
+    r = engine.run_cli("packages", "import", str(bad_file))
+    assert r.returncode == 1 and "ShouldNeverImport" not in engine.run_cli("packages", "list").stdout
+
+    builtin_exp = tmp_path / "builtin_exp.arpkg.json"
+    assert engine.run_cli("packages", "export", "com.agentredactor.packs.government-ids", str(builtin_exp)).returncode == 0
+    r = engine.run_cli("packages", "import", str(builtin_exp), "--on-conflict", "replace")
+    assert r.returncode == 1
+
+    for name in ("ExportMe", "ExportMe (2)"):
+        engine.run_cli("packages", "delete", name)
+
+
+def test_case_in_pattern_and_capture_group_via_cli_and_dry_run(engine, echo_upstream) -> None:
+    assert engine.run_cli("set", "upstream-url", echo_upstream.url).returncode == 0
+    assert engine.run_cli("set", "use-ai-model", "false").returncode == 0
+    r1 = engine.run_cli("rules", "add", "Custom rules", "regex", r"key=([A-Za-z]{8})", "--group", "1")
+    r2 = engine.run_cli("rules", "add", "Custom rules", "keyword", "MixedCase", "--ignore-case", "--whole-word")
+    assert r1.returncode == 0 and r2.returncode == 0
+    rid1 = r1.stdout.split("added rule ")[1].split(" ")[0]
+    rid2 = r2.stdout.split("added rule ")[1].split(" ")[0]
+    try:
+        wire_user = _upstream_user(engine, "key=AbCdEfGh and MIXEDCASE here", echo_upstream)
+        # Mock echoes redacted user content; check wire via proxy unredacted restoration separately:
+        assert "key=AbCdEfGh" not in wire_user and "key=" in wire_user
+        prev = _ctl(engine, "POST", f"/profiles/{_ctl(engine, 'GET', '/profiles')[0]['id']}/test-redaction",
+                    {"text": "key=AbCdEfGh and MIXEDCASE here", "includeAiModel": False})
+        rt = prev["redactedText"]
+        assert "AbCdEfGh" not in rt and "key=" in rt, rt
+        assert "MIXEDCASE" not in rt, rt
+    finally:
+        engine.run_cli("rules", "remove", "Custom rules", rid1)
+        engine.run_cli("rules", "remove", "Custom rules", rid2)

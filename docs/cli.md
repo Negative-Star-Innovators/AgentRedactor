@@ -16,7 +16,7 @@ the CLI and the GUI always agree on state — use either, interchangeably.
   with the binary you have installed.
 - Quote regex patterns containing `{ } [ ]` etc. so the shell does not expand
   them — bash: single quotes, PowerShell/cmd: double quotes, e.g.
-  `agentredactor regex add 'sk-[a-zA-Z0-9]{20,}'`.
+  `agentredactor rules add "Custom rules" regex 'sk-[a-zA-Z0-9]{20,}'`.
 
 ## Commands
 
@@ -57,28 +57,113 @@ Profile keys: `alias`, `upstream-url`, `api-key`, `port`,
 `agentredactor languages` prints (`en`, `de`, `zh-CN`, …); a partial tag like
 `zh` is rejected.
 
-### Redaction lists (profile-scoped)
+### Rule packages and allowlist
+
+Rules live in **packages** in one shared library. Package **enable/disable**
+and individual rule **enable/disable** are **per-profile** (for the profile
+you pass with `--profile` or the single selected profile). Rule text,
+pattern, label (`name`), and flags belong to the package definition and are
+shared by every profile using that package.
+
+Built-in packages (shipped with the app, cannot be deleted; can be disabled,
+edited, or reset):
+
+- `Cloud & AI API Keys` and `Private Keys & Credentials` and `Financial Cards & IBAN`:
+  enabled by default on **new** profiles and fresh installs.
+- `Government IDs`: multi-country national IDs, disabled by default (opt-in).
+
+`Custom rules` is a custom package: blank and enabled on new installs. When
+upgrading from an older version, existing regexes and keywords move into
+`Custom rules` (deduplicated into single rows), and each upgraded profile
+keeps its previous enabled/disabled rules — rules from another profile start
+off for this profile and can be enabled individually.
 
 ```text
-agentredactor regex list [--profile P]
-agentredactor regex add <pattern> [--profile P]
-agentredactor regex remove <n|pattern> [--profile P]
-agentredactor keywords list [--profile P]
-agentredactor keywords add <text> [--ignore-case] [--profile P]
-agentredactor keywords remove <n|text> [--ignore-case] [--profile P]
+agentredactor packages list [--profile P]
+agentredactor packages show <package> [--profile P]
+agentredactor packages create <name> [--description D] [--profile P] [--no-enable]
+agentredactor packages rename <package> <newName>
+agentredactor packages delete <package>                 # custom packages only
+agentredactor packages enable | disable <package> [--profile P]
+agentredactor packages reset <package>                  # restore built-in package defaults
+agentredactor packages export <package> <file.arpkg.json> [--force] [--no-customizations]
+agentredactor packages import <file.arpkg.json> [--profile P] [--no-enable]
+                      [--on-conflict rename|replace|skip]
+
+agentredactor rules list <package> [--profile P]
+agentredactor rules add <package> <regex|keyword> <value>
+                    [--name N] [--ignore-case] [--case-sensitive] [--whole-word]
+                    [--group N] [--validator luhn|iban] [--disabled]
+agentredactor rules remove <package> <ruleId|name|value>
+agentredactor rules enable | disable <package> <ruleId|name|value> [--profile P]
+
 agentredactor pii-types list [--profile P]
 agentredactor pii-types enable | disable <type> [--profile P]
 ```
 
-- `pii-types` deals in single PII types only (no categories): `account_number`,
-  `private_address`, `private_date`, `private_email`, `private_person`,
-  `private_phone`, `private_url`, `secret`.
-- Duplicates are rejected on add: a keyword is a duplicate when both text and
-  case-sensitivity match; a regex when the normalized pattern matches
-  (`{,5}` == `{0,5}`).
-- `keywords remove <text>` selects a case-insensitive entry with
-  `--ignore-case`; without it, the first case-sensitive match, falling back to
-  an ignore-case entry.
+- `<package>` selector: package `id` (preferred for scripts) or its unique
+  name. Custom package names are unique across the library.
+- `<ruleId|name|value>` selector: rule `id`, else unique `name` in the package,
+  else unique `value`. Ambiguous names print the matching rule IDs to use.
+- **Rule `enable`/`disable`:** with `--profile P` changes only that profile's
+  state for the rule; without `--profile` changes the package default and
+  clears per-profile overrides for that rule.
+- **`rules remove`:** truly removes the rule from a custom package. On a
+  built-in package it hides the built-in rule until `packages reset`
+  restores defaults. Use `packages delete` (custom packages only) to delete
+  a whole package.
+- **Case in regexes:** new regexes are case-sensitive by default. Start a regex
+  with `(?i)` — or pass `--ignore-case` to `rules add` — to make it
+  case-insensitive (e.g. `'(?i)sk-[a-z0-9]{20,}'`). Only a leading `(?i)` is
+  supported. Legacy regexes migrated from older versions get `(?i)` so their
+  matching does not change. Keyword rules use `case_sensitive` (default on
+  unless `--ignore-case`) and optional `--whole-word`.
+- **Capture groups and validators (advanced):** `--group N` redacts only the
+  Nth `( )` capture group (`0` = whole match, default) so surrounding labels
+  like `api_key=` stay visible. `--validator luhn` or `--validator iban` adds
+  a checksum check on regex matches (used by the built-in Financial Cards &
+  IBAN pack). Both round-trip losslessly in `.arpkg.json` files. Regexes that
+  can match an empty string are rejected.
+- **Duplicates:** exact duplicate rules within one package (same type, value,
+  and flags) are rejected on add/import. Different packages may contain the
+  same rule — the engine deduplicates matches so a value is redacted once.
+- **Package export/import format:** `.arpkg.json` is plain JSON with
+  `format: "agent-redactor-ruleset"`, `format_version: 1`, package metadata,
+  and `rules`. Import is atomic (nothing imported if validation fails).
+  Imported packages become editable custom packages (never overwrite
+  built-ins). On ID conflict `rename` (default) imports a new copy with a new
+  ID and deduplicated name, `replace` replaces an existing custom package
+  with that ID, and `skip` does nothing. `export` refuses to overwrite an
+  existing file unless `--force` is passed.
+
+```text
+agentredactor allowlist list [--profile P]
+agentredactor allowlist add <text> [--regex] [--ignore-case] [--case-sensitive]
+                    [--whole-word] [--substring] [--name N] [--yes] [--profile P]
+agentredactor allowlist remove <id|n|value> [--ignore-case] [--profile P]
+agentredactor allowlist enable | disable [--profile P]
+```
+
+- Allowlist is **per-profile**: matching values are **not redacted**, even
+  when the AI model or a rule matches them. `allowlist enable|disable` toggles
+  the profile's master allowlist switch without deleting entries.
+- Allowlist entries have their own `enabled` flag, editable in the GUI.
+  Keyword allow entries default to `case_sensitive: false` and
+  `whole_word: true`; regex allow entries use leading `(?i)` for case-insensitive
+  matching and match whole regex spans.
+- An allowlist match suppresses any overlapping redaction candidate span —
+  e.g. allowlisting `mycompany.com` also spares `name@mycompany.com` inside it.
+- Very broad allow entries (like single-character keywords) require `--yes`
+  to confirm non-interactively. Allow regexes that match empty strings are
+  rejected.
+
+`pii-types` deals in single PII types only (no categories): `account_number`,
+`private_address`, `private_date`, `private_email`, `private_person`,
+`private_phone`, `private_url`, `secret`.
+
+**Legacy CLI commands removed:** `agentredactor regex ...` and
+`agentredactor keywords ...` are retired. Running them changes nothing and
+exits with code `2`, printing the replacement `rules`/`packages` syntax.
 
 ### Prompt notice (profile-scoped)
 
@@ -148,8 +233,12 @@ installs). `uninstall` asks for confirmation unless `--yes` is given.
 # Is the engine up? (on Linux this also reports when an update is available)
 agentredactor status
 
-# Add a keyword from a script; a duplicate is rejected with a clear message
-agentredactor keywords add "internal-codename" --ignore-case
+# Add a keyword to Custom rules (enabled on the default profile) from a script
+agentredactor rules add "Custom rules" keyword "internal-codename" --ignore-case
+
+# Or create a named package and enable it for a profile
+agentredactor packages create "Acme project" --profile 1
+agentredactor rules add "Acme project" keyword "Project Nightingale" --whole-word
 
 # Turn off phone-number redaction on the default profile
 agentredactor pii-types disable private_phone

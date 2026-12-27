@@ -1,0 +1,54 @@
+{
+  "format": "agent-redactor-ruleset",
+  "format_version": 1,
+  "id": "com.agentredactor.packs.government-ids",
+  "version": "1.0.0",
+  "name": "Government IDs",
+  "description": "National ID formats from multiple countries (opt-in). Each country rule can be toggled individually.",
+  "regex_dialect": "ecmascript",
+  "default_enabled": false,
+  "rules": [
+    {
+      "id": "us-ssn",
+      "type": "regex",
+      "value": "(?:^|[^0-9])((?!000|666|9\\d\\d)\\d{3}-(?!00)\\d{2}-(?!0000)\\d{4})(?![0-9])",
+      "name": "US Social Security Number",
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "ca-sin-grouped",
+      "type": "regex",
+      "value": "(?:^|[^0-9])([0-9]{3}[ -][0-9]{3}[ -][0-9]{3})(?![0-9])",
+      "name": "Canada Social Insurance Number (grouped, Luhn checked)",
+      "enabled": true,
+      "group": 1,
+      "validator": "luhn"
+    },
+    {
+      "id": "ca-sin-compact",
+      "type": "regex",
+      "value": "(?:^|[^0-9])([0-9]{9})(?![0-9])",
+      "name": "Canada Social Insurance Number (9 digits, Luhn checked)",
+      "enabled": false,
+      "group": 1,
+      "validator": "luhn"
+    },
+    {
+      "id": "uk-nino",
+      "type": "regex",
+      "value": "(?i)(?:^|[^A-Z])([ABCEGHJKLMNOPRSTWXYZ][ABCEGHJKLMNPRSTWXYZ][0-9]{6}[A-D])(?![A-Z0-9])",
+      "name": "UK National Insurance Number",
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "in-pan",
+      "type": "regex",
+      "value": "(?:^|[^A-Z])([A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z])(?![A-Z0-9])",
+      "name": "India Permanent Account Number (PAN)",
+      "enabled": true,
+      "group": 1
+    }
+  ]
+}

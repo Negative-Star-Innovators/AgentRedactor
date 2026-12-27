@@ -1,0 +1,48 @@
+{
+  "format": "agent-redactor-ruleset",
+  "format_version": 1,
+  "id": "com.agentredactor.packs.financial-cards-iban",
+  "version": "1.0.0",
+  "name": "Financial Cards & IBAN",
+  "description": "Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97.",
+  "regex_dialect": "ecmascript",
+  "default_enabled": true,
+  "rules": [
+    {
+      "id": "payment-card-digits",
+      "type": "regex",
+      "value": "(?:^|[^0-9])([3-6][0-9]{14,18})(?![0-9])",
+      "name": "Payment Card (unseparated, Luhn checked)",
+      "enabled": true,
+      "group": 1,
+      "validator": "luhn"
+    },
+    {
+      "id": "card-4x4-grouped",
+      "type": "regex",
+      "value": "(?:^|[^0-9])([3-6][0-9]{3}[ -][0-9]{4}[ -][0-9]{4}[ -][0-9]{4})(?![0-9])",
+      "name": "Payment Card (4x4 grouped, Luhn checked)",
+      "enabled": true,
+      "group": 1,
+      "validator": "luhn"
+    },
+    {
+      "id": "card-amex-grouped",
+      "type": "regex",
+      "value": "(?:^|[^0-9])(3[47][0-9]{2}[ -][0-9]{6}[ -][0-9]{5})(?![0-9])",
+      "name": "Amex Card (4-6-5 grouped, Luhn checked)",
+      "enabled": true,
+      "group": 1,
+      "validator": "luhn"
+    },
+    {
+      "id": "iban-account",
+      "type": "regex",
+      "value": "(?i)(?:^|[^A-Z0-9])([A-Z]{2}[0-9]{2}(?: ?[A-Z0-9]){11,30})(?![A-Z0-9])",
+      "name": "IBAN Account Number (mod-97 checked)",
+      "enabled": true,
+      "group": 1,
+      "validator": "iban"
+    }
+  ]
+}

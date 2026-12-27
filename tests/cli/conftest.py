@@ -190,6 +190,13 @@ class CliEngine:
         settings_path = self.config_dir / "settings.json"
         data = json.loads(settings_path.read_text(encoding="utf-8"))
         data.pop("master_password", None)
+        data.pop("custom_packages", None)
+        data.pop("builtin_customizations", None)
+        for pr in data.get("profiles", []):
+            if isinstance(pr, dict):
+                for k in ("allowlist", "keywords", "regex_patterns"):
+                    if isinstance(pr.get(k), dict) and "_enc" in pr[k]:
+                        pr.pop(k, None)
         settings_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
         self.start()
 

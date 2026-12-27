@@ -80,6 +80,8 @@ private:
     HttpResponse ApiGetLogs(const std::wstring& profileParam);
     HttpResponse ApiDeleteLogs();
     HttpResponse ApiGetSupportDiagnostics();
+    HttpResponse HandleRulePackagesApi(const std::string& method, const std::wstring& path,
+        const std::wstring& query, const std::string& body, bool& handled);
 
     static HttpResponse JsonResponse(int statusCode, const std::string& body);
 
