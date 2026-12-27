@@ -308,10 +308,10 @@ bool ValidateUpstreamUrlSimple(const std::wstring& raw, std::wstring& err) {
     size_t hostStart = lower.find(L"://") + 3;
     size_t hostEnd = lower.find_first_of(L"/?", hostStart);
     if (hostEnd == std::wstring::npos) hostEnd = lower.size();
-    if (hostStart >= hostEnd || lower.substr(hostStart, hostEnd - hostStart).find(L".") == std::wstring::npos &&
+    if (hostStart >= hostEnd || (lower.substr(hostStart, hostEnd - hostStart).find(L".") == std::wstring::npos &&
         lower.substr(hostStart, hostEnd - hostStart) != L"localhost" &&
         lower.substr(hostStart, hostEnd - hostStart).find(L':') == std::wstring::npos &&
-        lower.substr(hostStart, hostEnd - hostStart).find(L"127.") != 0) {
+        lower.substr(hostStart, hostEnd - hostStart).find(L"127.") != 0)) {
         // Allow internal hostnames (e.g. ollama:11434 or my-host) - require non-empty non-space host.
         if (hostStart >= hostEnd || url.substr(hostStart, hostEnd - hostStart).find_first_of(L" \t") != std::wstring::npos) {
             err = L"Upstream URL must include a valid host";

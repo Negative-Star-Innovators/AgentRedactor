@@ -803,7 +803,11 @@ void MainWindow::updateAddRuleFormForType() {
         QSignalBlocker b(newRuleCaseCheck_);
         newRuleCaseCheck_->setText(isRegex ? tr("Ignore case") : tr("Case sensitive"));
         newRuleCaseCheck_->setAccessibleName(isRegex ? tr("New rule ignore case") : tr("New keyword case sensitive"));
-        newRuleCaseCheck_->setChecked(false);
+        const QString mode = isRegex ? QStringLiteral("regex") : QStringLiteral("keyword");
+        if (newRuleCaseCheck_->property("mode").toString() != mode) {
+            newRuleCaseCheck_->setProperty("mode", mode);
+            newRuleCaseCheck_->setChecked(false);
+        }
     }
     if (newRuleWholeWordCheck_) newRuleWholeWordCheck_->setVisible(!isRegex);
     if (newRuleValueBox_) newRuleValueBox_->setPlaceholderText(isRegex ? tr("e.g. sk-[a-zA-Z0-9]{20,}") : tr("e.g. password"));

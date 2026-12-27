@@ -214,7 +214,7 @@ static int RunRuleHooks(const std::vector<std::wstring>& args) {
             return ok ? 0 : 1;
         }
         if (args[i] == L"--validate-ruleset" && i + 1 < args.size()) {
-            std::ifstream f(args[i + 1], std::ios::binary);
+            std::ifstream f(std::filesystem::path(args[i + 1]), std::ios::binary);
             if (!f) { std::printf("{\"valid\":false,\"message\":\"cannot open file\"}\n"); return 1; }
             try {
                 AgentRedactor::RuleJson doc = AgentRedactor::RuleJson::parse(f);

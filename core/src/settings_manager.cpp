@@ -641,7 +641,7 @@ bool RunLockedSettingsSelfTest() {
         profile.port = 8080;
         profile.apiKey = L"sk-locked-save-selftest";
         profile.keywords = {{L"Locked keyword", false, true}};
-        profile.regexPatterns = {{LR"(locked-\d+)", false}};
+        profile.regexPatterns = {{LR"(locked-\d+)", false, 0, L""}};
         settings.SetProfiles({profile});
 #ifdef _WIN32
         if (!settings.EnableMasterPassword()) return false;

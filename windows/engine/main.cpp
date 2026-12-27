@@ -301,7 +301,7 @@ int wmain(int argc, wchar_t* argv[]) {
             return ok ? 0 : 1;
         }
         if (a == L"--validate-ruleset" && i + 1 < args.size()) {
-            std::ifstream f(args[i + 1], std::ios::binary);
+            std::ifstream f(std::filesystem::path(args[i + 1]), std::ios::binary);
             if (!f) { std::printf("{\"valid\":false}\n"); return 1; }
             try {
                 AgentRedactor::RuleJson doc = AgentRedactor::RuleJson::parse(f);
