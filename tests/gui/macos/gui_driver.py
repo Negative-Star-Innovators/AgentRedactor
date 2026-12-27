@@ -12,7 +12,7 @@ def _run(*args: str, input_text: str | None = None, timeout: float = 45) -> str:
     if not HELPER.is_file():
         raise FileNotFoundError(f"GUI helper not built: {HELPER}")
     retry_missing = bool(args) and args[0] in (
-        "click", "click-xy", "click-title", "set-text", "get-text", "select-popup", "set-checked")
+        "click", "click-title", "set-text", "get-text", "select-popup", "set-checked")
     deadline = time.monotonic() + 15
     while True:
         result = subprocess.run(
@@ -62,10 +62,6 @@ def activate(pid: int) -> None:
 
 def click(pid: int, identifier: str) -> None:
     _run("click", str(pid), identifier)
-
-
-def click_xy(pid: int, identifier: str) -> None:
-    _run("click-xy", str(pid), identifier)
 
 
 def set_checked(pid: int, identifier: str, checked: bool) -> None:

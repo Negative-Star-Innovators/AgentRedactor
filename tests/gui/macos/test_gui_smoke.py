@@ -25,7 +25,7 @@ def test_profile_lifecycle_and_close_reopen(app: MacAppProcess) -> None:
     last_error = None
     while time.monotonic() < deadline:
         try:
-            gui_driver.click_xy(app.pid, "profiles.remove")
+            gui_driver.click(app.pid, "profiles.remove")
         except RuntimeError as exc:
             last_error = exc
         try:

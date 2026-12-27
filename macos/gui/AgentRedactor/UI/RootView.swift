@@ -76,15 +76,6 @@ struct RootView: View {
                 dismissButton: .default(Text(LocString("Dialog_OKButton"))))
         }
         #endif
-        .alert(item: $profilePendingRemoval) { profile in
-            Alert(
-                title: Text(LocString("Dialog_RemoveProfile_Title")),
-                message: Text(LocString("Dialog_RemoveProfile_Message")),
-                primaryButton: .destructive(Text(LocString("Dialog_RemoveProfile_Title"))) {
-                    Task { await appState.removeProfile(id: profile.id) }
-                },
-                secondaryButton: .cancel(Text(LocString("Dialog_CancelButton"))))
-        }
         .confirmationDialog(
             Text(LocString("Profile_UnsavedChangesTitle")),
             isPresented: Binding(
@@ -200,6 +191,15 @@ struct RootView: View {
                 .disabled(appState.selectedProfileID == nil)
                 .help(LocString("Dialog_RemoveProfile_Title"))
                 .accessibilityIdentifier("profiles.remove")
+                .alert(item: $profilePendingRemoval) { profile in
+                    Alert(
+                        title: Text(LocString("Dialog_RemoveProfile_Title")),
+                        message: Text(LocString("Dialog_RemoveProfile_Message")),
+                        primaryButton: .destructive(Text(LocString("Dialog_RemoveProfile_Title"))) {
+                            Task { await appState.removeProfile(id: profile.id) }
+                        },
+                        secondaryButton: .cancel(Text(LocString("Dialog_CancelButton"))))
+                }
                 Button {
                     Task { await appState.addProfile() }
                 } label: {
