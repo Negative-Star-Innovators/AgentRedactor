@@ -2,8 +2,9 @@ import SwiftUI
 import AppKit
 import UniformTypeIdentifiers
 
-/// Rules tab: Packages / Allowlist sub-tabs plus the local Test rules dry-run
-/// panel at the bottom. Thin SwiftUI client over AppState package/allowlist API
+/// Rules tab: Packages / Allowlist / Test rules sub-tabs. Dry-run test rules
+/// lives on its own third sub-tab pane with full-height input/output areas.
+/// Thin SwiftUI client over AppState package/allowlist API
 /// methods; rule/package toggles and text edits save immediately (debounced for
 /// typing) without touching Proxy or AI card fields.
 struct RulesView: View {
@@ -12,6 +13,7 @@ struct RulesView: View {
     @State private var subTab = 0
     @State private var searchText = ""
     @State private var newRuleIsKeyword = true
+    @State private var addRuleExpanded = false
     @State private var newValue = ""
     @State private var newName = ""
     @State private var newCase = false
@@ -24,7 +26,6 @@ struct RulesView: View {
     @State private var allowCase = false
     @State private var allowWhole = true
 
-    @State private var testExpanded = false
     @State private var testInput = ""
     @State private var testIncludeAI = false
     @State private var testOutput = ""
@@ -53,6 +54,7 @@ struct RulesView: View {
             HStack(spacing: 8) {
                 subTabButton(index: 0, label: LocString("Rules_PackagesTab"), identifier: "rules.subtab.packages")
                 subTabButton(index: 1, label: LocString("Rules_AllowlistTab"), identifier: "rules.subtab.allowlist")
+                subTabButton(index: 2, label: LocString("Test_PanelTitle"), identifier: "rules.subtab.test")
                 if let profile = currentProfile {
                     Text(LocFormat("Rules_ScopeFormat", profile.alias))
                         .font(.caption)
@@ -73,11 +75,11 @@ struct RulesView: View {
 
             if subTab == 0 {
                 packagesView
-            } else {
+            } else if subTab == 1 {
                 allowlistView
+            } else {
+                testRulesView
             }
-
-            testRulesCard
         }
         .onAppear {
             Task {
@@ -229,8 +231,8 @@ struct RulesView: View {
 
             VStack(spacing: 14) {
                 packageDetailHeader
+                addRuleSection
                 rulesListCard
-                addRuleCard
             }
             .frame(maxWidth: .infinity, alignment: .top)
         }
@@ -246,7 +248,8 @@ struct RulesView: View {
                     .font(.callout)
                     .fontWeight(selected ? .semibold : .regular)
                     .foregroundStyle(Color.primary)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 4) {
                     Text(meta.builtin ? LocString("Rules_BuiltinBadge") : LocString("Rules_CustomBadge"))
                         .font(.caption2)
@@ -356,6 +359,32 @@ struct RulesView: View {
                 ForEach(appState.packageDetailRules) { rule in
                     RuleRowView(pkgId: appState.selectedPackageID ?? "", rule: rule)
                 }
+            }
+        }
+    }
+
+    private var addRuleSection: some View {
+        VStack(spacing: 8) {
+            Button {
+                addRuleExpanded.toggle()
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: addRuleExpanded ? "chevron.down" : "chevron.right")
+                        .font(.caption)
+                    Text("Add rule")
+                        .fontWeight(.semibold)
+                    Spacer()
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(Color.primary)
+            .padding(10)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color(nsColor: .controlBackgroundColor)))
+            .accessibilityIdentifier("rules.new.toggle")
+
+            if addRuleExpanded {
+                addRuleCard
             }
         }
     }
@@ -489,53 +518,36 @@ struct RulesView: View {
 
     // MARK: - Test rules panel
 
-    private var testRulesCard: some View {
-        Card(nil) {
-            Button {
-                testExpanded.toggle()
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: testExpanded ? "chevron.down" : "chevron.right")
-                        .font(.caption)
-                    LocText("Test_PanelTitle")
-                        .font(.headline)
-                    Spacer()
+    private var testRulesView: some View {
+        Card("Test_PanelTitle") {
+            TextEditor(text: $testInput)
+                .font(.system(.body, design: .monospaced))
+                .frame(minHeight: 90, maxHeight: 180)
+                .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.25)))
+                .accessibilityIdentifier("rules.test.input")
+            HStack {
+                Toggle(isOn: $testIncludeAI) {
+                    LocText("Test_IncludeAiLabel")
                 }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("rules.test.toggle")
-
-            if testExpanded {
-                TextEditor(text: $testInput)
-                    .font(.body)
-                    .frame(minHeight: 70, maxHeight: 120)
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.25)))
-                    .accessibilityIdentifier("rules.test.input")
-                HStack {
-                    Toggle(isOn: $testIncludeAI) {
-                        LocText("Test_IncludeAiLabel")
-                    }
-                    .toggleStyle(.checkbox)
-                    .accessibilityIdentifier("rules.test.include-ai")
-                    Spacer()
-                    Button(LocString("Test_RunButton")) {
-                        runTest()
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(testRunning)
-                    .accessibilityIdentifier("rules.test.run")
+                .toggleStyle(.checkbox)
+                .accessibilityIdentifier("rules.test.include-ai")
+                Spacer()
+                Button(LocString("Test_RunButton")) {
+                    runTest()
                 }
-                TextEditor(text: .constant(testOutput))
-                    .font(.system(.body, design: .monospaced))
-                    .frame(minHeight: 60, maxHeight: 120)
-                    .accessibilityIdentifier("rules.test.output")
-                Text(testSummary)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .textSelection(.enabled)
-                    .accessibilityIdentifier("rules.test.summary")
+                .buttonStyle(.borderedProminent)
+                .disabled(testRunning)
+                .accessibilityIdentifier("rules.test.run")
             }
+            TextEditor(text: .constant(testOutput))
+                .font(.system(.body, design: .monospaced))
+                .frame(minHeight: 110, maxHeight: 240)
+                .accessibilityIdentifier("rules.test.output")
+            Text(testSummary)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+                .accessibilityIdentifier("rules.test.summary")
         }
     }
 
@@ -792,7 +804,7 @@ private struct RuleRowView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Toggle(isOn: Binding(
                     get: { rule.enabledForProfile },
@@ -806,34 +818,18 @@ private struct RuleRowView: View {
                 Text(rule.isKeyword ? LocString("Rules_KeywordType") : LocString("Rules_RegexType"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .frame(width: 58, alignment: .leading)
+                    .frame(width: 52, alignment: .leading)
 
                 TextField(LocString("Rules_NameOptionalPlaceholder"), text: $nameText)
                     .textFieldStyle(.roundedBorder)
-                    .frame(maxWidth: 170)
+                    .frame(maxWidth: .infinity)
                     .accessibilityIdentifier("rules.row.\(rule.id).name")
-
-                Spacer()
-
-                Button(role: .destructive) {
-                    Task { _ = await appState.deletePackageRule(pkgId: pkgId, ruleId: rule.id) }
-                } label: {
-                    Image(systemName: "trash")
-                }
-                .accessibilityLabel(Text(LocString("Dialog_RemoveButton")))
-                .accessibilityIdentifier("rules.row.\(rule.id).delete")
-            }
-
-            HStack(spacing: 8) {
-                TextField(LocString("Rules_ValueColumn"), text: $valueText)
-                    .textFieldStyle(.roundedBorder)
-                    .font(.system(.body, design: .monospaced))
-                    .accessibilityIdentifier("rules.row.\(rule.id).value")
 
                 if rule.isKeyword {
                     Button(LocString(rule.caseSensitive ? "Common_Yes" : "Common_No")) {
                         Task { _ = await appState.updatePackageRule(pkgId: pkgId, ruleId: rule.id, patch: ["case_sensitive": !rule.caseSensitive]) }
                     }
+                    .help(LocString("Rules_CaseSensitiveLabel"))
                     .accessibilityIdentifier("rules.row.\(rule.id).case")
                     Toggle(LocString("Rules_WholeWordLabel"), isOn: Binding(
                         get: { rule.wholeWord },
@@ -849,9 +845,23 @@ private struct RuleRowView: View {
                     .toggleStyle(.checkbox)
                     .accessibilityIdentifier("rules.row.\(rule.id).ignore-case")
                 }
+
+                Button(role: .destructive) {
+                    Task { _ = await appState.deletePackageRule(pkgId: pkgId, ruleId: rule.id) }
+                } label: {
+                    Image(systemName: "trash")
+                }
+                .accessibilityLabel(Text(LocString("Dialog_RemoveButton")))
+                .accessibilityIdentifier("rules.row.\(rule.id).delete")
             }
+
+            TextField(LocString("Rules_ValueColumn"), text: $valueText)
+                .textFieldStyle(.roundedBorder)
+                .font(.system(.body, design: .monospaced))
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("rules.row.\(rule.id).value")
         }
-        .padding(8)
+        .padding(10)
         .background(RoundedRectangle(cornerRadius: 6).stroke(Color.secondary.opacity(0.2)))
         .onChange(of: rule.value) { newVal in
             if valueText != newVal { valueText = newVal }

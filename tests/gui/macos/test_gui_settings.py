@@ -31,6 +31,8 @@ def package_rules(app: MacAppProcess, pkg: str = CUSTOM_PKG) -> list[dict]:
 def test_keyword_and_regex_rules(app: MacAppProcess) -> None:
     gui_driver.click(app.pid, "tab.rules")
     gui_driver.click(app.pid, f"packages.row.{CUSTOM_PKG}")
+    if not gui_driver.exists(app.pid, "rules.new.value"):
+        gui_driver.click(app.pid, "rules.new.toggle")
 
     gui_driver.click(app.pid, "rules.new.type.keyword")
     gui_driver.set_checked(app.pid, "rules.new.case-sensitive", False)
@@ -86,7 +88,7 @@ def test_tab_shell_package_toggle_allowlist_and_dry_run(app: MacAppProcess) -> N
         lambda: app.api("GET", f"/profiles/{pid}/allowlist").get("entries", []),
         lambda entries: any(e.get("value") == allow_value for e in entries))
 
-    gui_driver.click(app.pid, "rules.test.toggle")
+    gui_driver.click(app.pid, "rules.subtab.test")
     gui_driver.set_text(app.pid, "rules.test.input", f"{allow_value} keep me private@example.com")
     gui_driver.click(app.pid, "rules.test.run")
     gui_driver.wait_until(
