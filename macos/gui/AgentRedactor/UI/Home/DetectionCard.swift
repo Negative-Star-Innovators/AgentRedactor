@@ -109,7 +109,12 @@ struct DetectionCard: View {
     /// Optimistic apply: the local model already flipped (instant feedback);
     /// here we persist and surface failures (with revert, see AppState).
     private func apply(_ profile: ApiKeyProfileModel) async {
-        switch await appState.applyProfileChange(profile) {
+        let body: [String: Any] = [
+            "useOpenAIModel": profile.useOpenAIModel,
+            "piiConfidenceThreshold": profile.piiConfidenceThreshold,
+            "enabledPIITypes": profile.enabledPIITypes,
+        ]
+        switch await appState.saveProfileAi(id: profile.id, body: body, optimistic: profile) {
         case .success:
             break
         case .failure(let error):

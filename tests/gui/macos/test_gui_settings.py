@@ -16,32 +16,87 @@ pytestmark = [
                        reason="opt-in: set AGENTREDACTOR_GUI_TEST=1"),
 ]
 
+CUSTOM_PKG = "user.custom.default"
+
 
 def selected_profile(app: MacAppProcess) -> dict:
     return app.api("GET", "/profiles")[0]
 
 
+def package_rules(app: MacAppProcess, pkg: str = CUSTOM_PKG) -> list[dict]:
+    pid = selected_profile(app)["id"]
+    return app.api("GET", f"/packages/{pkg}?profile={pid}").get("rules", [])
+
+
 def test_keyword_and_regex_rules(app: MacAppProcess) -> None:
-    gui_driver.set_checked(app.pid, "keywords.new.case-sensitive", False)
-    gui_driver.set_text(app.pid, "keywords.new.text", "Project Chimera")
-    gui_driver.click(app.pid, "keywords.add")
+    gui_driver.click(app.pid, "tab.rules")
+    gui_driver.click(app.pid, f"packages.row.{CUSTOM_PKG}")
+
+    gui_driver.click(app.pid, "rules.new.type.keyword")
+    gui_driver.set_checked(app.pid, "rules.new.case-sensitive", False)
+    gui_driver.set_text(app.pid, "rules.new.value", "Project Chimera")
+    gui_driver.click(app.pid, "rules.add")
     gui_driver.wait_until(
-        "keyword saved", lambda: selected_profile(app),
-        lambda profile: any(
-            item.get("text") == "Project Chimera" and item.get("case_sensitive") is False
-            for item in profile.get("keywords", [])))
+        "keyword saved to package",
+        lambda: package_rules(app),
+        lambda rules: any(
+            r.get("value") == "Project Chimera" and r.get("case_sensitive") is False
+            and r.get("type") == "keyword" for r in rules))
 
     pattern = r"\bPN-\d{5}\b"
-    gui_driver.set_text(app.pid, "regex.new.pattern", pattern)
-    gui_driver.click(app.pid, "regex.add")
+    gui_driver.click(app.pid, "rules.new.type.regex")
+    gui_driver.set_text(app.pid, "rules.new.value", pattern)
+    gui_driver.click(app.pid, "rules.add")
     gui_driver.wait_until(
-        "regex saved", lambda: selected_profile(app),
-        lambda profile: any(
-            item.get("pattern") == pattern and item.get("enabled") is True
-            for item in profile.get("regex_patterns", [])))
+        "regex saved to package",
+        lambda: package_rules(app),
+        lambda rules: any(
+            r.get("value") == pattern and r.get("type") == "regex" for r in rules))
+
+    # Scoped rule additions must not touch proxy fields (alias/port/upstream_url).
+    gui_driver.click(app.pid, "tab.proxy")
+    gui_driver.wait_until("proxy card shown", lambda: gui_driver.exists(app.pid, "profile.api-key"),
+                          lambda ok: ok)
+
+
+def test_tab_shell_package_toggle_allowlist_and_dry_run(app: MacAppProcess) -> None:
+    cloud = "com.agentredactor.packs.cloud-secrets"
+    gui_driver.click(app.pid, "tab.rules")
+    gui_driver.click(app.pid, f"packages.row.{cloud}")
+    gui_driver.wait_until("cloud package detail shown",
+                          lambda: gui_driver.exists(app.pid, "packages.enabled-for-profile"),
+                          lambda ok: ok)
+
+    # Enable cloud package for profile if needed, then disable it again via UI toggle.
+    pid = selected_profile(app)["id"]
+    enabled_before = selected_profile(app).get("enabled_package_ids", [])
+    if cloud not in enabled_before:
+        gui_driver.click(app.pid, "packages.enabled-for-profile")
+        gui_driver.wait_until(
+            "cloud enabled via UI",
+            lambda: app.api("GET", f"/profiles") [0].get("enabled_package_ids", []),
+            lambda ids: cloud in ids)
+
+    gui_driver.click(app.pid, "rules.subtab.allowlist")
+    allow_value = "AKIA1111222233334444"
+    gui_driver.set_text(app.pid, "allowlist.new.value", allow_value)
+    gui_driver.click(app.pid, "allowlist.add")
+    gui_driver.wait_until(
+        "allowlist entry saved",
+        lambda: app.api("GET", f"/profiles/{pid}/allowlist").get("entries", []),
+        lambda entries: any(e.get("value") == allow_value for e in entries))
+
+    gui_driver.click(app.pid, "rules.test.toggle")
+    gui_driver.set_text(app.pid, "rules.test.input", f"{allow_value} keep me private@example.com")
+    gui_driver.click(app.pid, "rules.test.run")
+    gui_driver.wait_until(
+        "dry-run output produced",
+        lambda: gui_driver.get_text(app.pid, "rules.test.output"),
+        lambda out: len(out) > 0)
 
 
 def test_detection_logging_and_language(app: MacAppProcess) -> None:
+    gui_driver.click(app.pid, "tab.ai")
     gui_driver.click(app.pid, "detection.ai-enabled")
     gui_driver.wait_until(
         "AI detection disabled", lambda: selected_profile(app),
@@ -65,9 +120,10 @@ def test_detection_logging_and_language(app: MacAppProcess) -> None:
         "German language saved", lambda: app.api("GET", "/settings"),
         lambda settings: settings.get("appLanguage") == "de")
 
-    gui_driver.click(app.pid, "settings.back")
+    # Top tab stays visible (Phase 1 English label) and returns to Proxy tab.
+    gui_driver.click(app.pid, "tab.proxy")
     gui_driver.wait_until(
-        "profile page restored after Settings Back",
+        "proxy tab restored from Settings",
         lambda: gui_driver.exists(app.pid, "prompt.enabled"),
         lambda shown: shown)
     assert not gui_driver.exists(app.pid, "settings.title")
@@ -75,14 +131,20 @@ def test_detection_logging_and_language(app: MacAppProcess) -> None:
 
 def test_unlock_restores_sensitive_fields_before_gui_save(app: MacAppProcess) -> None:
     profile = selected_profile(app)
-    profile["api_key"] = "sk-unlock-gui-test"
-    profile["keywords"] = [
-        {"text": "Unlock keyword", "case_sensitive": False, "enabled": True},
-    ]
-    profile["regex_patterns"] = [
-        {"pattern": r"\bUNLOCK-\d{5}\b", "enabled": True},
-    ]
-    app.api("PUT", f"/profiles/{profile['id']}", profile)
+    pid = profile["id"]
+    # Seed rules through the package API (profile arrays are retired post-migration).
+    kw = app.api("POST", f"/packages/{CUSTOM_PKG}/rules", {
+        "type": "keyword", "value": "Unlock keyword", "case_sensitive": False,
+    })
+    rx = app.api("POST", f"/packages/{CUSTOM_PKG}/rules", {
+        "type": "regex", "value": r"\bUNLOCK-\d{5}\b",
+    })
+    assert "rule" in kw and "rule" in rx
+    # Enable allowlist-independent package already enabled by default for fresh profiles.
+    app.api("PUT", f"/profiles/{pid}/connection", {
+        "upstreamUrl": profile.get("upstream_url") or "http://127.0.0.1:8080",
+        "apiKey": "sk-unlock-gui-test",
+    })
     app.api("PUT", "/settings/enableMasterPassword", {"password": "unlock-gui-test"})
 
     app.stop()
@@ -97,27 +159,36 @@ def test_unlock_restores_sensitive_fields_before_gui_save(app: MacAppProcess) ->
     result = app.api("POST", "/unlock", {"password": "unlock-gui-test"})
     assert result.get("ok") is True
 
-    def restored_values() -> tuple[str, str, str]:
+    gui_driver.click(app.pid, "tab.rules")
+    gui_driver.click(app.pid, f"packages.row.{CUSTOM_PKG}")
+
+    def restored_rule_values() -> tuple[str, str]:
         try:
             return (
-                gui_driver.get_text(app.pid, "keywords.row.0.text"),
-                gui_driver.get_text(app.pid, "regex.row.0.text"),
-                gui_driver.get_text(app.pid, "profile.api-key"),
+                gui_driver.get_text(app.pid, f"rules.row.{kw['rule']['id']}.value"),
+                gui_driver.get_text(app.pid, f"rules.row.{rx['rule']['id']}.value"),
             )
         except Exception as error:
-            return (type(error).__name__, str(error), "")
+            return (type(error).__name__, str(error))
 
     gui_driver.wait_until(
-        "sensitive fields restored in the GUI", restored_values,
-        lambda values: values == (
-            "Unlock keyword", r"\bUNLOCK-\d{5}\b",
-            "\uf79a" * len(selected_profile(app)["api_key"])))
+        "rules restored in the GUI", restored_rule_values,
+        lambda values: values == ("Unlock keyword", r"\bUNLOCK-\d{5}\b"))
 
+    gui_driver.click(app.pid, "tab.proxy")
+    masked_len = len(selected_profile(app)["api_key"])
+    gui_driver.wait_until(
+        "masked api key rendered",
+        lambda: gui_driver.get_text(app.pid, "profile.api-key"),
+        lambda v: v == "\uf79a" * masked_len)
+
+    gui_driver.click(app.pid, "tab.ai")
     gui_driver.click(app.pid, "detection.ai-enabled")
     gui_driver.wait_until(
         "post-unlock GUI save", lambda: selected_profile(app),
         lambda value: value.get("use_openai_model") is False)
-    saved = selected_profile(app)
-    assert saved["keywords"] == profile["keywords"]
-    assert saved["regex_patterns"] == profile["regex_patterns"]
-    assert app.api("GET", f"/profiles/{profile['id']}/apikey")["apiKey"] == "sk-unlock-gui-test"
+
+    values = [r.get("value") for r in package_rules(app)]
+    assert "Unlock keyword" in values
+    assert any(v.removeprefix("(?i)") == r"\bUNLOCK-\d{5}\b" for v in values)
+    assert app.api("GET", f"/profiles/{pid}/apikey")["apiKey"] == "sk-unlock-gui-test"

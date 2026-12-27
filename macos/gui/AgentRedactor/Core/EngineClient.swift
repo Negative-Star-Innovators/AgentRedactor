@@ -95,6 +95,24 @@ final class EngineClient {
         try request("GET", path: path, body: nil, longTimeout: false)
     }
 
+    /// Raw variants return 4xx JSON bodies instead of throwing so callers can
+    /// branch on structured error codes (e.g. broad_allow_entry, conflict).
+    func getRaw(_ path: String) throws -> EngineResponse {
+        try request("GET", path: path, body: nil, longTimeout: false, throwOnHttpError: false)
+    }
+
+    func postRaw(_ path: String, body: Any? = nil) throws -> EngineResponse {
+        try request("POST", path: path, body: body, longTimeout: false, throwOnHttpError: false)
+    }
+
+    func putRaw(_ path: String, body: Any) throws -> EngineResponse {
+        try request("PUT", path: path, body: body, longTimeout: false, throwOnHttpError: false)
+    }
+
+    func deleteRaw(_ path: String) throws -> EngineResponse {
+        try request("DELETE", path: path, body: nil, longTimeout: false, throwOnHttpError: false)
+    }
+
     @discardableResult
     func post(_ path: String, body: Any? = nil) throws -> EngineResponse {
         try request("POST", path: path, body: body, longTimeout: false)
@@ -124,7 +142,7 @@ final class EngineClient {
 
     // MARK: - Plumbing
 
-    private func request(_ method: String, path: String, body: Any?, longTimeout: Bool) throws -> EngineResponse {
+    private func request(_ method: String, path: String, body: Any?, longTimeout: Bool, throwOnHttpError: Bool = true) throws -> EngineResponse {
         lock.lock()
         let info = connection
         lock.unlock()
@@ -134,7 +152,13 @@ final class EngineClient {
         url.scheme = "http"
         url.host = "127.0.0.1"
         url.port = info.port
-        url.path = path
+        let splitIdx = path.firstIndex(of: "?")
+        if let splitIdx {
+            url.path = String(path[..<splitIdx])
+            url.query = String(path[path.index(after: splitIdx)...])
+        } else {
+            url.path = path
+        }
         guard let target = url.url else { throw EngineClientError.transport("bad URL") }
 
         var request = URLRequest(url: target)
@@ -177,8 +201,9 @@ final class EngineClient {
         if status == 401 { throw EngineClientError.unauthorized }
 
         let parsed: Any? = (try? JSONSerialization.jsonObject(with: raw.data)).flatMap { $0 }
-        if status < 200 || status >= 300 {
-            let message = (parsed as? [String: Any])?["error"] as? String
+        if status < 200 || status >= 300 && throwOnHttpError {
+            let dict = parsed as? [String: Any]
+            let message = dict?["message"] as? String ?? dict?["error"] as? String
             throw EngineClientError.serverError(status, message)
         }
         return EngineResponse(status: status, body: parsed)

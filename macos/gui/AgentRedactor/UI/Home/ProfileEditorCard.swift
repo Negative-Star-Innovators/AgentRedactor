@@ -96,12 +96,20 @@ struct ProfileEditorCard: View {
                 HStack {
                     Spacer()
                     Button {
+                        discardDraft()
+                    } label: {
+                        LocText("Common_Discard")
+                    }
+                    .disabled(!dirty)
+                    .accessibilityIdentifier("profile.discard")
+                    Button {
                         Task { await save() }
                     } label: {
                         LocText("HomePage_SaveAllSettingsButton.Content")
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(!dirty)
+                    .accessibilityIdentifier("profile.save")
                 }
             }
         }
@@ -177,14 +185,28 @@ struct ProfileEditorCard: View {
             || (Int(portText) ?? profile.port) != profile.port
             || upstreamUrl != profile.upstreamUrl
             || (apiKey != profile.apiKeyMasked && apiKey != lastFetchedKey)
+        appState.proxyDraft = ProxyDraftState(
+            profileID: profile.id, alias: alias, portText: portText,
+            upstreamUrl: upstreamUrl, apiKey: apiKey,
+            apiKeyLoaded: apiKeyLoaded, lastFetchedKey: lastFetchedKey)
+        appState.proxyDraftDirty = dirty
     }
 
     private func loadFromProfile() {
-        // Always resync when (re)binding to a profile — including discarding
-        // unsaved drafts on selection change. The previous dirty-guard kept
-        // stale field values when the user switched profiles, so saving after
-        // a switch wrote the previously selected profile's port/URL/name into
-        // the other profile.
+        if let d = appState.proxyDraft, d.profileID == profile.id {
+            alias = d.alias
+            portText = d.portText
+            upstreamUrl = d.upstreamUrl
+            apiKey = d.apiKey
+            apiKeyLoaded = d.apiKeyLoaded
+            lastFetchedKey = d.lastFetchedKey
+            dirty = d.alias != profile.alias
+                || (Int(d.portText) ?? profile.port) != profile.port
+                || d.upstreamUrl != profile.upstreamUrl
+                || (d.apiKey != profile.apiKeyMasked && d.apiKey != d.lastFetchedKey)
+            appState.proxyDraftDirty = dirty
+            return
+        }
         alias = profile.alias
         portText = String(profile.port)
         upstreamUrl = profile.upstreamUrl
@@ -193,6 +215,16 @@ struct ProfileEditorCard: View {
         lastFetchedKey = nil
         showKey = false
         dirty = false
+        appState.proxyDraft = ProxyDraftState(
+            profileID: profile.id, alias: alias, portText: portText,
+            upstreamUrl: upstreamUrl, apiKey: apiKey)
+        appState.proxyDraftDirty = false
+    }
+
+    private func discardDraft() {
+        appState.proxyDraft = nil
+        appState.proxyDraftDirty = false
+        loadFromProfile()
     }
 
     /// The profiles list only ever serves the masked key; fetch the real one
@@ -213,6 +245,12 @@ struct ProfileEditorCard: View {
                 }
                 lastFetchedKey = key
                 apiKeyLoaded = true
+                if apiKey == key {
+                    appState.proxyDraft = ProxyDraftState(
+                        profileID: profile.id, alias: alias, portText: portText,
+                        upstreamUrl: upstreamUrl, apiKey: apiKey,
+                        apiKeyLoaded: true, lastFetchedKey: key)
+                }
             case .failure:
                 break
             }
@@ -271,15 +309,22 @@ struct ProfileEditorCard: View {
         } else {
             updated.apiKeyMasked = trimmedKey
         }
-        switch await appState.saveProfile(updated) {
+        switch await appState.saveProxyConnection(
+            id: profile.id, alias: updated.alias, port: updated.port,
+            upstreamUrl: updated.upstreamUrl, apiKey: updated.apiKeyMasked
+        ) {
         case .success:
             dirty = false
-            // The field now holds the authoritative key (just persisted).
             let saved = updated.apiKeyMasked
             if !saved.isEmpty && saved != "...****" {
                 apiKeyLoaded = true
                 lastFetchedKey = saved
             }
+            appState.proxyDraft = ProxyDraftState(
+                profileID: profile.id, alias: alias, portText: String(portNumber ?? profile.port),
+                upstreamUrl: upstreamUrl.trimmingCharacters(in: .whitespacesAndNewlines),
+                apiKey: apiKey, apiKeyLoaded: apiKeyLoaded, lastFetchedKey: lastFetchedKey)
+            appState.proxyDraftDirty = false
         case .failure(let error):
             errorAlert = ErrorAlert(
                 titleKey: "Dialog_Error_Title",

@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Root shell: a profile sidebar (with Settings above Report a problem at the
-/// bottom) and a detail pane showing either the selected profile's HomePage
-/// or the global Settings view (logs, language, start on login, password,
-/// updates, privacy policy). While Settings is open the profile sidebar is
-/// collapsed (detailOnly) and the sidebar toggle is held closed, matching the
-/// Windows full-window Settings view; Back or a profile switch restores it.
+/// Persistent top-tab shell: Proxy, Rules, AI Detection, Activity on the left
+/// of the top bar, Settings (top-right tab) and Report a problem (top-right
+/// button opening the report sheet) on the right. A compact profile rail stays
+/// below the top bar on every tab. Top bar sits inside the root view so the lock
+/// overlay covers it along with the rail and content. Selected tab and form
+/// drafts live on AppState so language changes (.id(loc.effectiveTag)) keep them.
 struct RootView: View {
     @EnvironmentObject var appState: AppState
     @ObservedObject private var loc = LocalizationManager.shared
@@ -14,126 +14,27 @@ struct RootView: View {
     #endif
     @State private var profilePendingRemoval: ApiKeyProfileModel?
     @State private var showSupportReport = false
-    @State private var showingSettings = false
-    @State private var splitViewVisibility: NavigationSplitViewVisibility = .doubleColumn
+    @State private var pendingSwitchID: String? = nil
+    @State private var draftSaveError: ErrorAlert?
+
 
     var body: some View {
-        NavigationSplitView(columnVisibility: $splitViewVisibility) {
-            VStack(spacing: 0) {
-                HStack {
-                    LocText("HomePage_ProfilesHeader.Text")
-                    Spacer()
-                    // Visible remove control (the −/+ convention from
-                    // Contacts-style sidebars); right-click on a profile
-                    // offers the same action.
-                    Button {
-                        if let id = appState.selectedProfileID,
-                           let p = appState.profiles.first(where: { $0.id == id }) {
-                            profilePendingRemoval = p
-                        }
-                    } label: {
-                        Image(systemName: "minus")
-                            .font(.system(size: 12, weight: .semibold))
-                            .frame(width: 18, height: 18)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.borderless)
-                    .disabled(appState.selectedProfileID == nil)
-                    .help(LocString("Dialog_RemoveProfile_Title"))
-                    .accessibilityIdentifier("profiles.remove")
-                    Button {
-                        Task { await appState.addProfile() }
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 12, weight: .semibold))
-                            .frame(width: 18, height: 18)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.borderless)
-                    .help(LocString("MacProfiles_AddProfile"))
-                    .accessibilityIdentifier("profiles.add")
-                }
-                .accessibilityElement(children: .contain)
-                .padding()
-                List {
-                    SidebarProfileList(profilePendingRemoval: $profilePendingRemoval)
-                }
+        VStack(spacing: 0) {
+            topBar
+            Divider()
+            HStack(spacing: 0) {
+                profileRail
                 Divider()
-                Button {
-                    showingSettings = true
-                } label: {
-                    Label {
-                        LocText("SettingsPage_Title.Text")
-                    } icon: {
-                        Image(systemName: "gearshape")
-                    }
-                }
-                .buttonStyle(.borderless)
-                .padding(.horizontal)
-                .padding(.top, 6)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityIdentifier("settings.open")
-                Button {
-                    showSupportReport = true
-                } label: {
-                    Label {
-                        LocText("SupportReport_Button.Content")
-                    } icon: {
-                        Image(systemName: "exclamationmark.bubble")
-                    }
-                }
-                .buttonStyle(.borderless)
-                .padding()
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityIdentifier("support.report")
-            }
-            .navigationSplitViewColumnWidth(min: 200, ideal: 220)
-        } detail: {
-            ScrollView {
-                VStack(spacing: 16) {
-                    if appState.connectionLost {
-                        HStack(spacing: 6) {
-                            Image(systemName: "exclamationmark.triangle")
-                            LocText("MacEngine_NotRunning")
-                        }
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 4)
-                    }
-                    if showingSettings {
-                        SettingsPage(onBack: { showingSettings = false })
-                    } else {
-                        HomePage()
-                    }
-                }
-                .padding(20)
-                .frame(maxWidth: 720, alignment: .top)
-                .frame(maxWidth: .infinity)
+                contentPane
             }
         }
-        .onChange(of: appState.selectedProfileID) { _, _ in
-            showingSettings = false
-        }
-        .onChange(of: showingSettings) { _, isOpen in
-            splitViewVisibility = isOpen ? .detailOnly : .doubleColumn
-        }
-        .onChange(of: splitViewVisibility) { _, visibility in
-            if showingSettings && visibility != .detailOnly {
-                splitViewVisibility = .detailOnly
-            }
-        }
+        .frame(minWidth: 860, minHeight: 560)
         .overlay {
             if appState.isLocked {
                 LockOverlayView()
                     .transition(.opacity)
             }
         }
-        // Blocking first-run model download. Deliberately an inline overlay
-        // (not a .sheet): a window with an attached sheet cannot be closed,
-        // while Windows/Linux let the user close the app mid-download — the
-        // engine keeps downloading in the background either way. Rendered as
-        // a window-filling dim behind a proper card.
         .overlay {
             if appState.status.modelDownloadRequired {
                 ZStack {
@@ -153,9 +54,6 @@ struct RootView: View {
             }
         }
         #if !APPSTORE
-        // Restart-to-update prompt (Linux updateDownloaded dialog parity):
-        // shown for both the launch-time background check and the settings
-        // button, with version + release notes from the feed.
         .alert(item: updatePromptBinding) { info in
             Alert(
                 title: Text(LocString("UpdateAvailable_Title")),
@@ -187,12 +85,193 @@ struct RootView: View {
                 },
                 secondaryButton: .cancel(Text(LocString("Dialog_CancelButton"))))
         }
+        .confirmationDialog(
+            Text(LocString("Profile_UnsavedChangesTitle")),
+            isPresented: Binding(
+                get: { pendingSwitchID != nil },
+                set: { shown in if !shown { pendingSwitchID = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button(LocString("Common_Save")) {
+                guard let target = pendingSwitchID else { return }
+                Task {
+                    let result = await appState.saveAllDirtyDrafts()
+                    switch result {
+                    case .success:
+                        appState.discardAllDrafts()
+                        pendingSwitchID = nil
+                        appState.selectProfile(id: target)
+                    case .failure(let error):
+                        draftSaveError = ErrorAlert(titleKey: "Dialog_Error_Title", message: error.surfacedMessage)
+                    }
+                }
+            }
+            Button(LocString("Common_Discard"), role: .destructive) {
+                guard let target = pendingSwitchID else { return }
+                appState.discardAllDrafts()
+                pendingSwitchID = nil
+                appState.selectProfile(id: target)
+            }
+            Button(LocString("Dialog_CancelButton"), role: .cancel) {
+                pendingSwitchID = nil
+            }
+        } message: {
+            LocText("Profile_UnsavedChangesMessage")
+        }
+        .alert(item: $draftSaveError) { alert in
+            Alert(
+                title: Text(LocString(alert.titleKey)),
+                message: Text(alert.message),
+                dismissButton: .default(Text(LocString("Dialog_OKButton"))))
+        }
         .sheet(isPresented: $showSupportReport) {
             SupportReportView()
                 .environmentObject(appState)
         }
-        .id(loc.effectiveTag) // force re-resolution of every string on language switch
+        .id(loc.effectiveTag)
         .environment(\.layoutDirection, loc.layoutDirection)
+    }
+
+    private var topBar: some View {
+        HStack(spacing: 8) {
+            topTabButton(tab: .proxy, label: LocString("Tab_Proxy"), identifier: "tab.proxy")
+            topTabButton(tab: .rules, label: LocString("Tab_Rules"), identifier: "tab.rules")
+            topTabButton(tab: .aiDetection, label: LocString("Tab_AIDetection"), identifier: "tab.ai")
+            topTabButton(tab: .activity, label: LocString("Tab_Activity"), identifier: "tab.activity")
+            Spacer(minLength: 12)
+            topTabButton(tab: .settings, label: LocString("SettingsPage_Title.Text"), identifier: "settings.open")
+            Button {
+                showSupportReport = true
+            } label: {
+                Text(LocString("SupportReport_Button.Content"))
+                    .lineLimit(1)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("support.report")
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(Color(nsColor: .windowBackgroundColor))
+    }
+
+    private func topTabButton(tab: MainTab, label: String, identifier: String) -> some View {
+        let selected = appState.selectedTab == tab
+        return Button {
+            appState.selectedTab = tab
+        } label: {
+            Text(label)
+                .fontWeight(selected ? .semibold : .regular)
+                .lineLimit(1)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 5)
+                .frame(maxWidth: .infinity)
+                .background(
+                    RoundedRectangle(cornerRadius: 6)
+                        .fill(selected ? Color.accentColor.opacity(0.18) : Color(nsColor: .controlBackgroundColor))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 6)
+                        .stroke(selected ? Color.accentColor : Color.clear, lineWidth: 1)
+                )
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(identifier)
+        .accessibilityValue(selected ? "selected" : "unselected")
+    }
+
+    private var profileRail: some View {
+        VStack(spacing: 0) {
+            HStack {
+                LocText("HomePage_ProfilesHeader.Text")
+                Spacer()
+                Button {
+                    if let id = appState.selectedProfileID,
+                       let p = appState.profiles.first(where: { $0.id == id }) {
+                        profilePendingRemoval = p
+                    }
+                } label: {
+                    Image(systemName: "minus")
+                        .font(.system(size: 12, weight: .semibold))
+                        .frame(width: 18, height: 18)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .disabled(appState.selectedProfileID == nil)
+                .help(LocString("Dialog_RemoveProfile_Title"))
+                .accessibilityIdentifier("profiles.remove")
+                Button {
+                    Task { await appState.addProfile() }
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.system(size: 12, weight: .semibold))
+                        .frame(width: 18, height: 18)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .help(LocString("MacProfiles_AddProfile"))
+                .accessibilityIdentifier("profiles.add")
+            }
+            .accessibilityElement(children: .contain)
+            .padding(12)
+            List {
+                SidebarProfileList(
+                    profilePendingRemoval: $profilePendingRemoval,
+                    onRequestSelect: requestProfileSelection)
+            }
+            .listStyle(.sidebar)
+        }
+        .frame(width: 205)
+    }
+
+    private func requestProfileSelection(_ id: String) {
+        guard id != appState.selectedProfileID else { return }
+        if appState.proxyDraftDirty || appState.promptDraftDirty {
+            pendingSwitchID = id
+        } else {
+            appState.selectProfile(id: id)
+        }
+    }
+
+    private var contentPane: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                if appState.connectionLost {
+                    HStack(spacing: 6) {
+                        Image(systemName: "exclamationmark.triangle")
+                        LocText("MacEngine_NotRunning")
+                    }
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 4)
+                }
+                switch appState.selectedTab {
+                case .proxy:
+                    HomePage()
+                case .rules:
+                    RulesView()
+                case .aiDetection:
+                    if appState.selectedProfile != nil {
+                        DetectionCard()
+                    } else {
+                        SelectProfileHint()
+                    }
+                case .activity:
+                    if appState.selectedProfile != nil {
+                        StatisticsCard()
+                        MatchesCard()
+                    } else {
+                        SelectProfileHint()
+                    }
+                case .settings:
+                    SettingsPage()
+                }
+            }
+            .padding(20)
+            .frame(maxWidth: 980, alignment: .top)
+            .frame(maxWidth: .infinity)
+        }
     }
 
     #if !APPSTORE
@@ -202,8 +281,6 @@ struct RootView: View {
             set: { _ in appState.dismissUpdatePrompt() })
     }
 
-    /// Localized prompt body: the version line plus the feed's release notes
-    /// (markdown shown verbatim) when the release carries them.
     private func updatePromptMessage(_ info: UpdateReleaseInfo) -> String {
         var message = LocFormat("UpdateAvailable_Message", info.version)
         if let notes = info.notesMarkdown, !notes.isEmpty {
@@ -214,12 +291,11 @@ struct RootView: View {
     #endif
 }
 
-/// Profile switcher in the sidebar; the selection is the working profile for
-/// every card on the page. Right-click a profile to remove it (with
-/// confirmation, Windows/Linux parity).
+/// Profile switcher in the compact left rail.
 struct SidebarProfileList: View {
     @EnvironmentObject var appState: AppState
     @Binding var profilePendingRemoval: ApiKeyProfileModel?
+    var onRequestSelect: (String) -> Void
 
     var body: some View {
         ForEach(appState.profiles) { profile in
@@ -233,7 +309,7 @@ struct SidebarProfileList: View {
             }
             .contentShape(Rectangle())
             .onTapGesture {
-                appState.selectProfile(id: profile.id)
+                onRequestSelect(profile.id)
             }
             .listRowBackground(
                 Group {
