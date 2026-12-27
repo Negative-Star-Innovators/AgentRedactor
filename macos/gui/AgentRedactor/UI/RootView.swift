@@ -53,67 +53,43 @@ struct RootView: View {
                 .transition(.opacity)
             }
         }
-        #if !APPSTORE
-        .alert(item: updatePromptBinding) { info in
-            Alert(
-                title: Text(LocString("UpdateAvailable_Title")),
-                message: Text(updatePromptMessage(info)),
-                primaryButton: .default(Text(LocString("Dialog_RestartNowButton"))) {
-                    Task {
-                        if let error = await appState.applyStagedUpdateAndRestart() {
-                            updateApplyError = ErrorAlert(
-                                titleKey: "Dialog_Error_Title",
-                                message: error.surfacedMessage)
+        .alert(item: rootAlertBinding) { alert in
+            switch alert {
+            case .removeProfile(let profile):
+                return Alert(
+                    title: Text(LocString("Dialog_RemoveProfile_Title")),
+                    message: Text(LocString("Dialog_RemoveProfile_Message")),
+                    primaryButton: .destructive(Text(LocString("Dialog_RemoveProfile_Title"))) {
+                        Task { await appState.removeProfile(id: profile.id) }
+                    },
+                    secondaryButton: .cancel(Text(LocString("Dialog_CancelButton"))))
+            #if !APPSTORE
+            case .updateAvailable(let info):
+                return Alert(
+                    title: Text(LocString("UpdateAvailable_Title")),
+                    message: Text(updatePromptMessage(info)),
+                    primaryButton: .default(Text(LocString("Dialog_RestartNowButton"))) {
+                        Task {
+                            if let error = await appState.applyStagedUpdateAndRestart() {
+                                updateApplyError = ErrorAlert(
+                                    titleKey: "Dialog_Error_Title",
+                                    message: error.surfacedMessage)
+                            }
                         }
-                    }
-                },
-                secondaryButton: .cancel(Text(LocString("Dialog_RestartLaterButton"))))
-        }
-        .alert(item: $updateApplyError) { item in
-            Alert(
-                title: Text(LocString(item.titleKey)),
-                message: Text(item.message),
-                dismissButton: .default(Text(LocString("Dialog_OKButton"))))
-        }
-        #endif
-        .confirmationDialog(
-            Text(LocString("Profile_UnsavedChangesTitle")),
-            isPresented: Binding(
-                get: { pendingSwitchID != nil },
-                set: { shown in if !shown { pendingSwitchID = nil } }),
-            titleVisibility: .visible
-        ) {
-            Button(LocString("Common_Save")) {
-                guard let target = pendingSwitchID else { return }
-                Task {
-                    let result = await appState.saveAllDirtyDrafts()
-                    switch result {
-                    case .success:
-                        appState.discardAllDrafts()
-                        pendingSwitchID = nil
-                        appState.selectProfile(id: target)
-                    case .failure(let error):
-                        draftSaveError = ErrorAlert(titleKey: "Dialog_Error_Title", message: error.surfacedMessage)
-                    }
-                }
+                    },
+                    secondaryButton: .cancel(Text(LocString("Dialog_RestartLaterButton"))))
+            case .updateApplyError(let item):
+                return Alert(
+                    title: Text(LocString(item.titleKey)),
+                    message: Text(item.message),
+                    dismissButton: .default(Text(LocString("Dialog_OKButton"))))
+            #endif
+            case .draftSaveError(let item):
+                return Alert(
+                    title: Text(LocString(item.titleKey)),
+                    message: Text(item.message),
+                    dismissButton: .default(Text(LocString("Dialog_OKButton"))))
             }
-            Button(LocString("Common_Discard"), role: .destructive) {
-                guard let target = pendingSwitchID else { return }
-                appState.discardAllDrafts()
-                pendingSwitchID = nil
-                appState.selectProfile(id: target)
-            }
-            Button(LocString("Dialog_CancelButton"), role: .cancel) {
-                pendingSwitchID = nil
-            }
-        } message: {
-            LocText("Profile_UnsavedChangesMessage")
-        }
-        .alert(item: $draftSaveError) { alert in
-            Alert(
-                title: Text(LocString(alert.titleKey)),
-                message: Text(alert.message),
-                dismissButton: .default(Text(LocString("Dialog_OKButton"))))
         }
         .sheet(isPresented: $showSupportReport) {
             SupportReportView()
@@ -191,15 +167,6 @@ struct RootView: View {
                 .disabled(appState.selectedProfileID == nil)
                 .help(LocString("Dialog_RemoveProfile_Title"))
                 .accessibilityIdentifier("profiles.remove")
-                .alert(item: $profilePendingRemoval) { profile in
-                    Alert(
-                        title: Text(LocString("Dialog_RemoveProfile_Title")),
-                        message: Text(LocString("Dialog_RemoveProfile_Message")),
-                        primaryButton: .destructive(Text(LocString("Dialog_RemoveProfile_Title"))) {
-                            Task { await appState.removeProfile(id: profile.id) }
-                        },
-                        secondaryButton: .cancel(Text(LocString("Dialog_CancelButton"))))
-                }
                 Button {
                     Task { await appState.addProfile() }
                 } label: {
@@ -222,6 +189,39 @@ struct RootView: View {
             .listStyle(.sidebar)
         }
         .frame(width: 205)
+        .confirmationDialog(
+            Text(LocString("Profile_UnsavedChangesTitle")),
+            isPresented: Binding(
+                get: { pendingSwitchID != nil },
+                set: { shown in if !shown { pendingSwitchID = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button(LocString("Common_Save")) {
+                guard let target = pendingSwitchID else { return }
+                Task {
+                    let result = await appState.saveAllDirtyDrafts()
+                    switch result {
+                    case .success:
+                        appState.discardAllDrafts()
+                        pendingSwitchID = nil
+                        appState.selectProfile(id: target)
+                    case .failure(let error):
+                        draftSaveError = ErrorAlert(titleKey: "Dialog_Error_Title", message: error.surfacedMessage)
+                    }
+                }
+            }
+            Button(LocString("Common_Discard"), role: .destructive) {
+                guard let target = pendingSwitchID else { return }
+                appState.discardAllDrafts()
+                pendingSwitchID = nil
+                appState.selectProfile(id: target)
+            }
+            Button(LocString("Dialog_CancelButton"), role: .cancel) {
+                pendingSwitchID = nil
+            }
+        } message: {
+            LocText("Profile_UnsavedChangesMessage")
+        }
     }
 
     private func requestProfileSelection(_ id: String) {
@@ -273,13 +273,50 @@ struct RootView: View {
         }
     }
 
-    #if !APPSTORE
-    private var updatePromptBinding: Binding<UpdateReleaseInfo?> {
-        Binding(
-            get: { appState.updatePrompt },
-            set: { _ in appState.dismissUpdatePrompt() })
+    private enum RootAlert: Identifiable {
+        case removeProfile(ApiKeyProfileModel)
+        #if !APPSTORE
+        case updateAvailable(UpdateReleaseInfo)
+        case updateApplyError(ErrorAlert)
+        #endif
+        case draftSaveError(ErrorAlert)
+
+        var id: String {
+            switch self {
+            case .removeProfile(let profile): return "remove-\(profile.id)"
+            #if !APPSTORE
+            case .updateAvailable(let info): return "update-\(info.id)"
+            case .updateApplyError(let item): return "update-error-\(item.id.uuidString)"
+            #endif
+            case .draftSaveError(let item): return "draft-error-\(item.id.uuidString)"
+            }
+        }
     }
 
+    private var rootAlertBinding: Binding<RootAlert?> {
+        Binding(
+            get: {
+                if let profile = profilePendingRemoval { return .removeProfile(profile) }
+                #if !APPSTORE
+                if let info = appState.updatePrompt { return .updateAvailable(info) }
+                if let item = updateApplyError { return .updateApplyError(item) }
+                #endif
+                if let item = draftSaveError { return .draftSaveError(item) }
+                return nil
+            },
+            set: { newValue in
+                if newValue == nil {
+                    profilePendingRemoval = nil
+                    #if !APPSTORE
+                    if appState.updatePrompt != nil { appState.dismissUpdatePrompt() }
+                    updateApplyError = nil
+                    #endif
+                    draftSaveError = nil
+                }
+            })
+    }
+
+    #if !APPSTORE
     private func updatePromptMessage(_ info: UpdateReleaseInfo) -> String {
         var message = LocFormat("UpdateAvailable_Message", info.version)
         if let notes = info.notesMarkdown, !notes.isEmpty {
