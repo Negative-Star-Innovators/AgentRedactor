@@ -1,4 +1,250 @@
 {
+  "Allowlist_BroadMessage": {
+    "en": "This entry is very short or matches common short strings and could stop many things from being redacted. Add it anyway?"
+  },
+  "Allowlist_BroadTitle": {
+    "en": "Broad allowlist entry"
+  },
+  "Allowlist_EnableMasterLabel": {
+    "en": "Enable allowlist for this profile"
+  },
+  "Allowlist_Intro": {
+    "en": "Allowlisted values are never redacted, even when a rule or the AI model matches them. Allowlist is per profile."
+  },
+  "Allowlist_NotePlaceholder": {
+    "en": "Note (optional)"
+  },
+  "Allowlist_OffStatus": {
+    "en": "Allowlist is currently off for this profile."
+  },
+  "Allowlist_OverlapHint": {
+    "en": "If an allowlisted value is part of a larger match (for example an email address), that whole larger match is kept."
+  },
+  "Allowlist_ValuePlaceholder": {
+    "en": "Text or regex to keep unredacted"
+  },
+  "Common_Discard": {
+    "en": "Discard"
+  },
+  "Common_Save": {
+    "en": "Save"
+  },
+  "Profile_UnsavedChangesMessage": {
+    "en": "You have unsaved changes to the proxy or prompt settings. Save them before switching profile?"
+  },
+  "Profile_UnsavedChangesTitle": {
+    "en": "Unsaved changes"
+  },
+  "Rules_AddToLabelFormat": {
+    "en": "Add to package: {0}"
+  },
+  "Rules_AllowlistTab": {
+    "en": "Allowlist"
+  },
+  "Rules_BuiltinBadge": {
+    "en": "Built-in"
+  },
+  "Rules_BuiltinPackCloudDesc": {
+    "en": "High-signal API key prefixes from cloud, AI, and developer platforms."
+  },
+  "Rules_BuiltinPackCloudName": {
+    "en": "Cloud & AI API Keys"
+  },
+  "Rules_BuiltinPackFinDesc": {
+    "en": "Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97."
+  },
+  "Rules_BuiltinPackFinName": {
+    "en": "Financial Cards & IBAN"
+  },
+  "Rules_BuiltinPackGovDesc": {
+    "en": "National ID formats from multiple countries (opt-in). Each country rule can be toggled individually."
+  },
+  "Rules_BuiltinPackGovName": {
+    "en": "Government IDs"
+  },
+  "Rules_BuiltinPackKeysDesc": {
+    "en": "PEM private keys, bearer tokens, JWTs, and labeled secret assignments."
+  },
+  "Rules_BuiltinPackKeysName": {
+    "en": "Private Keys & Credentials"
+  },
+  "Rules_CaseSensitiveLabel": {
+    "en": "Case sensitive"
+  },
+  "Rules_CustomBadge": {
+    "en": "Custom"
+  },
+  "Rules_CustomizedBadge": {
+    "en": "Modified"
+  },
+  "Rules_DeletePackageConfirmMessage": {
+    "en": "This deletes the package and its rules for all profiles that use it. This cannot be undone."
+  },
+  "Rules_DeletePackageConfirmTitle": {
+    "en": "Delete rule package?"
+  },
+  "Rules_DeletePackageLabel": {
+    "en": "Delete package"
+  },
+  "Rules_DisabledGroupFormat": {
+    "en": "Disabled packages ({0})"
+  },
+  "Rules_DuplicateAsCustomLabel": {
+    "en": "Duplicate as custom package"
+  },
+  "Rules_EnabledGroupFormat": {
+    "en": "Enabled ({0})"
+  },
+  "Rules_ExportButton": {
+    "en": "Export..."
+  },
+  "Rules_ExportSavedFormat": {
+    "en": "Exported package to {0}"
+  },
+  "Rules_IgnoreCaseLabel": {
+    "en": "Ignore case"
+  },
+  "Rules_ImportAsNewOption": {
+    "en": "Import as a new copy"
+  },
+  "Rules_ImportBuiltinNote": {
+    "en": "A built-in package cannot be replaced by import. It can be imported as an editable custom copy."
+  },
+  "Rules_ImportButton": {
+    "en": "Import..."
+  },
+  "Rules_ImportConfirmFormat": {
+    "en": "Import package \"{0}\" ({1} rules)?"
+  },
+  "Rules_ImportDialogTitle": {
+    "en": "Import rule package"
+  },
+  "Rules_ImportEnableCheckboxFormat": {
+    "en": "Enable for profile: {0}"
+  },
+  "Rules_ImportFailedTitle": {
+    "en": "Package could not be imported"
+  },
+  "Rules_ImportReplaceOptionFormat": {
+    "en": "Replace existing custom package ({0})"
+  },
+  "Rules_InvalidPackageFileTitle": {
+    "en": "Invalid package file"
+  },
+  "Rules_KeywordType": {
+    "en": "Keyword"
+  },
+  "Rules_MoveDown": {
+    "en": "Move down"
+  },
+  "Rules_MoveUp": {
+    "en": "Move up"
+  },
+  "Rules_NameColumn": {
+    "en": "Name"
+  },
+  "Rules_NameOptionalPlaceholder": {
+    "en": "Name (optional)"
+  },
+  "Rules_NewPackageButton": {
+    "en": "New package"
+  },
+  "Rules_NewPackageDialogTitle": {
+    "en": "New rule package"
+  },
+  "Rules_OptionsColumn": {
+    "en": "Options"
+  },
+  "Rules_OverrideHint": {
+    "en": "This rule is set individually for this profile."
+  },
+  "Rules_PackageDescriptionLabel": {
+    "en": "Description (optional)"
+  },
+  "Rules_PackageNameLabel": {
+    "en": "Package name"
+  },
+  "Rules_PackagesTab": {
+    "en": "Packages"
+  },
+  "Rules_RegexType": {
+    "en": "Regex"
+  },
+  "Rules_RenameLabel": {
+    "en": "Rename"
+  },
+  "Rules_RenamePackageDialogTitle": {
+    "en": "Rename package"
+  },
+  "Rules_ResetPackageConfirmMessage": {
+    "en": "This restores the original rules of this package, discards your rule edits and rules added here, and resets its rule toggles. Whether the package is enabled for each profile is kept."
+  },
+  "Rules_ResetPackageConfirmTitle": {
+    "en": "Reset package to default?"
+  },
+  "Rules_RuleCountFormat": {
+    "en": "{0} rules"
+  },
+  "Rules_ScopeFormat": {
+    "en": "Settings apply to profile: {0}"
+  },
+  "Rules_SearchPlaceholder": {
+    "en": "Search packages or rules"
+  },
+  "Rules_StatusPackageDisabledFormat": {
+    "en": "Disabled {0} (moved to Disabled packages)"
+  },
+  "Rules_StatusRuleRemoved": {
+    "en": "Rule removed (Reset to default restores built-in rules)"
+  },
+  "Rules_TypeColumn": {
+    "en": "Type"
+  },
+  "Rules_UnnamedLabel": {
+    "en": "(unnamed)"
+  },
+  "Rules_UsedByFormat": {
+    "en": "Used by {0} profiles"
+  },
+  "Rules_ValueColumn": {
+    "en": "Pattern / keyword"
+  },
+  "Rules_WholeWordLabel": {
+    "en": "Whole word"
+  },
+  "Tab_AIDetection": {
+    "en": "AI Detection"
+  },
+  "Tab_Activity": {
+    "en": "Activity"
+  },
+  "Tab_Proxy": {
+    "en": "Proxy"
+  },
+  "Tab_Rules": {
+    "en": "Rules"
+  },
+  "Test_AllowlistedHeader": {
+    "en": "Kept by allowlist"
+  },
+  "Test_IncludeAiLabel": {
+    "en": "Include AI model detections"
+  },
+  "Test_InputPlaceholder": {
+    "en": "Paste sample text to test rules and allowlist (nothing is sent over the network)"
+  },
+  "Test_OutputPlaceholder": {
+    "en": "Redacted preview"
+  },
+  "Test_PanelTitle": {
+    "en": "Test rules"
+  },
+  "Test_RedactedHeader": {
+    "en": "Redacted"
+  },
+  "Test_RunButton": {
+    "en": "Run test"
+  },
   "AppDescription": {
     "af": "PII-beskermingsprossie vir AI-verkeer",
     "ar": "وكيل حماية حركة المرور بالذكاء الاصطناعي (PII).",

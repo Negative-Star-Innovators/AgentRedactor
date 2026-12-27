@@ -1,6 +1,826 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Allowlist_BroadMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This entry is very short or matches common short strings and could stop many things from being redacted. Add it anyway?"
+          }
+        }
+      }
+    },
+    "Allowlist_BroadTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Broad allowlist entry"
+          }
+        }
+      }
+    },
+    "Allowlist_EnableMasterLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable allowlist for this profile"
+          }
+        }
+      }
+    },
+    "Allowlist_Intro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowlisted values are never redacted, even when a rule or the AI model matches them. Allowlist is per profile."
+          }
+        }
+      }
+    },
+    "Allowlist_NotePlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note (optional)"
+          }
+        }
+      }
+    },
+    "Allowlist_OffStatus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowlist is currently off for this profile."
+          }
+        }
+      }
+    },
+    "Allowlist_OverlapHint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If an allowlisted value is part of a larger match (for example an email address), that whole larger match is kept."
+          }
+        }
+      }
+    },
+    "Allowlist_ValuePlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text or regex to keep unredacted"
+          }
+        }
+      }
+    },
+    "Common_Discard" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard"
+          }
+        }
+      }
+    },
+    "Common_Save" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Profile_UnsavedChangesMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have unsaved changes to the proxy or prompt settings. Save them before switching profile?"
+          }
+        }
+      }
+    },
+    "Profile_UnsavedChangesTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unsaved changes"
+          }
+        }
+      }
+    },
+    "Rules_AddToLabelFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to package: {0}"
+          }
+        }
+      }
+    },
+    "Rules_AllowlistTab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowlist"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinBadge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built-in"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinPackCloudDesc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High-signal API key prefixes from cloud, AI, and developer platforms."
+          }
+        }
+      }
+    },
+    "Rules_BuiltinPackCloudName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloud & AI API Keys"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinPackFinDesc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97."
+          }
+        }
+      }
+    },
+    "Rules_BuiltinPackFinName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Financial Cards & IBAN"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinPackGovDesc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "National ID formats from multiple countries (opt-in). Each country rule can be toggled individually."
+          }
+        }
+      }
+    },
+    "Rules_BuiltinPackGovName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Government IDs"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinPackKeysDesc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PEM private keys, bearer tokens, JWTs, and labeled secret assignments."
+          }
+        }
+      }
+    },
+    "Rules_BuiltinPackKeysName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private Keys & Credentials"
+          }
+        }
+      }
+    },
+    "Rules_CaseSensitiveLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Case sensitive"
+          }
+        }
+      }
+    },
+    "Rules_CustomBadge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        }
+      }
+    },
+    "Rules_CustomizedBadge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modified"
+          }
+        }
+      }
+    },
+    "Rules_DeletePackageConfirmMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This deletes the package and its rules for all profiles that use it. This cannot be undone."
+          }
+        }
+      }
+    },
+    "Rules_DeletePackageConfirmTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete rule package?"
+          }
+        }
+      }
+    },
+    "Rules_DeletePackageLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete package"
+          }
+        }
+      }
+    },
+    "Rules_DisabledGroupFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disabled packages ({0})"
+          }
+        }
+      }
+    },
+    "Rules_DuplicateAsCustomLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate as custom package"
+          }
+        }
+      }
+    },
+    "Rules_EnabledGroupFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enabled ({0})"
+          }
+        }
+      }
+    },
+    "Rules_ExportButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export..."
+          }
+        }
+      }
+    },
+    "Rules_ExportSavedFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exported package to {0}"
+          }
+        }
+      }
+    },
+    "Rules_IgnoreCaseLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignore case"
+          }
+        }
+      }
+    },
+    "Rules_ImportAsNewOption" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import as a new copy"
+          }
+        }
+      }
+    },
+    "Rules_ImportBuiltinNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A built-in package cannot be replaced by import. It can be imported as an editable custom copy."
+          }
+        }
+      }
+    },
+    "Rules_ImportButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import..."
+          }
+        }
+      }
+    },
+    "Rules_ImportConfirmFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import package \"{0}\" ({1} rules)?"
+          }
+        }
+      }
+    },
+    "Rules_ImportDialogTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import rule package"
+          }
+        }
+      }
+    },
+    "Rules_ImportEnableCheckboxFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable for profile: {0}"
+          }
+        }
+      }
+    },
+    "Rules_ImportFailedTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package could not be imported"
+          }
+        }
+      }
+    },
+    "Rules_ImportReplaceOptionFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace existing custom package ({0})"
+          }
+        }
+      }
+    },
+    "Rules_InvalidPackageFileTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid package file"
+          }
+        }
+      }
+    },
+    "Rules_KeywordType" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keyword"
+          }
+        }
+      }
+    },
+    "Rules_MoveDown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move down"
+          }
+        }
+      }
+    },
+    "Rules_MoveUp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move up"
+          }
+        }
+      }
+    },
+    "Rules_NameColumn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Rules_NameOptionalPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name (optional)"
+          }
+        }
+      }
+    },
+    "Rules_NewPackageButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New package"
+          }
+        }
+      }
+    },
+    "Rules_NewPackageDialogTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New rule package"
+          }
+        }
+      }
+    },
+    "Rules_OptionsColumn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options"
+          }
+        }
+      }
+    },
+    "Rules_OverrideHint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This rule is set individually for this profile."
+          }
+        }
+      }
+    },
+    "Rules_PackageDescriptionLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description (optional)"
+          }
+        }
+      }
+    },
+    "Rules_PackageNameLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package name"
+          }
+        }
+      }
+    },
+    "Rules_PackagesTab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packages"
+          }
+        }
+      }
+    },
+    "Rules_RegexType" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regex"
+          }
+        }
+      }
+    },
+    "Rules_RenameLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
+          }
+        }
+      }
+    },
+    "Rules_RenamePackageDialogTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename package"
+          }
+        }
+      }
+    },
+    "Rules_ResetPackageConfirmMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This restores the original rules of this package, discards your rule edits and rules added here, and resets its rule toggles. Whether the package is enabled for each profile is kept."
+          }
+        }
+      }
+    },
+    "Rules_ResetPackageConfirmTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset package to default?"
+          }
+        }
+      }
+    },
+    "Rules_RuleCountFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{0} rules"
+          }
+        }
+      }
+    },
+    "Rules_ScopeFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings apply to profile: {0}"
+          }
+        }
+      }
+    },
+    "Rules_SearchPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search packages or rules"
+          }
+        }
+      }
+    },
+    "Rules_StatusPackageDisabledFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disabled {0} (moved to Disabled packages)"
+          }
+        }
+      }
+    },
+    "Rules_StatusRuleRemoved" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rule removed (Reset to default restores built-in rules)"
+          }
+        }
+      }
+    },
+    "Rules_TypeColumn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        }
+      }
+    },
+    "Rules_UnnamedLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(unnamed)"
+          }
+        }
+      }
+    },
+    "Rules_UsedByFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used by {0} profiles"
+          }
+        }
+      }
+    },
+    "Rules_ValueColumn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pattern / keyword"
+          }
+        }
+      }
+    },
+    "Rules_WholeWordLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole word"
+          }
+        }
+      }
+    },
+    "Tab_AIDetection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI Detection"
+          }
+        }
+      }
+    },
+    "Tab_Activity" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activity"
+          }
+        }
+      }
+    },
+    "Tab_Proxy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxy"
+          }
+        }
+      }
+    },
+    "Tab_Rules" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules"
+          }
+        }
+      }
+    },
+    "Test_AllowlistedHeader" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kept by allowlist"
+          }
+        }
+      }
+    },
+    "Test_IncludeAiLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include AI model detections"
+          }
+        }
+      }
+    },
+    "Test_InputPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste sample text to test rules and allowlist (nothing is sent over the network)"
+          }
+        }
+      }
+    },
+    "Test_OutputPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redacted preview"
+          }
+        }
+      }
+    },
+    "Test_PanelTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test rules"
+          }
+        }
+      }
+    },
+    "Test_RedactedHeader" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redacted"
+          }
+        }
+      }
+    },
+    "Test_RunButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run test"
+          }
+        }
+      }
+    },
     " " : {
       "comment" : "A space.",
       "isCommentAutoGenerated" : true

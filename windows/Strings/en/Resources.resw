@@ -737,4 +737,251 @@
   <data name="Prompt_SaveError.Text" xml:space="preserve">
     <value>Could not save the prompt. The engine did not accept the update.</value>
   </data>
+
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proxy</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Rules</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>AI Detection</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Settings apply to profile: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Built-in</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Rules_CustomizedBadge" xml:space="preserve">
+    <value>Modified</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Used by {0} profiles</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} rules</value>
+  </data>
+  <data name="Rules_StatusPackageDisabledFormat" xml:space="preserve">
+    <value>Disabled {0} (moved to Disabled packages)</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Rule removed (Reset to default restores built-in rules)</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Packages</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Allowlist</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Enabled ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Disabled packages ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>New package</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Import...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Export...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Search packages or rules</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Add to package: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Pattern / keyword</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Name (optional)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(unnamed)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Keyword</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Whole word</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Ignore case</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Case sensitive</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Delete package</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Duplicate as custom package</value>
+  </data>
+  <data name="Rules_ResetPackageConfirmTitle" xml:space="preserve">
+    <value>Reset package to default?</value>
+  </data>
+  <data name="Rules_ResetPackageConfirmMessage" xml:space="preserve">
+    <value>This restores the original rules of this package, discards your rule edits and rules added here, and resets its rule toggles. Whether the package is enabled for each profile is kept.</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Delete rule package?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>This deletes the package and its rules for all profiles that use it. This cannot be undone.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>New rule package</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Rename package</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Package name</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Description (optional)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>This rule is set individually for this profile.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Import rule package</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Import package "{0}" ({1} rules)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Enable for profile: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Import as a new copy</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Replace existing custom package ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>A built-in package cannot be replaced by import. It can be imported as an editable custom copy.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Package could not be imported</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Invalid package file</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Exported package to {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Allowlisted values are never redacted, even when a rule or the AI model matches them. Allowlist is per profile.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>If an allowlisted value is part of a larger match (for example an email address), that whole larger match is kept.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Enable allowlist for this profile</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Allowlist is currently off for this profile.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Text or regex to keep unredacted</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Note (optional)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Broad allowlist entry</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>This entry is very short or matches common short strings and could stop many things from being redacted. Add it anyway?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Test rules</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Paste sample text to test rules and allowlist (nothing is sent over the network)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Include AI model detections</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Run test</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Redacted preview</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Redacted</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Kept by allowlist</value>
+  </data>
+  <data name="Rules_BuiltinPackCloudName" xml:space="preserve">
+    <value>Cloud &amp; AI API Keys</value>
+  </data>
+  <data name="Rules_BuiltinPackCloudDesc" xml:space="preserve">
+    <value>High-signal API key prefixes from cloud, AI, and developer platforms.</value>
+  </data>
+  <data name="Rules_BuiltinPackKeysName" xml:space="preserve">
+    <value>Private Keys &amp; Credentials</value>
+  </data>
+  <data name="Rules_BuiltinPackKeysDesc" xml:space="preserve">
+    <value>PEM private keys, bearer tokens, JWTs, and labeled secret assignments.</value>
+  </data>
+  <data name="Rules_BuiltinPackFinName" xml:space="preserve">
+    <value>Financial Cards &amp; IBAN</value>
+  </data>
+  <data name="Rules_BuiltinPackFinDesc" xml:space="preserve">
+    <value>Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97.</value>
+  </data>
+  <data name="Rules_BuiltinPackGovName" xml:space="preserve">
+    <value>Government IDs</value>
+  </data>
+  <data name="Rules_BuiltinPackGovDesc" xml:space="preserve">
+    <value>National ID formats from multiple countries (opt-in). Each country rule can be toggled individually.</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>You have unsaved changes to the proxy or prompt settings. Save them before switching profile?</value>
+  </data>
 </root>
