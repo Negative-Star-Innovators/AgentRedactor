@@ -344,9 +344,9 @@ void MainWindow::buildUi() {
     reportProblemBtn_ = new QPushButton(topBar);
     reportProblemBtn_->setObjectName(QStringLiteral("reportProblemButton"));
 
-    for (QPushButton* b : {topProxyBtn_, topRulesBtn_, topAiBtn_, topActivityBtn_, settingsBtn_}) {
-        b->setCheckable(true);
-    }
+    // Plain (non-checkable) push buttons: Qt maps checkable QPushButton to AT-SPI
+    // role "check box", which exposes Toggle instead of Press. Plain buttons give
+    // assistive tech the proper button role + Press action and fire `clicked`.
     settingsBtn_->setProperty("topRightTab", true);
     topBarLayout->addWidget(topProxyBtn_);
     topBarLayout->addWidget(topRulesBtn_);
@@ -780,12 +780,13 @@ void MainWindow::selectMainTab(int index) {
     if (index != 4) lastContentTab_ = index;
     activeMainTab_ = index;
     mainTabsStack_->setCurrentIndex(index);
-    QSignalBlocker b0(topProxyBtn_), b1(topRulesBtn_), b2(topAiBtn_), b3(topActivityBtn_), b4(settingsBtn_);
-    topProxyBtn_->setChecked(index == 0);
-    topRulesBtn_->setChecked(index == 1);
-    topAiBtn_->setChecked(index == 2);
-    topActivityBtn_->setChecked(index == 3);
-    settingsBtn_->setChecked(index == 4);
+    const std::array<QPushButton*, 5> tabs = {topProxyBtn_, topRulesBtn_, topAiBtn_, topActivityBtn_, settingsBtn_};
+    for (size_t i = 0; i < tabs.size(); ++i) {
+        const bool sel = static_cast<int>(i) == index;
+        tabs[i]->setStyleSheet(sel
+            ? QStringLiteral("QPushButton { background-color: palette(highlight); color: palette(highlighted-text); border-radius: 4px; padding: 6px 12px; font-weight: bold; }")
+            : QStringLiteral("QPushButton { border-radius: 4px; padding: 6px 12px; }"));
+    }
     if (index == 1 && !isRulesRowEditing()) {
         loadPackagesOverview(true);
         loadAllowlist();

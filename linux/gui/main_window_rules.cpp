@@ -124,11 +124,10 @@ void MainWindow::buildRulesPage() {
     auto* subBar = new QHBoxLayout;
     rulesPackagesSubBtn_ = new QPushButton(tr("Packages"), rulesPage_);
     rulesPackagesSubBtn_->setObjectName(QStringLiteral("rulesPackagesSubTab"));
-    rulesPackagesSubBtn_->setCheckable(true);
-    rulesPackagesSubBtn_->setChecked(true);
+    rulesPackagesSubBtn_->setCheckable(false);
     rulesAllowlistSubBtn_ = new QPushButton(tr("Allowlist"), rulesPage_);
     rulesAllowlistSubBtn_->setObjectName(QStringLiteral("rulesAllowlistSubTab"));
-    rulesAllowlistSubBtn_->setCheckable(true);
+    rulesAllowlistSubBtn_->setCheckable(false);
     connect(rulesPackagesSubBtn_, &QPushButton::clicked, this, [this] { showRulesSubTab(0); });
     connect(rulesAllowlistSubBtn_, &QPushButton::clicked, this, [this] { showRulesSubTab(1); });
     subBar->addWidget(rulesPackagesSubBtn_);
@@ -410,12 +409,7 @@ void MainWindow::buildRulesPage() {
     pageLayout->addWidget(testBox);
 
     // Wiring.
-    connect(rulesPackagesSubBtn_, &QPushButton::toggled, this, [this](bool on) {
-        if (on) rulesAllowlistSubBtn_->setChecked(false);
-    });
-    connect(rulesAllowlistSubBtn_, &QPushButton::toggled, this, [this](bool on) {
-        if (on) rulesPackagesSubBtn_->setChecked(false);
-    });
+
 
     connect(packageSearchBox_, &QLineEdit::textChanged, this, [this] { renderPackageList(); });
     connect(packageList_, &QListWidget::currentItemChanged, this, [this](QListWidgetItem* cur, QListWidgetItem*) {
@@ -511,8 +505,10 @@ void MainWindow::showRulesSubTab(int index) {
     rulesSubTab_ = index;
     if (!rulesSubStack_) return;
     rulesSubStack_->setCurrentIndex(index);
-    rulesPackagesSubBtn_->setChecked(index == 0);
-    rulesAllowlistSubBtn_->setChecked(index == 1);
+    rulesPackagesSubBtn_->setStyleSheet(index == 0
+        ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }") : QString());
+    rulesAllowlistSubBtn_->setStyleSheet(index == 1
+        ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }") : QString());
     newPackageBtn_->setVisible(index == 0);
     importPackageBtn_->setVisible(index == 0);
     exportPackageBtn_->setVisible(index == 0);

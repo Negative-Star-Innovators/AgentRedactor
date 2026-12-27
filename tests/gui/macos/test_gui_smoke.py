@@ -20,8 +20,16 @@ def test_profile_lifecycle_and_close_reopen(app: MacAppProcess) -> None:
     gui_driver.click(app.pid, "profiles.add")
     gui_driver.wait_until("profile added", lambda: app.api("GET", "/profiles"),
                           lambda profiles: len(profiles) == 2)
-    gui_driver.click(app.pid, "profiles.remove")
-    gui_driver.click_title(app.pid, "Remove Profile")
+    deadline = time.monotonic() + 30
+    while True:
+        gui_driver.click(app.pid, "profiles.remove")
+        try:
+            gui_driver.click_title(app.pid, "Remove Profile")
+            break
+        except RuntimeError:
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(0.5)
     gui_driver.wait_until("profile removed", lambda: app.api("GET", "/profiles"),
                           lambda profiles: len(profiles) == 1)
 

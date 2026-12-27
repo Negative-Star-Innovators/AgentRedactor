@@ -74,10 +74,43 @@ func checkboxValue(_ element: AXUIElement) -> Bool? {
     return nil
 }
 
+func elementCenter(_ element: AXUIElement) -> CGPoint? {
+    guard let posObj = attribute(element, kAXPositionAttribute),
+          let sizeObj = attribute(element, kAXSizeAttribute) else { return nil }
+    var pos = CGPoint.zero
+    var size = CGSize.zero
+    guard AXValueGetValue(posObj as! AXValue, .cgPoint, &pos),
+          AXValueGetValue(sizeObj as! AXValue, .cgSize, &size) else { return nil }
+    return CGPoint(x: pos.x + size.width / 2, y: pos.y + size.height / 2)
+}
+
+func fallbackMouseClick(_ element: AXUIElement, _ description: String) throws {
+    _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
+    var pid: pid_t = 0
+    AXUIElementGetPid(element, &pid)
+    if pid > 0 {
+        NSRunningApplication(processIdentifier: pid)?.activate(options: [.activateAllWindows])
+    }
+    Thread.sleep(forTimeInterval: 0.2)
+    guard let center = elementCenter(element) else {
+        throw HelperError.actionFailed(description, AXError(rawValue: -25200)!)
+    }
+    let src = CGEventSource(stateID: .hidSystemState)
+    guard let down = CGEvent(mouseEventSource: src, mouseType: .leftMouseDown, mouseCursorPosition: center, mouseButton: .left),
+          let up = CGEvent(mouseEventSource: src, mouseType: .leftMouseUp, mouseCursorPosition: center, mouseButton: .left) else {
+        throw HelperError.actionFailed(description, AXError(rawValue: -25200)!)
+    }
+    down.post(tap: .cghidEventTap)
+    Thread.sleep(forTimeInterval: 0.06)
+    up.post(tap: .cghidEventTap)
+}
+
 func press(_ element: AXUIElement, _ description: String) throws {
     _ = AXUIElementPerformAction(element, "AXScrollToVisible" as CFString)
+    Thread.sleep(forTimeInterval: 0.08)
     let result = AXUIElementPerformAction(element, kAXPressAction as CFString)
-    guard result == .success else { throw HelperError.actionFailed(description, result) }
+    if result == .success { return }
+    try fallbackMouseClick(element, description)
 }
 
 func coreAuthApplication() -> AXUIElement? {

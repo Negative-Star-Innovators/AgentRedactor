@@ -364,6 +364,7 @@ struct RulesView: View {
         Card("Add rule") {
             HStack(spacing: 8) {
                 typeChoiceButton(isKeywordChoice: true, currentKeyword: $newRuleIsKeyword, idKeyword: "rules.new.type.keyword", idRegex: "rules.new.type.regex")
+                typeChoiceButton(isKeywordChoice: false, currentKeyword: $newRuleIsKeyword, idKeyword: "rules.new.type.keyword", idRegex: "rules.new.type.regex")
                 if let meta = appState.packageDetailMeta {
                     Text(LocFormat("Rules_AddToLabelFormat", meta.displayName))
                         .font(.callout)
@@ -442,6 +443,7 @@ struct RulesView: View {
             Card("Allowlist") {
                 HStack(spacing: 8) {
                     typeChoiceButton(isKeywordChoice: true, currentKeyword: $allowIsKeyword, idKeyword: "allowlist.type.keyword", idRegex: "allowlist.type.regex")
+                    typeChoiceButton(isKeywordChoice: false, currentKeyword: $allowIsKeyword, idKeyword: "allowlist.type.keyword", idRegex: "allowlist.type.regex")
                     TextField(LocString("Allowlist_ValuePlaceholder"), text: $allowValue)
                         .textFieldStyle(.roundedBorder)
                         .accessibilityIdentifier("allowlist.new.value")
