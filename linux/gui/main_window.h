@@ -1,13 +1,11 @@
 #pragma once
 
-// Linux mirror of windows/MainWindow + HomePage: a single window with a
-// profile sidebar and per-profile cards on page 0 (quick start, profile,
-// regex, keywords, AI detection, statistics, session redactions, prompt),
-// a global Settings page in the right-pane stack (language, start on
-// boot, password, logs, updates), lock overlay at central index 1, the blocking
-// model-download dialog, close-to-tray and the inactivity re-lock. All strings go through tr(); retranslateUi()
-// applies language changes live (TranslatorLoader drives
-// QEvent::LanguageChange).
+// Linux persistent top-tab shell: Proxy, Rules, AI Detection, Activity on the
+// left of a top bar and Settings (top-right tab) + Report a problem (button)
+// on the right, above a compact profile rail and a 5-page main QStackedWidget.
+// Page 1 of centralStack_ remains the lock overlay so it covers the whole
+// shell including the top bar. All settings/rule changes go to the engine's
+// scoped control API; MainWindow never computes redaction rules locally.
 
 #include <QMainWindow>
 #include <QList>
@@ -34,6 +32,7 @@ class QListWidget;
 class QPlainTextEdit;
 class QProgressBar;
 class QPushButton;
+class QRadioButton;
 class QShowEvent;
 class QHideEvent;
 class QStackedLayout;
@@ -47,11 +46,9 @@ public:
     MainWindow(AppState* appState, TrayIcon* tray, TranslatorLoader* translator,
         bool trayOnly, QWidget* parent = nullptr);
 
-    // Show/raise the window and enforce the lock state (tray Open, launch).
     void openWindow();
 
 public slots:
-    // Tray menu entry points.
     void onStartOnBootToggled(bool checked);
     void onQuitRequested();
 
@@ -81,9 +78,6 @@ private slots:
     void onCopyUrl();
     void onToggleApiKeyVisible(bool visible);
 
-    void onAddRegex();
-    void onAddKeyword();
-
     void onRequirePasswordToggled(bool checked);
     void onUnlockClicked();
 
@@ -99,72 +93,89 @@ private slots:
     void onLanguageSelected(int index);
 
 private:
-    // Loading/saving
     void reloadProfiles(bool keepSelection);
     void loadProfileIntoForm(int index);
-    json gatherProfileFromForm();
-    bool validateForm(QString& error, bool& httpWarning);
+    bool validateProxyForm(QString& error, bool& httpWarning);
     QString selectedProfileId() const;
     json* selectedProfile();
-    // Pending-edit protection (Windows HomePage formDirty_ parity): the four
-    // profile text fields keep uncommitted edits until the user Saves. A row
-    // mutation that rebuilds the whole form (reloadProfiles) must preserve
-    // them, so snapshot the fields before the reload and restore them after:
-    // savePendingFormText returns false when the form is clean (nothing to
-    // restore, and the reload's values are authoritative).
-    std::array<QString, 4> savePendingFormText() const;
-    void restorePendingFormText(const std::array<QString, 4>& fields,
-        bool wasDirty);
 
-    // Lock overlay
+    std::array<QString, 4> savePendingFormText() const;
+    void restorePendingFormText(const std::array<QString, 4>& fields, bool wasDirty);
+
+    void selectMainTab(int index);
+    void saveAiSettings();
+
     void ensureLockState(bool allowPrompt);
     void showLockOverlay();
     void hideLockOverlay();
-    bool isProtected() const;   // settings.masterPasswordEnabled
-    bool isUnlocked() const;    // status.unlocked
+    bool isProtected() const;
+    bool isUnlocked() const;
 
-    // Model download
     void updateModelDownloadDialog();
 
-    // UI construction
     void buildUi();
     void retranslateUi();
-    void setCardsEnabled(bool enabled);
-
-    // Colored "Port N is available / already in use" hint under the Port box
-    // (mirrors Windows HomePage::UpdateProxyStatus).
     void updatePortStatus();
-
-    // Re-render the Statistics card label from the selected profile's cached
-    // stats (mirrors Windows HomePage::UpdateStats). Called by both the status
-    // poll and a language change so the localized text follows tr().
     void refreshStats();
-
-    // Make both language selectors (Settings-combo + tray submenu) reflect the
-    // same effective tag, so a change from either source is echoed immediately
-    // without waiting for the settings-poll round-trip.
     void syncLanguageSelectors(const QString& tag);
 
-    // PII type display label (translated; English source matches the
-    // PII_Type_<type> values in the Windows resw catalogs).
     static QString piiTypeLabel(const std::wstring& type);
+
+    // Rules tab (implemented in main_window_rules.cpp).
+    void buildRulesPage();
+    void retranslateRulesUi();
+    void showRulesSubTab(int index);
+    void updateQuickStartUi(bool expanded, bool persist);
+    void loadPackagesOverview(bool preserveSelection = true);
+    void renderPackageList();
+    void loadPackageDetail(const std::string& pkgId);
+    void renderRuleRows();
+    void updateAddRuleFormForType();
+    void loadAllowlist();
+    void renderAllowlistRows();
+    void updateAllowAddFormForType();
+    void onTogglePackageForProfile(bool enabled);
+    void onMoveSelectedPackage(int delta);
+    void onNewPackage();
+    void onRenamePackage();
+    void onDuplicatePackage();
+    void onDeletePackage();
+    void onResetPackage();
+    void onExportPackage();
+    void onImportPackage();
+    void onAddRuleFromForm();
+    void onToggleAllowlistMaster(bool on);
+    void onAddAllowlistFromForm();
+    void onRunTestRules();
+    void onToggleDisabledPackagesGroup();
+    void onToggleTestRulesPanel();
+    bool isRulesRowEditing() const;
+    QString packageDisplayName(const json& meta) const;
+    QString packageDescriptionText(const json& meta) const;
+    bool ruleApiGet(const std::wstring& path, json& out);
+    bool ruleApiPost(const std::wstring& path, const json& body, json& out, bool showError = true);
+    bool ruleApiPut(const std::wstring& path, const json& body, json& out, bool showError = true);
+    bool ruleApiDelete(const std::wstring& path, json& out, bool showError = true);
+    std::wstring rulesProfileWid() const;
 
     AppState* appState_ = nullptr;
     TrayIcon* tray_ = nullptr;
     TranslatorLoader* translator_ = nullptr;
 
-    // Central lock stack: page 0 = content, page 1 = lock overlay. The right
-    // pane switches between main cards and Settings; the profile sidebar is
-    // hidden while Settings is open (Back restores it and the saved sizes).
     QStackedLayout* centralStack_ = nullptr;
-    QStackedWidget* rightStack_ = nullptr;
+    QStackedWidget* mainTabsStack_ = nullptr;
     QWidget* settingsPage_ = nullptr;
     QLabel* settingsTitleLabel_ = nullptr;
     QWidget* sidebarPanel_ = nullptr;
     QSplitter* mainSplitter_ = nullptr;
-    QList<int> splitterSizesBeforeSettings_;
+    int activeMainTab_ = 0;
+    int lastContentTab_ = 0;
 
-    // Sidebar
+    QPushButton* topProxyBtn_ = nullptr;
+    QPushButton* topRulesBtn_ = nullptr;
+    QPushButton* topAiBtn_ = nullptr;
+    QPushButton* topActivityBtn_ = nullptr;
+
     QLabel* profilesHeader_ = nullptr;
     QListWidget* profileList_ = nullptr;
     QPushButton* addProfileBtn_ = nullptr;
@@ -172,12 +183,15 @@ private:
     QPushButton* settingsBtn_ = nullptr;
     QPushButton* reportProblemBtn_ = nullptr;
 
-    // Quick start card
     QLabel* quickStep1Label_ = nullptr;
     QLabel* quickStep2Label_ = nullptr;
     QLabel* quickStep3Label_ = nullptr;
+    QPushButton* quickStartToggleBtn_ = nullptr;
+    QWidget* quickStartBody_ = nullptr;
+    bool quickStartExpanded_ = true;
+    bool quickStartLoaded_ = false;
+    bool uiSettingsGuard_ = false;
 
-    // Profile card
     QLabel* aliasLabel_ = nullptr;
     QLabel* portLabel_ = nullptr;
     QLabel* urlLabel_ = nullptr;
@@ -192,8 +206,8 @@ private:
     QCheckBox* showKeyCheck_ = nullptr;
     QPushButton* copyUrlBtn_ = nullptr;
     QPushButton* saveBtn_ = nullptr;
+    QPushButton* discardProxyBtn_ = nullptr;
 
-    // Detection card
     QLabel* confidenceLabel_ = nullptr;
     QLabel* detectionDescLabel_ = nullptr;
     QLabel* detectionSlowLabel_ = nullptr;
@@ -201,86 +215,121 @@ private:
     QLineEdit* confidenceBox_ = nullptr;
     std::vector<std::pair<std::wstring, QCheckBox*>> piiChecks_;
 
-    // Regex / keywords cards (rows owned by layout)
-    QLabel* regexDescLabel_ = nullptr;
-    QLabel* keywordsDescLabel_ = nullptr;
-    QVBoxLayout* regexRows_ = nullptr;
-    QVBoxLayout* keywordRows_ = nullptr;
-    QLineEdit* newRegexBox_ = nullptr;
-    QLineEdit* newKeywordBox_ = nullptr;
-    QCheckBox* newKeywordCaseCheck_ = nullptr;
-
-    // Regex / keywords column headers (Windows RegexHeaderGrid / KeywordHeaderGrid).
-    QWidget* regexHeader_ = nullptr;
-    QLabel* regexEnabledHeader_ = nullptr;
-    QLabel* regexPatternHeader_ = nullptr;
-    QWidget* keywordHeader_ = nullptr;
-    QLabel* keywordEnabledHeader_ = nullptr;
-    QLabel* keywordCaseHeader_ = nullptr;
-    QLabel* keywordKeywordHeader_ = nullptr;
-
-    // Password card
     QCheckBox* requirePasswordCheck_ = nullptr;
 
-    // Statistics card
     QLabel* statsLabel_ = nullptr;
 
-    // Session redactions card
     QLabel* matchesDescLabel_ = nullptr;
     QLabel* matchesEmptyLabel_ = nullptr;
     QListWidget* matchesList_ = nullptr;
 
-    // Logs card
     QCheckBox* loggingCheck_ = nullptr;
     QCheckBox* showSensitiveCheck_ = nullptr;
     QLabel* logsDisclaimerLabel_ = nullptr;
 
-    // Global Settings cards (on the Settings stack page)
     QCheckBox* startOnBootCheck_ = nullptr;
     QComboBox* languageCombo_ = nullptr;
     QPushButton* checkUpdatesBtn_ = nullptr;
     QLabel* updatesVersionLabel_ = nullptr;
 
-    // Prompt notice card (per-profile, bottom of main page)
     QCheckBox* promptEnabledCheck_ = nullptr;
     QPlainTextEdit* promptEdit_ = nullptr;
     QLabel* promptHintLabel_ = nullptr;
     QLabel* promptStatusLabel_ = nullptr;
     QPushButton* promptSaveBtn_ = nullptr;
+    QPushButton* promptDiscardBtn_ = nullptr;
     QPushButton* promptResetBtn_ = nullptr;
 
-    // Self-update (Velopack); nullptr in non-self-release builds.
     AppUpdateManager* updateMgr_ = nullptr;
 
-    // Lock overlay widgets
     QWidget* lockOverlay_ = nullptr;
     QLineEdit* unlockBox_ = nullptr;
     QLabel* unlockError_ = nullptr;
 
-    // Model download dialog widgets (a non-dismissible QDialog)
     QDialog* modelDialog_ = nullptr;
     QLabel* modelStatusLabel_ = nullptr;
     QProgressBar* modelProgress_ = nullptr;
     QPushButton* modelRetryBtn_ = nullptr;
 
     json profiles_ = json::array();
-    // Sentinel forces the first settings snapshot to trigger a full profile
-    // load (a fresh engine's revision can legitimately be 0).
     uint64_t prevProfilesRevision_ = UINT64_MAX;
-    bool loading_ = false;  // suppress dirty-tracking while populating
-    bool dirty_ = false;    // form edited since last load/save
-    bool promptDirty_ = false; // prompt text edited since last load/save (checkbox saves immediately)
+    bool loading_ = false;
+    bool dirty_ = false;        // Proxy connection card has uncommitted edits
+    bool promptDirty_ = false;
     std::string promptLoadedId_;
-    // reloadProfiles re-entry guard: the poll timer (and modal dialogs' nested
-    // event loops) can trigger a reload while one is already rebuilding the
-    // profile list and rows. Re-entry during that teardown is a use-after-free
-    // risk, so a nested call is deferred instead.
     bool reloadingProfiles_ = false;
     bool reloadPending_ = false;
-    bool quitting_ = false; // real quit in progress (vs close-to-tray)
+    bool quitting_ = false;
     bool lockEnforcedOnce_ = false;
 
     QTimer* inactivityTimer_ = nullptr;
     QTimer* lockRetryTimer_ = nullptr;
     QTimer* portStatusTimer_ = nullptr;
+
+    // Rules tab state and widgets.
+    QWidget* rulesPage_ = nullptr;
+    QPushButton* rulesPackagesSubBtn_ = nullptr;
+    QPushButton* rulesAllowlistSubBtn_ = nullptr;
+    QStackedWidget* rulesSubStack_ = nullptr;
+    int rulesSubTab_ = 0;
+
+    QLineEdit* packageSearchBox_ = nullptr;
+    QListWidget* packageList_ = nullptr;
+    QPushButton* disabledGroupBtn_ = nullptr;
+    QPushButton* newPackageBtn_ = nullptr;
+    QPushButton* importPackageBtn_ = nullptr;
+    QPushButton* exportPackageBtn_ = nullptr;
+
+    QLabel* pkgTitleLabel_ = nullptr;
+    QLabel* pkgMetaLabel_ = nullptr;
+    QLabel* pkgDescLabel_ = nullptr;
+    QCheckBox* pkgEnableCheck_ = nullptr;
+    QPushButton* pkgUpBtn_ = nullptr;
+    QPushButton* pkgDownBtn_ = nullptr;
+    QPushButton* renamePackageBtn_ = nullptr;
+    QPushButton* duplicatePackageBtn_ = nullptr;
+    QPushButton* deletePackageBtn_ = nullptr;
+    QPushButton* resetPackageBtn_ = nullptr;
+
+    QWidget* ruleRowsWidget_ = nullptr;
+    QVBoxLayout* ruleRowsLayout_ = nullptr;
+    QLabel* addToLabel_ = nullptr;
+    QRadioButton* addRuleTypeKeyword_ = nullptr;
+    QRadioButton* addRuleTypeRegex_ = nullptr;
+    QLineEdit* newRuleValueBox_ = nullptr;
+    QLineEdit* newRuleNameBox_ = nullptr;
+    QCheckBox* newRuleCaseCheck_ = nullptr;
+    QCheckBox* newRuleWholeWordCheck_ = nullptr;
+    QPushButton* addRuleBtn_ = nullptr;
+    QLabel* rulesStatusLabel_ = nullptr;
+
+    QCheckBox* allowMasterCheck_ = nullptr;
+    QLabel* allowOffStatusLabel_ = nullptr;
+    QRadioButton* allowTypeKeyword_ = nullptr;
+    QRadioButton* allowTypeRegex_ = nullptr;
+    QLineEdit* allowNewValueBox_ = nullptr;
+    QLineEdit* allowNewNameBox_ = nullptr;
+    QCheckBox* allowNewCaseCheck_ = nullptr;
+    QCheckBox* allowNewWholeCheck_ = nullptr;
+    QPushButton* allowAddBtn_ = nullptr;
+    QWidget* allowRowsWidget_ = nullptr;
+    QVBoxLayout* allowRowsLayout_ = nullptr;
+
+    QPushButton* testRulesToggleBtn_ = nullptr;
+    QWidget* testRulesBody_ = nullptr;
+    QPlainTextEdit* testInputEdit_ = nullptr;
+    QCheckBox* testIncludeAiCheck_ = nullptr;
+    QPushButton* testRunBtn_ = nullptr;
+    QPlainTextEdit* testOutputEdit_ = nullptr;
+    QLabel* testSummaryLabel_ = nullptr;
+
+    json packagesOverview_ = json::array();
+    std::string selectedPackageId_;
+    json packageDetailMeta_ = json::object();
+    json packageDetailRules_ = json::array();
+    json allowlistEntries_ = json::array();
+    bool allowlistEnabled_ = true;
+    bool disabledPackagesExpanded_ = false;
+    bool testRulesExpanded_ = false;
+    bool rulesLoading_ = false;
 };

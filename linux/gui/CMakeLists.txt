@@ -66,6 +66,7 @@ add_executable(agentredactor-gui
     autostart.cpp
     desktop_integration.cpp
     main_window.cpp
+    main_window_rules.cpp
     password_dialog.cpp
     support_report_dialog.cpp
     theme.cpp

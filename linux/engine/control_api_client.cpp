@@ -35,7 +35,7 @@ bool ControlApiClient::Connect(const std::filesystem::path& configDir) {
 bool ControlApiClient::Get(const std::wstring& path, json& out) const {
     long status = 0;
     std::string body;
-    if (!Request(L"GET", path, nullptr, status, body) || status != 200) return false;
+    if (!Request(L"GET", path, nullptr, status, body) || status < 200 || status >= 300) return false;
     try {
         out = json::parse(body);
     } catch (...) {
@@ -48,36 +48,40 @@ bool ControlApiClient::Post(const std::wstring& path, const json& body, json* ou
     std::string payload = body.dump();
     long status = 0;
     std::string respBody;
-    if (!Request(L"POST", path, &payload, status, respBody) || status != 200) return false;
-    if (out) {
-        try {
-            *out = json::parse(respBody);
-        } catch (...) {
-            return false;
-        }
-    }
-    return true;
+    if (!Request(L"POST", path, &payload, status, respBody)) return false;
+    json parsed = json::object();
+    try { parsed = json::parse(respBody); } catch (...) { parsed = json::object({{"error", respBody}}); }
+    bool ok = (status >= 200 && status < 300);
+    if (!ok) parsed["_http_status"] = status;
+    if (out) *out = parsed;
+    return ok;
 }
 
 bool ControlApiClient::Put(const std::wstring& path, const json& body, json* out) const {
     std::string payload = body.dump();
     long status = 0;
     std::string respBody;
-    if (!Request(L"PUT", path, &payload, status, respBody) || status != 200) return false;
-    if (out) {
-        try {
-            *out = json::parse(respBody);
-        } catch (...) {
-            return false;
-        }
-    }
-    return true;
+    if (!Request(L"PUT", path, &payload, status, respBody)) return false;
+    json parsed = json::object();
+    try { parsed = json::parse(respBody); } catch (...) { parsed = json::object({{"error", respBody}}); }
+    bool ok = (status >= 200 && status < 300);
+    if (!ok) parsed["_http_status"] = status;
+    if (out) *out = parsed;
+    return ok;
 }
 
-bool ControlApiClient::Delete(const std::wstring& path) const {
+bool ControlApiClient::Delete(const std::wstring& path, json* out) const {
     long status = 0;
     std::string body;
-    return Request(L"DELETE", path, nullptr, status, body) && status == 200;
+    bool sent = Request(L"DELETE", path, nullptr, status, body);
+    json parsed = json::object();
+    if (sent) {
+        try { parsed = json::parse(body); } catch (...) { parsed = json::object({{"error", body}}); }
+    }
+    bool ok = sent && status >= 200 && status < 300;
+    if (!ok) parsed["_http_status"] = status;
+    if (out) *out = parsed;
+    return ok;
 }
 
 bool ControlApiClient::UnlockWithPassword(const std::wstring& password) const {
