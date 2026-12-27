@@ -358,7 +358,7 @@ async def test_gui_language_dropdown_switch_no_crash(gui_app: GuiAppProcess) -> 
         )
         await asyncio.sleep(0.4)
 
-    click("SettingsBackButton")
+    click("TopTab_Proxy")
     assert get_is_enabled("PromptSaveBtn") is True
 
 
@@ -380,7 +380,7 @@ async def test_gui_settings_navigation_and_prompt_card(
     assert get_is_enabled("ShowSensitiveCheck") is True
 
     # Back returns to the profile page with the Prompt card at the bottom.
-    click("SettingsBackButton")
+    click("TopTab_Proxy")
     custom_prompt = "E2E custom prompt notice: copy placeholders exactly."
     set_text("PromptTextBox", custom_prompt)
     click("PromptSaveBtn")
@@ -418,7 +418,7 @@ async def test_gui_settings_navigation_and_prompt_card(
         "settings.json prompt_enabled did not turn false on checkbox click"
     )
     click("SettingsButton")
-    click("SettingsBackButton")
+    click("TopTab_Proxy")
     assert get_is_checked("PromptEnableCheck") is False, (
         "PromptEnableCheck reverted to enabled after Settings round-trip"
     )

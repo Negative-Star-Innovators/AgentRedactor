@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
-HELPER_EXE = (
+HELPER_EXE = Path(os.environ["AGENTREDACTOR_FLAUI_HELPER"]) if os.environ.get("AGENTREDACTOR_FLAUI_HELPER") else (
     PROJECT_ROOT
     / "tests"
     / "gui"
@@ -650,3 +650,29 @@ def click_tray_icon() -> None:
 def quit_app() -> None:
     """Terminate the AgentRedactor process."""
     _run_helper("quit")
+
+
+
+def click_top_tab(name: str) -> None:
+    """Select a persistent top tab: Proxy, Rules, AIDetection, Activity."""
+    click(f"TopTab_{name}")
+
+
+def click_rules_subtab(name: str) -> None:
+    """Switch Rules sub-tab: Packages or Allowlist."""
+    click(f"RulesSubTab_{name}")
+
+
+def select_custom_rules_package() -> None:
+    """Ensure Rules -> Packages and select the default Custom rules package."""
+    _run_helper("select-package", "--package-id", "user.custom.default", timeout=30)
+
+
+def select_package(package_id: str) -> None:
+    """Select a package by id in Rules -> Packages."""
+    _run_helper("select-package", "--package-id", package_id, timeout=30)
+
+
+def get_text(automation_id: str) -> str:
+    """Return the current text of a TextBox or TextBlock."""
+    return _run_helper("get-text", "--id", automation_id).rstrip("\r\n")

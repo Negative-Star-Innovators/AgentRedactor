@@ -273,8 +273,13 @@ async def test_gui_unlock_restores_sensitive_fields_before_save(
         profiles = api(user_data_backup, "GET", "/profiles")
         assert len(profiles) == 1
         assert profiles[0]["use_openai_model"] is False
-        assert profiles[0]["keywords"][0]["text"] == "Unlock keyword"
-        assert profiles[0]["regex_patterns"][0]["pattern"] == r"\bUNLOCK-\d{5}\b"
+        detail = api(
+            user_data_backup, "GET",
+            f"/packages/user.custom.default?profile={profiles[0]['id']}",
+        )
+        values = [r.get("value", "") for r in detail.get("rules", [])]
+        assert "Unlock keyword" in values
+        assert any(v.removeprefix("(?i)") == r"\bUNLOCK-\d{5}\b" for v in values)
         key = api(user_data_backup, "GET", f"/profiles/{profiles[0]['id']}/apikey")
         assert key["apiKey"] == "test-api-key"
     finally:

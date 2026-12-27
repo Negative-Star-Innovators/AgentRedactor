@@ -12,7 +12,7 @@ Two executables are built from this folder (both land in `build\<Platform>\Relea
   case from the old name, and Windows filesystems are case-insensitive — the
   two outputs cannot share a directory otherwise.)
 - `agentredactor.exe` — the engine (`AgentRedactorEngine.vcxproj`, console subsystem,
-  dual-mode). Owns settings, PII detection, the proxy data plane, and a localhost
+  dual-mode). Owns settings (schema v4: rule packages + allowlist), PII detection, the proxy data plane, and a localhost
   control API (127.0.0.1 only, bearer token in `<configDir>/control.json`).
   Run the engine bare (`agentredactor.exe` with no args) or with `--console`
   for a foreground debug run; there is NO `engine run` / `engine stop` CLI
@@ -20,7 +20,7 @@ Two executables are built from this folder (both land in `build\<Platform>\Relea
   on quit; the engine also launches directly without a console when the GUI
   CreateProcesses it).
   The same binary is also the CLI: `agentredactor <subcommand>` (status,
-  get/set, profiles, regex, keywords, prompt, password) talks to
+  get/set, profiles, packages, rules, allowlist, prompt, password) talks to
   the running engine over the control API — see "CLI" below.
 
 Key sources:
@@ -47,7 +47,10 @@ Key sources:
 - `AgentRedactor.vcxproj` — Main MSBuild project (WinUI 3 / C++/WinRT).
 - `../core/src/` / `../core/include/` — OS-agnostic C++ core (proxy, PII detector, settings, redaction engines, etc.), compiled directly by both vcxprojs; `core/CMakeLists.txt` is scaffolding for future platform builds.
 - `src/` / `include/` — Windows-only sources (system tray, secure storage/DPAPI, update manager).
-- `HomePage.xaml` / `MainWindow.xaml` — WinUI 3 UI.
+- `HomePage.xaml` / `HomePage.cpp` / `HomePage.h` — persistent top-tab shell + Proxy, AI Detection, Activity panels.
+- `RulesPage.xaml` / `RulesPage.cpp` / `RulesPage.h` / `RulesPage.idl` — `RulesPage` `UserControl` embedded in `HomePage`'s Rules tab: Packages/Allowlist sub-tabs, package master-detail, rule rows, add forms, and collapsible local dry-run `Test rules` panel. Legacy `RegexPage.*` / `KeywordsPage.*` remain in the project file unused.
+- `SettingsPage.xaml` / `SettingsPage.cpp` — global Settings cards; shown inside `HomePage`'s `SettingsInnerFrame` (`BtnBack` collapsed).
+- `MainWindow.xaml` — window host + lock overlay (`frame_` hosts `HomePage`).
 - `SupportReportDialog.*` — C++-constructed report-a-problem dialog and build metadata; `SupportReportClient.*` posts the reviewed payload directly to the Cloudflare Worker (no engine dependency for submission).
 - `buildquick.ps1` — Fast local build (builds BOTH vcxprojs + copies models/resources).
 - `build.ps1` — Full release build (MSIX packaging; much slower). With `-SelfRelease` it builds the Velopack channel instead (no MSIX). Both channels generate and package `THIRD_PARTY_NOTICES.txt` from `scripts/package_third_party_notices.py`, using the exact ONNX Runtime NuGet notices and restored Microsoft package notices. Keep the ONNX overlay's license/notice copying intact.
@@ -87,12 +90,12 @@ agentredactor profiles list                   table incl. request/redaction stat
 agentredactor profiles add <alias> [--port N] [--upstream-url U] [--api-key K]
 agentredactor profiles delete <id>
 agentredactor pii-types list|enable|disable <type> [--profile P]
-agentredactor regex list [--profile P]
-agentredactor regex add <pattern> [--profile P]
-agentredactor regex remove <n|pattern> [--profile P]
-agentredactor keywords list [--profile P]
-agentredactor keywords add <text> [--ignore-case] [--profile P]
-agentredactor keywords remove <n|text> [--ignore-case] [--profile P]
+agentredactor packages list|show|create|rename|delete|enable|disable|reset|export|import ...
+agentredactor rules list <package> [--profile P]
+agentredactor rules add <package> <regex|keyword> <value> [--name N] [--ignore-case] ...
+agentredactor rules remove|enable|disable <package> <ruleId|name|value> ...
+agentredactor allowlist list|add|remove|enable|disable ...
+agentredactor regex ... | keywords ...        RETIRED non-mutating stubs (exit code 2)
 agentredactor prompt enable|disable [--profile P | --all]
 agentredactor prompt get [--profile P]
 agentredactor prompt set (<text> | --file <path>) [--profile P | --all]
@@ -142,21 +145,19 @@ another profile; `upstream-url` must be non-empty, start with `http://` or
 in `core/include/constants.h`, listed by `agentredactor languages` — a partial
 tag like `zh` is rejected instead of silently selecting nothing) and `set
 show-sensitive true` is rejected while logging is disabled (the engine
-enforces it, mirroring the GUI checkbox); `regex add` validates the pattern
-(invalid regex is rejected) as well as rejecting an empty one. Every command
-takes a fixed number of positional arguments — extra words are rejected as
+enforces it, mirroring the GUI checkbox). `rules add` validates pattern syntax,
+zero-length-match probes, type-specific fields, and regex `group` locally
+before gating (exit 2 on invalid usage/pattern) as well as engine-side on POST.
+Every command takes a fixed number of positional arguments — extra words are rejected as
 `unexpected argument` (usage, exit 2) instead of being silently ignored; on
 Linux shells, unquoted brace expansion (`{,20}`) otherwise splits a pattern
-into two arguments, so the help text tells Linux users to quote patterns. `--ignore-case` selects an
-ignore-case entry on `keywords remove <text>`; without it the first
-case-sensitive match is removed, falling back to an ignore-case entry when no
-case-sensitive one exists (deterministic — list order never decides);
-`regex remove` matches text only. Duplicates are rejected on add
-everywhere (CLI and both GUIs, showing the shared `Validation_DuplicateEntry`
-/ "This entry already exists." string): a keyword is a duplicate when both
-text and case-sensitivity match (the same text with the other case-sensitivity
-is a distinct entry), and a regex is a duplicate when the normalized pattern
-matches (`{,N}` == `{0,N}`). The CLI deals only in **single PII types** (e.g.
+into two arguments, so the help text tells Linux users to quote patterns.
+Duplicate rule definitions inside the SAME package (same canonical pattern
+after `{,N}` normalization + case/word flags, or same keyword value + case/word
+flags) are rejected on add (`duplicate_rule`); duplicates across DIFFERENT
+packages are allowed and expected. Legacy `regex` and `keywords` subcommands
+are retired non-mutating stubs that print a migration hint to `rules`/`packages`
+and return exit code 2 without password gating. The CLI deals only in **single PII types** (e.g.
 `secret`, `private_email`) — there are no PII categories on the CLI, matching
 the GUI; a category name like `CONTACT` is rejected as an unknown type.
 
@@ -168,7 +169,7 @@ different profile later) and refuses to delete the last profile.
 
 Password model: with no master password everything is open. With Windows
 Hello enabled there is **no `unlock` command and no session-wide unlock
-step**: every gated command (get/set/profiles/regex/keywords/pii-types)
+step**: every gated command (get/set/profiles/packages/rules/allowlist/pii-types)
 demands a fresh Windows Hello consent on the spot. The consent runs
 **IN-PROCESS in the client** (the CLI via the transport's `consent` hook, the
 GUI via `RequestHelloUnlockAsync`): Windows attaches the dialog to the window
@@ -226,7 +227,7 @@ Windows Hello unlock (Windows only; Linux/CLI core stays password-only):
   pages); `HomePage` no longer runs any startup lock flow. The overlay is
   ALSO shown for the duration of the disable-protection consent
   (`AppState::SetSessionLockOverlay`), so the
-  regex/keywords/profile content is never visible behind the Windows Security
+  app content is never visible behind the Windows Security
   dialog — the window always shows the padlock while Hello is on screen. As a
   hard privacy guarantee, `ShowLockOverlay`/`HideLockOverlay` ALSO collapse
   the content `frame_` itself (Visibility Collapsed/Visible): even if the
@@ -413,11 +414,144 @@ Key pieces of the self-release channel:
 |------|-----------|
 | Startup / tray-only launch | `App.cpp`, `../core/include/constants.h` (`RegisterStartupTask`) |
 | Main window sizing | `MainWindow.cpp` |
-| Home page UI layout | `HomePage.xaml`, `HomePage.cpp` (per-profile cards incl. Prompt card at bottom; sidebar `SettingsButton` above `ReportProblemBtn` navigates to `SettingsPage`) |
-| Global Settings page | `SettingsPage.xaml`, `SettingsPage.cpp` (fresh page: Language, Start on Boot immediate via `RegisterStartupTask`/`UnregisterStartupTask`, Windows Hello password reusing the real `RequirePassword` Hello flow, full Logs card, Updates; Back via `SettingsBackButton`). Tray menu Language/Start-on-Boot remain. |
+| Top-tab shell + Proxy/AI/Activity tabs | `HomePage.xaml`, `HomePage.cpp` (persistent top bar `TopTab_Proxy`/`TopTab_Rules`/`TopTab_AIDetection`/`TopTab_Activity` left, `SettingsButton` + `ReportProblemButton` right; left `ProfileList` rail always visible below top bar; 5 kept-alive panels). Proxy tab order: Proxy card, collapsible QuickStart (persisted in global `ui.quickstart_expanded`), Prompt card. AI Detection tab holds AI card; Activity tab holds Statistics + Session Redactions. Lock overlay in `MainWindow` collapses `frame_` (covers top bar + rail). |
+| Rules / Allowlist tab | `RulesPage.xaml`, `RulesPage.cpp` (embedded `UserControl`; Packages/Allowlist sub-tabs, `PkgRow_<id>` Button rows, `PkgEnable_<id>` toggles, `Keyword*`/`Regex*`/`Rule*` UUID-keyed AutomationIds, dry-run `TestInputBox`/`TestRunBtn`/`TestOutputBox`). |
+| Global Settings page | `SettingsPage.xaml`, `SettingsPage.cpp` (rendered inside `HomePage`'s `SettingsInnerFrame` on tab index 4; `BtnBack` collapsed because Settings is now a top-right tab. Contains Language, Start on Boot, Windows Hello password, Logs, Updates; `SettingsInnerFrame` navigated once). Tray menu Language/Start-on-Boot remain. |
 | Proxy engine | `../core/src/proxy_engine.cpp`, `../core/src/http_server.cpp` |
 | Settings persistence | `../core/src/settings_manager.cpp`, `../core/src/migrations/settings_migrator.cpp` |
 | Per-user config dir | `%APPDATA%\AgentRedactor` — `settings.json` plus per-user state files such as `redaction_state.json` (placeholder label counters, no PII). Report-a-problem logs come from `agent_redactor.log` records tagged `[standard]` (current session) and the newest archived `sessions/*.log` (previous session), taking the last 100 records; `WriteLogLine` indents continuation lines so record headers are unambiguous. Tag rules (`core/include/logging.h`): `LOG`/`LOGF` write `[standard]` when `logging_enabled` is on (default for normal/redacted lines — headers via `MaskHeadersForLog`, URL query values via `MaskUrlQueryValues`); `LOG_SENSITIVE`/`LOG_SENSITIVEF` write `[sensitive]` ONLY when both `logging_enabled` and Show sensitive are on (hard-gated in `Utils::LogSensitiveMessage`; never in reports — used for raw keys, raw client bodies, raw matched PII, stage texts before full redaction, and setting string values other than `appLanguage`/`onnxProvider`, alongside a standard twin); `LOG_LOCAL` and `LOG_LIFECYCLE` write `[local-only]` (excluded from reports — lifecycle lines and per-chunk/label-ID debug spam). Only the engine rotates `agent_redactor.log` into `sessions/` at startup (GUI calls `InitializeLogging(..., false)`). Delete-all-logs (`DELETE /logs` -> `ClearLogs` -> `Utils::ClearLogFiles`) deletes `agent_redactor.log` and `sessions/*.log`; report preview uses `GET /support/diagnostics`. Keep any new per-user state file in this dir so clean/uninstall flows and the GUI-test `%APPDATA%` backup cover it automatically. |
+
+
+## Rule packages, allowlist, and scoped profile endpoints (settings schema v4)
+
+- Engine owns truth; GUIs and CLI only render state and send mutations over the
+  loopback control API. GUIs never compute effective rule sets locally for the proxy.
+- Settings schema is **4** (`SETTINGS_SCHEMA_VERSION`). `Migrate3To4` is a marker
+  step in `settings_migrator.cpp`; actual rule extraction runs post-decrypt in
+  `SettingsManager::PostDecryptMaintenanceLocked` so locked `_enc` fields are never
+  rewritten as plaintext.
+- Profile rule storage after migration:
+  - Root `custom_packages` (encrypted `custom_packages` envelope via
+    `custom_packages` `_enc` when non-empty) holds user custom packages, including
+    the implicit default package `user.custom.default` (`Custom rules`). It is
+    always present unless its empty shell is hidden; user custom packages can be
+    created, renamed, described, duplicated, exported/imported, reordered, and deleted.
+  - Built-in packages live in `rules/builtin/*.arpkg.json` (repo source of truth)
+    and are embedded into `core/include/builtin_rules_data.h` by
+    `python scripts/embed_builtin_rules.py` (verify with `--check`). File format:
+    `format: "agent-redactor-ruleset"`, `format_version: 1`, `id`, `version`,
+    `name`, optional `description`, `regex_dialect: "ecmascript"`, `default_enabled`
+    (package default for NEW profiles), and `rules[]`. Rule fields: `id` (unique
+    within package), `type` (`regex`|`keyword`), `value`, optional `name`,
+    `description`, `enabled` (base default), keywords `case_sensitive` and
+    `whole_word`, regex optional `group` (capture index, default 0) and `validator`
+    (`luhn` or `iban`). `case_sensitive`/`whole_word`/`group`/`validator` are NOT
+    interchangeable between types (validator rejects cross-type fields). Keyword
+    limits: <=1024 chars; regex <=4096 chars; `name` <=120; description <=500;
+    regex must compile under ECMAScript (leading `(?i)` = ignore case; forced
+    engine-wide `icase` was removed, so bare regex patterns are case-sensitive)
+    and must not produce zero-length matches on `""`, `"a"`, `" "`, `"123"`.
+  - Built-in packages are non-deletable and modifiable via three-way overlays in
+    root `builtin_customizations` (`modifiedRules`, `deletedRuleIds`, `addedRules`):
+    user edits/toggles/adds/deletes on a built-in are stored as overlays on top of
+    upstream default rules, so app updates can ship new/fixed default rules without
+    wiping user customizations or re-enabling packages. `POST /packages/<id>/reset`
+    clears the overlay (and built-in rule toggles); package enabled state per profile
+    is preserved on reset. Built-in package name/description are localized in the
+    GUI via `Rules_BuiltinPack*` string keys, not read from English JSON names.
+  - Per-profile state in `profiles[]`:
+    - `enabled_package_ids` (array of package IDs enabled for that profile),
+      `rule_overrides` (`"<pkgId>/<ruleId>": bool` per-profile rule enable overrides),
+      `allowlist` (encrypted `_enc` array envelope when non-empty) and
+      `allowlist_enabled` (default true), `rule_packages_migrated` flag.
+    - Upgrade migration moves the union of legacy per-profile `keywords` and
+      `regex_patterns` into `Custom rules` (`user.custom.default`) as deduplicated
+      rules with per-profile `rule_overrides` (and sets legacy arrays to `[]`).
+      Each migrated profile's `enabled_package_ids` is initialized to
+      `["user.custom.default"]` so upgraded profiles redact EXACTLY what they
+      redacted before (built-in packs become opt-in on existing profiles, never
+      auto-enabled silently). NEW installs/profiles get `DefaultEnabledPackageIds()`
+      (built-in packs with `default_enabled: true` + `user.custom.default`).
+      Migrated rules whose original base enabled state was off keep base `enabled:false`
+      + per-profile `rule_overrides`; `ComputeEffectiveRulesLocked` resolves active
+      rules and sets `copy.enabled = true` on resolved `resolvedRules` entries so
+      `Enabled` on resolved rules always means active.
+    - `Profile` JSON still emits `keywords`/`regex_patterns` (empty `[]` post-migration)
+      for legacy decoder compatibility, but `PUT /profiles/<id>` ignores incoming
+      rule arrays and preserves package/allowlist fields. `SaveSettings` refuses to
+      write plaintext sensitive fields while password-locked and refreshes
+      `proxyRuntimeProfiles_` snapshot after decrypt guard; while locked,
+      `GetProxyProfileByPort` serves that snapshot so proxies keep redacting without
+      exposing encrypted secrets to the proxy data plane via disk re-reads.
+- Redaction matching (`core/src/rule_core.cpp`, `proxy_engine.cpp`):
+  - `CompiledRuleSet::Build` dedupes canonical rules and precompiles ECMAScript regexes
+    (`ECMAScript|optimize` + `icase` only for `(?i)` patterns). Cached per session on
+    `SessionState.compiledRules`, invalidated by `ComputeConfigHash` changes (resolved
+    rules, allowlist, AI fields — NOT prompt fields or connection fields).
+  - `FindRedactionSpans` selects non-overlapping spans by deterministic priority
+    (length desc, fresh/forward tier, kind PII/Regex/Keyword, start, rule order).
+    Allowlist match intervals form a union veto: any candidate span overlapping an
+    active allowlist match is suppressed (vetoing overlaps intentionally so partial
+    matches of an allowlisted token are not left half-redacted).
+  - Placeholders/labels unchanged: `<<REDACTED_PII_N>>`, `<<REDACTED_REGEX_N>>`,
+    `<<REDACTED_KEYWORD_N>>`. Session keyword label maps key by canonical rule value
+    and unredact restores canonical keyword text (case-insensitive keyword matches
+    restore original keyword casing, matching legacy `KeywordEngine`); regex and PII
+    labels map to matched surface text so unredact restores exact original characters.
+    `PreviewRedactText` (`POST /profiles/<id>/test-redaction`) runs in isolated local
+    session state (never mints session counters/labels) and returns `redactedText`,
+    `redactions[]` (label, matchedText, source, ruleId/packageId/ruleName/piiType) and
+    `allowlisted[]` (text, entryId, entryName, suppressedCount).
+- Control API (all package/allowlist/scoped mutations return HTTP 200 on success via
+  `RuleResult`, or their 4xx/409 code with `{"error","message",...}` JSON; all return
+  `403 {"error":"locked"}` while master-password locked):
+  - `GET /packages?profile=<id>` (`packages` + `packageOrder`; `enabledForProfile` on each),
+    `GET /packages/<id>?profile=<id>` (`{"package": meta, "rules": [...]}` with
+    `enabledForProfile`/`overriddenForProfile`/`modifiedFromDefault`),
+    `POST /packages` (create or `duplicateFromPackageId`), `PUT`/`DELETE /packages/<id>`,
+    `POST /packages/reorder` (`{"order":[ids]}`), `POST /packages/<id>/reset`,
+    `GET /packages/<id>/export` (top-level `.arpkg.json` document), `POST /packages/import`
+    (body `document` object or `documentText`, `onConflict` `rename`|`replace`|`skip`,
+    `dryRun` returns `conflict`/`ruleCount` etc. without mutating).
+  - Rules: `POST /packages/<pkg>/rules`, `GET /packages/<pkg>/rules?profile=...`,
+    `PUT`/`DELETE /packages/<pkg>/rules/<rid>`, `POST /packages/<pkg>/rules/<rid>/enabled`
+    (`{"enabled":bool,"profileId":...}`), `POST /packages/<pkg>/rules/bulk-enabled`,
+    `POST /packages/<pkg>/rules/<rid>/reset` (reset one modified built-in rule).
+  - Per-profile package/allowlist: `PUT /profiles/<id>/packages/<pkgId>` `{"enabled":bool}`,
+    `PUT /profiles/<id>/allowlist-enabled`, `GET`/`POST /profiles/<id>/allowlist`,
+    `PUT`/`DELETE /profiles/<id>/allowlist/<entryId>` (broad allowlist entries return
+    `broad_allow_entry` 400 unless `confirmBroad:true`).
+  - Scoped profile fields (atomic narrow saves — GUIs use these instead of full-profile
+    `PUT /profiles/<id>` for narrow edits): `PUT /profiles/<id>/connection` (`alias`,
+    `port`, `upstreamUrl`, `apiKey` — restarts listeners ONLY if `port` changed),
+    `PUT /profiles/<id>/ai` (`useOpenAIModel`, `piiConfidenceThreshold`, `enabledPIITypes`),
+    `PUT /profiles/<id>/prompt` (`promptEnabled`, `promptCustom`; `promptCustom:""` clears
+    custom prompt back to default), `POST /profiles/<id>/clear-stats`,
+    `PUT /settings/ui` (`quickstart_expanded`, `disabled_packages_expanded`; `/settings/ui`
+    changes do NOT bump `profilesRevision`). `GET /settings` includes `"ui"`.
+    All rule/package/allowlist mutations apply live to subsequent proxy requests
+    WITHOUT restarting proxy listeners (`profilesRevision_` bumps so GUIs poll-refresh).
+- GUI autosave/scoped-save contract (Windows):
+  - Package/rule/allowlist toggles and edits persist only their own scope immediately.
+    Add-rule form sends `(?i)` prefix for regex when Ignore case checked (default off);
+    keyword add form sends `case_sensitive` and `whole_word`. Row `LostFocus` value/name
+    edits validate server-side and revert + show validation dialog on rejection.
+  - Proxy card Save uses `/connection` only; Prompt enable saves `promptEnabled`
+    immediately on click, Save prompt uses `/prompt` with `promptCustom` (never forces
+    prompt enabled), Prompt Reset sends `promptCustom:""`. Drafts stay in memory
+    across tab switches (`HomePage` panels kept alive, dirty dot on Proxy tab), and
+    profile switch while dirty asks Save / Discard / Cancel (`ConfirmSwitchProfileAsync`).
+    App Quit / close-to-tray does not show a draft confirm dialog (unsaved in-memory
+    drafts are dropped on Quit, kept on tab switches and tray hide). AI toggle,
+    threshold (`LostFocus`/Enter), and PII checkboxes save only via `/ai`.
+- Windows GUI AutomationIds (`FlaUIHelper` auto-navigation maps them):
+  - Top bar: `TopTab_Proxy`, `TopTab_Rules`, `TopTab_AIDetection`, `TopTab_Activity`,
+    `SettingsButton`, `ReportProblemButton`. Rule rows keyed by rule UUID:
+    `KeywordCheckBox_<id>`/`RegexCheckBox_<id>`, `KeywordTextBox_<id>`/`RegexTextBox_<id>`,
+    `RuleName_<id>`, `KeywordCaseButton_<id>` (content `Yes`/`No`), `KeywordWholeWord_<id>`,
+    `RuleIgnoreCase_<id>`, `KeywordDeleteButton_<id>`/`RegexDeleteButton_<id>`.
+    Allowlist: `AllowlistMasterToggle`, `AllowlistNewValueBox`, `AllowlistAddBtn`,
+    `AllowEnabled_<id>` etc.
 
 ## Prompt notice injection & schema v3
 
@@ -439,7 +573,10 @@ unversioned layout). The current version is `SETTINGS_SCHEMA_VERSION` in
    `--selftest-migrate-settings` migration tests cover the new step.
 
 `SettingsManager` runs `SettingsMigrator::MigrateInPlace` right after every
-load and saves when anything changed. On a JSON parse failure the corrupt file
+load and saves when anything changed. Migrations that must transform encrypted
+fields (like v4 rule-package extraction) must run after decrypt via
+`PostDecryptMaintenanceLocked` instead of inside `MigrateNToN+1` — never touch `_enc`
+blobs from the plaintext migrator. On a JSON parse failure the corrupt file
 is first backed up to `<name>.corrupt-<timestamp>.bak` and only then reset.
 
 ## Build Requirements
@@ -451,6 +588,19 @@ is first backed up to `<name>.corrupt-<timestamp>.bak` and only then reset.
 - Rust/Cargo via rustup (pinned by `third_party/hf_tokenizer/rust-toolchain.toml`) for the default Hugging Face tokenizer build; no Rust runtime is needed on end-user machines
 
 ## End-to-End Tests
+
+GUI tests normally run on GitHub-hosted Windows runners (and can be run locally, which
+opens real windows and kills/replaces running Agent Redactor processes — the harness
+backs up and restores `%APPDATA%`/`%LOCALAPPDATA%` and kills existing
+`AgentRedactorUI.exe`/`agentredactor.exe`). Windows UIA only sees windows on the
+interactive input desktop, so separate Windows virtual desktops do NOT isolate GUI
+tests from a user's screen (use GitHub CI, a VM, or Windows Sandbox instead). Env
+overrides: `AGENTREDACTOR_GUI_EXE` (GUI exe path), `AGENTREDACTOR_FLAUI_HELPER`
+(helper exe path — run helper from a normal Medium-integrity folder, not a
+low-integrity-labelled build dir), and `AGENTREDACTOR_GUI_NO_FOREGROUND=1` (makes
+FlaUI `PrepareWindow`/`BringToForeground`/`MaximizeWindow` skip foreground
+activation/maximization). New feature E2E tests live in
+`tests/gui/test_gui_rule_packages_ui.py`.
 
 Testing is done through the GUI E2E suite in `tests/gui/`. It drives the **real** `AgentRedactorUI.exe` Windows UI with a FlaUI/C# helper and verifies proxy behaviour against an `aiohttp` mock LLM. The CLI suite in `tests/cli/` runs `agentredactor.exe` standalone against an isolated config dir (`AGENTREDACTOR_CONFIG_DIR`) and drives the CLI subcommands as subprocesses — fast, no GUI, no FlaUI helper needed (`pytest -v cli/`).
 
@@ -483,7 +633,8 @@ A small FlaUI/C# helper drives the real Windows UI from Python. The goal is to e
 - `tests/gui/conftest.py` — backs up the user's real `AgentRedactor` data, creates a clean test profile, and restores the original data after the test.
 - `tests/gui/test_gui_keyword_redaction.py` — focused keyword scenarios: case-insensitive/case-sensitive matching, deletion, toggling case sensitivity, modifying keyword text, statistics/session redactions, and log output.
 - `tests/gui/test_gui_regex_redaction.py` — focused regex scenarios: adding, deleting, modifying, enabling/disabling, statistics/session redactions, and log output.
-- `tests/gui/test_gui_pii_controls.py` — toggles PII types through the Home page grid and asserts person/email/disabled/toggle behaviour.
+- `tests/gui/test_gui_rule_packages_ui.py` — top-tab shell navigation incl. Settings without Back, built-in package toggle + local dry-run Test rules panel, allowlist add + dry-run suppression.
+- `tests/gui/test_gui_pii_controls.py` — toggles PII types through the AI Detection tab grid and asserts person/email/disabled/toggle behaviour.
 - `tests/gui/test_gui_statistics.py` — verifies request counts and per-session redaction labels are surfaced in the UI.
 - `tests/gui/test_gui_protocol_modes.py` — **removed/deprecated**: protocol-mode translation is no longer available.
 - `tests/gui/test_gui_profiles.py` — adds a second profile through the UI.

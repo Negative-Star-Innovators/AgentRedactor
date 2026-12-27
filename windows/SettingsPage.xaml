@@ -14,7 +14,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
-            <Button x:Name="BtnBack" Padding="16,4" AutomationProperties.AutomationId="SettingsBackButton"/>
+            <Button x:Name="BtnBack" Padding="16,4" Visibility="Collapsed" AutomationProperties.AutomationId="SettingsBackButton"/>
             <TextBlock x:Name="Title" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center"/>
         </StackPanel>
 

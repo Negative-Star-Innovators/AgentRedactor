@@ -1,0 +1,101 @@
+"""End-to-end GUI tests for the persistent top-tab shell, rule packages, and allowlist."""
+
+from __future__ import annotations
+
+import time
+
+from gui_process import GuiAppProcess
+from windows.gui_driver import (
+    click,
+    click_rules_subtab,
+    click_top_tab,
+    get_is_checked,
+    get_is_enabled,
+    get_text,
+    select_package,
+    set_text,
+)
+
+
+CLOUD_PKG = "com.agentredactor.packs.cloud-secrets"
+
+
+def test_gui_top_tabs_shell_and_settings(gui_app: GuiAppProcess) -> None:
+    click_top_tab("Rules")
+    assert get_is_enabled("NewRuleValueBox") is True
+
+    click_top_tab("AIDetection")
+    assert get_is_enabled("UseOpenAISwitch") is True
+
+    click_top_tab("Activity")
+    assert get_is_enabled("ClearStatisticsBtn") is True
+
+    click("SettingsButton")
+    assert get_is_enabled("EnableLoggingCheck") is True
+
+    click_top_tab("Proxy")
+    assert get_is_enabled("UrlBox") is True
+
+
+def test_gui_builtin_package_toggle_and_dry_run(gui_app: GuiAppProcess) -> None:
+    select_package(CLOUD_PKG)
+    assert get_is_checked(f"PkgEnable_{CLOUD_PKG}") is True
+
+    click("TestRulesHeaderBtn")
+    sample = "prefix AKIA1234567890ABCDEF suffix"
+    set_text("TestInputBox", sample)
+    click("TestRunBtn")
+    deadline = time.monotonic() + 10
+    out = ""
+    while time.monotonic() < deadline:
+        out = get_text("TestOutputBox")
+        if "AKIA" not in out and "<<REDACTED_" in out:
+            break
+        time.sleep(0.5)
+    assert "AKIA1234567890ABCDEF" not in out
+    assert "<<REDACTED_" in out
+
+    click(f"PkgEnable_{CLOUD_PKG}")
+    assert get_is_checked(f"PkgEnable_{CLOUD_PKG}") is False
+
+    click("TestRunBtn")
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline:
+        out = get_text("TestOutputBox")
+        if "AKIA1234567890ABCDEF" in out:
+            break
+        time.sleep(0.5)
+    assert "AKIA1234567890ABCDEF" in out
+
+
+def test_gui_allowlist_add_and_dry_run(gui_app: GuiAppProcess) -> None:
+    select_package(CLOUD_PKG)
+    assert get_is_checked(f"PkgEnable_{CLOUD_PKG}") is True
+
+    click_rules_subtab("Allowlist")
+    if not get_is_checked("AllowlistMasterToggle"):
+        click("AllowlistMasterToggle")
+        assert get_is_checked("AllowlistMasterToggle") is True
+
+    keep_value = "AKIA1111222233334444"
+    redact_value = "AKIA5555666677778888"
+    set_text("AllowlistNewValueBox", keep_value)
+    click("AllowlistAddBtn")
+    time.sleep(1.5)
+
+    click("TestRulesHeaderBtn")
+    set_text("TestInputBox", f"{keep_value} and {redact_value}")
+    click("TestRunBtn")
+    deadline = time.monotonic() + 10
+    out = ""
+    summary = ""
+    while time.monotonic() < deadline:
+        out = get_text("TestOutputBox")
+        summary = get_text("TestSummaryText")
+        if keep_value in out and redact_value not in out:
+            break
+        time.sleep(0.5)
+    assert keep_value in out
+    assert redact_value not in out
+    assert "<<REDACTED_" in out
+    assert "(1)" in summary

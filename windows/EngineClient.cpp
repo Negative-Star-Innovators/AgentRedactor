@@ -82,6 +82,24 @@ bool EngineClient::Put(const std::wstring& path, const json& body, json* out) co
     return true;
 }
 
+bool EngineClient::Call(const std::wstring& method, const std::wstring& path,
+    const json* body, json& out, int& statusCode) const {
+    std::string payload;
+    const std::string* pBody = nullptr;
+    if (body) { payload = body->dump(); pBody = &payload; }
+    long status = 0;
+    std::string respBody;
+    if (!Request(method, path, pBody, status, respBody)) {
+        statusCode = status;
+        out = json::object();
+        return false;
+    }
+    statusCode = static_cast<int>(status);
+    try { out = json::parse(respBody); }
+    catch (...) { out = json::object(); }
+    return status >= 200 && status < 300;
+}
+
 bool EngineClient::Delete(const std::wstring& path) const {
     long status = 0;
     std::string body;

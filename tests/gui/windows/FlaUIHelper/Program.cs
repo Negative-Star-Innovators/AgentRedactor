@@ -283,6 +283,10 @@ namespace FlaUIHelper
                     {
                         case "click":
                             return Click(automation, args);
+                        case "get-text":
+                            return GetTextValue(automation, args);
+                        case "select-package":
+                            return SelectPackageById(automation, args);
                         case "select-combo":
                             return SelectComboItem(automation, args);
                         case "set-text":
@@ -575,48 +579,142 @@ namespace FlaUIHelper
             {
                 "RequirePasswordCheck", "EnableLoggingCheck", "ShowSensitiveCheck",
                 "OpenLogBtn", "OpenFolderBtn", "ClearLogsBtn", "SettingsLanguageCombo",
-                "SettingsStartOnBootToggle", "SettingsCheckUpdatesButton", "SettingsBackButton",
+                "SettingsStartOnBootToggle", "SettingsCheckUpdatesButton",
             };
 
-        private static readonly System.Collections.Generic.HashSet<string> HomeControlIds =
+        private static readonly System.Collections.Generic.HashSet<string> RulesControlIds =
             new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal)
             {
-                "ProfileList", "ProfileNameBox", "PortBox", "UrlBox", "ApiKeyBox",
-                "SaveProfileBtn", "AddProfileBtn", "RemoveProfileBtn", "AddRegexBtn",
-                "NewRegexBox", "AddKeywordBtn", "NewKeywordBox", "UseOpenAISwitch",
-                "ConfidenceThresholdBox", "CaseSensitiveCheck", "ShowKeyCheck",
-                "ClearStatisticsBtn", "ClearMatchesBtn", "StatsBlock", "MatchesList",
-                "PromptTextBox", "PromptSaveBtn", "PromptResetBtn", "PromptEnableCheck",
+                "RulesSubTab_Packages", "NewPackageBtn", "ImportPackageBtn", "ExportPackageBtn",
+                "PackageSearchBox", "NewRuleValueBox", "NewRuleNameBox", "AddRuleBtn",
+                "NewRuleCaseCheck", "NewRuleWholeWordCheck", "NewRuleTypeKeyword", "NewRuleTypeRegex",
+                "TestInputBox", "TestOutputBox", "TestRunBtn", "TestSummaryText", "TestRulesHeaderBtn",
+                "DisabledPackagesGroupHeader", "RenamePackageBtn", "DuplicatePackageBtn", "DeletePackageBtn",
+                "ResetPackageBtn", "PackageDescriptionBox",
+            };
+
+        private static readonly System.Collections.Generic.HashSet<string> AllowlistControlIds =
+            new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal)
+            {
+                "AllowlistMasterToggle", "AllowlistNewValueBox", "AllowlistNewNameBox",
+                "AllowNewCaseCheck", "AllowNewWholeCheck", "AllowTypeKeyword", "AllowTypeRegex",
+                "AllowlistAddBtn", "RulesSubTab_Allowlist",
             };
 
         private static bool IsHomeOnlyControlId(string id)
         {
-            if (HomeControlIds.Contains(id)) return true;
-            return id.StartsWith("Keyword", System.StringComparison.Ordinal)
+            if (RulesControlIds.Contains(id) || AllowlistControlIds.Contains(id)) return true;
+            if (id.StartsWith("Keyword", System.StringComparison.Ordinal)
                 || id.StartsWith("Regex", System.StringComparison.Ordinal)
+                || id.StartsWith("RuleValue_", System.StringComparison.Ordinal)
+                || id.StartsWith("RuleName_", System.StringComparison.Ordinal)
+                || id.StartsWith("RuleEnabled_", System.StringComparison.Ordinal)
                 || id.StartsWith("PiiType", System.StringComparison.Ordinal)
-                || id.StartsWith("PiiCheckBox", System.StringComparison.Ordinal);
+                || id.StartsWith("PiiCheckBox", System.StringComparison.Ordinal)) return true;
+            if (HomeControlIdsLegacy.Contains(id)) return true;
+            return false;
         }
+
+        private static readonly System.Collections.Generic.HashSet<string> HomeControlIdsLegacy =
+            new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal)
+            {
+                "ProfileList", "ProfileNameBox", "PortBox", "UrlBox", "ApiKeyBox",
+                "SaveProfileBtn", "AddProfileBtn", "RemoveProfileBtn", "UseOpenAISwitch",
+                "ConfidenceThresholdBox", "ShowKeyCheck", "ClearStatisticsBtn", "ClearMatchesBtn",
+                "StatsBlock", "MatchesList", "PromptTextBox", "PromptSaveBtn", "PromptResetBtn",
+                "PromptEnableCheck", "DiscardProxyBtn", "PromptDiscardBtn",
+            };
 
         private static AutomationElement FindByAutomationId(Window window, string id)
         {
-            if (!_autoNavigating && id != "SettingsButton" && id != "SettingsBackButton")
+            if (!_autoNavigating)
             {
                 try
                 {
-                    var present = window.FindFirstDescendant(x => x.ByAutomationId(id));
-                    if (present == null)
+                    _autoNavigating = true;
+                    try
                     {
                         if (SettingsControlIds.Contains(id)) TryOpenSettingsPage(window);
-                        else if (IsHomeOnlyControlId(id)) TryOpenHomePage(window);
+                        else if (id.StartsWith("Keyword", System.StringComparison.Ordinal)
+                            || id.StartsWith("Regex", System.StringComparison.Ordinal)
+                            || RulesControlIds.Contains(id)) EnsureRulesTab(window);
+                        else if (AllowlistControlIds.Contains(id)) EnsureAllowlistTab(window);
+                        else if (id == "UseOpenAISwitch" || id == "ConfidenceThresholdBox"
+                            || id.StartsWith("PiiCheckBox", System.StringComparison.Ordinal)
+                            || id.StartsWith("PiiType", System.StringComparison.Ordinal)) TrySelectTopTab(window, "TopTab_AIDetection");
+                        else if (id == "ClearStatisticsBtn" || id == "ClearMatchesBtn"
+                            || id == "StatsBlock" || id == "MatchesList") TrySelectTopTab(window, "TopTab_Activity");
+                        else if (id == "ProfileNameBox" || id == "PortBox" || id == "UrlBox" || id == "ApiKeyBox"
+                            || id == "SaveProfileBtn" || id == "ShowKeyCheck" || id.StartsWith("Prompt", System.StringComparison.Ordinal))
+                            TrySelectTopTab(window, "TopTab_Proxy");
+                    }
+                    finally
+                    {
+                        _autoNavigating = false;
                     }
                 }
                 catch
                 {
-                    // Best-effort navigation only; fall through to normal retry find.
+                    // Best-effort navigation; fall through to normal retry find.
                 }
             }
             return FindByAutomationIdRaw(window, id, ControlFindTimeout);
+        }
+
+        private static void TrySelectTopTab(Window window, string buttonId)
+        {
+            var btn = window.FindFirstDescendant(x => x.ByAutomationId(buttonId));
+            if (btn == null) return;
+            _autoNavigating = true;
+            try
+            {
+                InvokeElement(btn);
+                Thread.Sleep(250);
+            }
+            finally
+            {
+                _autoNavigating = false;
+            }
+        }
+
+        private static void EnsureRulesTab(Window window)
+        {
+            TrySelectTopTab(window, "TopTab_Rules");
+            TrySelectRulesSubTab(window, "RulesSubTab_Packages");
+        }
+
+        private static void EnsureAllowlistTab(Window window)
+        {
+            TrySelectTopTab(window, "TopTab_Rules");
+            TrySelectRulesSubTab(window, "RulesSubTab_Allowlist");
+        }
+
+        private static void TrySelectRulesSubTab(Window window, string subBtnId)
+        {
+            var btn = window.FindFirstDescendant(x => x.ByAutomationId(subBtnId));
+            if (btn == null) return;
+            InvokeElement(btn);
+            Thread.Sleep(200);
+        }
+
+        private static void EnsureCustomRulesPackage(Window window)
+        {
+            EnsureRulesTab(window);
+            var row = Retry.WhileNull(
+                () => window.FindFirstDescendant(x => x.ByAutomationId("PkgRow_user.custom.default")),
+                TimeSpan.FromSeconds(6), TimeSpan.FromMilliseconds(250)).Result;
+            if (row != null)
+            {
+                BringIntoView(row);
+                try { row.Click(); } catch { InvokeElement(row); }
+                Thread.Sleep(400);
+            }
+        }
+
+        private static void TryOpenSettingsPage(Window window)
+        {
+            TrySelectTopTab(window, "SettingsButton");
+            FindByAutomationIdRaw(window, "SettingsLanguageCombo", TimeSpan.FromSeconds(8));
         }
 
         private static AutomationElement FindByAutomationIdRaw(Window window, string id, TimeSpan timeout)
@@ -626,40 +724,6 @@ namespace FlaUIHelper
                 timeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
         }
 
-        private static void TryOpenSettingsPage(Window window)
-        {
-            if (window.FindFirstDescendant(x => x.ByAutomationId("SettingsLanguageCombo")) != null) return;
-            var btn = window.FindFirstDescendant(x => x.ByAutomationId("SettingsButton"));
-            if (btn == null) return;
-            _autoNavigating = true;
-            try
-            {
-                InvokeElement(btn);
-                FindByAutomationIdRaw(window, "SettingsLanguageCombo", TimeSpan.FromSeconds(8));
-            }
-            finally
-            {
-                _autoNavigating = false;
-            }
-        }
-
-        private static void TryOpenHomePage(Window window)
-        {
-            if (window.FindFirstDescendant(x => x.ByAutomationId("ProfileNameBox")) != null) return;
-            var btn = window.FindFirstDescendant(x => x.ByAutomationId("SettingsBackButton"));
-            if (btn == null) return;
-            _autoNavigating = true;
-            try
-            {
-                InvokeElement(btn);
-                FindByAutomationIdRaw(window, "ProfileNameBox", TimeSpan.FromSeconds(8));
-            }
-            finally
-            {
-                _autoNavigating = false;
-            }
-        }
-
         private static AutomationElement FindByName(Window window, string name)
         {
             return Retry.WhileNull(() =>
@@ -667,8 +731,12 @@ namespace FlaUIHelper
                 ControlFindTimeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
         }
 
+        private static bool NoForegroundRequested =>
+            Environment.GetEnvironmentVariable("AGENTREDACTOR_GUI_NO_FOREGROUND") == "1";
+
         private static bool BringToForeground(Window window)
         {
+            if (NoForegroundRequested) return false;
             try
             {
                 var hwnd = window.Properties.NativeWindowHandle;
@@ -731,6 +799,7 @@ namespace FlaUIHelper
 
         private static void MaximizeWindow(Window window)
         {
+            if (NoForegroundRequested) return;
             try
             {
                 window.Patterns.Window.Pattern.SetWindowVisualState(WindowVisualState.Maximized);
@@ -951,45 +1020,27 @@ namespace FlaUIHelper
             string text = null;
             bool caseSensitive = false;
             ParseArgs(args, out text, ref caseSensitive, "--text", "--case-sensitive");
-
-            if (string.IsNullOrEmpty(text))
-            {
-                Console.Error.WriteLine("ERROR: --text is required.");
-                return 1;
-            }
+            if (string.IsNullOrEmpty(text)) return 1;
 
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
+            var keywordBox = FindByAutomationIdRaw(window, "NewRuleValueBox", TimeSpan.FromSeconds(8)).AsTextBox();
+            SetTextBoxValue(keywordBox, text);
+            SelectRadioInForm(window, "NewRuleTypeKeyword");
 
-            for (int attempt = 0; attempt < 3; attempt++)
+            var caseCheck = FindByAutomationIdRaw(window, "NewRuleCaseCheck", TimeSpan.FromSeconds(5)).AsCheckBox();
+            bool curCase = caseCheck.IsChecked.HasValue && caseCheck.IsChecked.Value;
+            if (curCase != caseSensitive) { InvokeElement(caseCheck); Thread.Sleep(80); }
+
+            var addBtn = FindByAutomationIdRaw(window, "AddRuleBtn", TimeSpan.FromSeconds(5)).AsButton();
+            InvokeElement(addBtn);
+            Thread.Sleep(ListUpdateDelayMs + ObservationDelayMs);
+            if (WaitForKeywordRow(window, text, 6000))
             {
-                // Re-find the box each attempt; the element can go stale after the
-                // list updates on a slow machine.
-                var keywordBox = FindByAutomationId(window, "NewKeywordBox").AsTextBox();
-
-                SetTextBoxValue(keywordBox, text);
-                Console.WriteLine("Entered keyword; pausing for observation...");
-                Thread.Sleep(ObservationDelayMs);
-
-                SetCaseSensitive(window, caseSensitive);
-
-                // Invoke the Add button instead of pressing RETURN: UIA invocation
-                // works even when the window has no real keyboard focus, and it
-                // runs the same Click handler as the KeyDown-Enter path.
-                var addBtn = FindByAutomationId(window, "AddKeywordBtn").AsButton();
-                InvokeElement(addBtn);
-
-                Thread.Sleep(ListUpdateDelayMs + ObservationDelayMs);
-                Console.WriteLine("Keyword added; pausing for observation...");
-
-                if (WaitForKeywordRow(window, text, 5000))
-                {
-                    Console.WriteLine("OK");
-                    return 0;
-                }
-                Console.WriteLine($"Keyword row did not appear after attempt {attempt + 1}; retrying...");
+                Console.WriteLine("OK");
+                return 0;
             }
-
-            Console.Error.WriteLine($"ERROR: keyword '{text}' did not appear in the keyword list after 3 attempts.");
+            Console.Error.WriteLine($"ERROR: keyword '{text}' did not appear in the keyword list after add.");
             return 1;
         }
 
@@ -998,9 +1049,9 @@ namespace FlaUIHelper
             var deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
             do
             {
-                foreach (var (idx, textBox) in FindKeywordTextBoxes(window))
+                foreach (var (key, textBox) in FindKeywordTextBoxes(window))
                 {
-                    if (ExtractKeywordText(textBox, idx).Equals(text, StringComparison.OrdinalIgnoreCase))
+                    if (ExtractKeywordText(textBox).Equals(text, StringComparison.OrdinalIgnoreCase))
                         return true;
                 }
                 Thread.Sleep(250);
@@ -1008,30 +1059,22 @@ namespace FlaUIHelper
             return false;
         }
 
-        private static List<(int Index, AutomationElement TextBox)> FindKeywordTextBoxes(Window window)
+        private static List<(string Key, AutomationElement TextBox)> FindKeywordTextBoxes(Window window)
         {
-            // The C++ app sets AutomationIds of the form KeywordTextBox_<index>_<text> on
-            // each keyword row. Return the index and the TextBox element for every keyword row.
-            var result = new List<(int Index, AutomationElement TextBox)>();
+            var result = new List<(string Key, AutomationElement TextBox)>();
             var edits = window.FindAllDescendants(x => x.ByControlType(ControlType.Edit));
             foreach (var edit in edits)
             {
                 string id = edit.Properties.AutomationId.ValueOrDefault;
                 if (string.IsNullOrEmpty(id) || !id.StartsWith("KeywordTextBox_")) continue;
-                string rest = id.Substring("KeywordTextBox_".Length);
-                int underscore = rest.IndexOf('_');
-                string idxPart = underscore >= 0 ? rest.Substring(0, underscore) : rest;
-                if (int.TryParse(idxPart, out int idx))
-                    result.Add((idx, edit));
+                string key = id.Substring("KeywordTextBox_".Length);
+                if (!string.IsNullOrEmpty(key)) result.Add((key, edit));
             }
-            result.Sort((a, b) => a.Index.CompareTo(b.Index));
             return result;
         }
 
-        private static string ExtractKeywordText(AutomationElement textBox, int idx)
+        private static string ExtractKeywordText(AutomationElement textBox)
         {
-            // The AutomationId suffix is set once when the row is created, so it does
-            // not reflect inline edits. Read the live TextBox value instead.
             try { return textBox.AsTextBox().Text; }
             catch { }
             try { return textBox.Patterns.Value.Pattern.Value; }
@@ -1041,15 +1084,15 @@ namespace FlaUIHelper
             return "";
         }
 
-        private static (int Index, AutomationElement TextBox)? FindKeywordRowByText(Window window, string text)
+        private static (string Key, AutomationElement TextBox)? FindKeywordRowByText(Window window, string text)
         {
             return Retry.WhileNull(() =>
             {
-                foreach (var (idx, textBox) in FindKeywordTextBoxes(window))
+                foreach (var (key, textBox) in FindKeywordTextBoxes(window))
                 {
-                    string value = ExtractKeywordText(textBox, idx);
+                    string value = ExtractKeywordText(textBox);
                     if (value.Equals(text, StringComparison.OrdinalIgnoreCase))
-                        return ((int Index, AutomationElement TextBox)?)(idx, textBox);
+                        return ((string Key, AutomationElement TextBox)?)(key, textBox);
                 }
                 return null;
             }, ControlFindTimeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
@@ -1058,24 +1101,24 @@ namespace FlaUIHelper
         private static int GetKeywords(UIA3Automation automation)
         {
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
             var rows = FindKeywordTextBoxes(window);
-            // The list may still be rendering after a recent add; give it a moment if empty.
             for (int attempt = 0; attempt < 15 && rows.Count == 0; attempt++)
             {
                 Thread.Sleep(RetryPollIntervalMs);
                 rows = FindKeywordTextBoxes(window);
             }
             Console.WriteLine($"COUNT:{rows.Count}");
-            foreach (var (idx, textBox) in rows)
+            foreach (var (key, textBox) in rows)
             {
-                var enabledCheck = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordCheckBox_{idx}"))?.AsCheckBox();
-                var caseBtn = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordCaseButton_{idx}"))?.AsButton();
+                var enabledCheck = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordCheckBox_{key}"))?.AsCheckBox();
+                var caseBtn = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordCaseButton_{key}"))?.AsButton();
                 if (enabledCheck == null || caseBtn == null) continue;
                 bool enabled = enabledCheck.IsChecked.HasValue && enabledCheck.IsChecked.Value;
                 string caseText;
                 try { caseText = caseBtn.Name; }
                 catch { caseText = "No"; }
-                string text = ExtractKeywordText(textBox, idx);
+                string text = ExtractKeywordText(textBox);
                 Console.WriteLine($"TEXT:{text}|CASE:{caseText}|ENABLED:{enabled}");
             }
             return 0;
@@ -1084,30 +1127,16 @@ namespace FlaUIHelper
         private static int DeleteKeyword(UIA3Automation automation, string[] args)
         {
             string text = GetArg(args, "--text");
-            if (string.IsNullOrEmpty(text))
-            {
-                Console.Error.WriteLine("ERROR: --text is required.");
-                return 1;
-            }
-
+            if (string.IsNullOrEmpty(text)) return 1;
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
             var row = FindKeywordRowByText(window, text);
-            if (!row.HasValue)
-            {
-                throw new InvalidOperationException($"Keyword '{text}' not found in keyword list.");
-            }
-            int idx = row.Value.Index;
-            var deleteBtn = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordDeleteButton_{idx}"))?.AsButton();
-            if (deleteBtn == null)
-            {
-                throw new InvalidOperationException($"Delete button not found for keyword '{text}'.");
-            }
+            if (!row.HasValue) throw new InvalidOperationException($"Keyword '{text}' not found in keyword list.");
+            string key = row.Value.Key;
+            var deleteBtn = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordDeleteButton_{key}"))?.AsButton();
+            if (deleteBtn == null) throw new InvalidOperationException($"Delete button not found for keyword '{text}'.");
             InvokeElement(deleteBtn);
             Thread.Sleep(ListUpdateDelayMs + ObservationDelayMs);
-
-            Console.WriteLine("Keyword deleted; pausing for observation...");
-            Thread.Sleep(ObservationDelayMs);
-
             Console.WriteLine("OK");
             return 0;
         }
@@ -1115,27 +1144,16 @@ namespace FlaUIHelper
         private static int ToggleKeyword(UIA3Automation automation, string[] args)
         {
             string text = GetArg(args, "--text");
-            if (string.IsNullOrEmpty(text))
-            {
-                Console.Error.WriteLine("ERROR: --text is required.");
-                return 1;
-            }
-
+            if (string.IsNullOrEmpty(text)) return 1;
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
             var row = FindKeywordRowByText(window, text);
-            if (!row.HasValue)
-            {
-                throw new InvalidOperationException($"Keyword '{text}' not found in keyword list.");
-            }
-            int idx = row.Value.Index;
-            var check = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordCheckBox_{idx}"))?.AsCheckBox();
-            if (check == null)
-            {
-                throw new InvalidOperationException($"Enable checkbox not found for keyword '{text}'.");
-            }
+            if (!row.HasValue) throw new InvalidOperationException($"Keyword '{text}' not found in keyword list.");
+            string key = row.Value.Key;
+            var check = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordCheckBox_{key}"))?.AsCheckBox();
+            if (check == null) throw new InvalidOperationException($"Enable checkbox not found for keyword '{text}'.");
             InvokeElement(check);
             Thread.Sleep(ToggleDelayMs + ObservationDelayMs);
-
             Console.WriteLine("OK");
             return 0;
         }
@@ -1143,36 +1161,25 @@ namespace FlaUIHelper
         private static int SetKeywordCase(UIA3Automation automation, string[] args)
         {
             string text = GetArg(args, "--text");
-            if (string.IsNullOrEmpty(text))
-            {
-                Console.Error.WriteLine("ERROR: --text is required.");
-                return 1;
-            }
             bool desiredCase = false;
             bool.TryParse(GetArg(args, "--case-sensitive"), out desiredCase);
+            if (string.IsNullOrEmpty(text)) return 1;
 
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
             var row = FindKeywordRowByText(window, text);
-            if (!row.HasValue)
-            {
-                throw new InvalidOperationException($"Keyword '{text}' not found in keyword list.");
-            }
-            int idx = row.Value.Index;
-            var caseBtn = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordCaseButton_{idx}"))?.AsButton();
-            if (caseBtn == null)
-            {
-                throw new InvalidOperationException($"Case button not found for keyword '{text}'.");
-            }
+            if (!row.HasValue) throw new InvalidOperationException($"Keyword '{text}' not found in keyword list.");
+            string key = row.Value.Key;
+            var caseBtn = window.FindFirstDescendant(x => x.ByAutomationId($"KeywordCaseButton_{key}"))?.AsButton();
+            if (caseBtn == null) throw new InvalidOperationException($"Case button not found for keyword '{text}'.");
             string caseText;
-            try { caseText = caseBtn.Name; }
-            catch { caseText = "No"; }
+            try { caseText = caseBtn.Name; } catch { caseText = "No"; }
             bool currentCase = caseText == "Yes";
             if (currentCase != desiredCase)
             {
                 InvokeElement(caseBtn);
                 Thread.Sleep(ToggleDelayMs + ObservationDelayMs);
             }
-
             Console.WriteLine("OK");
             return 0;
         }
@@ -1181,32 +1188,17 @@ namespace FlaUIHelper
         {
             string oldText = GetArg(args, "--old");
             string newText = GetArg(args, "--new");
-            if (string.IsNullOrEmpty(oldText) || string.IsNullOrEmpty(newText))
-            {
-                Console.Error.WriteLine("ERROR: --old and --new are required.");
-                return 1;
-            }
+            if (string.IsNullOrEmpty(oldText) || string.IsNullOrEmpty(newText)) return 1;
 
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
             var row = FindKeywordRowByText(window, oldText);
-            if (!row.HasValue)
-            {
-                throw new InvalidOperationException($"Keyword '{oldText}' not found in keyword list.");
-            }
+            if (!row.HasValue) throw new InvalidOperationException($"Keyword '{oldText}' not found in keyword list.");
             var textBox = row.Value.TextBox.AsTextBox();
-            if (textBox == null)
-            {
-                throw new InvalidOperationException($"Text box not found for keyword '{oldText}'.");
-            }
+            if (textBox == null) throw new InvalidOperationException($"Text box not found for keyword '{oldText}'.");
 
-            // Edit the existing keyword text box in-place: focus it via UIA
-            // SetFocus (no clickable point needed, unlike a mouse Click), set
-            // the replacement text (Value pattern, keyboard fallback), then
-            // move focus to another field so the TextBox loses focus and the
-            // app's LostFocus handler commits it (HomePage.cpp KeywordLostFocus).
             FocusElement(textBox);
             Thread.Sleep(ClickDelayMs);
-            Console.WriteLine($"Before: '{textBox.Text}' Focus={textBox.Properties.HasKeyboardFocus.ValueOrDefault}");
             if (!TrySetValuePattern(textBox, newText))
             {
                 SelectAllText(textBox);
@@ -1214,16 +1206,12 @@ namespace FlaUIHelper
                 Keyboard.Type(newText);
                 Thread.Sleep(TypeDelayMs);
             }
-            Console.WriteLine($"After type: '{textBox.Text}' Focus={textBox.Properties.HasKeyboardFocus.ValueOrDefault}");
-            var newKeywordBox = FindByAutomationId(window, "NewKeywordBox");
-            Console.WriteLine($"NewKeywordBox found: {newKeywordBox != null}");
-            if (newKeywordBox != null)
+            var focusOther = FindByAutomationIdRaw(window, "NewRuleValueBox", TimeSpan.FromSeconds(3));
+            if (focusOther != null)
             {
-                FocusElement(newKeywordBox);
+                FocusElement(focusOther);
                 Thread.Sleep(UnfocusDelayMs + ObservationDelayMs);
             }
-            Console.WriteLine($"After unfocus: '{textBox.Text}' Focus={textBox.Properties.HasKeyboardFocus.ValueOrDefault}");
-
             Console.WriteLine("OK");
             return 0;
         }
@@ -1277,44 +1265,93 @@ namespace FlaUIHelper
         // Regex helpers
         // -------------------------------------------------------------------------
 
-        private static List<(int Index, AutomationElement TextBox)> FindRegexTextBoxes(Window window)
+        private static List<(string Key, AutomationElement TextBox)> FindRegexTextBoxes(Window window)
         {
-            var result = new List<(int Index, AutomationElement TextBox)>();
+            var result = new List<(string Key, AutomationElement TextBox)>();
             var edits = window.FindAllDescendants(x => x.ByControlType(ControlType.Edit));
             foreach (var edit in edits)
             {
                 string id = edit.Properties.AutomationId.ValueOrDefault;
                 if (string.IsNullOrEmpty(id) || !id.StartsWith("RegexTextBox_")) continue;
-                string rest = id.Substring("RegexTextBox_".Length);
-                int underscore = rest.IndexOf('_');
-                string idxPart = underscore >= 0 ? rest.Substring(0, underscore) : rest;
-                if (int.TryParse(idxPart, out int idx))
-                    result.Add((idx, edit));
+                string key = id.Substring("RegexTextBox_".Length);
+                if (!string.IsNullOrEmpty(key)) result.Add((key, edit));
             }
-            result.Sort((a, b) => a.Index.CompareTo(b.Index));
             return result;
         }
 
-        private static string ExtractRegexText(AutomationElement textBox, int idx)
+        private static string ExtractRegexText(AutomationElement textBox)
         {
-            try { return textBox.AsTextBox().Text; }
-            catch { }
-            try { return textBox.Patterns.Value.Pattern.Value; }
-            catch { }
-            try { return textBox.Properties.Name.ValueOrDefault; }
-            catch { }
+            try { return textBox.AsTextBox().Text; } catch { }
+            try { return textBox.Patterns.Value.Pattern.Value; } catch { }
+            try { return textBox.Properties.Name.ValueOrDefault; } catch { }
             return "";
         }
 
-        private static (int Index, AutomationElement TextBox)? FindRegexRowByText(Window window, string text)
+        private static string StripRegexIgnoreCasePrefix(string pattern)
+        {
+            if (pattern != null && pattern.StartsWith("(?i)", StringComparison.OrdinalIgnoreCase))
+                return pattern.Substring(4);
+            return pattern ?? "";
+        }
+
+        private static int GetTextValue(UIA3Automation automation, string[] args)
+        {
+            string id = GetArg(args, "--id");
+            if (string.IsNullOrEmpty(id)) return 1;
+            var window = PrepareWindow(automation);
+            var el = FindByAutomationId(window, id);
+            string val = "";
+            try { val = el.AsTextBox().Text; } catch { }
+            if (string.IsNullOrEmpty(val))
+            {
+                try { val = el.Patterns.Value.Pattern.Value; } catch { }
+            }
+            if (string.IsNullOrEmpty(val))
+            {
+                try { val = el.Properties.Name.ValueOrDefault; } catch { }
+            }
+            Console.WriteLine(val ?? "");
+            return 0;
+        }
+
+        private static int SelectPackageById(UIA3Automation automation, string[] args)
+        {
+            string pkgId = GetArg(args, "--package-id");
+            if (string.IsNullOrEmpty(pkgId)) return 1;
+            var window = PrepareWindow(automation);
+            EnsureRulesTab(window);
+            var row = Retry.WhileNull(
+                () => window.FindFirstDescendant(x => x.ByAutomationId("PkgRow_" + pkgId)),
+                TimeSpan.FromSeconds(6), TimeSpan.FromMilliseconds(250)).Result;
+            if (row == null)
+            {
+                var disBtn = window.FindFirstDescendant(x => x.ByAutomationId("DisabledPackagesGroupHeader"));
+                if (disBtn != null)
+                {
+                    InvokeElement(disBtn);
+                    Thread.Sleep(300);
+                    row = Retry.WhileNull(
+                        () => window.FindFirstDescendant(x => x.ByAutomationId("PkgRow_" + pkgId)),
+                        TimeSpan.FromSeconds(5), TimeSpan.FromMilliseconds(250)).Result;
+                }
+            }
+            if (row == null) throw new InvalidOperationException("Package row not found: " + pkgId);
+            InvokeElement(row);
+            Thread.Sleep(500);
+            Console.WriteLine("OK");
+            return 0;
+        }
+
+        private static (string Key, AutomationElement TextBox)? FindRegexRowByText(Window window, string text)
         {
             return Retry.WhileNull(() =>
             {
-                foreach (var (idx, textBox) in FindRegexTextBoxes(window))
+                foreach (var (key, textBox) in FindRegexTextBoxes(window))
                 {
-                    string value = ExtractRegexText(textBox, idx);
-                    if (value.Equals(text, StringComparison.Ordinal))
-                        return ((int Index, AutomationElement TextBox)?)(idx, textBox);
+                    string value = ExtractRegexText(textBox);
+                    if (value.Equals(text, StringComparison.Ordinal)
+                        || StripRegexIgnoreCasePrefix(value).Equals(text, StringComparison.Ordinal))
+                        return ((string Key, AutomationElement TextBox)?)(key, textBox);
                 }
                 return null;
             }, ControlFindTimeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
@@ -1323,6 +1360,7 @@ namespace FlaUIHelper
         private static int GetRegexes(UIA3Automation automation)
         {
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
             var rows = FindRegexTextBoxes(window);
             for (int attempt = 0; attempt < 15 && rows.Count == 0; attempt++)
             {
@@ -1330,13 +1368,12 @@ namespace FlaUIHelper
                 rows = FindRegexTextBoxes(window);
             }
             Console.WriteLine($"COUNT:{rows.Count}");
-            foreach (var (idx, textBox) in rows)
+            foreach (var (key, textBox) in rows)
             {
-                var enabledCheck = window.FindFirstDescendant(x => x.ByAutomationId($"RegexCheckBox_{idx}"))?.AsCheckBox();
+                var enabledCheck = window.FindFirstDescendant(x => x.ByAutomationId($"RegexCheckBox_{key}"))?.AsCheckBox();
                 if (enabledCheck == null) continue;
                 bool enabled = enabledCheck.IsChecked.HasValue && enabledCheck.IsChecked.Value;
-                string text = ExtractRegexText(textBox, idx);
-                Console.WriteLine($"PATTERN:{text}");
+                Console.WriteLine($"PATTERN:{StripRegexIgnoreCasePrefix(ExtractRegexText(textBox))}");
                 Console.WriteLine($"ENABLED:{enabled}");
             }
             return 0;
@@ -1345,30 +1382,16 @@ namespace FlaUIHelper
         private static int DeleteRegex(UIA3Automation automation, string[] args)
         {
             string text = GetArg(args, "--text");
-            if (string.IsNullOrEmpty(text))
-            {
-                Console.Error.WriteLine("ERROR: --text is required.");
-                return 1;
-            }
-
+            if (string.IsNullOrEmpty(text)) return 1;
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
             var row = FindRegexRowByText(window, text);
-            if (!row.HasValue)
-            {
-                throw new InvalidOperationException($"Regex '{text}' not found in regex list.");
-            }
-            int idx = row.Value.Index;
-            var deleteBtn = window.FindFirstDescendant(x => x.ByAutomationId($"RegexDeleteButton_{idx}"))?.AsButton();
-            if (deleteBtn == null)
-            {
-                throw new InvalidOperationException($"Delete button not found for regex '{text}'.");
-            }
+            if (!row.HasValue) throw new InvalidOperationException($"Regex '{text}' not found in regex list.");
+            string key = row.Value.Key;
+            var deleteBtn = window.FindFirstDescendant(x => x.ByAutomationId($"RegexDeleteButton_{key}"))?.AsButton();
+            if (deleteBtn == null) throw new InvalidOperationException($"Delete button not found for regex '{text}'.");
             InvokeElement(deleteBtn);
             Thread.Sleep(ListUpdateDelayMs + ObservationDelayMs);
-
-            Console.WriteLine("Regex deleted; pausing for observation...");
-            Thread.Sleep(ObservationDelayMs);
-
             Console.WriteLine("OK");
             return 0;
         }
@@ -1376,27 +1399,16 @@ namespace FlaUIHelper
         private static int ToggleRegex(UIA3Automation automation, string[] args)
         {
             string text = GetArg(args, "--text");
-            if (string.IsNullOrEmpty(text))
-            {
-                Console.Error.WriteLine("ERROR: --text is required.");
-                return 1;
-            }
-
+            if (string.IsNullOrEmpty(text)) return 1;
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
             var row = FindRegexRowByText(window, text);
-            if (!row.HasValue)
-            {
-                throw new InvalidOperationException($"Regex '{text}' not found in regex list.");
-            }
-            int idx = row.Value.Index;
-            var check = window.FindFirstDescendant(x => x.ByAutomationId($"RegexCheckBox_{idx}"))?.AsCheckBox();
-            if (check == null)
-            {
-                throw new InvalidOperationException($"Enable checkbox not found for regex '{text}'.");
-            }
+            if (!row.HasValue) throw new InvalidOperationException($"Regex '{text}' not found in regex list.");
+            string key = row.Value.Key;
+            var check = window.FindFirstDescendant(x => x.ByAutomationId($"RegexCheckBox_{key}"))?.AsCheckBox();
+            if (check == null) throw new InvalidOperationException($"Enable checkbox not found for regex '{text}'.");
             InvokeElement(check);
             Thread.Sleep(ToggleDelayMs + ObservationDelayMs);
-
             Console.WriteLine("OK");
             return 0;
         }
@@ -1405,31 +1417,16 @@ namespace FlaUIHelper
         {
             string oldText = GetArg(args, "--old");
             string newText = GetArg(args, "--new");
-            if (string.IsNullOrEmpty(oldText) || string.IsNullOrEmpty(newText))
-            {
-                Console.Error.WriteLine("ERROR: --old and --new are required.");
-                return 1;
-            }
-
+            if (string.IsNullOrEmpty(oldText) || string.IsNullOrEmpty(newText)) return 1;
             var window = PrepareWindow(automation);
+            EnsureCustomRulesPackage(window);
             var row = FindRegexRowByText(window, oldText);
-            if (!row.HasValue)
-            {
-                throw new InvalidOperationException($"Regex '{oldText}' not found in regex list.");
-            }
+            if (!row.HasValue) throw new InvalidOperationException($"Regex '{oldText}' not found in regex list.");
             var textBox = row.Value.TextBox.AsTextBox();
-            if (textBox == null)
-            {
-                throw new InvalidOperationException($"Text box not found for regex '{oldText}'.");
-            }
+            if (textBox == null) throw new InvalidOperationException($"Text box not found for regex '{oldText}'.");
 
-            // Focus the row text box via UIA SetFocus (no clickable point
-            // needed, unlike a mouse Click), set the replacement text, then
-            // move focus to another field so the app's LostFocus handler
-            // commits the edit (HomePage.cpp RegexLostFocus).
             FocusElement(textBox);
             Thread.Sleep(ClickDelayMs);
-            Console.WriteLine($"Before: '{textBox.Text}' Focus={textBox.Properties.HasKeyboardFocus.ValueOrDefault}");
             if (!TrySetValuePattern(textBox, newText))
             {
                 SelectAllText(textBox);
@@ -1437,16 +1434,12 @@ namespace FlaUIHelper
                 Keyboard.Type(newText);
                 Thread.Sleep(TypeDelayMs);
             }
-            Console.WriteLine($"After type: '{textBox.Text}' Focus={textBox.Properties.HasKeyboardFocus.ValueOrDefault}");
-            var newRegexBox = FindByAutomationId(window, "NewRegexBox");
-            Console.WriteLine($"NewRegexBox found: {newRegexBox != null}");
-            if (newRegexBox != null)
+            var focusOther = FindByAutomationIdRaw(window, "NewRuleValueBox", TimeSpan.FromSeconds(3));
+            if (focusOther != null)
             {
-                FocusElement(newRegexBox);
+                FocusElement(focusOther);
                 Thread.Sleep(UnfocusDelayMs + ObservationDelayMs);
             }
-            Console.WriteLine($"After unfocus: '{textBox.Text}' Focus={textBox.Properties.HasKeyboardFocus.ValueOrDefault}");
-
             Console.WriteLine("OK");
             return 0;
         }
@@ -1454,43 +1447,43 @@ namespace FlaUIHelper
         private static int AddRegex(UIA3Automation automation, string[] args)
         {
             string pattern = GetArg(args, "--pattern");
-            if (string.IsNullOrEmpty(pattern))
-            {
-                Console.Error.WriteLine("ERROR: --pattern is required.");
-                return 1;
-            }
-
+            if (string.IsNullOrEmpty(pattern)) return 1;
             var window = PrepareWindow(automation);
-
-            for (int attempt = 0; attempt < 3; attempt++)
+            EnsureCustomRulesPackage(window);
+            // Preserve legacy regex-add case-insensitive default in test helper via (?i).
+            var regexBox = FindByAutomationIdRaw(window, "NewRuleValueBox", TimeSpan.FromSeconds(8)).AsTextBox();
+            SetTextBoxValue(regexBox, pattern);
+            SelectRadioInForm(window, "NewRuleTypeRegex");
+            EnsureIgnoreCaseCheck(window, true);
+            var addBtn = FindByAutomationIdRaw(window, "AddRuleBtn", TimeSpan.FromSeconds(5)).AsButton();
+            InvokeElement(addBtn);
+            Thread.Sleep(ListUpdateDelayMs + ObservationDelayMs);
+            if (WaitForRegexRow(window, pattern, 6000))
             {
-                // Re-find the box each attempt; the element can go stale after the
-                // list updates on a slow machine.
-                var regexBox = FindByAutomationId(window, "NewRegexBox").AsTextBox();
-
-                SetTextBoxValue(regexBox, pattern);
-                Console.WriteLine("Entered regex; pausing for observation...");
-                Thread.Sleep(ObservationDelayMs);
-
-                // Invoke the Add button instead of pressing RETURN: UIA invocation
-                // works even when the window has no real keyboard focus, and it
-                // runs the same Click handler as the KeyDown-Enter path.
-                var addBtn = FindByAutomationId(window, "AddRegexBtn").AsButton();
-                InvokeElement(addBtn);
-
-                Thread.Sleep(ListUpdateDelayMs + ObservationDelayMs);
-                Console.WriteLine("Regex added; pausing for observation...");
-
-                if (WaitForRegexRow(window, pattern, 5000))
-                {
-                    Console.WriteLine("OK");
-                    return 0;
-                }
-                Console.WriteLine($"Regex row did not appear after attempt {attempt + 1}; retrying...");
+                Console.WriteLine("OK");
+                return 0;
             }
-
-            Console.Error.WriteLine($"ERROR: regex '{pattern}' did not appear in the regex list after 3 attempts.");
+            Console.Error.WriteLine($"ERROR: regex '{pattern}' did not appear after add.");
             return 1;
+        }
+
+        private static void SelectRadioInForm(Window window, string automationId)
+        {
+            var rb = window.FindFirstDescendant(x => x.ByAutomationId(automationId));
+            if (rb == null) return;
+            if (!rb.Patterns.SelectionItem.IsSupported || !rb.Patterns.SelectionItem.Pattern.IsSelected.ValueOrDefault)
+            {
+                try { rb.Patterns.SelectionItem.Pattern.Select(); }
+                catch { InvokeElement(rb); }
+            }
+            Thread.Sleep(150);
+        }
+
+        private static void EnsureIgnoreCaseCheck(Window window, bool on)
+        {
+            var cb = FindByAutomationIdRaw(window, "NewRuleCaseCheck", TimeSpan.FromSeconds(5)).AsCheckBox();
+            bool cur = cb.IsChecked.HasValue && cb.IsChecked.Value;
+            if (cur != on) { InvokeElement(cb); Thread.Sleep(80); }
         }
 
         private static bool WaitForRegexRow(Window window, string text, int timeoutMs)
@@ -1498,9 +1491,10 @@ namespace FlaUIHelper
             var deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
             do
             {
-                foreach (var (idx, textBox) in FindRegexTextBoxes(window))
+                foreach (var (key, textBox) in FindRegexTextBoxes(window))
                 {
-                    if (ExtractRegexText(textBox, idx).Equals(text, StringComparison.Ordinal))
+                    string v = ExtractRegexText(textBox);
+                    if (v.Equals(text, StringComparison.Ordinal) || StripRegexIgnoreCasePrefix(v).Equals(text, StringComparison.Ordinal))
                         return true;
                 }
                 Thread.Sleep(250);
@@ -1836,19 +1830,36 @@ namespace FlaUIHelper
 
             var window = PrepareWindow(automation);
             var list = FindByAutomationId(window, "ProfileList").AsListBox();
-            var item = list.FindFirstDescendant(x => x.ByName(alias));
+            AutomationElement item = Retry.WhileNull(() =>
+            {
+                var descendants = list.FindAllDescendants(x => x.ByName(alias));
+                foreach (var d in descendants)
+                {
+                    if (d.Patterns.SelectionItem.IsSupported || d.ControlType == ControlType.ListItem)
+                        return d;
+                }
+                return descendants.FirstOrDefault();
+            }, ControlFindTimeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
             if (item == null)
             {
                 throw new InvalidOperationException($"Profile '{alias}' not found in profile list.");
             }
-            if (item.Patterns.SelectionItem.IsSupported)
+            Retry.WhileFalse(() =>
             {
-                item.Patterns.SelectionItem.Pattern.Select();
-            }
-            else
-            {
-                item.Click();
-            }
+                try
+                {
+                    if (item.Patterns.SelectionItem.IsSupported)
+                    {
+                        if (!item.Patterns.SelectionItem.Pattern.IsSelected.Value)
+                            item.Patterns.SelectionItem.Pattern.Select();
+                        return item.Patterns.SelectionItem.Pattern.IsSelected.Value;
+                    }
+                    item.Click();
+                    Thread.Sleep(200);
+                    return true;
+                }
+                catch { return false; }
+            }, TimeSpan.FromSeconds(5), TimeSpan.FromMilliseconds(300));
             Thread.Sleep(SettleDelayMs + ObservationDelayMs);
 
             Console.WriteLine("Profile selected; pausing for observation...");
@@ -1979,6 +1990,7 @@ namespace FlaUIHelper
 
         private static CheckBox FindPiiCheckBox(Window window, string label)
         {
+            TrySelectTopTab(window, "TopTab_AIDetection");
             var cb = Retry.WhileNull(() =>
                 window.FindFirstDescendant(x => x.ByName(label))?.AsCheckBox(),
                 ControlFindTimeout, TimeSpan.FromMilliseconds(RetryPollIntervalMs)).Result;
@@ -2050,6 +2062,7 @@ namespace FlaUIHelper
         private static int GetPiiMasterState(UIA3Automation automation)
         {
             var window = PrepareWindow(automation);
+            TrySelectTopTab(window, "TopTab_AIDetection");
             var toggle = FindByAutomationId(window, "UseOpenAISwitch");
             if (toggle == null)
             {
@@ -2067,6 +2080,7 @@ namespace FlaUIHelper
             bool.TryParse(GetArg(args, "--enabled"), out enabled);
 
             var window = PrepareWindow(automation);
+            TrySelectTopTab(window, "TopTab_AIDetection");
             var toggle = FindByAutomationId(window, "UseOpenAISwitch");
             if (toggle == null)
             {
@@ -2092,6 +2106,7 @@ namespace FlaUIHelper
         private static int GetStatistics(UIA3Automation automation)
         {
             var window = PrepareWindow(automation);
+            TrySelectTopTab(window, "TopTab_Activity");
             var statsBlock = FindByAutomationId(window, "StatsBlock").AsLabel();
             string text = statsBlock.Text ?? "";
             Console.WriteLine(text);
@@ -2101,6 +2116,7 @@ namespace FlaUIHelper
         private static int GetSessionRedactions(UIA3Automation automation)
         {
             var window = PrepareWindow(automation);
+            TrySelectTopTab(window, "TopTab_Activity");
             var list = FindByAutomationId(window, "MatchesList").AsListBox();
             var items = list.FindAllChildren();
             Console.WriteLine($"COUNT:{items.Length}");
@@ -2933,7 +2949,7 @@ namespace FlaUIHelper
 
         private static void SetCaseSensitive(Window window, bool caseSensitive)
         {
-            var caseCheckElement = FindByAutomationId(window, "CaseSensitiveCheck");
+            var caseCheckElement = FindByAutomationId(window, "NewRuleCaseCheck");
             if (caseCheckElement != null)
             {
                 var caseCheck = caseCheckElement.AsCheckBox();
