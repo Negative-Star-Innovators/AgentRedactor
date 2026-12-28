@@ -964,6 +964,7 @@ async def test_support_report_preview_and_cancel(gui: GuiContext, client: aiohtt
     )
 
 
+@pytest.mark.asyncio
 async def test_top_test_tab_rules_only_dry_run(gui: GuiContext) -> None:
     keyword = "DryRunSecret99"
     gui.app.add_keyword(keyword, case_sensitive=False)
