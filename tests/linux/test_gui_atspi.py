@@ -979,13 +979,22 @@ async def test_top_test_tab_rules_only_dry_run(gui: GuiContext) -> None:
     )
     assert keyword not in out
 
-    # Mode buttons sit in the mode row above the "Test rules" group box, so find them globally
-    # (their accessible names are unique in the app). Clear is inside the Test rules group box.
-    gui.app.press_named("Model only")
-    assert (gui.app.field_text("Test output text") or "") == ""
+    # AT-SPI do_action returns before Qt's main thread runs the slot, so verify with
+    # press_until (press + verify/retry). Mode buttons sit above the group box (unique names);
+    # Clear is inside the "Test rules" group box.
+    gui.app.press_until(
+        "Model only switch clears dry-run output",
+        lambda: gui.app.find(role="button", name="Model only", timeout=5),
+        lambda: (gui.app.field_text("Test output text") or "") == "",
+        timeout=20.0,
+    )
     assert keyword in (gui.app.field_text("Test input text") or "")
     gui.app.press_named("Rules only")
-    card = gui.app.find("panel", "Test rules")
-    gui.app.press_named("Clear", within=card)
-    assert (gui.app.field_text("Test input text") or "") == ""
-    assert (gui.app.field_text("Test output text") or "") == ""
+    gui.app.press_until(
+        "Clear button wipes input and output",
+        lambda: gui.app.find(role="button", name="Clear",
+                            within=gui.app.find("panel", "Test rules", timeout=5), timeout=5),
+        lambda: ((gui.app.field_text("Test input text") or "") == ""
+                 and (gui.app.field_text("Test output text") or "") == ""),
+        timeout=20.0,
+    )

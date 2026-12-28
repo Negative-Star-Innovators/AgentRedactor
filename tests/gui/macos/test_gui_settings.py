@@ -96,14 +96,19 @@ def test_tab_shell_package_toggle_allowlist_and_dry_run(app: MacAppProcess) -> N
         lambda: gui_driver.get_text(app.pid, "rules.test.output"),
         lambda out: len(out) > 0)
     # Switching mode clears previous result while preserving typed input.
-    gui_driver.click(app.pid, "test.mode.rules")
     gui_driver.click(app.pid, "test.mode.model")
-    assert gui_driver.get_text(app.pid, "rules.test.output") == ""
+    gui_driver.wait_until(
+        "mode switch cleared dry-run output",
+        lambda: gui_driver.get_text(app.pid, "rules.test.output"),
+        lambda out: out == "", timeout=10)
     assert allow_value in gui_driver.get_text(app.pid, "rules.test.input")
     # Clear button wipes input and output.
     gui_driver.click(app.pid, "rules.test.clear")
-    assert gui_driver.get_text(app.pid, "rules.test.input") == ""
-    assert gui_driver.get_text(app.pid, "rules.test.output") == ""
+    gui_driver.wait_until(
+        "clear button wiped input and output",
+        lambda: (gui_driver.get_text(app.pid, "rules.test.input"),
+                 gui_driver.get_text(app.pid, "rules.test.output")),
+        lambda vals: vals == ("", ""), timeout=10)
 
 
 def test_detection_logging_and_language(app: MacAppProcess) -> None:
