@@ -979,13 +979,13 @@ async def test_top_test_tab_rules_only_dry_run(gui: GuiContext) -> None:
     )
     assert keyword not in out
 
-    card = gui.app.find("panel", "Test rules")
-    # Switching mode clears previous result while keeping input sample.
-    gui.app.press_named("Model only", within=card)
+    # Mode buttons sit in the mode row above the "Test rules" group box, so find them globally
+    # (their accessible names are unique in the app). Clear is inside the Test rules group box.
+    gui.app.press_named("Model only")
     assert (gui.app.field_text("Test output text") or "") == ""
     assert keyword in (gui.app.field_text("Test input text") or "")
-    gui.app.press_named("Rules only", within=card)
-    # Explicit Clear button wipes input and output.
+    gui.app.press_named("Rules only")
+    card = gui.app.find("panel", "Test rules")
     gui.app.press_named("Clear", within=card)
     assert (gui.app.field_text("Test input text") or "") == ""
     assert (gui.app.field_text("Test output text") or "") == ""
