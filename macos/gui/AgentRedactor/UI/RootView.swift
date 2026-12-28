@@ -104,6 +104,7 @@ struct RootView: View {
             topTabButton(tab: .proxy, label: LocString("Tab_Proxy"), identifier: "tab.proxy")
             topTabButton(tab: .rules, label: LocString("Tab_Rules"), identifier: "tab.rules")
             topTabButton(tab: .aiDetection, label: LocString("Tab_AIDetection"), identifier: "tab.ai")
+            topTabButton(tab: .test, label: "Test", identifier: "tab.test")
             topTabButton(tab: .activity, label: LocString("Tab_Activity"), identifier: "tab.activity")
             Spacer(minLength: 12)
             topTabButton(tab: .settings, label: LocString("SettingsPage_Title.Text"), identifier: "settings.open")
@@ -188,7 +189,7 @@ struct RootView: View {
             }
             .listStyle(.sidebar)
         }
-        .frame(width: 205)
+        .frame(width: 190)
         .confirmationDialog(
             Text(LocString("Profile_UnsavedChangesTitle")),
             isPresented: Binding(
@@ -254,6 +255,12 @@ struct RootView: View {
                 case .aiDetection:
                     if appState.selectedProfile != nil {
                         DetectionCard()
+                    } else {
+                        SelectProfileHint()
+                    }
+                case .test:
+                    if appState.selectedProfile != nil {
+                        TestView()
                     } else {
                         SelectProfileHint()
                     }

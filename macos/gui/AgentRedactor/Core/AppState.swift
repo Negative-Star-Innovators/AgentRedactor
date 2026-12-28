@@ -1405,9 +1405,9 @@ extension AppState {
     // MARK: Dry-run preview
 
     @MainActor
-    func testRedaction(text: String, includeAI: Bool) async -> Result<DryRunSummary, Error> {
+    func testRedaction(text: String, includeRules: Bool = true, includeAI: Bool) async -> Result<DryRunSummary, Error> {
         guard let pid = selectedProfileID else { return .failure(arControlNSError("No profile selected")) }
-        let body: [String: Any] = ["text": text, "includeAiModel": includeAI]
+        let body: [String: Any] = ["text": text, "includeRules": includeRules, "includeAiModel": includeAI]
         let result = await runOnEngineQueueResult {
             try arCheckResponse(self.client.postRaw("/profiles/\(pid)/test-redaction", body: body))
         }
@@ -1419,7 +1419,13 @@ extension AppState {
             for r in reds {
                 let lbl = r["label"] as? String ?? ""
                 let m = r["matchedText"] as? String ?? ""
-                lines.append("\(lbl)  <-  \(m)")
+                var line = "\(lbl)  <-  \(m)"
+                if let rn = r["ruleName"] as? String, !rn.isEmpty {
+                    line += "  (\(rn))"
+                } else if let pt = r["piiType"] as? String, !pt.isEmpty {
+                    line += "  (\(pt))"
+                }
+                lines.append(line)
             }
             if !als.isEmpty {
                 lines.append("")

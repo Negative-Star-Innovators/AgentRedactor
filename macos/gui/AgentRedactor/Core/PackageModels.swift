@@ -4,6 +4,7 @@ enum MainTab: String, Equatable {
     case proxy
     case rules
     case aiDetection
+    case test
     case activity
     case settings
 }

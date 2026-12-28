@@ -88,13 +88,22 @@ def test_tab_shell_package_toggle_allowlist_and_dry_run(app: MacAppProcess) -> N
         lambda: app.api("GET", f"/profiles/{pid}/allowlist").get("entries", []),
         lambda entries: any(e.get("value") == allow_value for e in entries))
 
-    gui_driver.click(app.pid, "rules.subtab.test")
+    gui_driver.click(app.pid, "tab.test")
     gui_driver.set_text(app.pid, "rules.test.input", f"{allow_value} keep me private@example.com")
     gui_driver.click(app.pid, "rules.test.run")
     gui_driver.wait_until(
         "dry-run output produced",
         lambda: gui_driver.get_text(app.pid, "rules.test.output"),
         lambda out: len(out) > 0)
+    # Switching mode clears previous result while preserving typed input.
+    gui_driver.click(app.pid, "test.mode.rules")
+    gui_driver.click(app.pid, "test.mode.model")
+    assert gui_driver.get_text(app.pid, "rules.test.output") == ""
+    assert allow_value in gui_driver.get_text(app.pid, "rules.test.input")
+    # Clear button wipes input and output.
+    gui_driver.click(app.pid, "rules.test.clear")
+    assert gui_driver.get_text(app.pid, "rules.test.input") == ""
+    assert gui_driver.get_text(app.pid, "rules.test.output") == ""
 
 
 def test_detection_logging_and_language(app: MacAppProcess) -> None:

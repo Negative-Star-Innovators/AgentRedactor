@@ -2,8 +2,7 @@ import SwiftUI
 import AppKit
 import UniformTypeIdentifiers
 
-/// Rules tab: Packages / Allowlist / Test rules sub-tabs. Dry-run test rules
-/// lives on its own third sub-tab pane with full-height input/output areas.
+/// Rules tab: Packages / Allowlist sub-tabs (dry-run lives on the top-level Test tab).
 /// Thin SwiftUI client over AppState package/allowlist API
 /// methods; rule/package toggles and text edits save immediately (debounced for
 /// typing) without touching Proxy or AI card fields.
@@ -26,11 +25,6 @@ struct RulesView: View {
     @State private var allowCase = false
     @State private var allowWhole = true
 
-    @State private var testInput = ""
-    @State private var testIncludeAI = false
-    @State private var testOutput = ""
-    @State private var testSummary = ""
-    @State private var testRunning = false
 
     @State private var errorAlert: ErrorAlert?
     @State private var confirmDeletePkg = false
@@ -54,7 +48,6 @@ struct RulesView: View {
             HStack(spacing: 8) {
                 subTabButton(index: 0, label: LocString("Rules_PackagesTab"), identifier: "rules.subtab.packages")
                 subTabButton(index: 1, label: LocString("Rules_AllowlistTab"), identifier: "rules.subtab.allowlist")
-                subTabButton(index: 2, label: LocString("Test_PanelTitle"), identifier: "rules.subtab.test")
                 if let profile = currentProfile {
                     Text(LocFormat("Rules_ScopeFormat", profile.alias))
                         .font(.caption)
@@ -75,10 +68,8 @@ struct RulesView: View {
 
             if subTab == 0 {
                 packagesView
-            } else if subTab == 1 {
-                allowlistView
             } else {
-                testRulesView
+                allowlistView
             }
         }
         .onAppear {
@@ -192,7 +183,9 @@ struct RulesView: View {
     }
 
     private var packagesView: some View {
-        HStack(alignment: .top, spacing: 14) {
+        VStack(alignment: .leading, spacing: 14) {
+            packageDetailHeader
+            HStack(alignment: .top, spacing: 14) {
             VStack(spacing: 10) {
                 Card("Rules_PackagesTab") {
                     TextField(LocString("Rules_SearchPlaceholder"), text: $searchText)
@@ -230,11 +223,11 @@ struct RulesView: View {
             .frame(width: 255, alignment: .top)
 
             VStack(spacing: 14) {
-                packageDetailHeader
                 addRuleSection
                 rulesListCard
             }
             .frame(maxWidth: .infinity, alignment: .top)
+            }
         }
     }
 
@@ -356,8 +349,13 @@ struct RulesView: View {
                     .foregroundStyle(.secondary)
                     .font(.callout)
             } else {
-                ForEach(appState.packageDetailRules) { rule in
-                    RuleRowView(pkgId: appState.selectedPackageID ?? "", rule: rule)
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(appState.packageDetailRules.indices, id: \.self) { idx in
+                        RuleRowView(pkgId: appState.selectedPackageID ?? "", rule: appState.packageDetailRules[idx])
+                        if idx < appState.packageDetailRules.count - 1 {
+                            Divider()
+                        }
+                    }
                 }
             }
         }
@@ -516,43 +514,6 @@ struct RulesView: View {
         }
     }
 
-    // MARK: - Test rules panel
-
-    private var testRulesView: some View {
-        Card("Test_PanelTitle") {
-            TextEditor(text: $testInput)
-                .font(.system(.body, design: .monospaced))
-                .frame(minHeight: 90, maxHeight: 180)
-                .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.25)))
-                .accessibilityIdentifier("rules.test.input")
-            HStack {
-                Toggle(isOn: $testIncludeAI) {
-                    LocText("Test_IncludeAiLabel")
-                }
-                .toggleStyle(.checkbox)
-                .accessibilityIdentifier("rules.test.include-ai")
-                Spacer()
-                Button(LocString("Test_RunButton")) {
-                    runTest()
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(testRunning)
-                .accessibilityIdentifier("rules.test.run")
-            }
-            TextEditor(text: .constant(testOutput))
-                .font(.system(.body, design: .monospaced))
-                .frame(minHeight: 110, maxHeight: 240)
-                .accessibilityIdentifier("rules.test.output")
-            Text(testSummary)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .textSelection(.enabled)
-                .accessibilityIdentifier("rules.test.summary")
-        }
-    }
-
-    // MARK: - Flows
-
     private func addRuleFromForm() {
         guard let pkgId = appState.selectedPackageID else { return }
         let raw = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -611,22 +572,6 @@ struct RulesView: View {
             showBroadConfirm = true
         case .failure(let error):
             errorAlert = ErrorAlert(titleKey: "Dialog_ValidationError_Title", message: error.surfacedMessage)
-        }
-    }
-
-    private func runTest() {
-        testRunning = true
-        let input = testInput
-        let includeAI = testIncludeAI
-        Task {
-            defer { testRunning = false }
-            switch await appState.testRedaction(text: input, includeAI: includeAI) {
-            case .success(let summary):
-                testOutput = summary.redactedText
-                testSummary = summary.detailLines.joined(separator: "\n")
-            case .failure(let error):
-                testSummary = error.surfacedMessage
-            }
         }
     }
 
@@ -861,8 +806,7 @@ private struct RuleRowView: View {
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier("rules.row.\(rule.id).value")
         }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 6).stroke(Color.secondary.opacity(0.2)))
+        .padding(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
         .onChange(of: rule.value) { newVal in
             if valueText != newVal { valueText = newVal }
         }
