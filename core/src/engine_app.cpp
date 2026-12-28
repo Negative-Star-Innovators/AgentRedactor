@@ -1128,10 +1128,11 @@ HttpResponse EngineApp::HandleRulePackagesApi(const std::string& method, const s
         std::string textUtf8 = j["text"].get<std::string>();
         if (textUtf8.size() > 64 * 1024) return JsonResponse(400, "{\"error\": \"text exceeds 64 KiB preview limit\"}");
         bool includeAi = j.contains("includeAiModel") && j["includeAiModel"].is_boolean() ? j["includeAiModel"].get<bool>() : false;
+        bool includeRules = j.contains("includeRules") && j["includeRules"].is_boolean() ? j["includeRules"].get<bool>() : true;
         auto prof = settings_->GetEffectiveProfileById(pidWide);
         if (!prof) return JsonResponse(404, "{\"error\": \"unknown profile\"}");
         (void)pidUtf8;
-        return JsonResponse(200, proxyEngine_->PreviewRedactText(*prof, Utils::Utf8ToWide(textUtf8), includeAi).dump());
+        return JsonResponse(200, proxyEngine_->PreviewRedactText(*prof, Utils::Utf8ToWide(textUtf8), includeAi, includeRules).dump());
     }
 
     handled = false;

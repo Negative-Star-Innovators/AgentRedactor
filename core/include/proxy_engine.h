@@ -108,7 +108,7 @@ public:
     // upstream response.
     std::string RebuildSSE(const std::string& sseBody, const RedactionState& state);
 
-    nlohmann::json PreviewRedactText(const ApiKeyProfile& profile, const std::wstring& text, bool includeAiModel);
+    nlohmann::json PreviewRedactText(const ApiKeyProfile& profile, const std::wstring& text, bool includeAiModel, bool includeRules = true);
 
 private:
     size_t ComputeConfigHash(const ApiKeyProfile& profile);

@@ -492,9 +492,9 @@ std::wstring ProxyEngine::RedactFragmentUnified(const std::wstring& text, const 
     return AssembleFromSelection(text, sel, session, fragPii, fragRegex, fragKeyword);
 }
 
-nlohmann::json ProxyEngine::PreviewRedactText(const ApiKeyProfile& profile, const std::wstring& text, bool includeAiModel) {
+nlohmann::json ProxyEngine::PreviewRedactText(const ApiKeyProfile& profile, const std::wstring& text, bool includeAiModel, bool includeRules) {
     nlohmann::json out = {{"redactedText", ""}, {"redactions", nlohmann::json::array()}, {"allowlisted", nlohmann::json::array()}};
-    std::vector<PackRule> rules = EffectivePackRulesFor(profile);
+    std::vector<PackRule> rules = includeRules ? EffectivePackRulesFor(profile) : std::vector<PackRule>{};
     auto compiled = CompiledRuleSet::Build(rules);
     long long piiUs = 0;
     ApiKeyProfile aiProfile = profile;

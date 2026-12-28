@@ -315,3 +315,20 @@ def test_rule_add_scoped_to_profile_by_default(engine):
     assert cli_add.returncode == 0, cli_add.stdout + cli_add.stderr
     d2_shared = _ctl(engine, "GET", f"/packages/user.custom.default/rules?profile={p2['id']}")
     assert next(x for x in d2_shared["rules"] if x["value"] == "SharedDefaultKw")["enabledForProfile"] is True
+
+
+
+def test_dry_run_include_rules_flag(engine) -> None:
+    out = engine.run_cli("rules", "add", "Custom rules", "keyword", "IncludeFlagKw777")
+    assert out.returncode == 0, out.stdout
+    rid = out.stdout.split("added rule ")[1].split(" ")[0]
+    try:
+        pid = _ctl(engine, "GET", "/profiles")[0]["id"]
+        rules_only = _ctl(engine, "POST", f"/profiles/{pid}/test-redaction",
+                          {"text": "token IncludeFlagKw777", "includeRules": True, "includeAiModel": False})
+        assert "IncludeFlagKw777" not in rules_only["redactedText"], rules_only
+        no_rules = _ctl(engine, "POST", f"/profiles/{pid}/test-redaction",
+                        {"text": "token IncludeFlagKw777", "includeRules": False, "includeAiModel": False})
+        assert "IncludeFlagKw777" in no_rules["redactedText"], no_rules
+    finally:
+        engine.run_cli("rules", "remove", "Custom rules", rid)
