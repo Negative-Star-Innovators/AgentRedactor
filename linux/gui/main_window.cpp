@@ -337,6 +337,8 @@ void MainWindow::buildUi() {
     topRulesBtn_->setObjectName(QStringLiteral("topTabRules"));
     topAiBtn_ = new QPushButton(topBar);
     topAiBtn_->setObjectName(QStringLiteral("topTabAIDetection"));
+    topTestBtn_ = new QPushButton(topBar);
+    topTestBtn_->setObjectName(QStringLiteral("topTabTest"));
     topActivityBtn_ = new QPushButton(topBar);
     topActivityBtn_->setObjectName(QStringLiteral("topTabActivity"));
     settingsBtn_ = new QPushButton(topBar);
@@ -351,6 +353,7 @@ void MainWindow::buildUi() {
     topBarLayout->addWidget(topProxyBtn_);
     topBarLayout->addWidget(topRulesBtn_);
     topBarLayout->addWidget(topAiBtn_);
+    topBarLayout->addWidget(topTestBtn_);
     topBarLayout->addWidget(topActivityBtn_);
     topBarLayout->addStretch(1);
     topBarLayout->addWidget(settingsBtn_);
@@ -360,7 +363,8 @@ void MainWindow::buildUi() {
     connect(topProxyBtn_, &QPushButton::clicked, this, [this] { selectMainTab(0); });
     connect(topRulesBtn_, &QPushButton::clicked, this, [this] { selectMainTab(1); });
     connect(topAiBtn_, &QPushButton::clicked, this, [this] { selectMainTab(2); });
-    connect(topActivityBtn_, &QPushButton::clicked, this, [this] { selectMainTab(3); });
+    connect(topTestBtn_, &QPushButton::clicked, this, [this] { selectMainTab(3); });
+    connect(topActivityBtn_, &QPushButton::clicked, this, [this] { selectMainTab(4); });
     connect(settingsBtn_, &QPushButton::clicked, this, &MainWindow::onOpenSettings);
     connect(reportProblemBtn_, &QPushButton::clicked, this, &MainWindow::onReportProblem);
 
@@ -389,7 +393,7 @@ void MainWindow::buildUi() {
     sideBtns->addWidget(removeProfileBtn_);
     sidebarLayout->addLayout(sideBtns);
     sidebar->setMinimumWidth(170);
-    sidebar->setMaximumWidth(240);
+    sidebar->setMaximumWidth(205);
     splitter->addWidget(sidebar);
 
     mainTabsStack_ = new QStackedWidget(splitter);
@@ -622,6 +626,7 @@ void MainWindow::buildUi() {
     matchesLayout2->addWidget(clearMatchesBtn, 0, Qt::AlignLeft);
     actCardsLayout->addWidget(matchesCard);
     actCardsLayout->addStretch();
+    mainTabsStack_->addWidget(buildTestPage());
     mainTabsStack_->addWidget(makeShellScrollPage(actHost, mainTabsStack_));
 
     // ---- Page 1 of centralStack_: lock overlay (covers top bar too) ----
@@ -776,11 +781,11 @@ void MainWindow::buildUi() {
 
 void MainWindow::selectMainTab(int index) {
     if (!mainTabsStack_) return;
-    index = std::max(0, std::min(4, index));
-    if (index != 4) lastContentTab_ = index;
+    index = std::max(0, std::min(5, index));
+    if (index != 5) lastContentTab_ = index;
     activeMainTab_ = index;
     mainTabsStack_->setCurrentIndex(index);
-    const std::array<QPushButton*, 5> tabs = {topProxyBtn_, topRulesBtn_, topAiBtn_, topActivityBtn_, settingsBtn_};
+    const std::array<QPushButton*, 6> tabs = {topProxyBtn_, topRulesBtn_, topAiBtn_, topTestBtn_, topActivityBtn_, settingsBtn_};
     for (size_t i = 0; i < tabs.size(); ++i) {
         const bool sel = static_cast<int>(i) == index;
         tabs[i]->setStyleSheet(sel
@@ -791,6 +796,7 @@ void MainWindow::selectMainTab(int index) {
         loadPackagesOverview(true);
         loadAllowlist();
     }
+    if (index == 3) updateTestModeUi();
 }
 
 void MainWindow::saveAiSettings() {
@@ -843,6 +849,8 @@ void MainWindow::retranslateUi() {
     topRulesBtn_->setAccessibleName(tr("Rules"));
     topAiBtn_->setText(tr("AI Detection"));
     topAiBtn_->setAccessibleName(tr("AI Detection"));
+    topTestBtn_->setText(tr("Test"));
+    topTestBtn_->setAccessibleName(tr("Test"));
     topActivityBtn_->setText(tr("Activity"));
     topActivityBtn_->setAccessibleName(tr("Activity"));
 
@@ -1386,7 +1394,7 @@ void MainWindow::onRemoveProfile() {
 }
 
 void MainWindow::onOpenSettings() {
-    selectMainTab(4);
+    selectMainTab(5);
 }
 
 void MainWindow::onCloseSettings() {

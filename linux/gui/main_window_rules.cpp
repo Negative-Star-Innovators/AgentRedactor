@@ -128,15 +128,10 @@ void MainWindow::buildRulesPage() {
     rulesAllowlistSubBtn_ = new QPushButton(tr("Allowlist"), rulesPage_);
     rulesAllowlistSubBtn_->setObjectName(QStringLiteral("rulesAllowlistSubTab"));
     rulesAllowlistSubBtn_->setCheckable(false);
-    rulesTestSubBtn_ = new QPushButton(tr("Test rules"), rulesPage_);
-    rulesTestSubBtn_->setObjectName(QStringLiteral("rulesTestSubTab"));
-    rulesTestSubBtn_->setCheckable(false);
     connect(rulesPackagesSubBtn_, &QPushButton::clicked, this, [this] { showRulesSubTab(0); });
     connect(rulesAllowlistSubBtn_, &QPushButton::clicked, this, [this] { showRulesSubTab(1); });
-    connect(rulesTestSubBtn_, &QPushButton::clicked, this, [this] { showRulesSubTab(2); });
     subBar->addWidget(rulesPackagesSubBtn_);
     subBar->addWidget(rulesAllowlistSubBtn_);
-    subBar->addWidget(rulesTestSubBtn_);
     subBar->addStretch();
     newPackageBtn_ = new QPushButton(rulesPage_);
     newPackageBtn_->setObjectName(QStringLiteral("newPackageBtn"));
@@ -226,19 +221,14 @@ void MainWindow::buildRulesPage() {
     pkgBtnsRow1->addWidget(duplicatePackageBtn_);
     pkgBtnsRow1->addWidget(deletePackageBtn_);
     pkgBtnsRow1->addWidget(resetPackageBtn_);
-    pkgBtnsRow1->addStretch();
-
-    auto* pkgBtnsRow2 = new QHBoxLayout;
     pkgUpBtn_ = new QPushButton(tr("Move up"), detailCard);
     pkgDownBtn_ = new QPushButton(tr("Move down"), detailCard);
     pkgUpBtn_->setObjectName(QStringLiteral("pkgMoveUpBtn"));
     pkgDownBtn_->setObjectName(QStringLiteral("pkgMoveDownBtn"));
-    pkgBtnsRow2->addWidget(pkgUpBtn_);
-    pkgBtnsRow2->addWidget(pkgDownBtn_);
-    pkgBtnsRow2->addStretch();
+    pkgBtnsRow1->addWidget(pkgUpBtn_);
+    pkgBtnsRow1->addWidget(pkgDownBtn_);
+    pkgBtnsRow1->addStretch();
     detailLayout->addLayout(pkgBtnsRow1);
-    detailLayout->addLayout(pkgBtnsRow2);
-    rightDetail->addWidget(detailCard);
 
     auto* rulesCard = new QGroupBox(tr("Package rules"), pkgPage);
     rulesCard->setObjectName(QStringLiteral("packageRulesCard"));
@@ -251,7 +241,7 @@ void MainWindow::buildRulesPage() {
     ruleRowsWidget_ = new QWidget(rulesScroll);
     ruleRowsLayout_ = new QVBoxLayout(ruleRowsWidget_);
     ruleRowsLayout_->setContentsMargins(0, 0, 0, 0);
-    ruleRowsLayout_->setSpacing(6);
+    ruleRowsLayout_->setSpacing(0);
     rulesScroll->setWidget(ruleRowsWidget_);
     rulesCardLayout->addWidget(rulesScroll);
 
@@ -311,6 +301,7 @@ void MainWindow::buildRulesPage() {
     rulesStatusLabel_->setWordWrap(true);
     rightDetail->addWidget(rulesStatusLabel_);
     pkgSplit->addLayout(rightDetail, 1);
+    pkgOuter->addWidget(detailCard);
     pkgOuter->addLayout(pkgSplit, 1);
     rulesSubStack_->addWidget(pkgPage);
 
@@ -380,45 +371,6 @@ void MainWindow::buildRulesPage() {
     allowOuter->addWidget(allowListCard, 1);
     rulesSubStack_->addWidget(allowPage);
 
-    // ---- Test rules sub-page (third sub-tab, always visible when selected) ----
-    auto* testPage = new QWidget(rulesSubStack_);
-    auto* testPageLayout = new QVBoxLayout(testPage);
-    testPageLayout->setContentsMargins(0, 0, 0, 0);
-    auto* testBox = new QGroupBox(tr("Test rules"), testPage);
-    testBox->setObjectName(QStringLiteral("testRulesCard"));
-    auto* testBodyLayout = new QVBoxLayout(testBox);
-    testInputEdit_ = new QPlainTextEdit(testBox);
-    testInputEdit_->setObjectName(QStringLiteral("testInputBox"));
-    testInputEdit_->setAccessibleName(tr("Test input text"));
-    testInputEdit_->setMinimumHeight(100);
-    testInputEdit_->setMaximumHeight(220);
-    QFont testMono = testInputEdit_->font();
-    testMono.setFamily(QStringLiteral("monospace"));
-    testInputEdit_->setFont(testMono);
-    testBodyLayout->addWidget(testInputEdit_);
-    auto* testBtnRow = new QHBoxLayout;
-    testIncludeAiCheck_ = new QCheckBox(testBox);
-    testRunBtn_ = new QPushButton(tr("Run test"), testBox);
-    testRunBtn_->setObjectName(QStringLiteral("testRunBtn"));
-    testRunBtn_->setProperty("accent", true);
-    testBtnRow->addWidget(testIncludeAiCheck_);
-    testBtnRow->addStretch();
-    testBtnRow->addWidget(testRunBtn_);
-    testBodyLayout->addLayout(testBtnRow);
-    testOutputEdit_ = new QPlainTextEdit(testBox);
-    testOutputEdit_->setReadOnly(true);
-    testOutputEdit_->setObjectName(QStringLiteral("testOutputBox"));
-    testOutputEdit_->setAccessibleName(tr("Test output text"));
-    testOutputEdit_->setMinimumHeight(110);
-    testOutputEdit_->setFont(testMono);
-    testBodyLayout->addWidget(testOutputEdit_, 1);
-    testSummaryLabel_ = new QLabel(testBox);
-    testSummaryLabel_->setWordWrap(true);
-    testSummaryLabel_->setObjectName(QStringLiteral("testSummaryLabel"));
-    testBodyLayout->addWidget(testSummaryLabel_);
-    testPageLayout->addWidget(testBox, 1);
-    rulesSubStack_->addWidget(testPage);
-
     pageLayout->addWidget(rulesSubStack_, 1);
 
     // Wiring.
@@ -450,7 +402,6 @@ void MainWindow::buildRulesPage() {
     connect(allowTypeKeyword_, &QRadioButton::toggled, this, [this](bool on) { if (on) updateAllowAddFormForType(); });
     connect(allowTypeRegex_, &QRadioButton::toggled, this, [this](bool on) { if (on) updateAllowAddFormForType(); });
     connect(allowAddBtn_, &QPushButton::clicked, this, &MainWindow::onAddAllowlistFromForm);
-    connect(testRunBtn_, &QPushButton::clicked, this, &MainWindow::onRunTestRules);
 
     retranslateRulesUi();
     updateAddRuleFormForType();
@@ -461,7 +412,6 @@ void MainWindow::retranslateRulesUi() {
     if (!rulesPage_) return;
     rulesPackagesSubBtn_->setText(tr("Packages"));
     rulesAllowlistSubBtn_->setText(tr("Allowlist"));
-    rulesTestSubBtn_->setText(tr("Test rules"));
     newPackageBtn_->setText(tr("New package"));
     importPackageBtn_->setText(tr("Import..."));
     exportPackageBtn_->setText(tr("Export..."));
@@ -490,9 +440,16 @@ void MainWindow::retranslateRulesUi() {
     allowNewWholeCheck_->setText(tr("Whole word"));
     allowNewCaseCheck_->setText(tr("Case sensitive"));
     allowAddBtn_->setText(tr("Add"));
-    testIncludeAiCheck_->setText(tr("Include AI model detections"));
-    testRunBtn_->setText(tr("Run test"));
-    testInputEdit_->setPlaceholderText(tr("Paste sample text here to preview redactions and allowlist matches..."));
+    if (testRunBtn_) {
+        testRunBtn_->setText(tr("Run test"));
+        testRunBtn_->setAccessibleName(tr("Run test"));
+    }
+    if (testClearBtn_) testClearBtn_->setText(tr("Clear"));
+    if (testInputEdit_)
+        testInputEdit_->setPlaceholderText(tr("Paste sample text here to preview redactions and allowlist matches..."));
+    if (testModeRulesBtn_) testModeRulesBtn_->setText(tr("Rules only"));
+    if (testModeModelBtn_) testModeModelBtn_->setText(tr("Model only"));
+    if (testModeAllBtn_) testModeAllBtn_->setText(tr("Rules + Model"));
     if (addRuleToggleBtn_) {
         addRuleToggleBtn_->setAccessibleName(tr("Add rule"));
         addRuleToggleBtn_->setText((addRuleExpanded_ ? QString::fromUtf8("▼  ") : QString::fromUtf8("▶  ")) + tr("Add rule"));
@@ -509,6 +466,7 @@ void MainWindow::retranslateRulesUi() {
     if (auto* d = findChild<QGroupBox*>(QStringLiteral("packageDetailsCard"))) d->setTitle(tr("Package details"));
     updateAddRuleFormForType();
     updateAllowAddFormForType();
+    updateTestModeUi();
 }
 
 void MainWindow::updateQuickStartUi(bool expanded, bool persist) {
@@ -530,13 +488,101 @@ void MainWindow::showRulesSubTab(int index) {
         ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }") : QString());
     rulesAllowlistSubBtn_->setStyleSheet(index == 1
         ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }") : QString());
-    rulesTestSubBtn_->setStyleSheet(index == 2
-        ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }") : QString());
     newPackageBtn_->setVisible(index == 0);
     importPackageBtn_->setVisible(index == 0);
     exportPackageBtn_->setVisible(index == 0);
     if (index == 0 && !isRulesRowEditing()) loadPackagesOverview(true);
     if (index == 1) loadAllowlist();
+}
+
+QWidget* MainWindow::buildTestPage() {
+    auto* testPage = new QWidget(mainTabsStack_);
+    auto* outer = new QVBoxLayout(testPage);
+    outer->setContentsMargins(16, 14, 16, 14);
+    outer->setSpacing(10);
+
+    auto* modeRow = new QHBoxLayout;
+    testModeRulesBtn_ = new QPushButton(tr("Rules only"), testPage);
+    testModeRulesBtn_->setObjectName(QStringLiteral("testModeRulesBtn"));
+    testModeModelBtn_ = new QPushButton(tr("Model only"), testPage);
+    testModeModelBtn_->setObjectName(QStringLiteral("testModeModelBtn"));
+    testModeAllBtn_ = new QPushButton(tr("Rules + Model"), testPage);
+    testModeAllBtn_->setObjectName(QStringLiteral("testModeAllBtn"));
+    modeRow->addWidget(testModeRulesBtn_);
+    modeRow->addWidget(testModeModelBtn_);
+    modeRow->addWidget(testModeAllBtn_);
+    modeRow->addStretch(1);
+    testScopeLabel_ = new QLabel(testPage);
+    testScopeLabel_->setObjectName(QStringLiteral("testScopeLabel"));
+    modeRow->addWidget(testScopeLabel_);
+    outer->addLayout(modeRow);
+
+    auto* testBox = new QGroupBox(tr("Test rules"), testPage);
+    testBox->setObjectName(QStringLiteral("testRulesCard"));
+    auto* testBodyLayout = new QVBoxLayout(testBox);
+    testInputEdit_ = new QPlainTextEdit(testBox);
+    testInputEdit_->setObjectName(QStringLiteral("testInputBox"));
+    testInputEdit_->setAccessibleName(tr("Test input text"));
+    testInputEdit_->setMinimumHeight(100);
+    testInputEdit_->setMaximumHeight(220);
+    QFont testMono = testInputEdit_->font();
+    testMono.setFamily(QStringLiteral("monospace"));
+    testInputEdit_->setFont(testMono);
+    testBodyLayout->addWidget(testInputEdit_);
+    auto* testBtnRow = new QHBoxLayout;
+    testBtnRow->addStretch(1);
+    testRunBtn_ = new QPushButton(tr("Run test"), testBox);
+    testRunBtn_->setObjectName(QStringLiteral("testRunBtn"));
+    testRunBtn_->setProperty("accent", true);
+    testBtnRow->addWidget(testRunBtn_);
+    testClearBtn_ = new QPushButton(tr("Clear"), testBox);
+    testClearBtn_->setObjectName(QStringLiteral("testClearBtn"));
+    testBtnRow->addWidget(testClearBtn_);
+    testBodyLayout->addLayout(testBtnRow);
+    testOutputEdit_ = new QPlainTextEdit(testBox);
+    testOutputEdit_->setReadOnly(true);
+    testOutputEdit_->setObjectName(QStringLiteral("testOutputBox"));
+    testOutputEdit_->setAccessibleName(tr("Test output text"));
+    testOutputEdit_->setMinimumHeight(120);
+    testOutputEdit_->setFont(testMono);
+    testBodyLayout->addWidget(testOutputEdit_, 1);
+    testSummaryLabel_ = new QLabel(testBox);
+    testSummaryLabel_->setWordWrap(true);
+    testSummaryLabel_->setObjectName(QStringLiteral("testSummaryLabel"));
+    testBodyLayout->addWidget(testSummaryLabel_);
+    outer->addWidget(testBox, 1);
+
+    auto clearTestResults = [this] {
+        if (testOutputEdit_) testOutputEdit_->clear();
+        if (testSummaryLabel_) testSummaryLabel_->clear();
+    };
+    connect(testModeRulesBtn_, &QPushButton::clicked, this, [this, clearTestResults] { testMode_ = 0; clearTestResults(); updateTestModeUi(); });
+    connect(testModeModelBtn_, &QPushButton::clicked, this, [this, clearTestResults] { testMode_ = 1; clearTestResults(); updateTestModeUi(); });
+    connect(testModeAllBtn_, &QPushButton::clicked, this, [this, clearTestResults] { testMode_ = 2; clearTestResults(); updateTestModeUi(); });
+    connect(testClearBtn_, &QPushButton::clicked, this, [this, clearTestResults] {
+        if (testInputEdit_) testInputEdit_->clear();
+        clearTestResults();
+    });
+    connect(testRunBtn_, &QPushButton::clicked, this, &MainWindow::onRunTestRules);
+
+    retranslateRulesUi();
+    return testPage;
+}
+
+void MainWindow::updateTestModeUi() {
+    if (!testModeRulesBtn_) return;
+    auto style = [](QPushButton* b, bool sel) {
+        b->setStyleSheet(sel
+            ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }")
+            : QString());
+    };
+    style(testModeRulesBtn_, testMode_ == 0);
+    style(testModeModelBtn_, testMode_ == 1);
+    style(testModeAllBtn_, testMode_ == 2);
+    if (testScopeLabel_) {
+        QString alias = (profileList_ && profileList_->currentItem()) ? profileList_->currentItem()->text() : selectedProfileId();
+        testScopeLabel_->setText(tr("Testing profile: %1").arg(alias));
+    }
 }
 
 bool MainWindow::isRulesRowEditing() const {
@@ -655,8 +701,10 @@ void MainWindow::renderRuleRows() {
         const bool baseEnabled = r.value("enabledForProfile", r.value("enabled", true));
 
         auto* rowWidget = new QWidget(ruleRowsWidget_);
+        rowWidget->setAttribute(Qt::WA_StyledBackground, true);
+        rowWidget->setStyleSheet(QStringLiteral("background-color: transparent; border-bottom: 1px solid rgba(128, 128, 128, 90);"));
         auto* colLayout = new QVBoxLayout(rowWidget);
-        colLayout->setContentsMargins(6, 4, 6, 4);
+        colLayout->setContentsMargins(2, 6, 2, 6);
         colLayout->setSpacing(6);
         auto* topRow = new QHBoxLayout;
         topRow->setSpacing(8);
@@ -1248,7 +1296,7 @@ void MainWindow::onAddAllowlistFromForm() {
 
 void MainWindow::onRunTestRules() {
     const std::string text = u8(testInputEdit_->toPlainText());
-    json body = {{"text", text}, {"includeAiModel", testIncludeAiCheck_->isChecked()}};
+    json body = {{"text", text}, {"includeRules", testMode_ != 1}, {"includeAiModel", testMode_ != 0}};
     json out;
     if (!ruleApiPost(L"/profiles/" + rulesProfileWid() + L"/test-redaction", body, out, false)) {
         testSummaryLabel_->setText(qUtf8(out.value("message", std::string())));
@@ -1260,7 +1308,12 @@ void MainWindow::onRunTestRules() {
     QString summary = tr("Redacted (%1) and allowlisted (%2)").arg(reds.size()).arg(als.size()) + QStringLiteral("\n");
     for (const auto& r : reds) {
         summary += qUtf8(r.value("label", std::string())) + QStringLiteral("  <-  ")
-            + qUtf8(r.value("matchedText", std::string())) + QStringLiteral("\n");
+            + qUtf8(r.value("matchedText", std::string()));
+        const QString rn = qUtf8(r.value("ruleName", std::string()));
+        const QString pt = qUtf8(r.value("piiType", std::string()));
+        if (!rn.isEmpty()) summary += QStringLiteral("  (") + rn + QStringLiteral(")");
+        else if (!pt.isEmpty()) summary += QStringLiteral("  (") + pt + QStringLiteral(")");
+        summary += QStringLiteral("\n");
     }
     testSummaryLabel_->setText(summary);
 }

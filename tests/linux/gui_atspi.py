@@ -511,7 +511,7 @@ class AtspiGui:
         time.sleep(0.3)
 
     def open_top_tab(self, tab_label: str) -> None:
-        idx = {"Proxy": 0, "Rules": 1, "AI Detection": 2, "Activity": 3, "Settings": 4}[tab_label]
+        idx = {"Proxy": 0, "Rules": 1, "AI Detection": 2, "Test": 3, "Activity": 4, "Settings": 5}[tab_label]
         self._press_bar_button("topTabBar", idx)
 
     def ensure_packages_subtab(self) -> None:

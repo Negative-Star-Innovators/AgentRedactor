@@ -123,6 +123,8 @@ private:
 
     // Rules tab (implemented in main_window_rules.cpp).
     void buildRulesPage();
+    QWidget* buildTestPage();
+    void updateTestModeUi();
     void retranslateRulesUi();
     void showRulesSubTab(int index);
     void updateQuickStartUi(bool expanded, bool persist);
@@ -173,6 +175,7 @@ private:
     QPushButton* topProxyBtn_ = nullptr;
     QPushButton* topRulesBtn_ = nullptr;
     QPushButton* topAiBtn_ = nullptr;
+    QPushButton* topTestBtn_ = nullptr;
     QPushButton* topActivityBtn_ = nullptr;
 
     QLabel* profilesHeader_ = nullptr;
@@ -269,7 +272,6 @@ private:
     QWidget* rulesPage_ = nullptr;
     QPushButton* rulesPackagesSubBtn_ = nullptr;
     QPushButton* rulesAllowlistSubBtn_ = nullptr;
-    QPushButton* rulesTestSubBtn_ = nullptr;
     QStackedWidget* rulesSubStack_ = nullptr;
     int rulesSubTab_ = 0;
 
@@ -319,10 +321,15 @@ private:
     QVBoxLayout* allowRowsLayout_ = nullptr;
 
     QPlainTextEdit* testInputEdit_ = nullptr;
-    QCheckBox* testIncludeAiCheck_ = nullptr;
     QPushButton* testRunBtn_ = nullptr;
+    QPushButton* testClearBtn_ = nullptr;
     QPlainTextEdit* testOutputEdit_ = nullptr;
     QLabel* testSummaryLabel_ = nullptr;
+    QPushButton* testModeRulesBtn_ = nullptr;
+    QPushButton* testModeModelBtn_ = nullptr;
+    QPushButton* testModeAllBtn_ = nullptr;
+    QLabel* testScopeLabel_ = nullptr;
+    int testMode_ = 0;
 
     json packagesOverview_ = json::array();
     std::string selectedPackageId_;

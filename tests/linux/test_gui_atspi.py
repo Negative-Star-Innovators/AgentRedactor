@@ -962,3 +962,29 @@ async def test_support_report_preview_and_cancel(gui: GuiContext, client: aiohtt
         timeout=25,
         interval=1.0,
     )
+
+
+async def test_top_test_tab_rules_only_dry_run(gui: GuiContext) -> None:
+    keyword = "DryRunSecret99"
+    gui.app.add_keyword(keyword, case_sensitive=False)
+    gui.app.open_top_tab("Test")
+    gui.app.set_field("Test input text", f"note {keyword} here")
+    gui.app.press_named("Run test")
+    out = wait_until(
+        "dry-run output redacts keyword",
+        lambda: gui.app.field_text("Test output text") or "",
+        lambda txt: "<<REDACTED_" in txt,
+        timeout=15.0,
+    )
+    assert keyword not in out
+
+    card = gui.app.find("panel", "Test rules")
+    # Switching mode clears previous result while keeping input sample.
+    gui.app.press_named("Model only", within=card)
+    assert (gui.app.field_text("Test output text") or "") == ""
+    assert keyword in (gui.app.field_text("Test input text") or "")
+    gui.app.press_named("Rules only", within=card)
+    # Explicit Clear button wipes input and output.
+    gui.app.press_named("Clear", within=card)
+    assert (gui.app.field_text("Test input text") or "") == ""
+    assert (gui.app.field_text("Test output text") or "") == ""
