@@ -27,6 +27,9 @@ def test_gui_top_tabs_shell_and_settings(gui_app: GuiAppProcess) -> None:
     click_top_tab("AIDetection")
     assert get_is_enabled("UseOpenAISwitch") is True
 
+    click_top_tab("Test")
+    assert get_is_enabled("TestRunBtn") is True
+
     click_top_tab("Activity")
     assert get_is_enabled("ClearStatisticsBtn") is True
 
@@ -47,7 +50,7 @@ def _ensure_cloud_enabled() -> None:
 def test_gui_builtin_package_toggle_and_dry_run(gui_app: GuiAppProcess) -> None:
     _ensure_cloud_enabled()
 
-    click_rules_subtab("Test")
+    click_top_tab("Test")
     sample = "prefix AKIA1234567890ABCDEF suffix"
     set_text("TestInputBox", sample)
     click("TestRunBtn")
@@ -65,7 +68,7 @@ def test_gui_builtin_package_toggle_and_dry_run(gui_app: GuiAppProcess) -> None:
     click(f"PkgEnable_{CLOUD_PKG}")
     assert get_is_checked(f"PkgEnable_{CLOUD_PKG}") is False
 
-    click_rules_subtab("Test")
+    click_top_tab("Test")
     click("TestRunBtn")
     deadline = time.monotonic() + 10
     while time.monotonic() < deadline:
@@ -74,6 +77,18 @@ def test_gui_builtin_package_toggle_and_dry_run(gui_app: GuiAppProcess) -> None:
             break
         time.sleep(0.5)
     assert "AKIA1234567890ABCDEF" in out
+
+    # Switching mode clears previous results but keeps the typed sample input.
+    click("TestMode_Model")
+    assert get_text("TestOutputBox") == ""
+    assert get_text("TestSummaryText") == ""
+    assert get_text("TestInputBox") == sample
+    click("TestMode_Rules")
+
+    # Explicit Clear wipes input, output and summary.
+    click("TestClearBtn")
+    assert get_text("TestInputBox") == ""
+    assert get_text("TestOutputBox") == ""
 
 
 def test_gui_allowlist_add_and_dry_run(gui_app: GuiAppProcess) -> None:
@@ -90,7 +105,7 @@ def test_gui_allowlist_add_and_dry_run(gui_app: GuiAppProcess) -> None:
     click("AllowlistAddBtn")
     time.sleep(1.5)
 
-    click_rules_subtab("Test")
+    click_top_tab("Test")
     set_text("TestInputBox", f"{keep_value} and {redact_value}")
     click("TestRunBtn")
     deadline = time.monotonic() + 10

@@ -13,7 +13,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="195"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -35,6 +35,9 @@
                 </Button>
                 <Button x:Name="AIDetectionTabBtn" Padding="16,7" AutomationProperties.AutomationId="TopTab_AIDetection">
                     <TextBlock x:Name="AIDetectionTabText" Text="AI Detection"/>
+                </Button>
+                <Button x:Name="TestTabBtn" Padding="16,7" AutomationProperties.AutomationId="TopTab_Test">
+                    <TextBlock x:Name="TestTabText" Text="Test"/>
                 </Button>
                 <Button x:Name="ActivityTabBtn" Padding="16,7" AutomationProperties.AutomationId="TopTab_Activity">
                     <TextBlock x:Name="ActivityTabText" Text="Activity"/>
@@ -201,7 +204,54 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <!-- 3: Activity -->
+            <!-- 3: Test (rules / model / both) -->
+            <Grid x:Name="PanelTest" Visibility="Collapsed">
+                <Border x:Name="TestCardBorder" CornerRadius="8" BorderThickness="1" Padding="16" Margin="22,16,22,16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" ColumnSpacing="12" Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="TestModeRulesBtn" Content="Rules only" Padding="14,5"
+                                    AutomationProperties.AutomationId="TestMode_Rules"/>
+                                <Button x:Name="TestModeModelBtn" Content="Model only" Padding="14,5"
+                                    AutomationProperties.AutomationId="TestMode_Model"/>
+                                <Button x:Name="TestModeAllBtn" Content="Rules + Model" Padding="14,5"
+                                    AutomationProperties.AutomationId="TestMode_All"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" x:Name="TestScopeText" FontSize="12" Opacity="0.8"
+                                VerticalAlignment="Center" TextWrapping="Wrap" Margin="8,0,0,0"/>
+                        </Grid>
+                        <TextBox Grid.Row="1" x:Name="TestInputBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="80" MaxHeight="170"
+                            FontFamily="Consolas" FontSize="13" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            AutomationProperties.AutomationId="TestInputBox"/>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center" Margin="0,6,0,6">
+                            <Button x:Name="TestRunBtn" Content="Run test" Style="{StaticResource AccentButtonStyle}"
+                                AutomationProperties.AutomationId="TestRunBtn"/>
+                            <Button x:Name="TestCopyBtn" Content="Copy" AutomationProperties.AutomationId="TestCopyBtn"/>
+                            <Button x:Name="TestClearBtn" Content="Clear" AutomationProperties.AutomationId="TestClearBtn"/>
+                        </StackPanel>
+                        <TextBox Grid.Row="3" x:Name="TestOutputBox" AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="True" MinHeight="100"
+                            FontFamily="Consolas" FontSize="13" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            AutomationProperties.AutomationId="TestOutputBox"/>
+                        <ScrollViewer Grid.Row="4" MaxHeight="170" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <TextBlock x:Name="TestSummaryText" FontSize="12" TextWrapping="Wrap"
+                                AutomationProperties.AutomationId="TestSummaryText"/>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- 4: Activity -->
             <ScrollViewer x:Name="PanelActivity" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Padding="22,16,22,16" Spacing="14" HorizontalAlignment="Stretch">
                     <Border x:Name="StatusCardBorder" CornerRadius="8" BorderThickness="1" Padding="20">
@@ -240,7 +290,7 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <!-- 4: Global Settings -->
+            <!-- 5: Global Settings -->
             <Grid x:Name="PanelSettings" Visibility="Collapsed">
                 <Frame x:Name="SettingsInnerFrame" HorizontalAlignment="Stretch"/>
             </Grid>

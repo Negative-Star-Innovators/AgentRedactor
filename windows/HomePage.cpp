@@ -17,6 +17,7 @@
 #include <winrt/Microsoft.UI.Xaml.Media.h>
 #include <winrt/Windows.ApplicationModel.DataTransfer.h>
 #include <regex>
+#include <array>
 #include <wil/cppwinrt_helpers.h>
 
 using namespace winrt;
@@ -120,7 +121,8 @@ namespace winrt::AgentRedactor::implementation
         ProxyTabBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { SelectTopTab(0); });
         RulesTabBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { SelectTopTab(1); });
         AIDetectionTabBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { SelectTopTab(2); });
-        ActivityTabBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { SelectTopTab(3); });
+        TestTabBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { SelectTopTab(3); });
+        ActivityTabBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { SelectTopTab(4); });
 
         ProfileList().SelectionChanged({ this, &HomePage::ProfileList_SelectionChanged });
         PromptEnableCheck().Click({ this, &HomePage::PromptEnable_Click });
@@ -151,6 +153,17 @@ namespace winrt::AgentRedactor::implementation
             if (!loadingProfileForm_) RecomputeFormDirty();
         });
 
+        TestModeRulesBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { testMode_ = 0; ClearTestResults(); UpdateTestModeUi(); });
+        TestModeModelBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { testMode_ = 1; ClearTestResults(); UpdateTestModeUi(); });
+        TestModeAllBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { testMode_ = 2; ClearTestResults(); UpdateTestModeUi(); });
+        TestRunBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { RunTestPreview(); });
+        TestClearBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { TestInputBox().Text(L""); ClearTestResults(); });
+        TestCopyBtn().Click([this](IInspectable const&, RoutedEventArgs const&) {
+            Windows::ApplicationModel::DataTransfer::DataPackage data;
+            data.SetText(TestOutputBox().Text());
+            Windows::ApplicationModel::DataTransfer::Clipboard::SetContent(data);
+        });
+
         SettingsInnerFrame().Navigate(xaml_typename<AgentRedactor::SettingsPage>());
         settingsNavigated_ = true;
 
@@ -166,23 +179,110 @@ namespace winrt::AgentRedactor::implementation
         PanelProxy().Visibility(index == 0 ? Visibility::Visible : Visibility::Collapsed);
         PanelRules().Visibility(index == 1 ? Visibility::Visible : Visibility::Collapsed);
         PanelAI().Visibility(index == 2 ? Visibility::Visible : Visibility::Collapsed);
-        PanelActivity().Visibility(index == 3 ? Visibility::Visible : Visibility::Collapsed);
-        PanelSettings().Visibility(index == 4 ? Visibility::Visible : Visibility::Collapsed);
+        PanelTest().Visibility(index == 3 ? Visibility::Visible : Visibility::Collapsed);
+        PanelActivity().Visibility(index == 4 ? Visibility::Visible : Visibility::Collapsed);
+        PanelSettings().Visibility(index == 5 ? Visibility::Visible : Visibility::Collapsed);
         UpdateTopTabVisuals();
         if (index == 1) {
             RulesTabView().SetProfileId(hstring(currentProfileId_));
             RulesTabView().RefreshFromEngine();
         }
-        if (index == 4 && settingsNavigated_) {
+        if (index == 3) {
+            UpdateTestScopeText();
+            UpdateTestModeUi();
+        }
+        if (index == 5 && settingsNavigated_) {
             if (auto sp = SettingsInnerFrame().Content().try_as<winrt::AgentRedactor::SettingsPage>()) {
                 winrt::get_self<winrt::AgentRedactor::implementation::SettingsPage>(sp)->LoadSettings();
             }
         }
     }
 
+    void HomePage::UpdateTestModeUi()
+    {
+        bool dark = IsDarkMode();
+        auto normalBg = dark ? Windows::UI::ColorHelper::FromArgb(255, 42, 42, 42) : Windows::UI::ColorHelper::FromArgb(255, 255, 255, 255);
+        auto selBg = dark ? Windows::UI::ColorHelper::FromArgb(255, 60, 95, 150) : Windows::UI::ColorHelper::FromArgb(255, 210, 228, 255);
+        auto fg = dark ? Windows::UI::ColorHelper::FromArgb(255, 255, 255, 255) : Windows::UI::ColorHelper::FromArgb(255, 26, 26, 26);
+        auto border = dark ? Windows::UI::ColorHelper::FromArgb(255, 80, 80, 80) : Windows::UI::ColorHelper::FromArgb(255, 210, 210, 210);
+        auto selBorder = Windows::UI::ColorHelper::FromArgb(255, 60, 120, 215);
+
+        const std::array<std::pair<Button, int>, 3> modes = {{
+            { TestModeRulesBtn(), 0 }, { TestModeModelBtn(), 1 }, { TestModeAllBtn(), 2 }
+        }};
+        for (const auto& [btn, idx] : modes) {
+            bool sel = (testMode_ == idx);
+            btn.Background(SolidColorBrush(sel ? selBg : normalBg));
+            btn.Foreground(SolidColorBrush(fg));
+            btn.BorderBrush(SolidColorBrush(sel ? selBorder : border));
+            btn.BorderThickness(ThicknessHelper::FromUniformLength(1));
+            btn.HorizontalContentAlignment(HorizontalAlignment::Center);
+        }
+    }
+
+    void HomePage::UpdateTestScopeText()
+    {
+        auto app = ::AgentRedactor::AppState::Instance();
+        if (!app || currentProfileId_.empty()) return;
+        auto opt = app->Settings()->GetProfileById(currentProfileId_);
+        std::wstring alias = (opt && !opt->alias.empty()) ? opt->alias : ::AgentRedactor::LocString(L"Profile_Unnamed");
+        TestScopeText().Text(::AgentRedactor::LocFormat(L"Rules_ScopeFormat", { alias }));
+    }
+
+    void HomePage::ClearTestResults()
+    {
+        TestOutputBox().Text(L"");
+        TestSummaryText().Text(L"");
+    }
+
+    void HomePage::RunTestPreview()
+    {
+        if (currentProfileId_.empty()) return;
+        auto app = ::AgentRedactor::AppState::Instance();
+        if (!app || !app->Engine()) return;
+        nlohmann::json body = MakeBody({
+            {"text", ::AgentRedactor::Utils::WideToUtf8(std::wstring(TestInputBox().Text().c_str()))},
+            {"includeRules", testMode_ != 1},
+            {"includeAiModel", testMode_ != 0}
+        });
+        nlohmann::json out;
+        int status = 0;
+        if (!app->Engine()->Call(L"POST", L"/profiles/" + currentProfileId_ + L"/test-redaction", &body, out, status)) {
+            std::wstring msg;
+            auto it = out.find("message");
+            if (it != out.end() && it->is_string()) msg = ::AgentRedactor::Utils::Utf8ToWide(it->get<std::string>());
+            TestSummaryText().Text(hstring(msg));
+            return;
+        }
+        TestOutputBox().Text(hstring(::AgentRedactor::Utils::Utf8ToWide(out.value("redactedText", std::string()))));
+        auto strField = [](const nlohmann::json& obj, const char* key) -> std::wstring {
+            auto it = obj.find(key);
+            return (it != obj.end() && it->is_string()) ? ::AgentRedactor::Utils::Utf8ToWide(it->get<std::string>()) : L"";
+        };
+        nlohmann::json reds = out.value("redactions", nlohmann::json::array());
+        nlohmann::json als = out.value("allowlisted", nlohmann::json::array());
+        std::wstring summary = ::AgentRedactor::LocString(L"Test_RedactedHeader") + L" (" + std::to_wstring(reds.size()) + L"):\n";
+        for (const auto& item : reds) {
+            summary += L"  " + strField(item, "label") + L"  <-  " + strField(item, "matchedText");
+            std::wstring rn = strField(item, "ruleName");
+            std::wstring pt = strField(item, "piiType");
+            if (!rn.empty()) summary += L"  (" + rn + L")";
+            else if (!pt.empty()) summary += L"  (" + pt + L")";
+            summary += L"\n";
+        }
+        summary += L"\n" + ::AgentRedactor::LocString(L"Test_AllowlistedHeader") + L" (" + std::to_wstring(als.size()) + L"):\n";
+        for (const auto& am : als) {
+            summary += L"  " + strField(am, "text");
+            std::wstring en = strField(am, "entryName");
+            if (!en.empty()) summary += L"  (" + en + L")";
+            summary += L"\n";
+        }
+        TestSummaryText().Text(hstring(summary));
+    }
+
     void HomePage::Settings_Click(IInspectable const&, RoutedEventArgs const&)
     {
-        SelectTopTab(4);
+        SelectTopTab(5);
     }
 
     void HomePage::UpdateTopTabVisuals()
@@ -202,8 +302,9 @@ namespace winrt::AgentRedactor::implementation
         styleBtn(ProxyTabBtn(), activeTab_ == 0);
         styleBtn(RulesTabBtn(), activeTab_ == 1);
         styleBtn(AIDetectionTabBtn(), activeTab_ == 2);
-        styleBtn(ActivityTabBtn(), activeTab_ == 3);
-        styleBtn(SettingsBtn(), activeTab_ == 4);
+        styleBtn(TestTabBtn(), activeTab_ == 3);
+        styleBtn(ActivityTabBtn(), activeTab_ == 4);
+        styleBtn(SettingsBtn(), activeTab_ == 5);
         ReportProblemBtn().Background(SolidColorBrush(normalBg));
         ReportProblemBtn().BorderBrush(SolidColorBrush(border));
         ReportProblemBtn().Foreground(SolidColorBrush(fg));
@@ -225,10 +326,12 @@ namespace winrt::AgentRedactor::implementation
         LeftPanel().Background(SolidColorBrush(sidebarBg));
         ProfilesHeader().Foreground(checkBrush);
 
-        for (auto& b : { ProfileCardBorder(), QuickStartBorder(), PromptCardBorder(), SecurityCardBorder(), StatusCardBorder(), MatchesCardBorder() }) {
+        for (auto& b : { ProfileCardBorder(), QuickStartBorder(), PromptCardBorder(), SecurityCardBorder(), StatusCardBorder(), MatchesCardBorder(), TestCardBorder() }) {
             b.Background(SolidColorBrush(cardBg));
             b.BorderBrush(SolidColorBrush(cardBorder));
         }
+        ThemeTextBoxLocal(TestInputBox(), dark);
+        ThemeTextBoxLocal(TestOutputBox(), dark);
         ShowKeyCheck().Foreground(checkBrush);
         PromptEnableCheck().Foreground(checkBrush);
 
@@ -241,10 +344,14 @@ namespace winrt::AgentRedactor::implementation
         ProxyTabText().Foreground(checkBrush);
         RulesTabText().Foreground(checkBrush);
         AIDetectionTabText().Foreground(checkBrush);
+        TestTabText().Foreground(checkBrush);
         ActivityTabText().Foreground(checkBrush);
+        TestScopeText().Foreground(checkBrush);
+        TestSummaryText().Foreground(checkBrush);
 
         for (auto& cb : piiCheckBoxes_) cb.Foreground(checkBrush);
         UpdateTopTabVisuals();
+        UpdateTestModeUi();
             }
 
     void HomePage::OnColorValuesChanged(Windows::UI::ViewManagement::UISettings const&, Windows::Foundation::IInspectable const&)
@@ -381,6 +488,7 @@ namespace winrt::AgentRedactor::implementation
 
         bool switching = formProfileId_ != currentProfileId_;
         formProfileId_ = currentProfileId_;
+        if (switching) ClearTestResults();
         bool wasShown = switching ? false : ShowKeyCheck().IsChecked().GetBoolean();
         ApiKeyBox().PasswordRevealMode(wasShown ? PasswordRevealMode::Visible : PasswordRevealMode::Hidden);
         ShowKeyCheck().IsChecked(wasShown);
@@ -391,6 +499,7 @@ namespace winrt::AgentRedactor::implementation
         loadingProfileForm_ = false;
         LoadPromptFromProfile(true);
         UpdateDirtyIndicators();
+        UpdateTestScopeText();
     }
 
     void HomePage::LoadPIIGrid()
@@ -821,6 +930,7 @@ namespace winrt::AgentRedactor::implementation
         ProxyTabText().Text(::AgentRedactor::LocString(L"Tab_Proxy"));
         RulesTabText().Text(::AgentRedactor::LocString(L"Tab_Rules"));
         AIDetectionTabText().Text(::AgentRedactor::LocString(L"Tab_AIDetection"));
+        TestTabText().Text(L"Test");
         ActivityTabText().Text(::AgentRedactor::LocString(L"Tab_Activity"));
         QuickStartTitle().Text(::AgentRedactor::LocString(L"HomePage_QuickStart_Title/Text"));
         QuickStartStep1().Text(::AgentRedactor::LocString(L"HomePage_QuickStart_Step1/Text"));
@@ -851,6 +961,16 @@ namespace winrt::AgentRedactor::implementation
         ClearMatchesBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_SessionRedactions_ClearButton/Content")));
         SessionRedactionsDescription().Text(::AgentRedactor::LocString(L"HomePage_SessionRedactions_Description/Text"));
         SettingsBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"SettingsPage_Title/Text")));
+        TestModeRulesBtn().Content(winrt::box_value(L"Rules only"));
+        TestModeModelBtn().Content(winrt::box_value(L"Model only"));
+        TestModeAllBtn().Content(winrt::box_value(L"Rules + Model"));
+        TestRunBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"Test_RunButton")));
+        TestCopyBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_CopyButton/Content")));
+        TestClearBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_Statistics_ClearButton/Content")));
+        TestInputBox().PlaceholderText(::AgentRedactor::LocString(L"Test_InputPlaceholder"));
+        TestOutputBox().PlaceholderText(::AgentRedactor::LocString(L"Test_OutputPlaceholder"));
+        UpdateTestScopeText();
+        UpdateTestModeUi();
         PromptTitle().Text(::AgentRedactor::LocString(L"Prompt_Title/Text"));
         PromptEnableCheck().Content(winrt::box_value(::AgentRedactor::LocString(L"Prompt_EnableCheck/Content")));
         PromptHint().Text(::AgentRedactor::LocString(L"Prompt_Hint/Text"));

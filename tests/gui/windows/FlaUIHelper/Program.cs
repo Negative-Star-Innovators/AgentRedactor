@@ -604,7 +604,7 @@ namespace FlaUIHelper
             new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal)
             {
                 "TestInputBox", "TestOutputBox", "TestRunBtn", "TestCopyBtn",
-                "TestSummaryText", "TestIncludeAiCheck", "RulesSubTab_Test",
+                "TestSummaryText", "TestClearBtn", "TestMode_Rules", "TestMode_Model", "TestMode_All", "TopTab_Test",
             };
 
         private static bool IsAddRuleFormId(string id)
@@ -648,7 +648,7 @@ namespace FlaUIHelper
                     try
                     {
                         if (SettingsControlIds.Contains(id)) TryOpenSettingsPage(window);
-                        else if (TestRulesControlIds.Contains(id)) EnsureTestRulesTab(window);
+                        else if (TestRulesControlIds.Contains(id)) EnsureTestPage(window);
                         else if (IsAddRuleFormId(id)) EnsureAddRuleForm(window);
                         else if (AllowlistControlIds.Contains(id)
                             || id.StartsWith("AllowEnabled_", System.StringComparison.Ordinal)
@@ -711,10 +711,9 @@ namespace FlaUIHelper
             TrySelectRulesSubTab(window, "RulesSubTab_Allowlist");
         }
 
-        private static void EnsureTestRulesTab(Window window)
+        private static void EnsureTestPage(Window window)
         {
-            TrySelectTopTab(window, "TopTab_Rules");
-            TrySelectRulesSubTab(window, "RulesSubTab_Test");
+            TrySelectTopTab(window, "TopTab_Test");
         }
 
         private static void EnsureAddRuleForm(Window window)
@@ -1340,12 +1339,9 @@ namespace FlaUIHelper
             if (string.IsNullOrEmpty(id)) return 1;
             var window = PrepareWindow(automation);
             var el = FindByAutomationId(window, id);
+            try { string tbText = el.AsTextBox().Text; Console.WriteLine(tbText ?? ""); return 0; } catch { }
             string val = "";
-            try { val = el.AsTextBox().Text; } catch { }
-            if (string.IsNullOrEmpty(val))
-            {
-                try { val = el.Patterns.Value.Pattern.Value; } catch { }
-            }
+            try { val = el.Patterns.Value.Pattern.Value; } catch { }
             if (string.IsNullOrEmpty(val))
             {
                 try { val = el.Properties.Name.ValueOrDefault; } catch { }

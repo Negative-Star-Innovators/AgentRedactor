@@ -18,7 +18,6 @@ namespace winrt::AgentRedactor::implementation
 
         void PackagesTab_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void AllowlistTab_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
-        void TestRulesTab_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void NewPackage_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void ImportPackage_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void ExportPackage_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
@@ -60,7 +59,6 @@ namespace winrt::AgentRedactor::implementation
         winrt::fire_and_forget ImportFlowAsync();
 
         void AddRuleFromForm();
-        void RunDryTest();
         void RefreshRuleValueBox(const std::wstring& rid, const std::wstring& value);
         std::wstring PackageDisplayNameForId(const std::wstring& pkgId) const;
         winrt::fire_and_forget ExportFlowAsync();

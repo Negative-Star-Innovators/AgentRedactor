@@ -128,14 +128,12 @@ namespace winrt::AgentRedactor::implementation
 
         PackagesSubTabBtn().Click({ this, &RulesPage::PackagesTab_Click });
         AllowlistSubTabBtn().Click({ this, &RulesPage::AllowlistTab_Click });
-        TestRulesSubTabBtn().Click({ this, &RulesPage::TestRulesTab_Click });
         NewPackageBtn().Click({ this, &RulesPage::NewPackage_Click });
         ImportPackageBtn().Click({ this, &RulesPage::ImportPackage_Click });
         ExportPackageBtn().Click({ this, &RulesPage::ExportPackage_Click });
 
         PackagesPanel().Visibility(Visibility::Visible);
         AllowlistPanel().Visibility(Visibility::Collapsed);
-        TestPanelBorder().Visibility(Visibility::Collapsed);
 
         PkgSearchBox().TextChanged([this](IInspectable const&, TextChangedEventArgs const&) {
             if (!loadingUi_) RenderPackageList();
@@ -229,12 +227,6 @@ namespace winrt::AgentRedactor::implementation
             }
         });
 
-        TestRunBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { RunDryTest(); });
-        TestCopyBtn().Click([this](IInspectable const&, RoutedEventArgs const&) {
-            Windows::ApplicationModel::DataTransfer::DataPackage data;
-            data.SetText(TestOutputBox().Text());
-            Windows::ApplicationModel::DataTransfer::Clipboard::SetContent(data);
-        });
 
         ApplyTheme();
         LocalizeStaticUI();
@@ -259,18 +251,17 @@ namespace winrt::AgentRedactor::implementation
     {
         bool dark = IsDarkMode();
         RootGrid().Background(BrushFrom(dark ? 26 : 245, dark ? 26 : 245, dark ? 26 : 245));
-        for (auto& b : { PkgListCardBorder(), PkgDetailHeaderCard(), AddRuleCard(), AllowIntroCard(), AllowAddCard(), TestPanelBorder() }) {
+        for (auto& b : { PkgListCardBorder(), PkgDetailHeaderCard(), AddRuleCard(), AllowIntroCard(), AllowAddCard() }) {
             b.Background(BrushFrom(dark ? 32 : 255, dark ? 32 : 255, dark ? 32 : 255));
             b.BorderBrush(BrushFrom(dark ? 68 : 224, dark ? 68 : 224, dark ? 68 : 224));
         }
-        for (auto& tb : { PkgSearchBox(), NewRuleValueBox(), NewRuleNameBox(), AllowNewValueBox(), AllowNewNameBox(), TestInputBox(), TestOutputBox() }) {
+        for (auto& tb : { PkgSearchBox(), NewRuleValueBox(), NewRuleNameBox(), AllowNewValueBox(), AllowNewNameBox() }) {
             ThemeTb(tb, dark);
         }
         RefreshDescBoxTheme();
         UpdateAddRuleToggleUi();
         SetAccentButton(PackagesSubTabBtn(), rulesSubTab_ == 0, dark);
         SetAccentButton(AllowlistSubTabBtn(), rulesSubTab_ == 1, dark);
-        SetAccentButton(TestRulesSubTabBtn(), rulesSubTab_ == 2, dark);
     }
 
     bool RulesPage::ApiGet(std::wstring path, nlohmann::json& out)
@@ -361,7 +352,6 @@ namespace winrt::AgentRedactor::implementation
     {
         PackagesSubTabBtn().Content(box_value(LS(L"Rules_PackagesTab")));
         AllowlistSubTabBtn().Content(box_value(LS(L"Rules_AllowlistTab")));
-        TestRulesSubTabBtn().Content(box_value(LS(L"Test_PanelTitle")));
         NewPackageBtn().Content(box_value(LS(L"Rules_NewPackageButton")));
         ImportPackageBtn().Content(box_value(LS(L"Rules_ImportButton")));
         ExportPackageBtn().Content(box_value(LS(L"Rules_ExportButton")));
@@ -386,12 +376,6 @@ namespace winrt::AgentRedactor::implementation
         AllowNewNameBox().PlaceholderText(LS(L"Allowlist_NotePlaceholder"));
         AllowNewWholeCheck().Content(box_value(LS(L"Rules_WholeWordLabel")));
         AllowAddBtn().Content(box_value(LS(L"HomePage_Regex_AddButton/Content")));
-        TestIncludeAiCheck().Content(box_value(LS(L"Test_IncludeAiLabel")));
-        TestRunBtn().Content(box_value(LS(L"Test_RunButton")));
-        TestCopyBtn().Content(box_value(LS(L"HomePage_CopyButton/Content")));
-        TestInputBox().PlaceholderText(LS(L"Test_InputPlaceholder"));
-        TestOutputBox().PlaceholderText(LS(L"Test_OutputPlaceholder"));
-        TestPageTitle().Text(LS(L"Test_PanelTitle"));
         UpdateAddRuleToggleUi();
 
         ScopeText().Text(LF(L"Rules_ScopeFormat", { SelectedProfileAlias() }));
@@ -413,22 +397,14 @@ namespace winrt::AgentRedactor::implementation
         UpdateSubTabVisibility();
     }
 
-    void RulesPage::TestRulesTab_Click(IInspectable const&, RoutedEventArgs const&)
-    {
-        rulesSubTab_ = 2;
-        UpdateSubTabVisibility();
-    }
-
     void RulesPage::UpdateSubTabVisibility()
     {
         PackagesPanel().Visibility(rulesSubTab_ == 0 ? Visibility::Visible : Visibility::Collapsed);
         AllowlistPanel().Visibility(rulesSubTab_ == 1 ? Visibility::Visible : Visibility::Collapsed);
-        TestPanelBorder().Visibility(rulesSubTab_ == 2 ? Visibility::Visible : Visibility::Collapsed);
         PackageToolbarPanel().Visibility(rulesSubTab_ == 0 ? Visibility::Visible : Visibility::Collapsed);
         bool dark = IsDarkMode();
         SetAccentButton(PackagesSubTabBtn(), rulesSubTab_ == 0, dark);
         SetAccentButton(AllowlistSubTabBtn(), rulesSubTab_ == 1, dark);
-        SetAccentButton(TestRulesSubTabBtn(), rulesSubTab_ == 2, dark);
     }
 
     void RulesPage::UpdateAddRuleToggleUi()
@@ -673,12 +649,12 @@ namespace winrt::AgentRedactor::implementation
             ruleNameOrig_[rid] = nm;
 
             Border card;
-            card.CornerRadius(Microsoft::UI::Xaml::CornerRadius(6));
-            card.Padding(ThicknessHelper::FromUniformLength(10));
+            card.CornerRadius(Microsoft::UI::Xaml::CornerRadius(0));
+            card.Padding(ThicknessHelper::FromLengths(2, 8, 2, 10));
             card.HorizontalAlignment(HorizontalAlignment::Stretch);
-            card.Background(BrushFrom(dark ? 40 : 250, dark ? 40 : 250, dark ? 40 : 250));
-            card.BorderBrush(BrushFrom(dark ? 65 : 225, dark ? 65 : 225, dark ? 65 : 225));
-            card.BorderThickness(ThicknessHelper::FromUniformLength(1));
+            card.Background(BrushFrom(0, 0, 0, 0));
+            card.BorderBrush(BrushFrom(dark ? 56 : 214, dark ? 56 : 214, dark ? 56 : 214));
+            card.BorderThickness(ThicknessHelper::FromLengths(0, 0, 0, 1));
 
             Grid g;
             auto r0 = RowDefinition(); r0.Height(GridLength{ 0, GridUnitType::Auto }); g.RowDefinitions().Append(r0);
@@ -1461,41 +1437,6 @@ namespace winrt::AgentRedactor::implementation
         lifetime->ApiSend(L"DELETE", L"/profiles/" + lifetime->profileId_ + L"/allowlist/" + entryId, nlohmann::json::object(), out, status);
         lifetime->LoadAllowlist();
         co_return;
-    }
-
-    void RulesPage::RunDryTest()
-    {
-        if (profileId_.empty()) return;
-        nlohmann::json body = MakeBody({
-            {"text", ::AgentRedactor::Utils::WideToUtf8(std::wstring(TestInputBox().Text().c_str()))},
-            {"includeAiModel", TestIncludeAiCheck().IsChecked().GetBoolean()}
-        });
-        nlohmann::json out;
-        int status = 0;
-        if (!ApiSend(L"POST", L"/profiles/" + profileId_ + L"/test-redaction", body, out, status)) {
-            TestSummaryText().Text(JStr(out, "message"));
-            return;
-        }
-        TestOutputBox().Text(hstring(JStr(out, "redactedText")));
-        nlohmann::json reds = out.value("redactions", nlohmann::json::array());
-        nlohmann::json als = out.value("allowlisted", nlohmann::json::array());
-        std::wstring summary = LS(L"Test_RedactedHeader") + L" (" + std::to_wstring(reds.size()) + L"):\n";
-        for (const auto& item : reds) {
-            summary += L"  " + JStr(item, "label") + L"  <-  " + JStr(item, "matchedText");
-            std::wstring rn = JStr(item, "ruleName");
-            std::wstring pt = JStr(item, "piiType");
-            if (!rn.empty()) summary += L"  (" + rn + L")";
-            else if (!pt.empty()) summary += L"  (" + pt + L")";
-            summary += L"\n";
-        }
-        summary += L"\n" + LS(L"Test_AllowlistedHeader") + L" (" + std::to_wstring(als.size()) + L"):\n";
-        for (const auto& am : als) {
-            summary += L"  " + JStr(am, "text");
-            std::wstring en = JStr(am, "entryName");
-            if (!en.empty()) summary += L"  (" + en + L")";
-            summary += L"\n";
-        }
-        TestSummaryText().Text(hstring(summary));
     }
 
     void RulesPage::ImportPackage_Click(IInspectable const&, RoutedEventArgs const&)

@@ -53,6 +53,10 @@ namespace winrt::AgentRedactor::implementation
         void SelectTopTab(int index);
         void UpdateTopTabVisuals();
         void ApplyQuickStartExpanded(bool expanded, bool persist);
+        void UpdateTestModeUi();
+        void UpdateTestScopeText();
+        void RunTestPreview();
+        void ClearTestResults();
         void SyncCachedProfiles();
 
         void SwitchProfileConfirmedOrDirect(std::wstring newId);
@@ -93,6 +97,7 @@ namespace winrt::AgentRedactor::implementation
         bool quickStartLoaded_ = false;
         bool settingsNavigated_ = false;
         int activeTab_ = 0;
+        int testMode_ = 0;
         std::wstring programmaticApiKey_;
         bool lastSaveWriteFailed_ = false;
     };
