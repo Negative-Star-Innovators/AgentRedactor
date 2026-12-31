@@ -26,10 +26,13 @@ struct PackRule {
     bool caseSensitive = true; // keyword only
     bool wholeWord = false;    // keyword only
     int group = 0;             // regex only (0 = whole match)
-    std::wstring validator;    // regex only: empty, L"luhn", or L"iban"
+    std::wstring validator;    // regex only: validator name from supported allowlist
     std::wstring packageId;    // transient origin package for engine/matcher use (never in JSON)
     RuleJson extra = RuleJson::object();
 };
+
+bool IsSupportedRuleValidator(const std::wstring& name);
+std::vector<std::wstring> SupportedRuleValidators();
 
 struct AllowEntry {
     std::wstring id;
@@ -47,6 +50,7 @@ struct RulePackage {
     std::wstring description;
     std::wstring version = L"1.0.0";
     bool defaultEnabled = true;
+    bool defaultInstalled = true; // fresh-install library seeding for bundled official packs
     std::vector<PackRule> rules;
     RuleJson extra = RuleJson::object();
     bool builtin = false;
@@ -82,8 +86,6 @@ bool ValidatePackRuleFields(const PackRule& r, std::string& err, bool checkRegex
 RuleJson PackRuleToRuleJsonWithExtra(const PackRule& r);
 
 RuleJson PackageToFileJson(const RulePackage& p);
-RulePackage EffectivePackageFromBaseAndOverlay(const RulePackage& base, const RuleJson& overlay);
-RuleJson ApplyRulesToOverlayRule(const RuleJson& overlay, const PackRule& edited);
 
 bool ValidateLuhn(const std::wstring& s);
 bool ValidateIban(const std::wstring& s);
@@ -99,7 +101,6 @@ bool ValidateAndParsePackage(const RuleJson& doc, RulePackage& out, RuleJson& er
 const std::vector<RulePackage>& GetBuiltinPackages();
 std::vector<RulePackage> BuildLibraryPackages(const RuleJson& settings);
 std::vector<RulePackage> OrderLibraryPackages(std::vector<RulePackage> packages, const RuleJson& packageOrder);
-std::vector<std::wstring> DefaultEnabledPackageIds();
 
 // Candidate kinds: 0 = AI PII, 1 = regex, 2 = keyword.
 struct CandidateSpan {

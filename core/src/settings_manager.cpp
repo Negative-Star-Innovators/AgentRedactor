@@ -15,6 +15,14 @@ constexpr bool DEFAULT_START_ON_BOOT = false;
 #else
 constexpr bool DEFAULT_START_ON_BOOT = true;
 #endif
+
+std::vector<std::wstring> DefaultEnabledIdsForSettings(const json& settings) {
+    std::vector<std::wstring> ids;
+    for (const auto& pkg : BuildLibraryPackages(settings)) {
+        if (pkg.defaultEnabled) ids.push_back(pkg.id);
+    }
+    return ids;
+}
 }
 
 SettingsManager::SettingsManager(const std::filesystem::path& configDir) {
@@ -153,7 +161,14 @@ void SettingsManager::SetProfiles(const std::vector<ApiKeyProfile>& profiles) {
 void SettingsManager::AddProfile(const ApiKeyProfile& profile) {
     ApiKeyProfile p = profile;
     p.rulePackagesMigrated = true;
-    if (p.enabledPackageIds.empty()) p.enabledPackageIds = DefaultEnabledPackageIds();
+    {
+        std::unique_lock<std::shared_mutex> lock(mutex_);
+        EnsureOfficialLibrarySeededLocked(true);
+    }
+    if (p.enabledPackageIds.empty()) {
+        std::shared_lock<std::shared_mutex> lock(mutex_);
+        p.enabledPackageIds = DefaultEnabledIdsForSettings(settings_);
+    }
     auto profiles = GetProfiles();
     profiles.push_back(p);
     SetProfiles(profiles);
@@ -235,7 +250,7 @@ std::vector<PackRule> SettingsManager::ComputeEffectiveRulesLocked(const json& p
             if (v.is_string()) enabledIds.insert(Utils::Utf8ToWide(v.get<std::string>()));
         }
     } else {
-        for (const auto& id : DefaultEnabledPackageIds()) enabledIds.insert(id);
+        for (const auto& id : DefaultEnabledIdsForSettings(settings_)) enabledIds.insert(id);
     }
     RuleJson overrides = RuleJson::object();
     if (profileJson.contains("rule_overrides") && profileJson["rule_overrides"].is_object()) {
@@ -274,7 +289,56 @@ void SettingsManager::RefreshProxySnapshotLocked() {
 
 bool SettingsManager::PostDecryptMaintenanceLocked() {
     bool changed = ExtractLegacyRulesAfterDecryptLocked();
-    if (!changed) RefreshProxySnapshotLocked();
+    bool seeded = EnsureOfficialLibrarySeededLocked(false);
+    if (changed || seeded) {
+        SaveSettings();
+    } else {
+        RefreshProxySnapshotLocked();
+    }
+    return changed || seeded;
+}
+
+bool SettingsManager::EnsureOfficialLibrarySeededLocked(bool ensureCustomDefault) {
+    bool changed = false;
+    if (settings_.contains("builtin_customizations")) {
+        settings_.erase("builtin_customizations");
+        changed = true;
+    }
+    if (settings_.contains("hide_implicit_custom_rules")) {
+        settings_.erase("hide_implicit_custom_rules");
+        changed = true;
+    }
+    if (!settings_.contains("installed_official_package_ids") || !settings_["installed_official_package_ids"].is_array()) {
+        json arr = json::array();
+        for (const auto& b : GetBuiltinPackages()) {
+            if (b.defaultInstalled) arr.push_back(RuleWideToUtf8(b.id));
+        }
+        settings_["installed_official_package_ids"] = arr;
+        changed = true;
+    }
+    bool customDeleted = settings_.contains("custom_default_deleted") && settings_["custom_default_deleted"].is_boolean() &&
+        settings_["custom_default_deleted"].get<bool>();
+    if (!customDeleted) {
+        bool cpPlain = !settings_.contains("custom_packages") || settings_["custom_packages"].is_array();
+        bool hasProfiles = settings_.contains("profiles") && settings_["profiles"].is_array() && !settings_["profiles"].empty();
+        if (cpPlain && (hasProfiles || ensureCustomDefault)) {
+            json arr = settings_.contains("custom_packages") && settings_["custom_packages"].is_array()
+                ? settings_["custom_packages"] : json::array();
+            bool exists = false;
+            for (const auto& c : arr) {
+                if (c.is_object() && c.contains("id") && c["id"].is_string() &&
+                    c["id"].get<std::string>() == "user.custom.default") { exists = true; break; }
+            }
+            if (!exists) {
+                arr.push_back({
+                    {"id", "user.custom.default"}, {"name", "Custom rules"},
+                    {"version", "1.0.0"}, {"default_enabled", true}, {"rules", json::array()}
+                });
+                settings_["custom_packages"] = arr;
+                changed = true;
+            }
+        }
+    }
     return changed;
 }
 
@@ -335,7 +399,6 @@ bool SettingsManager::ExtractLegacyRulesAfterDecryptLocked() {
             };
             settings_["custom_packages"].push_back(pkgj);
             defPkg = &settings_["custom_packages"].back();
-            settings_.erase("hide_implicit_custom_rules");
         }
 
         std::map<std::wstring, std::wstring> existingIds;
@@ -379,7 +442,6 @@ bool SettingsManager::ExtractLegacyRulesAfterDecryptLocked() {
         if (!pj.contains("allowlist_enabled") || !pj["allowlist_enabled"].is_boolean()) pj["allowlist_enabled"] = true;
         changed = true;
     }
-    if (changed) SaveSettings();
     return changed;
 }
 
@@ -464,11 +526,6 @@ void SettingsManager::EncryptSensitiveFields() {
         auto& field = settings_["custom_packages"];
         field = secureStorage_.Encrypt(Utils::Utf8ToWide(field.dump()));
     }
-    if (settings_.contains("builtin_customizations") && settings_["builtin_customizations"].is_object() &&
-        !settings_["builtin_customizations"].contains("_enc") && !settings_["builtin_customizations"].empty()) {
-        auto& field = settings_["builtin_customizations"];
-        field = secureStorage_.Encrypt(Utils::Utf8ToWide(field.dump()));
-    }
     if (settings_.contains("profiles") && settings_["profiles"].is_array()) {
         for (auto& profile : settings_["profiles"]) {
             if (profile.contains("api_key") && profile["api_key"].is_string()) {
@@ -503,7 +560,6 @@ void SettingsManager::DecryptSensitiveFields() {
     };
 
     if (settings_.contains("custom_packages")) decryptArrayOrObject(settings_["custom_packages"], false);
-    if (settings_.contains("builtin_customizations")) decryptArrayOrObject(settings_["builtin_customizations"], true);
 
     if (settings_.contains("profiles") && settings_["profiles"].is_array()) {
         for (auto& profile : settings_["profiles"]) {
@@ -523,16 +579,10 @@ void SettingsManager::SaveSettings() {
     if (settings_.contains("custom_packages") && settings_["custom_packages"].is_array() && settings_["custom_packages"].empty()) {
         settings_.erase("custom_packages");
     }
-    if (settings_.contains("builtin_customizations") && settings_["builtin_customizations"].is_object() &&
-        !settings_["builtin_customizations"].contains("_enc") && settings_["builtin_customizations"].empty()) {
-        settings_.erase("builtin_customizations");
-    }
 
     if (secureStorage_.IsMasterPasswordEnabled() && !secureStorage_.IsInitialized()) {
         bool plaintext = false;
         if (settings_.contains("custom_packages") && settings_["custom_packages"].is_array()) plaintext = true;
-        if (settings_.contains("builtin_customizations") && settings_["builtin_customizations"].is_object() &&
-            !settings_["builtin_customizations"].contains("_enc")) plaintext = true;
         if (settings_.contains("profiles") && settings_["profiles"].is_array()) {
             for (const auto& profile : settings_["profiles"]) {
                 if ((profile.contains("api_key") && profile["api_key"].is_string()) ||

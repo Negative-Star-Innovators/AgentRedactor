@@ -984,6 +984,7 @@ HttpResponse EngineApp::HandleRulePackagesApi(const std::string& method, const s
     };
 
     bool relevant = (path == L"/packages" || starts(path, L"/packages/") ||
+        starts(path, L"/builtin-packages/") ||
         path == L"/settings/ui" || starts(path, L"/profiles/"));
     if (!relevant) return HttpResponse{};
 
@@ -1005,7 +1006,7 @@ HttpResponse EngineApp::HandleRulePackagesApi(const std::string& method, const s
         }
     }
     bool isSettingsUi = (path == L"/settings/ui");
-    bool isPkgPath = (path == L"/packages" || starts(path, L"/packages/"));
+    bool isPkgPath = (path == L"/packages" || starts(path, L"/packages/") || starts(path, L"/builtin-packages/"));
     if (!isProfileSub && !isSettingsUi && !isPkgPath) return HttpResponse{};
 
     handled = true;
@@ -1033,6 +1034,12 @@ HttpResponse EngineApp::HandleRulePackagesApi(const std::string& method, const s
     }
 
     if (isPkgPath) {
+        if (path == L"/builtin-packages/catalog" && method == "GET") {
+            return respond(settings_->BuiltinCatalog(queryVal(L"profile")));
+        }
+        if (path == L"/builtin-packages/install" && method == "POST") {
+            return respond(settings_->InstallBuiltinPackages(j));
+        }
         if (path == L"/packages") {
             if (method == "GET") return respond(settings_->PackagesOverview(queryVal(L"profile")));
             if (method == "POST") return respond(settings_->CreatePackage(j));
@@ -1060,24 +1067,14 @@ HttpResponse EngineApp::HandleRulePackagesApi(const std::string& method, const s
                 std::wstring ruleId = tail.substr(0, tail.size() - std::wstring(L"/enabled").size());
                 return respond(settings_->SetPackageRuleEnabled(pkgId, ruleId, j));
             }
-            if (ends(tail, L"/reset") && method == "POST") {
-                std::wstring ruleId = tail.substr(0, tail.size() - std::wstring(L"/reset").size());
-                return respond(settings_->ResetPackageRule(pkgId, ruleId));
-            }
             if (tail.find(L'/') == std::wstring::npos) {
                 if (method == "PUT") return respond(settings_->UpdatePackageRule(pkgId, tail, j));
                 if (method == "DELETE") return respond(settings_->DeletePackageRule(pkgId, tail));
             }
         }
-        if (ends(rest, L"/reset") && method == "POST") {
-            std::wstring pkgId = rest.substr(0, rest.size() - std::wstring(L"/reset").size());
-            return respond(settings_->ResetPackage(pkgId));
-        }
         if (ends(rest, L"/export") && method == "GET") {
             std::wstring pkgId = rest.substr(0, rest.size() - std::wstring(L"/export").size());
-            bool includeCustom = queryVal(L"includeCustomizations") != L"false";
-            RuleResult er = settings_->ExportPackage(pkgId, includeCustom);
-            return respond(er);
+            return respond(settings_->ExportPackage(pkgId));
         }
         if (rest.find(L'/') == std::wstring::npos) {
             if (method == "GET") return respond(settings_->PackageDetail(rest, queryVal(L"profile")));

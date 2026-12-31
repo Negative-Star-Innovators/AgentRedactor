@@ -23,8 +23,14 @@ FIXTURES = Path(__file__).parent / "fixtures" / "settings"
 # (SettingsManager ctor in src/settings_manager.cpp).
 APP_DEFAULTS = {
     "app_language": "",
+    "installed_official_package_ids": [
+        "com.agentredactor.packs.cloud-secrets",
+        "com.agentredactor.packs.private-keys-credentials",
+        "com.agentredactor.packs.financial-cards-iban",
+        "com.agentredactor.packs.government-ids",
+    ],
     "logging_enabled": False,
-    "settings_version": 4,
+    "settings_version": 5,
     "start_on_boot": True,
 }
 
@@ -55,13 +61,17 @@ def test_older_fixture_migrates_to_current(fixture: Path, run_selftest, tmp_path
 
     migrated = json.loads((tmp_path / "settings.json").read_text(encoding="utf-8"))
     expected = json.loads(expected_path.read_text(encoding="utf-8"))
+    if "custom_packages" not in expected and "custom_packages" in migrated:
+        # Explicit Custom rules package is encrypted in the on-disk envelope.
+        envelope = migrated.pop("custom_packages")
+        assert isinstance(envelope, dict) and envelope.get("_enc")
     assert migrated == expected
-    assert migrated["settings_version"] == 4
+    assert migrated["settings_version"] == 5
     assert "verbose_logging" not in migrated
 
 
-def test_current_v4_fixture_is_left_untouched(run_selftest, tmp_path):
-    fixture = FIXTURES / "v4_defaults.json"
+def test_current_v5_fixture_is_left_untouched(run_selftest, tmp_path):
+    fixture = FIXTURES / "v5_defaults.json"
     original_bytes = fixture.read_bytes()
     shutil.copy(fixture, tmp_path / "settings.json")
 
@@ -108,7 +118,7 @@ def test_wrong_typed_values_do_not_crash(run_selftest, tmp_path):
     assert "SETTINGS_MIGRATION_OK" in result.stdout
 
     repaired = json.loads((tmp_path / "settings.json").read_text(encoding="utf-8"))
-    assert repaired["settings_version"] == 4
+    assert repaired["settings_version"] == 5
     assert repaired["logging_enabled"] is False
     assert repaired["app_language"] == ""
 

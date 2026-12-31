@@ -78,13 +78,22 @@ void StringArrayRemove(json& arr, const std::wstring& value) {
 bool RuleStorePlaintext(const json& settings) {
     if (settings.contains("custom_packages") &&
         (!settings["custom_packages"].is_array())) return false;
-    if (settings.contains("builtin_customizations") &&
-        (!settings["builtin_customizations"].is_object() || settings["builtin_customizations"].contains("_enc"))) return false;
     return true;
+}
+
+RuleResult OfficialReadOnlyResult() {
+    return Err(400, "official_readonly",
+        std::string("official package is read-only \xE2\x80\x94 duplicate as custom package to edit"));
+}
+
+void StripRuleI18n(PackRule& r) {
+    if (r.extra.is_object()) r.extra.erase("i18n");
 }
 
 json CustomPkgToStorage(const RulePackage& p) {
     json out = p.extra.is_object() ? p.extra : json::object();
+    out.erase("i18n");
+    out.erase("default_installed");
     out["id"] = RuleWideToUtf8(p.id);
     out["name"] = RuleWideToUtf8(p.name);
     if (!p.description.empty()) out["description"] = RuleWideToUtf8(p.description);
@@ -92,7 +101,10 @@ json CustomPkgToStorage(const RulePackage& p) {
     out["version"] = RuleWideToUtf8(p.version.empty() ? L"1.0.0" : p.version);
     out["default_enabled"] = p.defaultEnabled;
     out["rules"] = json::array();
-    for (const auto& r : p.rules) out["rules"].push_back(PackRuleToJson(r, false));
+    for (auto r : p.rules) {
+        StripRuleI18n(r);
+        out["rules"].push_back(PackRuleToJson(r, false));
+    }
     return out;
 }
 
@@ -106,47 +118,6 @@ const PackRule* FindRuleIn(const std::vector<PackRule>& rules, const std::wstrin
     return nullptr;
 }
 
-const PackRule* FindBaseRule(const std::wstring& pkgId, const std::wstring& ruleId) {
-    for (const auto& b : GetBuiltinPackages()) {
-        if (b.id != pkgId) continue;
-        return FindRuleIn(b.rules, ruleId);
-    }
-    return nullptr;
-}
-
-json* EnsureOverlayFor(json& settings, const std::wstring& pkgId, bool create) {
-    if (!settings.contains("builtin_customizations") || !settings["builtin_customizations"].is_object() ||
-        settings["builtin_customizations"].contains("_enc")) {
-        if (!create) return nullptr;
-        settings["builtin_customizations"] = json::object();
-    }
-    auto& map = settings["builtin_customizations"];
-    std::string key = Utils::WideToUtf8(pkgId);
-    if (!map.contains(key) || !map[key].is_object()) {
-        if (!create) return nullptr;
-        map[key] = {
-            {"modifiedRules", json::object()},
-            {"deletedRuleIds", json::array()},
-            {"addedRules", json::array()}
-        };
-    }
-    auto& ov = map[key];
-    if (create) {
-        if (!ov.contains("modifiedRules") || !ov["modifiedRules"].is_object()) ov["modifiedRules"] = json::object();
-        if (!ov.contains("deletedRuleIds") || !ov["deletedRuleIds"].is_array()) ov["deletedRuleIds"] = json::array();
-        if (!ov.contains("addedRules") || !ov["addedRules"].is_array()) ov["addedRules"] = json::array();
-    }
-    return &ov;
-}
-
-bool OverlayNonEmpty(const json& ov) {
-    if (!ov.is_object()) return false;
-    if (ov.contains("modifiedRules") && ov["modifiedRules"].is_object() && !ov["modifiedRules"].empty()) return true;
-    if (ov.contains("deletedRuleIds") && ov["deletedRuleIds"].is_array() && !ov["deletedRuleIds"].empty()) return true;
-    if (ov.contains("addedRules") && ov["addedRules"].is_array() && !ov["addedRules"].empty()) return true;
-    return false;
-}
-
 json* EnsureMaterializedCustom(json& settings, const std::wstring& id, const RulePackage& libView) {
     if (!settings.contains("custom_packages") || !settings["custom_packages"].is_array()) {
         settings["custom_packages"] = json::array();
@@ -157,9 +128,7 @@ json* EnsureMaterializedCustom(json& settings, const std::wstring& id, const Rul
         if (c.is_object() && JStr(c, "id") == key) return &c;
     }
     arr.push_back(CustomPkgToStorage(libView));
-    if (id == CUSTOM_DEFAULT_PACKAGE_ID && settings.contains("hide_implicit_custom_rules")) {
-        settings.erase("hide_implicit_custom_rules");
-    }
+    if (id == CUSTOM_DEFAULT_PACKAGE_ID) settings.erase("custom_default_deleted");
     return &arr.back();
 }
 
@@ -213,9 +182,9 @@ void RemoveAllPackageOverridesEverywhere(json& settings, const std::wstring& pkg
     }
 }
 
-RuleJson RuleWithProfileState(const PackRule& r, bool modifiedFlag, const json* profileJson) {
+RuleJson RuleWithProfileState(const PackRule& r, const json* profileJson) {
     RuleJson j = PackRuleToJson(r, false);
-    j["modifiedFromDefault"] = modifiedFlag;
+    j["modifiedFromDefault"] = false;
     if (profileJson && profileJson->contains("rule_overrides") && (*profileJson)["rule_overrides"].is_object()) {
         std::string key = Utils::WideToUtf8(r.packageId + L"/" + r.id);
         auto it = (*profileJson)["rule_overrides"].find(key);
@@ -258,6 +227,7 @@ RuleJson PackageMetaJson(const RulePackage& p, size_t enabledProfileCount, const
         {"enabledForProfile", enabledForProfile},
         {"customized", false}
     };
+    if (p.extra.is_object() && p.extra.contains("i18n")) j["i18n"] = p.extra["i18n"];
     return j;
 }
 
@@ -286,15 +256,7 @@ RuleJson MetadataWithFlags(const json& settings, const RulePackage& p, const jso
     } else {
         for (const auto& r : p.rules) if (r.enabled) ++effEnabledCount;
     }
-    RuleJson j = PackageMetaJson(p, CountProfilesWithPackage(settings, p.id), profileJson, effEnabledCount);
-    if (p.builtin) {
-        if (settings.contains("builtin_customizations") && settings["builtin_customizations"].is_object()) {
-            auto& cmap = settings["builtin_customizations"];
-            auto it = cmap.find(Utils::WideToUtf8(p.id));
-            if (it != cmap.end()) j["customized"] = OverlayNonEmpty(*it);
-        }
-    }
-    return j;
+    return PackageMetaJson(p, CountProfilesWithPackage(settings, p.id), profileJson, effEnabledCount);
 }
 
 bool ValidateUpstreamUrlSimple(const std::wstring& raw, std::wstring& err) {
@@ -360,33 +322,83 @@ RuleResult SettingsManager::PackageDetail(const std::wstring& packageId, const s
     const RulePackage* p = FindLibPackage(pkgs, packageId);
     if (!p) return Err(404, "package_not_found", "Package not found");
 
-    json modifiedIds = json::array();
-    if (p->builtin && settings_.contains("builtin_customizations") && settings_["builtin_customizations"].is_object()) {
-        auto& cmap = settings_["builtin_customizations"];
-        auto it = cmap.find(Utils::WideToUtf8(packageId));
-        if (it != cmap.end() && it->is_object() && it->contains("modifiedRules") && (*it)["modifiedRules"].is_object()) {
-            for (const auto& kv : (*it)["modifiedRules"].items()) modifiedIds.push_back(kv.key());
-        }
-    }
-
     RuleJson rulesArr = json::array();
     std::vector<PackRule> withIds = WithPkgId(p->rules, p->id);
-    for (const auto& r : withIds) {
-        bool modFlag = p->builtin && StringArrayContains(modifiedIds, r.id);
-        if (p->builtin && !FindBaseRule(p->id, r.id)) modFlag = true; // added rule
-        rulesArr.push_back(RuleWithProfileState(r, modFlag, profileJson));
-    }
+    for (const auto& r : withIds) rulesArr.push_back(RuleWithProfileState(r, profileJson));
     return Ok({{"package", MetadataWithFlags(settings_, *p, profileJson)}, {"rules", rulesArr}});
+}
+
+RuleResult SettingsManager::BuiltinCatalog(const std::wstring& profileId) const {
+    std::shared_lock<std::shared_mutex> lock(mutex_);
+    const json* profileJson = nullptr;
+    if (!profileId.empty()) {
+        profileJson = ProfileByIdConst(settings_, profileId);
+        if (!profileJson) return Err(404, "profile_not_found", "Profile not found");
+    }
+    json installedIds = settings_.value("installed_official_package_ids", json::array());
+    RuleJson out = json::array();
+    for (const auto& b : GetBuiltinPackages()) {
+        RuleJson meta = MetadataWithFlags(settings_, b, profileJson);
+        bool isInstalled = installedIds.is_array() ? StringArrayContains(installedIds, b.id) : b.defaultInstalled;
+        meta["installed"] = isInstalled;
+        RuleJson rulesArr = json::array();
+        for (auto r : WithPkgId(b.rules, b.id)) {
+            RuleJson rj = PackRuleToJson(r, false);
+            rj["name"] = RuleWideToUtf8(r.name);
+            rulesArr.push_back(std::move(rj));
+        }
+        RuleJson entry = meta;
+        entry["rules"] = rulesArr;
+        out.push_back(std::move(entry));
+    }
+    return Ok({{"packages", out}});
+}
+
+RuleResult SettingsManager::InstallBuiltinPackages(const json& body) {
+    std::unique_lock<std::shared_mutex> lock(mutex_);
+    if (!body.contains("packageIds") || !body["packageIds"].is_array()) {
+        return Err(400, "invalid_package_ids", "packageIds array is required");
+    }
+    if (!settings_.contains("installed_official_package_ids") || !settings_["installed_official_package_ids"].is_array()) {
+        settings_["installed_official_package_ids"] = json::array();
+        for (const auto& b : GetBuiltinPackages()) if (b.defaultInstalled) {
+            settings_["installed_official_package_ids"].push_back(RuleWideToUtf8(b.id));
+        }
+    }
+    std::wstring profileId = RuleUtf8ToWide(JStr(body, "profileId"));
+    json* targetProfile = nullptr;
+    if (!profileId.empty()) {
+        targetProfile = ProfileById(settings_, profileId);
+        if (!targetProfile) return Err(404, "profile_not_found", "Profile not found");
+    }
+    bool enableOnProfile = GetBool(body, "enableOnProfile", false);
+    std::vector<std::wstring> toAdd;
+    for (const auto& v : body["packageIds"]) {
+        if (!v.is_string()) return Err(400, "invalid_package_ids", "packageIds entries must be strings");
+        std::wstring id = RuleUtf8ToWide(v.get<std::string>());
+        bool known = false;
+        for (const auto& b : GetBuiltinPackages()) if (b.id == id) { known = true; break; }
+        if (!known) return Err(400, "unknown_builtin_package", "Unknown built-in package ID");
+        if (!StringArrayContains(settings_["installed_official_package_ids"], id)) {
+            StringArrayAdd(settings_["installed_official_package_ids"], id);
+        }
+        toAdd.push_back(id);
+    }
+    if (targetProfile && enableOnProfile) {
+        if (!targetProfile->contains("enabled_package_ids") || !(*targetProfile)["enabled_package_ids"].is_array()) {
+            (*targetProfile)["enabled_package_ids"] = json::array();
+        }
+        for (const auto& id : toAdd) StringArrayAdd((*targetProfile)["enabled_package_ids"], id);
+    }
+    SaveSettings();
+    return Ok({{"ok", true}});
 }
 
 RuleResult SettingsManager::CreatePackage(const json& body) {
     std::unique_lock<std::shared_mutex> lock(mutex_);
     if (!RuleStorePlaintext(settings_)) return Err(409, "rules_unavailable", "Package store could not be decrypted");
     std::wstring name = RuleTrim(RuleUtf8ToWide(JStr(body, "name")));
-    if (name.empty()) return Err(400, "invalid_name", "Package name must not be empty");
-    if (name.size() > 100 || name.find(L'\0') != std::wstring::npos) return Err(400, "invalid_name", "Package name exceeds 100 characters or contains NUL");
     std::wstring desc = RuleUtf8ToWide(JStr(body, "description"));
-    if (desc.size() > 2000) return Err(400, "invalid_description", "Package description exceeds 2000 characters");
 
     std::wstring profileId = RuleUtf8ToWide(JStr(body, "profileId"));
     json* targetProfile = nullptr;
@@ -407,8 +419,15 @@ RuleResult SettingsManager::CreatePackage(const json& body) {
         pkg.name = name;
         pkg.description = body.contains("description") ? desc : src->description;
         pkg.rules = src->rules;
-        for (auto& r : pkg.rules) r.id = RuleGenerateUuid();
+        for (auto& r : pkg.rules) {
+            r.id = RuleGenerateUuid();
+            StripRuleI18n(r);
+        }
+        pkg.extra = json::object();
     } else {
+        if (name.empty()) return Err(400, "invalid_name", "Package name must not be empty");
+        if (name.size() > 100 || name.find(L'\0') != std::wstring::npos) return Err(400, "invalid_name", "Package name exceeds 100 characters or contains NUL");
+        if (desc.size() > 2000) return Err(400, "invalid_description", "Package description exceeds 2000 characters");
         if (NameInUse(settings_, name, L"")) return Err(409, "name_in_use", "A package with this name already exists");
         pkg.name = name;
         pkg.description = desc;
@@ -425,9 +444,7 @@ RuleResult SettingsManager::CreatePackage(const json& body) {
             if (!targetProfile->contains("enabled_package_ids")) (*targetProfile)["enabled_package_ids"] = json::array();
             StringArrayAdd((*targetProfile)["enabled_package_ids"], pkg.id);
         }
-        targetProfile->erase("hide_implicit_custom_rules");
     }
-    if (duplicateFrom == CUSTOM_DEFAULT_PACKAGE_ID) settings_.erase("hide_implicit_custom_rules");
     SaveSettings();
     auto pkgs = BuildLibraryPackages(settings_);
     return Ok({{"package", MetadataWithFlags(settings_, *FindLibPackage(pkgs, pkg.id), targetProfile)}});
@@ -439,7 +456,7 @@ RuleResult SettingsManager::UpdatePackage(const std::wstring& packageId, const j
     auto pkgs = BuildLibraryPackages(settings_);
     const RulePackage* lib = FindLibPackage(pkgs, packageId);
     if (!lib) return Err(404, "package_not_found", "Package not found");
-    if (lib->builtin) return Err(400, "builtin_metadata_readonly", "Built-in package name and description cannot be renamed");
+    if (lib->builtin) return OfficialReadOnlyResult();
 
     std::wstring newName = lib->name;
     std::wstring newDesc = lib->description;
@@ -472,19 +489,21 @@ RuleResult SettingsManager::DeletePackage(const std::wstring& packageId) {
     auto pkgs = BuildLibraryPackages(settings_);
     const RulePackage* lib = FindLibPackage(pkgs, packageId);
     if (!lib) return Err(404, "package_not_found", "Package not found");
-    if (lib->builtin) return Err(409, "builtin_not_deletable", "Built-in packages cannot be deleted; disable them instead");
-
-    bool materialized = settings_.contains("custom_packages") && settings_["custom_packages"].is_array();
-    bool removed = false;
-    if (materialized) {
+    if (lib->builtin) {
+        if (!settings_.contains("installed_official_package_ids") || !settings_["installed_official_package_ids"].is_array()) {
+            settings_["installed_official_package_ids"] = json::array();
+            for (const auto& b : GetBuiltinPackages()) if (b.defaultInstalled) {
+                settings_["installed_official_package_ids"].push_back(RuleWideToUtf8(b.id));
+            }
+        }
+        StringArrayRemove(settings_["installed_official_package_ids"], packageId);
+    } else if (settings_.contains("custom_packages") && settings_["custom_packages"].is_array()) {
         auto& arr = settings_["custom_packages"];
         std::string key = Utils::WideToUtf8(packageId);
         for (auto it = arr.begin(); it != arr.end(); ++it) {
-            if (it->is_object() && JStr(*it, "id") == key) { arr.erase(it); removed = true; break; }
+            if (it->is_object() && JStr(*it, "id") == key) { arr.erase(it); break; }
         }
-    }
-    if (!removed && packageId == CUSTOM_DEFAULT_PACKAGE_ID) {
-        settings_["hide_implicit_custom_rules"] = true;
+        if (packageId == CUSTOM_DEFAULT_PACKAGE_ID) settings_["custom_default_deleted"] = true;
     }
     RemoveAllPackageOverridesEverywhere(settings_, packageId);
     if (settings_.contains("profiles") && settings_["profiles"].is_array()) {
@@ -537,27 +556,21 @@ RuleResult SettingsManager::ReorderPackages(const json& body) {
     return Ok({{"ok", true}, {"packageOrder", newOrder}});
 }
 
-RuleResult SettingsManager::ResetPackage(const std::wstring& packageId) {
-    std::unique_lock<std::shared_mutex> lock(mutex_);
-    if (!RuleStorePlaintext(settings_)) return Err(409, "rules_unavailable", "Package store could not be decrypted");
-    const auto& builtins = GetBuiltinPackages();
-    bool isBuiltin = false;
-    for (const auto& b : builtins) if (b.id == packageId) isBuiltin = true;
-    if (!isBuiltin) return Err(400, "not_builtin", "Reset to default applies to built-in packages only");
-    if (settings_.contains("builtin_customizations") && settings_["builtin_customizations"].is_object()) {
-        settings_["builtin_customizations"].erase(Utils::WideToUtf8(packageId));
-    }
-    RemoveAllPackageOverridesEverywhere(settings_, packageId);
-    SaveSettings();
-    return OkOk();
-}
-
 RuleResult SettingsManager::AddPackageRule(const std::wstring& packageId, const json& body) {
     std::unique_lock<std::shared_mutex> lock(mutex_);
     if (!RuleStorePlaintext(settings_)) return Err(409, "rules_unavailable", "Package store could not be decrypted");
     auto pkgs = BuildLibraryPackages(settings_);
+    if (!FindLibPackage(pkgs, packageId) && packageId == CUSTOM_DEFAULT_PACKAGE_ID) {
+        RulePackage def;
+        def.id = CUSTOM_DEFAULT_PACKAGE_ID;
+        def.name = L"Custom rules";
+        def.defaultEnabled = true;
+        EnsureMaterializedCustom(settings_, packageId, def);
+        pkgs = BuildLibraryPackages(settings_);
+    }
     const RulePackage* lib = FindLibPackage(pkgs, packageId);
     if (!lib) return Err(404, "package_not_found", "Package not found");
+    if (lib->builtin) return OfficialReadOnlyResult();
 
     json ruleBody = body;
     ruleBody.erase("profileId");
@@ -592,14 +605,9 @@ RuleResult SettingsManager::AddPackageRule(const std::wstring& packageId, const 
     const bool scopeToProfileOnly = (!explicitEnabled && !hasProfileOverride && profile != nullptr);
     if (scopeToProfileOnly) r.enabled = false;
 
-    if (lib->builtin) {
-        json* ov = EnsureOverlayFor(settings_, packageId, true);
-        (*ov)["addedRules"].push_back(PackRuleToJson(r, false));
-    } else {
-        json* entry = EnsureMaterializedCustom(settings_, packageId, *lib);
-        if (!entry->contains("rules") || !(*entry)["rules"].is_array()) (*entry)["rules"] = json::array();
-        (*entry)["rules"].push_back(PackRuleToJson(r, true));
-    }
+    json* entry = EnsureMaterializedCustom(settings_, packageId, *lib);
+    if (!entry->contains("rules") || !(*entry)["rules"].is_array()) (*entry)["rules"] = json::array();
+    (*entry)["rules"].push_back(PackRuleToJson(r, true));
     if (profile && (hasProfileOverride || scopeToProfileOnly)) {
         if (!profile->contains("rule_overrides")) (*profile)["rule_overrides"] = json::object();
         (*profile)["rule_overrides"][Utils::WideToUtf8(packageId + L"/" + r.id)] =
@@ -607,7 +615,7 @@ RuleResult SettingsManager::AddPackageRule(const std::wstring& packageId, const 
     }
     r.packageId = packageId;
     SaveSettings();
-    return Ok({{"rule", RuleWithProfileState(r, true, profile)}});
+    return Ok({{"rule", RuleWithProfileState(r, profile)}});
 }
 
 RuleResult SettingsManager::UpdatePackageRule(const std::wstring& packageId, const std::wstring& ruleId, const json& body) {
@@ -616,6 +624,7 @@ RuleResult SettingsManager::UpdatePackageRule(const std::wstring& packageId, con
     auto pkgs = BuildLibraryPackages(settings_);
     const RulePackage* lib = FindLibPackage(pkgs, packageId);
     if (!lib) return Err(404, "package_not_found", "Package not found");
+    if (lib->builtin) return OfficialReadOnlyResult();
     const PackRule* cur = FindRuleIn(lib->rules, ruleId);
     if (!cur) return Err(404, "rule_not_found", "Rule not found in package");
     if (body.contains("type") && (!body["type"].is_string() || RuleUtf8ToWide(body["type"].get<std::string>()) != cur->type)) {
@@ -651,30 +660,16 @@ RuleResult SettingsManager::UpdatePackageRule(const std::wstring& packageId, con
         }
     }
 
-    if (lib->builtin) {
-        if (const PackRule* baseR = FindBaseRule(packageId, ruleId); baseR != nullptr) {
-            json* ov = EnsureOverlayFor(settings_, packageId, true);
-            (*ov)["modifiedRules"][Utils::WideToUtf8(ruleId)] = PackRuleToJson(updated, false);
-            StringArrayRemove((*ov)["deletedRuleIds"], ruleId);
-        } else {
-            json* ov = EnsureOverlayFor(settings_, packageId, true);
-            for (auto& aj : (*ov)["addedRules"]) {
-                if (JStr(aj, "id") == Utils::WideToUtf8(ruleId)) aj = PackRuleToJson(updated, false);
-            }
-        }
-    } else {
-        json* entry = EnsureMaterializedCustom(settings_, packageId, *lib);
-        for (auto& rj : (*entry)["rules"]) {
-            if (JStr(rj, "id") == Utils::WideToUtf8(ruleId)) rj = PackRuleToJson(updated, false);
-        }
+    json* entry = EnsureMaterializedCustom(settings_, packageId, *lib);
+    for (auto& rj : (*entry)["rules"]) {
+        if (JStr(rj, "id") == Utils::WideToUtf8(ruleId)) rj = PackRuleToJson(updated, false);
     }
     updated.packageId = packageId;
     SaveSettings();
     const json* profileJson = nullptr;
     std::wstring pid = RuleUtf8ToWide(JStr(body, "profileId"));
     if (!pid.empty()) profileJson = ProfileById(settings_, pid);
-    bool modFlag = lib->builtin;
-    return Ok({{"rule", RuleWithProfileState(updated, modFlag, profileJson)}});
+    return Ok({{"rule", RuleWithProfileState(updated, profileJson)}});
 }
 
 RuleResult SettingsManager::SetPackageRuleEnabled(const std::wstring& packageId, const std::wstring& ruleId, const json& body) {
@@ -697,31 +692,20 @@ RuleResult SettingsManager::SetPackageRuleEnabled(const std::wstring& packageId,
         PackRule copy = *cur;
         copy.packageId = packageId;
         SaveSettings();
-        return Ok({{"rule", RuleWithProfileState(copy, false, p)}});
+        return Ok({{"rule", RuleWithProfileState(copy, p)}});
     }
 
+    if (lib->builtin) return OfficialReadOnlyResult();
     PackRule updated = *cur;
     updated.enabled = enabled;
-    if (lib->builtin) {
-        if (FindBaseRule(packageId, ruleId)) {
-            json* ov = EnsureOverlayFor(settings_, packageId, true);
-            (*ov)["modifiedRules"][Utils::WideToUtf8(ruleId)] = PackRuleToJson(updated, false);
-        } else {
-            json* ov = EnsureOverlayFor(settings_, packageId, true);
-            for (auto& aj : (*ov)["addedRules"]) {
-                if (JStr(aj, "id") == Utils::WideToUtf8(ruleId)) aj["enabled"] = enabled;
-            }
-        }
-    } else {
-        json* entry = EnsureMaterializedCustom(settings_, packageId, *lib);
-        for (auto& rj : (*entry)["rules"]) {
-            if (JStr(rj, "id") == Utils::WideToUtf8(ruleId)) rj["enabled"] = enabled;
-        }
+    json* entry = EnsureMaterializedCustom(settings_, packageId, *lib);
+    for (auto& rj : (*entry)["rules"]) {
+        if (JStr(rj, "id") == Utils::WideToUtf8(ruleId)) rj["enabled"] = enabled;
     }
     RemoveRuleOverrideEverywhere(settings_, packageId, ruleId);
     updated.packageId = packageId;
     SaveSettings();
-    return Ok({{"rule", RuleWithProfileState(updated, false, nullptr)}});
+    return Ok({{"rule", RuleWithProfileState(updated, nullptr)}});
 }
 
 RuleResult SettingsManager::ClearPackageRuleOverride(const std::wstring& packageId, const std::wstring& ruleId, const std::wstring& profileId) {
@@ -765,59 +749,23 @@ RuleResult SettingsManager::DeletePackageRule(const std::wstring& packageId, con
     if (!cur) return Err(404, "rule_not_found", "Rule not found in package");
     std::string ridKey = Utils::WideToUtf8(ruleId);
 
-    if (lib->builtin) {
-        json* ov = EnsureOverlayFor(settings_, packageId, true);
-        if (FindBaseRule(packageId, ruleId)) {
-            StringArrayAdd((*ov)["deletedRuleIds"], ruleId);
-            (*ov)["modifiedRules"].erase(ridKey);
-        } else {
-            auto& arr = (*ov)["addedRules"];
-            for (auto it = arr.begin(); it != arr.end(); ++it) {
-                if (JStr(*it, "id") == ridKey) { arr.erase(it); break; }
-            }
-        }
-    } else {
-        json* entry = EnsureMaterializedCustom(settings_, packageId, *lib);
-        for (auto it = (*entry)["rules"].begin(); it != (*entry)["rules"].end(); ++it) {
-            if (JStr(*it, "id") == ridKey) { (*entry)["rules"].erase(it); break; }
-        }
+    if (lib->builtin) return OfficialReadOnlyResult();
+    json* entry = EnsureMaterializedCustom(settings_, packageId, *lib);
+    for (auto it = (*entry)["rules"].begin(); it != (*entry)["rules"].end(); ++it) {
+        if (JStr(*it, "id") == ridKey) { (*entry)["rules"].erase(it); break; }
     }
     RemoveRuleOverrideEverywhere(settings_, packageId, ruleId);
     SaveSettings();
     return OkOk();
 }
 
-RuleResult SettingsManager::ResetPackageRule(const std::wstring& packageId, const std::wstring& ruleId) {
-    std::unique_lock<std::shared_mutex> lock(mutex_);
-    if (!RuleStorePlaintext(settings_)) return Err(409, "rules_unavailable", "Package store could not be decrypted");
-    const PackRule* baseR = FindBaseRule(packageId, ruleId);
-    if (!baseR) return Err(400, "not_base_rule", "Rule is not a built-in base rule");
-    json* ov = EnsureOverlayFor(settings_, packageId, false);
-    if (ov && ov->contains("modifiedRules") && (*ov)["modifiedRules"].is_object()) {
-        (*ov)["modifiedRules"].erase(Utils::WideToUtf8(ruleId));
-    }
-    SaveSettings();
-    auto pkgs = BuildLibraryPackages(settings_);
-    const PackRule* restored = FindRuleIn(FindLibPackage(pkgs, packageId)->rules, ruleId);
-    PackRule copy = restored ? *restored : *baseR;
-    copy.packageId = packageId;
-    return Ok({{"rule", RuleWithProfileState(copy, false, nullptr)}});
-}
-
-RuleResult SettingsManager::ExportPackage(const std::wstring& packageId, bool includeCustomizations) const {
+RuleResult SettingsManager::ExportPackage(const std::wstring& packageId) const {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     RulePackage chosen;
     bool found = false;
-    if (!includeCustomizations) {
-        for (const auto& b : GetBuiltinPackages()) {
-            if (b.id == packageId) { chosen = b; found = true; break; }
-        }
-    }
-    if (!found) {
-        auto pkgs = BuildLibraryPackages(settings_);
-        const RulePackage* p = FindLibPackage(pkgs, packageId);
-        if (p) { chosen = *p; found = true; }
-    }
+    auto pkgs = BuildLibraryPackages(settings_);
+    const RulePackage* p = FindLibPackage(pkgs, packageId);
+    if (p) { chosen = *p; found = true; }
     if (!found) return Err(404, "package_not_found", "Package not found");
     RulePackage fileView = chosen;
     fileView.builtin = false;
@@ -890,6 +838,8 @@ RuleResult SettingsManager::ImportPackage(const json& body) {
 
     RulePackage stored = inPkg;
     stored.builtin = false;
+    if (stored.extra.is_object()) stored.extra.erase("i18n");
+    for (auto& r : stored.rules) StripRuleI18n(r);
     bool replaceExisting = (conflict == "custom" && onConflict == "replace");
     if (!replaceExisting) {
         bool useFreshId = (conflict != "none") || inPkg.id.compare(0, 18, L"com.agentredactor.") == 0;

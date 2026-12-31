@@ -1,0 +1,188 @@
+{
+  "format": "agent-redactor-rule-tests",
+  "format_version": 1,
+  "package_id": "com.agentredactor.packs.financial-cards-iban",
+  "rule_cases": [
+    {
+      "rule_id": "payment-card-digits",
+      "cases": [
+        {
+          "expected": "visa <<REDACTED_0>>",
+          "input_parts": [
+            "visa 4222",
+            "2222",
+            "22222"
+          ]
+        },
+        {
+          "expected": "visa <<REDACTED_0>>",
+          "input_parts": [
+            "visa 40000",
+            "00000",
+            "000002"
+          ]
+        },
+        {
+          "expected": "mc2 <<REDACTED_0>>",
+          "input_parts": [
+            "mc2 22210",
+            "00000",
+            "000009"
+          ]
+        },
+        {
+          "expected": "mc2b <<REDACTED_0>>",
+          "input_parts": [
+            "mc2b 27200",
+            "00000",
+            "000005"
+          ]
+        },
+        {
+          "expected": "diners <<REDACTED_0>>",
+          "input_parts": [
+            "diners 3056",
+            "93090",
+            "25904"
+          ]
+        },
+        {
+          "input_parts": [
+            "22210",
+            "00000",
+            "000008"
+          ]
+        },
+        {
+          "input_parts": [
+            "41111",
+            "11111",
+            "111112"
+          ]
+        },
+        {
+          "input_parts": [
+            "17000",
+            "00000",
+            "000000"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "card-4x4-grouped",
+      "cases": [
+        {
+          "expected": "card <<REDACTED_0>>",
+          "input_parts": [
+            "card 4000-0",
+            "000-00",
+            "00-0002"
+          ]
+        },
+        {
+          "expected": "mc2 <<REDACTED_0>>",
+          "input_parts": [
+            "mc2 2221-0",
+            "000-00",
+            "00-0009"
+          ]
+        },
+        {
+          "input_parts": [
+            "4111-1",
+            "111-11",
+            "11-1112"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "card-amex-grouped",
+      "cases": [
+        {
+          "expected": "amex <<REDACTED_0>>",
+          "input_parts": [
+            "amex 3782-",
+            "822463",
+            "-10005"
+          ]
+        },
+        {
+          "expected": "amex <<REDACTED_0>>",
+          "input_parts": [
+            "amex 3782 ",
+            "822463",
+            " 10005"
+          ]
+        },
+        {
+          "input_parts": [
+            "3782 ",
+            "822463",
+            " 10006"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "iban-account",
+      "cases": [
+        {
+          "expected": "<<REDACTED_0>>",
+          "input_parts": [
+            "DE89 3704",
+            " 0044 053",
+            "2 0130 00"
+          ]
+        },
+        {
+          "expected": "<<REDACTED_0>>",
+          "input_parts": [
+            "GB82WES",
+            "T123456",
+            "98765432"
+          ]
+        },
+        {
+          "expected": "<<REDACTED_0>>",
+          "input_parts": [
+            "GB82 WEST",
+            " 1234 569",
+            "8 7654 32"
+          ]
+        },
+        {
+          "input_parts": [
+            "DE89 3704",
+            " 0044 053",
+            "2 0130 01"
+          ]
+        },
+        {
+          "input_parts": [
+            "XX99 1234",
+            " 5678 901",
+            "2 3456 78"
+          ]
+        }
+      ]
+    }
+  ],
+  "package_cases": [
+    {
+      "expected": "Card <<REDACTED_0>> and IBAN <<REDACTED_1>> end",
+      "input_parts": [
+        "Card 4111111111111111 and IB",
+        "AN DE89370400440532013000 end"
+      ]
+    },
+    {
+      "expected": "My IBAN is <<REDACTED_0>> and thanks",
+      "input_parts": [
+        "My IBAN is DE89 3704 004",
+        "4 0532 0130 00 and thanks"
+      ]
+    }
+  ]
+}

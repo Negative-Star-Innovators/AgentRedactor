@@ -1,0 +1,302 @@
+{
+  "format": "agent-redactor-rule-tests",
+  "format_version": 1,
+  "package_id": "com.agentredactor.packs.government-ids",
+  "rule_cases": [
+    {
+      "rule_id": "us-ssn",
+      "cases": [
+        {
+          "expected": "ssn <<REDACTED_0>> here",
+          "input_parts": [
+            "ssn 123",
+            "-45-",
+            "6789 here"
+          ]
+        },
+        {
+          "input_parts": [
+            "000",
+            "-45-",
+            "6789"
+          ]
+        },
+        {
+          "input_parts": [
+            "666",
+            "-45-",
+            "6789"
+          ]
+        },
+        {
+          "input_parts": [
+            "912",
+            "-45-",
+            "6789"
+          ]
+        },
+        {
+          "input_parts": [
+            "123",
+            "-00-",
+            "6789"
+          ]
+        },
+        {
+          "input_parts": [
+            "123",
+            "-45-",
+            "0000"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "br-cpf",
+      "cases": [
+        {
+          "expected": "cpf <<REDACTED_0>>",
+          "input_parts": [
+            "cpf 390.",
+            "533.4",
+            "47-05"
+          ]
+        },
+        {
+          "input_parts": [
+            "231.",
+            "002.9",
+            "99-00"
+          ]
+        },
+        {
+          "input_parts": [
+            "111.",
+            "111.1",
+            "11-11"
+          ]
+        },
+        {
+          "input_parts": [
+            "000.",
+            "000.0",
+            "00-00"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "fr-nir",
+      "cases": [
+        {
+          "expected": "nir <<REDACTED_0>>",
+          "input_parts": [
+            "nir 2 95 10",
+            " 99 126",
+            " 111 93"
+          ]
+        },
+        {
+          "expected": "nir <<REDACTED_0>>",
+          "input_parts": [
+            "nir 2 53 07",
+            " 2A 073",
+            " 004 43"
+          ]
+        },
+        {
+          "expected": "nir <<REDACTED_0>>",
+          "input_parts": [
+            "nir 2 53 07",
+            " 2B 073",
+            " 004 70"
+          ]
+        },
+        {
+          "input_parts": [
+            "2 95 10",
+            " 99 126",
+            " 111 99"
+          ]
+        },
+        {
+          "input_parts": [
+            "25307",
+            "2C073",
+            "00443"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "de-svnr",
+      "cases": [
+        {
+          "expected": "svnr <<REDACTED_0>>",
+          "input_parts": [
+            "svnr 15 07",
+            "0649 ",
+            "C 103"
+          ]
+        },
+        {
+          "expected": "svnr <<REDACTED_0>>",
+          "input_parts": [
+            "svnr 1507",
+            "0649",
+            "C103"
+          ]
+        },
+        {
+          "expected": "svnr <<REDACTED_0>>",
+          "input_parts": [
+            "svnr 50 1",
+            "50256",
+            " W493"
+          ]
+        },
+        {
+          "input_parts": [
+            "15 07",
+            "0649 ",
+            "C 102"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "it-codice-fiscale",
+      "cases": [
+        {
+          "expected": "cf <<REDACTED_0>>",
+          "input_parts": [
+            "cf RCCMN",
+            "L83S1",
+            "8D969H"
+          ]
+        },
+        {
+          "expected": "cf <<REDACTED_0>>",
+          "input_parts": [
+            "cf CNTCH",
+            "R83T4",
+            "1D969D"
+          ]
+        },
+        {
+          "input_parts": [
+            "RCCMN",
+            "L83S1",
+            "8D969A"
+          ]
+        },
+        {
+          "input_parts": [
+            "rssmr",
+            "a85d1",
+            "0h501z"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "in-pan",
+      "cases": [
+        {
+          "expected": "pan <<REDACTED_0>> here",
+          "input_parts": [
+            "pan ABC",
+            "PD1",
+            "234E here"
+          ]
+        },
+        {
+          "input_parts": [
+            "abc",
+            "pd1",
+            "234e"
+          ]
+        },
+        {
+          "input_parts": [
+            "ABC",
+            "PD1",
+            "234"
+          ]
+        },
+        {
+          "input_parts": [
+            "xAB",
+            "CPD1",
+            "234E"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "kr-rrn",
+      "cases": [
+        {
+          "expected": "rrn <<REDACTED_0>>",
+          "input_parts": [
+            "rrn 9710",
+            "13-19",
+            "19907"
+          ]
+        },
+        {
+          "input_parts": [
+            "9710",
+            "13-90",
+            "19903"
+          ]
+        }
+      ]
+    },
+    {
+      "rule_id": "cn-resident-id",
+      "cases": [
+        {
+          "expected": "cn <<REDACTED_0>>",
+          "input_parts": [
+            "cn 110105",
+            "194912",
+            "31002X"
+          ]
+        },
+        {
+          "expected": "cn <<REDACTED_0>>",
+          "input_parts": [
+            "cn 110105",
+            "194912",
+            "31002x"
+          ]
+        },
+        {
+          "expected": "cn <<REDACTED_0>>",
+          "input_parts": [
+            "cn 360426",
+            "199101",
+            "010071"
+          ]
+        },
+        {
+          "input_parts": [
+            "110105",
+            "194912",
+            "310029"
+          ]
+        }
+      ]
+    }
+  ],
+  "package_cases": [
+    {
+      "expected": "PAN <<REDACTED_0>> and SSN <<REDACTED_1>>",
+      "input_parts": [
+        "PAN ABCPD1234E an",
+        "d SSN 123-45-6789"
+      ]
+    }
+  ]
+}

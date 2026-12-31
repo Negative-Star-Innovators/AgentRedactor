@@ -179,7 +179,6 @@ struct CliOptions {
     bool regexFlag = false;
     bool disabled = false;
     bool noEnable = false;
-    bool noCustomizations = false;
     bool force = false;
     bool yes = false;
 };
@@ -238,7 +237,6 @@ bool ParseOptions(const std::vector<std::wstring>& args, CliOptions& opts, std::
         if (a == L"--regex") { opts.regexFlag = true; continue; }
         if (a == L"--disabled") { opts.disabled = true; continue; }
         if (a == L"--no-enable") { opts.noEnable = true; continue; }
-        if (a == L"--no-customizations") { opts.noCustomizations = true; continue; }
         if (a == L"--force") { opts.force = true; continue; }
         if (a == L"--yes") { opts.yes = true; continue; }
         if (!a.empty() && a[0] == L'-' && a != L"-") {
@@ -1172,7 +1170,7 @@ std::wstring PackageKindLabel(const json& p) {
 
 int CmdPackages(const Ctx& ctx) {
     if (ctx.opts.positional.size() < 2) {
-        ctx.Error(L"usage: agentredactor packages list|show|create|rename|delete|enable|disable|reset|export|import ...");
+        ctx.Error(L"usage: agentredactor packages list|show|create|rename|delete|enable|disable|export|import|builtin|restore ...");
         return 2;
     }
     const std::wstring action = WideLower(ctx.opts.positional[1]);
@@ -1206,9 +1204,60 @@ int CmdPackages(const Ctx& ctx) {
             std::wstring line = JStr(p, "id") + L"  " + JStr(p, "name") + L"  " + PackageKindLabel(p) +
                 L"  " + (en ? L"enabled" : L"disabled") + L"  rules=" + std::to_wstring(p.value("ruleCount", 0)) +
                 L"  v" + JStr(p, "version");
-            if (p.value("customized", false)) line += L"  customized";
             ctx.Print(line);
         }
+        return 0;
+    }
+
+    if (action == L"builtin") {
+        if (!ctx.NoExtraArgs(2)) return 2;
+        if (!ctx.Gate(status)) return 1;
+        std::wstring path = L"/builtin-packages/catalog";
+        if (ctx.opts.profile) {
+            json profile;
+            if (!ctx.SelectProfile(profile)) return 1;
+            path += L"?profile=" + JStr(profile, "id");
+        }
+        json out;
+        if (!ctx.t.get(path, out)) return PrintTransportError(ctx, out, L"failed to list built-in packages");
+        for (const auto& p : out.value("packages", json::array())) {
+            std::wstring line = JStr(p, "id") + L"  " + JStr(p, "name") + L"  " +
+                (p.value("installed", false) ? L"added" : L"available") +
+                L"  rules=" + std::to_wstring(p.value("ruleCount", 0)) + L"  v" + JStr(p, "version");
+            ctx.Print(line);
+        }
+        return 0;
+    }
+
+    if (action == L"restore") {
+        if (ctx.opts.positional.size() != 3 || !ctx.NoExtraArgs(3)) {
+            ctx.Error(L"usage: agentredactor packages restore <package> [--profile P] [--no-enable]");
+            return 2;
+        }
+        if (!ctx.Gate(status)) return 1;
+        json cat;
+        if (!ctx.t.get(L"/builtin-packages/catalog", cat)) {
+            return PrintTransportError(ctx, cat, L"failed to read built-in catalog");
+        }
+        std::wstring sel = ctx.opts.positional[2];
+        std::wstring selLower = WideLower(sel);
+        json found;
+        for (const auto& p : cat.value("packages", json::array())) {
+            if (JStr(p, "id") == sel || WideLower(JStr(p, "name")) == selLower) { found = p; break; }
+        }
+        if (found.is_null() || found.empty()) { ctx.Error(L"built-in package not found: " + sel); return 1; }
+        json body = {{"packageIds", json::array({JStr(found, "id")})}, {"enableOnProfile", false}};
+        if (ctx.opts.profile) {
+            json profile;
+            if (!ctx.SelectProfile(profile)) return 1;
+            body["profileId"] = Utils::WideToUtf8(JStr(profile, "id"));
+            body["enableOnProfile"] = !ctx.opts.noEnable;
+        }
+        json out;
+        if (!ctx.t.post(L"/builtin-packages/install", body, &out)) {
+            return PrintTransportError(ctx, out, L"failed to restore built-in package");
+        }
+        ctx.Print(L"added built-in package " + JStr(found, "id") + L" (" + JStr(found, "name") + L")");
         return 0;
     }
 
@@ -1282,9 +1331,9 @@ int CmdPackages(const Ctx& ctx) {
     size_t expectedArgs = 3;
     if (action == L"rename" || action == L"export") expectedArgs = 4;
     if (action != L"list" && action != L"show" && action != L"create" && action != L"rename" &&
-        action != L"delete" && action != L"enable" && action != L"disable" && action != L"reset" &&
+        action != L"delete" && action != L"enable" && action != L"disable" &&
         action != L"export" && action != L"import") {
-        ctx.Error(L"unknown packages action: " + action + L" (list|show|create|rename|delete|enable|disable|reset|export|import)");
+        ctx.Error(L"unknown packages action: " + action + L" (list|show|create|rename|delete|enable|disable|export|import|builtin|restore)");
         return 2;
     }
     if (ctx.opts.positional.size() < expectedArgs || !ctx.NoExtraArgs(expectedArgs)) {
@@ -1330,7 +1379,7 @@ int CmdPackages(const Ctx& ctx) {
     }
     if (action == L"delete") {
         json out;
-        if (!ctx.t.del(pkgPath, &out)) return PrintTransportError(ctx, out, L"delete failed (built-in packages cannot be deleted)");
+        if (!ctx.t.del(pkgPath, &out)) return PrintTransportError(ctx, out, L"delete failed");
         ctx.Print(L"deleted package " + pkgId);
         return 0;
     }
@@ -1346,15 +1395,8 @@ int CmdPackages(const Ctx& ctx) {
         ctx.Print(L"ok");
         return 0;
     }
-    if (action == L"reset") {
-        json out;
-        if (!ctx.t.post(pkgPath + L"/reset", json::object(), &out)) return PrintTransportError(ctx, out, L"reset failed");
-        ctx.Print(L"ok");
-        return 0;
-    }
     if (action == L"export") {
         std::wstring path = pkgPath + L"/export";
-        if (ctx.opts.noCustomizations) path += L"?includeCustomizations=false";
         json out;
         if (!ctx.t.get(path, out)) return PrintTransportError(ctx, out, L"export failed");
         std::filesystem::path fpath = std::filesystem::path(ctx.opts.positional[3]);
@@ -1380,7 +1422,7 @@ int CmdRules(const Ctx& ctx) {
     if (action == L"add") {
         if (!ctx.NoExtraArgs(5)) return 2;
         if (ctx.opts.positional.size() != 5) {
-            ctx.Error(L"usage: agentredactor rules add <package> <regex|keyword> <value> [--name N] [--ignore-case] [--whole-word] [--group N] [--validator luhn|iban] [--disabled]");
+            ctx.Error(L"usage: agentredactor rules add <package> <regex|keyword> <value> [--name N] [--ignore-case] [--whole-word] [--group N] [--validator NAME] [--disabled]");
             return 2;
         }
         std::wstring kind = WideLower(ctx.opts.positional[3]);
@@ -1395,7 +1437,10 @@ int CmdRules(const Ctx& ctx) {
         }
         if (ctx.opts.validator) {
             std::wstring v = WideLower(*ctx.opts.validator);
-            if (v != L"luhn" && v != L"iban") { ctx.Error(L"--validator must be luhn or iban"); return 2; }
+            if (!IsSupportedRuleValidator(v)) {
+                ctx.Error(L"--validator must be one of: luhn, iban, br-cpf, fr-nir, it-codice-fiscale, kr-rrn, cn-resident-id, de-svnr");
+                return 2;
+            }
         }
 
         std::wstring value = ctx.opts.positional[4];
@@ -1497,11 +1542,9 @@ int CmdRules(const Ctx& ctx) {
 
     bool on = (action == L"enable");
     json body = {{"enabled", on}};
-    if (ctx.opts.profile) {
-        json profile;
-        if (!ctx.SelectProfile(profile)) return 1;
-        body["profileId"] = Utils::WideToUtf8(JStr(profile, "id"));
-    }
+    json profile;
+    if (!ctx.SelectProfile(profile)) return 1;
+    body["profileId"] = Utils::WideToUtf8(JStr(profile, "id"));
     if (!ctx.t.post(L"/packages/" + pkgId + L"/rules/" + ruleId + L"/enabled", body, &out)) {
         return PrintTransportError(ctx, out, L"failed to change rule state");
     }
@@ -1928,15 +1971,18 @@ void PrintUsage(const Ctx& ctx) {
     ctx.Print(L"  packages show <package> [--profile P]");
     ctx.Print(L"  packages create <name> [--description D] [--profile P] [--no-enable]");
     ctx.Print(L"  packages rename <package> <newName>");
-    ctx.Print(L"  packages delete <package>             custom packages only");
+    ctx.Print(L"  packages delete <package>             deletes custom or official package from library");
     ctx.Print(L"  packages enable | disable <package> [--profile P]");
-    ctx.Print(L"  packages reset <package>              reset built-in package to defaults");
+    ctx.Print(L"  packages builtin                     list bundled official packages (added/available)");
+    ctx.Print(L"  packages restore <package> [--profile P] [--no-enable]  restore bundled official package");
     ctx.Print(L"  packages export <package> <file.arpkg.json> [--force]");
     ctx.Print(L"  packages import <file.arpkg.json> [--profile P] [--no-enable]");
-    ctx.Print(L"                    [--on-conflict rename|replace|skip]");
+    ctx.Print(L"                    [--on-conflict rename|replace|skip]  imports as editable custom package");
     ctx.Print(L"  rules list <package> [--profile P]");
     ctx.Print(L"  rules add <package> <regex|keyword> <value> [--name N] [--ignore-case]");
-    ctx.Print(L"                    [--whole-word] [--group N] [--validator luhn|iban] [--disabled]");
+    ctx.Print(L"                    [--whole-word] [--group N] [--validator NAME] [--disabled]");
+    ctx.Print(L"                    custom packages only; --validator: luhn, iban, br-cpf, fr-nir,");
+    ctx.Print(L"                    it-codice-fiscale, kr-rrn, cn-resident-id, de-svnr");
     ctx.Print(L"  rules remove <package> <ruleId|name|value>");
     ctx.Print(L"  rules enable | disable <package> <ruleId|name|value> [--profile P]");
     ctx.Print(L"  allowlist list [--profile P]");

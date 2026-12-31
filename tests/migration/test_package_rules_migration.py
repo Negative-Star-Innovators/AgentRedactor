@@ -31,7 +31,7 @@ def test_v3_legacy_rules_migrate_and_preserve_per_profile_redaction(agentredacto
     assert r.returncode == 0, (r.stdout, r.stderr)
 
     disk = json.loads((config / "settings.json").read_text(encoding="utf-8"))
-    assert disk["settings_version"] == 4
+    assert disk["settings_version"] == 5
     # User rule contents live inside encrypted custom_packages envelope, never plaintext on disk.
     assert isinstance(disk.get("custom_packages"), dict) and disk["custom_packages"].get("_enc")
     assert "AlphaOnly" not in json.dumps(disk) and "BetaOnly" not in json.dumps(disk)

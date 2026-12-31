@@ -33,6 +33,12 @@
       "upstream_url": "https://api2.example.com/v1"
     }
   ],
-  "settings_version": 4,
-  "start_on_boot": false
+  "settings_version": 5,
+  "start_on_boot": false,
+  "installed_official_package_ids": [
+    "com.agentredactor.packs.cloud-secrets",
+    "com.agentredactor.packs.private-keys-credentials",
+    "com.agentredactor.packs.financial-cards-iban",
+    "com.agentredactor.packs.government-ids"
+  ]
 }

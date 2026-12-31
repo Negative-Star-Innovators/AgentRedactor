@@ -44,21 +44,21 @@ public:
 
     RuleResult PackagesOverview(const std::wstring& profileId) const;
     RuleResult PackageDetail(const std::wstring& packageId, const std::wstring& profileId) const;
+    RuleResult BuiltinCatalog(const std::wstring& profileId) const;
+    RuleResult InstallBuiltinPackages(const json& body);
     RuleResult CreatePackage(const json& body);
     RuleResult UpdatePackage(const std::wstring& packageId, const json& body);
     RuleResult DeletePackage(const std::wstring& packageId);
     RuleResult SetPackageEnabledForProfile(const std::wstring& profileId, const std::wstring& packageId, bool enabled);
     RuleResult ReorderPackages(const json& body);
-    RuleResult ResetPackage(const std::wstring& packageId);
     RuleResult AddPackageRule(const std::wstring& packageId, const json& body);
     RuleResult UpdatePackageRule(const std::wstring& packageId, const std::wstring& ruleId, const json& body);
     RuleResult SetPackageRuleEnabled(const std::wstring& packageId, const std::wstring& ruleId, const json& body);
     RuleResult ClearPackageRuleOverride(const std::wstring& packageId, const std::wstring& ruleId, const std::wstring& profileId);
     RuleResult BulkSetPackageRulesEnabled(const std::wstring& packageId, const json& body);
     RuleResult DeletePackageRule(const std::wstring& packageId, const std::wstring& ruleId);
-    RuleResult ResetPackageRule(const std::wstring& packageId, const std::wstring& ruleId);
     RuleResult ImportPackage(const json& body);
-    RuleResult ExportPackage(const std::wstring& packageId, bool includeCustomizations) const;
+    RuleResult ExportPackage(const std::wstring& packageId) const;
 
     RuleResult GetAllowlist(const std::wstring& profileId) const;
     RuleResult AddAllowlistEntry(const std::wstring& profileId, const json& body);
@@ -109,6 +109,7 @@ private:
     void DecryptSensitiveFields();
     void BackupCorruptSettingsFile();
     bool PostDecryptMaintenanceLocked();
+    bool EnsureOfficialLibrarySeededLocked(bool ensureCustomDefault);
     bool ExtractLegacyRulesAfterDecryptLocked();
     std::vector<PackRule> ComputeEffectiveRulesLocked(const json& profileJson) const;
     void RefreshProxySnapshotLocked();

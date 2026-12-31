@@ -3,52 +3,126 @@
   "format_version": 1,
   "id": "com.agentredactor.packs.government-ids",
   "version": "1.0.0",
-  "name": "Government IDs",
-  "description": "National ID formats from multiple countries (opt-in). Each country rule can be toggled individually.",
+  "i18n": {
+    "en": {
+      "name": "Government & National IDs",
+      "description": "National ID formats from multiple countries. Turn on only the countries relevant to you.",
+      "default": true
+    }
+  },
   "regex_dialect": "ecmascript",
   "default_enabled": false,
+  "default_installed": true,
   "rules": [
     {
       "id": "us-ssn",
       "type": "regex",
-      "value": "(?:^|[^0-9])((?!000|666|9\\d\\d)\\d{3}-(?!00)\\d{2}-(?!0000)\\d{4})(?![0-9])",
-      "name": "US Social Security Number",
+      "value": "(?:^|[^0-9-])((?!000|666|9[0-9]{2})[0-9]{3}-(?!00)[0-9]{2}-(?!0000)[0-9]{4})(?![0-9-])",
+      "i18n": {
+        "en": {
+          "name": "United States — Social Security Number (SSN)",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
     {
-      "id": "ca-sin-grouped",
+      "id": "br-cpf",
       "type": "regex",
-      "value": "(?:^|[^0-9])([0-9]{3}[ -][0-9]{3}[ -][0-9]{3})(?![0-9])",
-      "name": "Canada Social Insurance Number (grouped, Luhn checked)",
+      "value": "(?:^|[^0-9.])((?!000\\.000\\.000-00)[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2})(?![0-9-])",
+      "i18n": {
+        "en": {
+          "name": "Brazil — CPF",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1,
-      "validator": "luhn"
+      "validator": "br-cpf"
     },
     {
-      "id": "ca-sin-compact",
+      "id": "fr-nir",
       "type": "regex",
-      "value": "(?:^|[^0-9])([0-9]{9})(?![0-9])",
-      "name": "Canada Social Insurance Number (9 digits, Luhn checked)",
-      "enabled": false,
-      "group": 1,
-      "validator": "luhn"
-    },
-    {
-      "id": "uk-nino",
-      "type": "regex",
-      "value": "(?i)(?:^|[^A-Z])([ABCEGHJKLMNOPRSTWXYZ][ABCEGHJKLMNPRSTWXYZ][0-9]{6}[A-D])(?![A-Z0-9])",
-      "name": "UK National Insurance Number",
+      "value": "(?:^|[^0-9])([12][ .][0-9]{2}[ .](?:0[1-9]|1[0-2])[ .](?:0[1-9]|[1-8][0-9]|9[0-9]|2[AB])[ .][0-9]{3}[ .][0-9]{3}[ .-][0-9]{2})(?![0-9])",
+      "i18n": {
+        "en": {
+          "name": "France — Social Security Number (NIR / INSEE)",
+          "default": true
+        }
+      },
       "enabled": true,
-      "group": 1
+      "group": 1,
+      "validator": "fr-nir"
+    },
+    {
+      "id": "de-svnr",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9])([0-9]{2} ?(?:0[1-9]|[12][0-9]|3[01])(?:0[1-9]|1[0-2])[0-9]{2} ?[A-Z] ?[0-9]{3})(?![A-Za-z0-9])",
+      "i18n": {
+        "en": {
+          "name": "Germany — Social Insurance Number (SVNR / RVNR)",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1,
+      "validator": "de-svnr"
+    },
+    {
+      "id": "it-codice-fiscale",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9])([A-Z]{6}[0-9]{2}[ABCDEHLMPRST](?:0[1-9]|[12][0-9]|3[01]|4[1-9]|[56][0-9]|7[01])[A-Z][0-9]{3}[A-Z])(?![A-Za-z0-9])",
+      "i18n": {
+        "en": {
+          "name": "Italy — Codice Fiscale",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1,
+      "validator": "it-codice-fiscale"
     },
     {
       "id": "in-pan",
       "type": "regex",
-      "value": "(?:^|[^A-Z])([A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z])(?![A-Z0-9])",
-      "name": "India Permanent Account Number (PAN)",
+      "value": "(?:^|[^A-Za-z0-9])([A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z])(?![A-Za-z0-9])",
+      "i18n": {
+        "en": {
+          "name": "India — Permanent Account Number (PAN)",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
+    },
+    {
+      "id": "kr-rrn",
+      "type": "regex",
+      "value": "(?:^|[^0-9-])([0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])-[1-8][0-9]{6})(?![0-9-])",
+      "i18n": {
+        "en": {
+          "name": "South Korea — Resident Registration Number (RRN)",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1,
+      "validator": "kr-rrn"
+    },
+    {
+      "id": "cn-resident-id",
+      "type": "regex",
+      "value": "(?:^|[^0-9])([1-6][0-9]{5}(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9Xx])(?![0-9A-Za-z])",
+      "i18n": {
+        "en": {
+          "name": "China — Resident Identity Card Number",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1,
+      "validator": "cn-resident-id"
     }
   ]
 }

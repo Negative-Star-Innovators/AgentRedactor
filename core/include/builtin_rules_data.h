@@ -10,32 +10,27 @@ R"ARPKG({
   "format_version": 1,
   "id": "com.agentredactor.packs.cloud-secrets",
   "version": "1.0.0",
-  "name": "Cloud & AI API Keys",
-  "description": "High-signal API key prefixes from cloud, AI, and developer platforms.",
+  "i18n": {
+    "en": {
+      "name": "Cloud, AI & Developer Keys",
+      "description": "High-signal API keys and tokens from cloud, AI, and developer platforms.",
+      "default": true
+    }
+  },
   "regex_dialect": "ecmascript",
   "default_enabled": true,
+  "default_installed": true,
   "rules": [
     {
       "id": "aws-access-key-id",
       "type": "regex",
-      "value": "(?:^|[^A-Z0-9])(AKIA[0-9A-Z]{16})(?![A-Z0-9])",
-      "name": "AWS Access Key ID",
-      "enabled": true,
-      "group": 1
-    },
-    {
-      "id": "github-classic-token",
-      "type": "regex",
-      "value": "(?:^|[^A-Za-z0-9_])(gh[pousr]_[A-Za-z0-9]{36})(?![A-Za-z0-9_])",
-      "name": "GitHub Token (ghp/gho/ghu/ghs/ghr)",
-      "enabled": true,
-      "group": 1
-    },
-    {
-      "id": "github-fine-grained-pat",
-      "type": "regex",
-      "value": "(?:^|[^A-Za-z0-9_])(github_pat_[A-Za-z0-9_]{60,})(?![A-Za-z0-9_])",
-      "name": "GitHub Fine-Grained Personal Access Token",
+      "value": "(?:^|[^A-Za-z0-9])((?:AKIA|ASIA)[0-9A-Z]{16})(?![A-Za-z0-9])",
+      "i18n": {
+        "en": {
+          "name": "AWS Access Key ID (AKIA / ASIA)",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
@@ -43,15 +38,25 @@ R"ARPKG({
       "id": "anthropic-api-key",
       "type": "regex",
       "value": "(?:^|[^A-Za-z0-9_-])(sk-ant-[A-Za-z0-9_-]{40,})(?![A-Za-z0-9_-])",
-      "name": "Anthropic API Key",
+      "i18n": {
+        "en": {
+          "name": "Anthropic API Key",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
     {
       "id": "openai-project-or-service-key",
       "type": "regex",
-      "value": "(?:^|[^A-Za-z0-9_-])(sk-(?:proj|svcacct)-[A-Za-z0-9_-]{20,})(?![A-Za-z0-9_-])",
-      "name": "OpenAI Project or Service Account Key",
+      "value": "(?:^|[^A-Za-z0-9_-])(sk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20,})(?![A-Za-z0-9_-])",
+      "i18n": {
+        "en": {
+          "name": "OpenAI Project / Service / Admin Key",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
@@ -59,7 +64,51 @@ R"ARPKG({
       "id": "openai-legacy-key",
       "type": "regex",
       "value": "(?:^|[^A-Za-z0-9_-])(sk-[A-Za-z0-9]{32,})(?![A-Za-z0-9_-])",
-      "name": "OpenAI Legacy Secret Key",
+      "i18n": {
+        "en": {
+          "name": "OpenAI Legacy Secret Key",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "openrouter-api-key",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9_-])(sk-or-(?:v1-)?[A-Za-z0-9]{32,})(?![A-Za-z0-9_-])",
+      "i18n": {
+        "en": {
+          "name": "OpenRouter API Key",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "groq-api-key",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9_])(gsk_[A-Za-z0-9]{40,})(?![A-Za-z0-9_])",
+      "i18n": {
+        "en": {
+          "name": "Groq API Key",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "perplexity-api-key",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9_-])(pplx-[A-Za-z0-9]{40,})(?![A-Za-z0-9_-])",
+      "i18n": {
+        "en": {
+          "name": "Perplexity API Key",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
@@ -67,23 +116,12 @@ R"ARPKG({
       "id": "google-api-key",
       "type": "regex",
       "value": "(?:^|[^A-Za-z0-9_-])(AIza[0-9A-Za-z_-]{35})(?![A-Za-z0-9_-])",
-      "name": "Google / Gemini API Key",
-      "enabled": true,
-      "group": 1
-    },
-    {
-      "id": "gitlab-pat",
-      "type": "regex",
-      "value": "(?:^|[^A-Za-z0-9_-])(glpat-[A-Za-z0-9_-]{20,})(?![A-Za-z0-9_-])",
-      "name": "GitLab Personal Access Token",
-      "enabled": true,
-      "group": 1
-    },
-    {
-      "id": "npm-token",
-      "type": "regex",
-      "value": "(?:^|[^A-Za-z0-9_])(npm_[A-Za-z0-9]{36})(?![A-Za-z0-9_])",
-      "name": "npm Access Token",
+      "i18n": {
+        "en": {
+          "name": "Google / Gemini API Key",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
@@ -91,15 +129,77 @@ R"ARPKG({
       "id": "huggingface-token",
       "type": "regex",
       "value": "(?:^|[^A-Za-z0-9_])(hf_[A-Za-z0-9]{30,})(?![A-Za-z0-9_])",
-      "name": "Hugging Face Token",
+      "i18n": {
+        "en": {
+          "name": "Hugging Face Token",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
     {
-      "id": "slack-token",
+      "id": "github-classic-token",
       "type": "regex",
-      "value": "(?:^|[^A-Za-z0-9-])(xox[baprs]-[A-Za-z0-9-]{10,})(?![A-Za-z0-9-])",
-      "name": "Slack Token",
+      "value": "(?:^|[^A-Za-z0-9_])(gh[pousr]_[A-Za-z0-9]{36})(?![A-Za-z0-9_])",
+      "i18n": {
+        "en": {
+          "name": "GitHub Token (ghp/gho/ghu/ghs/ghr)",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "github-fine-grained-pat",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9_])(github_pat_[A-Za-z0-9_]{60,})(?![A-Za-z0-9_])",
+      "i18n": {
+        "en": {
+          "name": "GitHub Fine-Grained Personal Access Token",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "gitlab-pat",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9_-])(glpat-[A-Za-z0-9_-]{20,})(?![A-Za-z0-9_-])",
+      "i18n": {
+        "en": {
+          "name": "GitLab Personal Access Token",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "npm-token",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9_])(npm_[A-Za-z0-9]{36})(?![A-Za-z0-9_])",
+      "i18n": {
+        "en": {
+          "name": "npm Access Token",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "pypi-upload-token",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9_-])(pypi-AgEIcHlwaS5vcmc[A-Za-z0-9_-]{50,})(?![A-Za-z0-9_-])",
+      "i18n": {
+        "en": {
+          "name": "PyPI Upload Token",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
@@ -107,15 +207,38 @@ R"ARPKG({
       "id": "stripe-live-secret-key",
       "type": "regex",
       "value": "(?:^|[^A-Za-z0-9_])([sr]k_live_[A-Za-z0-9]{20,})(?![A-Za-z0-9_])",
-      "name": "Stripe Live Key",
+      "i18n": {
+        "en": {
+          "name": "Stripe Live Key",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
     {
-      "id": "sendgrid-api-key",
+      "id": "slack-token",
       "type": "regex",
-      "value": "(?:^|[^A-Za-z0-9_])(SG\\.[A-Za-z0-9_-]{22}\\.[A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])",
-      "name": "SendGrid API Key",
+      "value": "(?:^|[^A-Za-z0-9-])((?:xox[baprs]|xapp-[0-9])-[A-Za-z0-9-]{10,})(?![A-Za-z0-9-])",
+      "i18n": {
+        "en": {
+          "name": "Slack Token (xox / xapp)",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "telegram-bot-token",
+      "type": "regex",
+      "value": "(?:^|[^0-9])([0-9]{6,12}:AA[A-Za-z0-9_-]{33})(?![A-Za-z0-9_-])",
+      "i18n": {
+        "en": {
+          "name": "Telegram Bot Token",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     }
@@ -126,23 +249,51 @@ R"ARPKG({
   "format_version": 1,
   "id": "com.agentredactor.packs.private-keys-credentials",
   "version": "1.0.0",
-  "name": "Private Keys & Credentials",
-  "description": "PEM private keys, bearer tokens, JWTs, and labeled secret assignments.",
+  "i18n": {
+    "en": {
+      "name": "Private Keys, Credentials & Connections",
+      "description": "PEM/PGP private keys, bearer tokens, JWTs, database URI passwords, and labeled secret assignments.",
+      "default": true
+    }
+  },
   "regex_dialect": "ecmascript",
   "default_enabled": true,
+  "default_installed": true,
   "rules": [
     {
       "id": "pem-private-key-block",
       "type": "regex",
-      "value": "-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----[\\s\\S]{0,20000}?-----END (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
-      "name": "PEM Private Key Block",
+      "value": "-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----[\\s\\S]*?-----END (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
+      "i18n": {
+        "en": {
+          "name": "PEM Private Key Block",
+          "default": true
+        }
+      },
+      "enabled": true
+    },
+    {
+      "id": "pgp-private-key-block",
+      "type": "regex",
+      "value": "-----BEGIN PGP PRIVATE KEY BLOCK-----[\\s\\S]*?-----END PGP PRIVATE KEY BLOCK-----",
+      "i18n": {
+        "en": {
+          "name": "PGP Private Key Block",
+          "default": true
+        }
+      },
       "enabled": true
     },
     {
       "id": "http-bearer-token",
       "type": "regex",
-      "value": "[Bb]earer[ \\t]+([A-Za-z0-9._~+/=-]{20,})",
-      "name": "HTTP Bearer Token",
+      "value": "(?i)bearer[ \\t]+([A-Za-z0-9._~+/=-]{20,})",
+      "i18n": {
+        "en": {
+          "name": "HTTP Bearer Token",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
@@ -150,16 +301,65 @@ R"ARPKG({
       "id": "jwt-token",
       "type": "regex",
       "value": "(?:^|[^A-Za-z0-9_-])(eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,})(?![A-Za-z0-9_-])",
-      "name": "JSON Web Token (JWT)",
+      "i18n": {
+        "en": {
+          "name": "JSON Web Token (JWT)",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "aws-secret-access-key",
+      "type": "regex",
+      "value": "(?i)(?:aws_secret_access_key|aws-secret-access-key|awssecretaccesskey|secret_access_key|secret-access-key|secretaccesskey)[\"']?[ \\t]*[:=][ \\t]*[\"']?([A-Za-z0-9/+=]{40})(?![A-Za-z0-9/+=])",
+      "i18n": {
+        "en": {
+          "name": "AWS Secret Access Key",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "database-uri-password",
+      "type": "regex",
+      "value": "(?:^|[\\s\"'=(])(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\\+srv)?|rediss?|amqps?)://[^:\\s/@\"']+:(?!\\$\\{)([^@\\s\"']{4,})@",
+      "i18n": {
+        "en": {
+          "name": "Database URI Password",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
     {
       "id": "labeled-secret-assignment",
       "type": "regex",
-      "value": "(?i)(?:api[_-]?key|secret[_-]?key|client[_-]?secret|private[_-]?key)[ \\t]*[:=][ \\t]*[\"']?([A-Za-z0-9_\\-./+=]{24,})[\"']?",
-      "name": "Labeled Secret Assignment",
+      "value": "(?i)(?:api[_-]?key|secret[_-]?key|client[_-]?secret|private[_-]?key)[\"']?[ \\t]*[:=][ \\t]*[\"']?(?!\\$\\{|(?:process|env|os|req|res|ctx|config|self|this)\\.|(?:\\.\\.?)?/)([A-Za-z0-9_\\-./+=]{24,})(?=$|[\\s\"',;&])",
+      "i18n": {
+        "en": {
+          "name": "Labeled Secret Assignment",
+          "default": true
+        }
+      },
       "enabled": true,
+      "group": 1
+    },
+    {
+      "id": "password-token-assignment",
+      "type": "regex",
+      "value": "(?i)(?:pass(?:word)?|passwd|auth[_-]?token|access[_-]?token|api[_-]?token)[\"']?[ \\t]*[:=][ \\t]*[\"']?(?!\\$\\{|(?:process|env|os|req|res|ctx|config|self|this)\\.)([^\\s\"',;(){}]{12,128})(?=$|[\\s\"',;)\\]}])",
+      "i18n": {
+        "en": {
+          "name": "Password / Token Assignment",
+          "default": true
+        }
+      },
+      "enabled": false,
       "group": 1
     }
   ]
@@ -169,16 +369,27 @@ R"ARPKG({
   "format_version": 1,
   "id": "com.agentredactor.packs.financial-cards-iban",
   "version": "1.0.0",
-  "name": "Financial Cards & IBAN",
-  "description": "Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97.",
+  "i18n": {
+    "en": {
+      "name": "Financial Cards & IBAN",
+      "description": "Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97.",
+      "default": true
+    }
+  },
   "regex_dialect": "ecmascript",
   "default_enabled": true,
+  "default_installed": true,
   "rules": [
     {
       "id": "payment-card-digits",
       "type": "regex",
-      "value": "(?:^|[^0-9])([3-6][0-9]{14,18})(?![0-9])",
-      "name": "Payment Card (unseparated, Luhn checked)",
+      "value": "(?:^|[^0-9])((?:4[0-9]{12}(?:[0-9]{3}){0,2}|5[1-5][0-9]{14}|2(?:22[1-9]|2[3-9][0-9]|[3-6][0-9]{2}|7[01][0-9]|720)[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|35(?:2[89]|[3-8][0-9])[0-9]{12}|6(?:011|5[0-9]{2}|4[4-9][0-9]|2[0-9]{2})[0-9]{12,15}))(?![0-9])",
+      "i18n": {
+        "en": {
+          "name": "Payment Card (unseparated, Luhn checked)",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1,
       "validator": "luhn"
@@ -186,8 +397,13 @@ R"ARPKG({
     {
       "id": "card-4x4-grouped",
       "type": "regex",
-      "value": "(?:^|[^0-9])([3-6][0-9]{3}[ -][0-9]{4}[ -][0-9]{4}[ -][0-9]{4})(?![0-9])",
-      "name": "Payment Card (4x4 grouped, Luhn checked)",
+      "value": "(?:^|[^0-9])((?:4[0-9]{3}|5[1-5][0-9]{2}|2(?:22[1-9]|2[3-9][0-9]|[3-6][0-9]{2}|7[01][0-9]|720)|35(?:2[89]|[3-8][0-9])|6(?:011|5[0-9]{2}|4[4-9][0-9]|2[0-9]{2}))[ -][0-9]{4}[ -][0-9]{4}[ -][0-9]{4})(?![0-9])",
+      "i18n": {
+        "en": {
+          "name": "Payment Card (4x4 grouped, Luhn checked)",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1,
       "validator": "luhn"
@@ -196,7 +412,12 @@ R"ARPKG({
       "id": "card-amex-grouped",
       "type": "regex",
       "value": "(?:^|[^0-9])(3[47][0-9]{2}[ -][0-9]{6}[ -][0-9]{5})(?![0-9])",
-      "name": "Amex Card (4-6-5 grouped, Luhn checked)",
+      "i18n": {
+        "en": {
+          "name": "Amex Card (4-6-5 grouped, Luhn checked)",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1,
       "validator": "luhn"
@@ -204,8 +425,13 @@ R"ARPKG({
     {
       "id": "iban-account",
       "type": "regex",
-      "value": "(?i)(?:^|[^A-Z0-9])([A-Z]{2}[0-9]{2}(?: ?[A-Z0-9]){11,30})(?![A-Z0-9])",
-      "name": "IBAN Account Number (mod-97 checked)",
+      "value": "(?:^|[^A-Za-z0-9])([A-Za-z]{2}[0-9]{2}(?:[A-Za-z0-9]{11,30}|(?: [A-Z0-9]{4}){2,7}(?: [0-9]{1,4})?))(?![A-Za-z0-9])",
+      "i18n": {
+        "en": {
+          "name": "IBAN Account Number (mod-97 checked)",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1,
       "validator": "iban"
@@ -217,52 +443,126 @@ R"ARPKG({
   "format_version": 1,
   "id": "com.agentredactor.packs.government-ids",
   "version": "1.0.0",
-  "name": "Government IDs",
-  "description": "National ID formats from multiple countries (opt-in). Each country rule can be toggled individually.",
+  "i18n": {
+    "en": {
+      "name": "Government & National IDs",
+      "description": "National ID formats from multiple countries. Turn on only the countries relevant to you.",
+      "default": true
+    }
+  },
   "regex_dialect": "ecmascript",
   "default_enabled": false,
+  "default_installed": true,
   "rules": [
     {
       "id": "us-ssn",
       "type": "regex",
-      "value": "(?:^|[^0-9])((?!000|666|9\\d\\d)\\d{3}-(?!00)\\d{2}-(?!0000)\\d{4})(?![0-9])",
-      "name": "US Social Security Number",
+      "value": "(?:^|[^0-9-])((?!000|666|9[0-9]{2})[0-9]{3}-(?!00)[0-9]{2}-(?!0000)[0-9]{4})(?![0-9-])",
+      "i18n": {
+        "en": {
+          "name": "United States — Social Security Number (SSN)",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
     },
     {
-      "id": "ca-sin-grouped",
+      "id": "br-cpf",
       "type": "regex",
-      "value": "(?:^|[^0-9])([0-9]{3}[ -][0-9]{3}[ -][0-9]{3})(?![0-9])",
-      "name": "Canada Social Insurance Number (grouped, Luhn checked)",
+      "value": "(?:^|[^0-9.])((?!000\\.000\\.000-00)[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2})(?![0-9-])",
+      "i18n": {
+        "en": {
+          "name": "Brazil — CPF",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1,
-      "validator": "luhn"
+      "validator": "br-cpf"
     },
     {
-      "id": "ca-sin-compact",
+      "id": "fr-nir",
       "type": "regex",
-      "value": "(?:^|[^0-9])([0-9]{9})(?![0-9])",
-      "name": "Canada Social Insurance Number (9 digits, Luhn checked)",
-      "enabled": false,
-      "group": 1,
-      "validator": "luhn"
-    },
-    {
-      "id": "uk-nino",
-      "type": "regex",
-      "value": "(?i)(?:^|[^A-Z])([ABCEGHJKLMNOPRSTWXYZ][ABCEGHJKLMNPRSTWXYZ][0-9]{6}[A-D])(?![A-Z0-9])",
-      "name": "UK National Insurance Number",
+      "value": "(?:^|[^0-9])([12][ .][0-9]{2}[ .](?:0[1-9]|1[0-2])[ .](?:0[1-9]|[1-8][0-9]|9[0-9]|2[AB])[ .][0-9]{3}[ .][0-9]{3}[ .-][0-9]{2})(?![0-9])",
+      "i18n": {
+        "en": {
+          "name": "France — Social Security Number (NIR / INSEE)",
+          "default": true
+        }
+      },
       "enabled": true,
-      "group": 1
+      "group": 1,
+      "validator": "fr-nir"
+    },
+    {
+      "id": "de-svnr",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9])([0-9]{2} ?(?:0[1-9]|[12][0-9]|3[01])(?:0[1-9]|1[0-2])[0-9]{2} ?[A-Z] ?[0-9]{3})(?![A-Za-z0-9])",
+      "i18n": {
+        "en": {
+          "name": "Germany — Social Insurance Number (SVNR / RVNR)",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1,
+      "validator": "de-svnr"
+    },
+    {
+      "id": "it-codice-fiscale",
+      "type": "regex",
+      "value": "(?:^|[^A-Za-z0-9])([A-Z]{6}[0-9]{2}[ABCDEHLMPRST](?:0[1-9]|[12][0-9]|3[01]|4[1-9]|[56][0-9]|7[01])[A-Z][0-9]{3}[A-Z])(?![A-Za-z0-9])",
+      "i18n": {
+        "en": {
+          "name": "Italy — Codice Fiscale",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1,
+      "validator": "it-codice-fiscale"
     },
     {
       "id": "in-pan",
       "type": "regex",
-      "value": "(?:^|[^A-Z])([A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z])(?![A-Z0-9])",
-      "name": "India Permanent Account Number (PAN)",
+      "value": "(?:^|[^A-Za-z0-9])([A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z])(?![A-Za-z0-9])",
+      "i18n": {
+        "en": {
+          "name": "India — Permanent Account Number (PAN)",
+          "default": true
+        }
+      },
       "enabled": true,
       "group": 1
+    },
+    {
+      "id": "kr-rrn",
+      "type": "regex",
+      "value": "(?:^|[^0-9-])([0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])-[1-8][0-9]{6})(?![0-9-])",
+      "i18n": {
+        "en": {
+          "name": "South Korea — Resident Registration Number (RRN)",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1,
+      "validator": "kr-rrn"
+    },
+    {
+      "id": "cn-resident-id",
+      "type": "regex",
+      "value": "(?:^|[^0-9])([1-6][0-9]{5}(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9Xx])(?![0-9A-Za-z])",
+      "i18n": {
+        "en": {
+          "name": "China — Resident Identity Card Number",
+          "default": true
+        }
+      },
+      "enabled": true,
+      "group": 1,
+      "validator": "cn-resident-id"
     }
   ]
 })ARPKG",

@@ -1,0 +1,13 @@
+{
+  "app_language": "",
+  "custom_default_deleted": true,
+  "installed_official_package_ids": [
+    "com.agentredactor.packs.cloud-secrets",
+    "com.agentredactor.packs.private-keys-credentials",
+    "com.agentredactor.packs.financial-cards-iban",
+    "com.agentredactor.packs.government-ids"
+  ],
+  "logging_enabled": false,
+  "settings_version": 5,
+  "start_on_boot": true
+}

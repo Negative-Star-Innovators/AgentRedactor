@@ -108,21 +108,33 @@ int main(int argc, char** argv) {
             size_t totalCases = 0;
             auto runCaseList = [&](const RuleJson& list, const std::vector<PackRule>& activeRules, const std::string& label) {
                 for (const auto& c : list) {
-                    if (!c.contains("input") || !c.contains("expected") || !c["input"].is_string() || !c["expected"].is_string()) {
+                    std::string inputUtf8;
+                    bool hasInput = false;
+                    if (c.contains("input") && c["input"].is_string()) {
+                        inputUtf8 = c["input"].get<std::string>();
+                        hasInput = true;
+                    } else if (c.contains("input_parts") && c["input_parts"].is_array()) {
+                        hasInput = true;
+                        for (const auto& part : c["input_parts"]) {
+                            if (!part.is_string()) { hasInput = false; break; }
+                            inputUtf8 += part.get<std::string>();
+                        }
+                    }
+                    if (!hasInput || (c.contains("expected") && !c["expected"].is_string())) {
                         ++failures;
                         std::cerr << "invalid test case missing string input/expected in " << label << "\n";
                         continue;
                     }
                     ++totalCases;
-                    std::wstring input = RuleUtf8ToWide(c["input"].get<std::string>());
-                    std::wstring expected = RuleUtf8ToWide(c["expected"].get<std::string>());
+                    std::wstring input = RuleUtf8ToWide(inputUtf8);
+                    std::wstring expected = c.contains("expected") ? RuleUtf8ToWide(c["expected"].get<std::string>()) : input;
                     auto cs = CompiledRuleSet::Build(activeRules);
                     std::wstring roundTrip;
                     std::wstring got = DeterministicRedact(input, *cs, &roundTrip);
                     if (got != expected || roundTrip != input) {
                         ++failures;
-                        std::cerr << "FAIL case in " << label << ": input='" << c["input"].get<std::string>()
-                                  << "' expected='" << c["expected"].get<std::string>()
+                        std::cerr << "FAIL case in " << label << ": input='" << inputUtf8
+                                  << "' expected='" << RuleWideToUtf8(expected)
                                   << "' got='" << RuleWideToUtf8(got) << "'\n";
                     }
                 }
@@ -131,7 +143,10 @@ int main(int argc, char** argv) {
                 for (const auto& rc : tdoc["rule_cases"]) {
                     std::wstring rid = RuleUtf8ToWide(rc.value("rule_id", std::string()));
                     std::vector<PackRule> one;
-                    for (const auto& r : pkg.rules) if (r.id == rid) one.push_back(r);
+                    for (auto r : pkg.rules) if (r.id == rid) {
+                        r.enabled = true;
+                        one.push_back(r);
+                    }
                     if (one.empty()) { std::cerr << "test references unknown rule_id\n"; ++failures; continue; }
                     if (rc.contains("cases") && rc["cases"].is_array()) runCaseList(rc["cases"], one, RuleWideToUtf8(rid));
                 }
@@ -146,24 +161,26 @@ int main(int argc, char** argv) {
         }
 
         if (runFuzz) {
-            std::vector<PackRule> active;
-            for (const auto& r : pkg.rules) if (r.enabled && r.type == L"regex") active.push_back(r);
-            auto cs = CompiledRuleSet::Build(active);
             const std::vector<std::wstring> probes = {
                 std::wstring(8000, L'a'), std::wstring(8000, L'0'), std::wstring(8000, L' '),
                 std::wstring(L"sk-") + std::wstring(8000, L'A'), std::wstring(L"api_key=") + std::wstring(8000, L'x'),
                 std::wstring(L"-----BEGIN RSA PRIVATE KEY-----") + std::wstring(8000, L'a'),
+                std::wstring(8000, L'1') + std::wstring(L".") + std::wstring(8000, L'2'),
+                std::wstring(L"password=") + std::wstring(8000, L'x') + std::wstring(L"()"),
+                std::wstring(L"secret_access_key=") + std::wstring(8000, L'a') + std::wstring(L"!"),
             };
             int slowCount = 0;
             for (const auto& r : pkg.rules) {
-                if (!r.enabled || r.type != L"regex") continue;
+                if (r.type != L"regex") continue;
                 std::cerr << "[fuzz] rule " << RuleWideToUtf8(r.id) << std::endl;
-                std::wstring oneRuleProbe = probes[0];
-                (void)cs;
+                std::vector<PackRule> single{r};
+                auto ct0 = std::chrono::steady_clock::now();
+                auto one = CompiledRuleSet::Build(single);
+                auto ct1 = std::chrono::steady_clock::now();
+                double compileMs = std::chrono::duration<double, std::milli>(ct1 - ct0).count();
+                std::cout << "COMPILE_MS rule=" << RuleWideToUtf8(r.id) << " ms=" << compileMs << "\n";
                 for (const auto& probe : probes) {
                     auto t0 = std::chrono::steady_clock::now();
-                    std::vector<PackRule> single{r};
-                    auto one = CompiledRuleSet::Build(single);
                     volatile size_t sink = 0;
                     SpanSelection sel = FindRedactionSpans(probe, *one, {}, false);
                     sink = sink + sel.selected.size();

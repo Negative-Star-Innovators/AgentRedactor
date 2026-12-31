@@ -10,6 +10,96 @@
 namespace AgentRedactor {
 namespace {
 
+bool ValidLocaleTagString(const std::string& tag) {
+    if (tag.empty() || tag.size() > 35) return false;
+    bool prevHyphen = true;
+    for (unsigned char c : tag) {
+        if (c == '-') {
+            if (prevHyphen) return false;
+            prevHyphen = true;
+        } else {
+            bool alnum = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
+            if (!alnum) return false;
+            prevHyphen = false;
+        }
+    }
+    return !prevHyphen;
+}
+
+bool ValidateI18nLabels(const RuleJson& i18n, bool isRule, std::wstring& defName,
+    std::wstring& defDesc, std::string& err) {
+    if (!i18n.is_object() || i18n.empty()) {
+        err = "i18n must be a non-empty object";
+        return false;
+    }
+    int defaultCount = 0;
+    size_t maxName = isRule ? 120 : 100;
+    size_t maxDesc = isRule ? 500 : 2000;
+    for (auto it = i18n.begin(); it != i18n.end(); ++it) {
+        if (!ValidLocaleTagString(it.key())) {
+            err = "invalid locale tag in i18n: " + it.key();
+            return false;
+        }
+        const auto& entry = it.value();
+        if (!entry.is_object()) {
+            err = "i18n entries must be objects";
+            return false;
+        }
+        static const std::set<std::string> allowed = {"name", "description", "default"};
+        for (auto k = entry.begin(); k != entry.end(); ++k) {
+            if (!allowed.count(k.key())) {
+                err = "i18n entries may only contain name, description, and default";
+                return false;
+            }
+        }
+        if (entry.contains("default")) {
+            if (!entry["default"].is_boolean() || !entry["default"].get<bool>()) {
+                err = "i18n default must be true when present";
+                return false;
+            }
+            ++defaultCount;
+            defName.clear();
+            defDesc.clear();
+        }
+        if (!entry.contains("name") || !entry["name"].is_string()) {
+            err = "each i18n entry requires a non-empty string name";
+            return false;
+        }
+        std::wstring name = RuleTrim(RuleUtf8ToWide(entry["name"].get<std::string>()));
+        if (name.empty() || name.size() > maxName || name.find(L'\0') != std::wstring::npos) {
+            err = std::string("i18n name must be 1-") + std::to_string(maxName) + " characters without NUL";
+            return false;
+        }
+        std::wstring desc;
+        if (entry.contains("description")) {
+            if (!entry["description"].is_string()) {
+                err = "i18n description must be a string";
+                return false;
+            }
+            desc = RuleUtf8ToWide(entry["description"].get<std::string>());
+            if (desc.size() > maxDesc || desc.find(L'\0') != std::wstring::npos) {
+                err = "i18n description exceeds length limit or contains NUL";
+                return false;
+            }
+        }
+        if (entry.value("default", false)) {
+            defName = name;
+            defDesc = desc;
+        }
+    }
+    if (defaultCount != 1) {
+        err = "i18n must have exactly one entry with default: true";
+        return false;
+    }
+    return true;
+}
+
+} // namespace
+} // namespace AgentRedactor
+
+namespace AgentRedactor {
+namespace {
+
 std::wstring DecodeUtf8(const std::string& s) {
     std::vector<uint32_t> cps;
     size_t i = 0;
@@ -218,9 +308,15 @@ RuleJson PackRuleToJson(const PackRule& r, bool forExport) {
     j["id"] = RuleWideToUtf8(r.id);
     j["type"] = RuleWideToUtf8(r.type);
     j["value"] = RuleWideToUtf8(r.value);
-    j["name"] = RuleWideToUtf8(r.name);
-    if (!r.description.empty()) j["description"] = RuleWideToUtf8(r.description);
-    else j.erase("description");
+    bool hasI18n = j.contains("i18n") && j["i18n"].is_object();
+    if (forExport && hasI18n) {
+        j.erase("name");
+        j.erase("description");
+    } else {
+        j["name"] = RuleWideToUtf8(r.name);
+        if (!r.description.empty()) j["description"] = RuleWideToUtf8(r.description);
+        else j.erase("description");
+    }
     j["enabled"] = r.enabled;
     if (r.type == L"keyword") {
         j["case_sensitive"] = r.caseSensitive;
@@ -272,8 +368,21 @@ bool PackRuleFromJson(const RuleJson& j, PackRule& out, std::string& err, bool r
     r.id = id;
     r.type = type;
     r.value = RuleTrim(RuleUtf8ToWide(j["value"].get<std::string>()));
-    r.name = JsonStr(j, "name").empty() ? L"" : RuleUtf8ToWide(JsonStr(j, "name"));
-    r.description = JsonStr(j, "description").empty() ? L"" : RuleUtf8ToWide(JsonStr(j, "description"));
+    bool hasI18n = j.contains("i18n");
+    if (hasI18n) {
+        if (j.contains("name") || j.contains("description")) {
+            err = "provide either name/description or i18n on a rule, not both";
+            return false;
+        }
+        std::string ierr;
+        if (!ValidateI18nLabels(j["i18n"], true, r.name, r.description, ierr)) {
+            err = "invalid rule i18n: " + ierr;
+            return false;
+        }
+    } else {
+        r.name = JsonStr(j, "name").empty() ? L"" : RuleUtf8ToWide(JsonStr(j, "name"));
+        r.description = JsonStr(j, "description").empty() ? L"" : RuleUtf8ToWide(JsonStr(j, "description"));
+    }
     r.enabled = j.value("enabled", true);
     if (type == L"keyword") {
         r.caseSensitive = j.value("case_sensitive", true);
@@ -287,6 +396,7 @@ bool PackRuleFromJson(const RuleJson& j, PackRule& out, std::string& err, bool r
         "id", "type", "value", "name", "description", "enabled",
         "case_sensitive", "whole_word", "group", "validator"
     };
+    if (!hasI18n) r.extra.erase("i18n");
     for (auto it = r.extra.begin(); it != r.extra.end();) {
         if (known.count(it.key())) it = r.extra.erase(it);
         else ++it;
@@ -307,8 +417,8 @@ bool ValidatePackRuleFields(const PackRule& r, std::string& err, bool checkRegex
         if (r.group != 0 || !r.validator.empty()) { err = "keyword rules do not support group/validator"; return false; }
         return true;
     }
-    if (r.validator != L"" && r.validator != L"luhn" && r.validator != L"iban") {
-        err = "validator must be 'luhn' or 'iban'"; return false;
+    if (!r.validator.empty() && !IsSupportedRuleValidator(r.validator)) {
+        err = "unsupported validator name"; return false;
     }
     if (!checkRegexCompile) return true;
     ParsedRegex p = ParseRegexPattern(r.value);
@@ -365,10 +475,140 @@ bool ValidateIban(const std::wstring& s) {
     return rem == 1;
 }
 
+bool IsSupportedRuleValidator(const std::wstring& name) {
+    if (name.empty()) return false;
+    for (const auto& v : SupportedRuleValidators()) if (v == name) return true;
+    return false;
+}
+
+std::vector<std::wstring> SupportedRuleValidators() {
+    return {L"luhn", L"iban", L"br-cpf", L"fr-nir", L"it-codice-fiscale",
+            L"kr-rrn", L"cn-resident-id", L"de-svnr"};
+}
+
+namespace {
+
+std::wstring CompactDigits(const std::wstring& s, bool allowDotDash) {
+    std::wstring out;
+    for (wchar_t c : s) {
+        if (c == L' ') continue;
+        if (allowDotDash && (c == L'.' || c == L'-')) continue;
+        out.push_back(c);
+    }
+    return out;
+}
+
+bool AllDigits(const std::wstring& s) {
+    if (s.empty()) return false;
+    for (wchar_t c : s) if (c < L'0' || c > L'9') return false;
+    return true;
+}
+
+bool ValidateBrCpf(const std::wstring& input) {
+    std::wstring d = CompactDigits(input, true);
+    if (d.size() != 11 || !AllDigits(d)) return false;
+    bool allSame = true;
+    for (wchar_t c : d) if (c != d[0]) { allSame = false; break; }
+    if (allSame) return false;
+    int s1 = 0;
+    for (int i = 0; i < 9; ++i) s1 += (10 - i) * (d[i] - L'0');
+    int d1 = (11 - (s1 % 11)) % 11 % 10;
+    int s2 = 2 * d1;
+    for (int i = 0; i < 9; ++i) s2 += (11 - i) * (d[i] - L'0');
+    int d2 = (11 - (s2 % 11)) % 11 % 10;
+    return (d[9] - L'0') == d1 && (d[10] - L'0') == d2;
+}
+
+bool ValidateFrNir(const std::wstring& input) {
+    std::wstring s = CompactDigits(input, true);
+    for (auto& c : s) if (c >= L'a' && c <= L'z') c = static_cast<wchar_t>(c - L'a' + L'A');
+    if (s.size() != 15) return false;
+    std::wstring dept = s.substr(5, 2);
+    if (dept == L"2A") s = s.substr(0, 5) + L"19" + s.substr(7);
+    else if (dept == L"2B") s = s.substr(0, 5) + L"18" + s.substr(7);
+    std::wstring first5 = s.substr(0, 5), last8 = s.substr(7), tail2 = s.substr(13, 2);
+    if (!AllDigits(first5) || !AllDigits(s.substr(5, 2)) || !AllDigits(last8)) return false;
+    long long mod = 0;
+    for (size_t i = 0; i < 13; ++i) mod = (mod * 10 + (s[i] - L'0')) % 97;
+    int key = 97 - static_cast<int>(mod);
+    wchar_t expected[3] = {static_cast<wchar_t>(L'0' + (key / 10) % 10), static_cast<wchar_t>(L'0' + key % 10), L'\0'};
+    return tail2 == expected;
+}
+
+bool ValidateItCodiceFiscale(const std::wstring& input) {
+    std::wstring s = input;
+    for (auto& c : s) if (c >= L'a' && c <= L'z') c = static_cast<wchar_t>(c - L'a' + L'A');
+    if (s.size() != 16) return false;
+    static const int oddTable[26] = {1,0,5,7,9,13,15,17,19,21,2,4,18,20,11,3,6,8,12,14,16,10,22,25,24,23};
+    auto oddVal = [&](wchar_t ch, bool& ok) -> int {
+        if (ch >= L'0' && ch <= L'9') return oddTable[ch - L'0'];
+        if (ch >= L'A' && ch <= L'Z') return oddTable[ch - L'A'];
+        ok = false; return 0;
+    };
+    auto evenVal = [&](wchar_t ch, bool& ok) -> int {
+        if (ch >= L'0' && ch <= L'9') return ch - L'0';
+        if (ch >= L'A' && ch <= L'Z') return ch - L'A';
+        ok = false; return 0;
+    };
+    bool ok = true;
+    int sum = 0;
+    for (int i = 0; i < 15; ++i) {
+        sum += (i % 2 == 0) ? oddVal(s[i], ok) : evenVal(s[i], ok);
+        if (!ok) return false;
+    }
+    return s[15] == (L'A' + (sum % 26));
+}
+
+bool ValidateKrRrn(const std::wstring& input) {
+    std::wstring s = CompactDigits(input, true);
+    if (s.size() != 13 || !AllDigits(s)) return false;
+    static const int weights[12] = {2,3,4,5,6,7,8,9,2,3,4,5};
+    int sum = 0;
+    for (int i = 0; i < 12; ++i) sum += weights[i] * (s[i] - L'0');
+    int expected = (11 - (sum % 11)) % 10;
+    return (s[12] - L'0') == expected;
+}
+
+bool ValidateCnResidentId(const std::wstring& input) {
+    std::wstring s = input;
+    for (auto& c : s) if (c >= L'a' && c <= L'z') c = static_cast<wchar_t>(c - L'a' + L'A');
+    if (s.size() != 18 || !AllDigits(s.substr(0, 17))) return false;
+    static const int weights[17] = {7,9,10,5,8,4,2,1,6,3,7,9,10,5,8,4,2};
+    static const wchar_t table[12] = L"10X98765432";
+    int sum = 0;
+    for (int i = 0; i < 17; ++i) sum += weights[i] * (s[i] - L'0');
+    return s[17] == table[sum % 11];
+}
+
+bool ValidateDeSvnr(const std::wstring& input) {
+    std::wstring s = CompactDigits(input, false);
+    if (s.size() != 12 || !AllDigits(s.substr(0, 8))) return false;
+    if (s[8] < L'A' || s[8] > L'Z') return false;
+    if (!AllDigits(s.substr(9, 3))) return false;
+    int lv = (s[8] - L'A') + 1;
+    int eff[12] = {s[0]-L'0', s[1]-L'0', s[2]-L'0', s[3]-L'0', s[4]-L'0', s[5]-L'0', s[6]-L'0', s[7]-L'0',
+                   lv / 10, lv % 10, s[9]-L'0', s[10]-L'0'};
+    static const int weights[12] = {2,1,2,5,7,1,2,1,2,1,2,1};
+    int sum = 0;
+    for (int i = 0; i < 12; ++i) {
+        int p = eff[i] * weights[i];
+        sum += (p / 10) + (p % 10);
+    }
+    return sum % 10 == (s[11] - L'0');
+}
+
+} // namespace
+
 bool ApplyRuleValidator(const std::wstring& validator, const std::wstring& s) {
     if (validator.empty()) return true;
     if (validator == L"luhn") return ValidateLuhn(s);
     if (validator == L"iban") return ValidateIban(s);
+    if (validator == L"br-cpf") return ValidateBrCpf(s);
+    if (validator == L"fr-nir") return ValidateFrNir(s);
+    if (validator == L"it-codice-fiscale") return ValidateItCodiceFiscale(s);
+    if (validator == L"kr-rrn") return ValidateKrRrn(s);
+    if (validator == L"cn-resident-id") return ValidateCnResidentId(s);
+    if (validator == L"de-svnr") return ValidateDeSvnr(s);
     return false;
 }
 
@@ -470,15 +710,27 @@ bool ValidateAndParsePackage(const RuleJson& doc, RulePackage& out, RuleJson& er
         }
         return false;
     }
-    if (!doc.contains("name") || !doc["name"].is_string() || RuleTrim(RuleUtf8ToWide(doc["name"].get<std::string>())).empty()) {
-        topErr = "package name is required"; return false;
+    bool hasI18n = doc.contains("i18n");
+    std::wstring name, nameDesc;
+    if (hasI18n) {
+        if (doc.contains("name") || doc.contains("description")) {
+            topErr = "provide either name/description or i18n on a package, not both"; return false;
+        }
+        std::string ierr;
+        if (!ValidateI18nLabels(doc["i18n"], false, name, nameDesc, ierr)) {
+            topErr = "invalid package i18n: " + ierr; return false;
+        }
+    } else {
+        if (!doc.contains("name") || !doc["name"].is_string() || RuleTrim(RuleUtf8ToWide(doc["name"].get<std::string>())).empty()) {
+            topErr = "package name is required"; return false;
+        }
+        name = RuleTrim(RuleUtf8ToWide(doc["name"].get<std::string>()));
+        if (name.size() > 100 || HasNul(name)) { topErr = "package name exceeds 100 character limit or contains NUL"; return false; }
     }
-    std::wstring name = RuleTrim(RuleUtf8ToWide(doc["name"].get<std::string>()));
-    if (name.size() > 100 || HasNul(name)) { topErr = "package name exceeds 100 character limit or contains NUL"; return false; }
-    for (const char* bkey : {"default_enabled"}) {
+    for (const char* bkey : {"default_enabled", "default_installed"}) {
         if (doc.contains(bkey) && !doc[bkey].is_boolean()) { topErr = std::string(bkey) + " must be boolean"; return false; }
     }
-    if (doc.contains("description") && !doc["description"].is_string()) { topErr = "description must be a string"; return false; }
+    if (!hasI18n && doc.contains("description") && !doc["description"].is_string()) { topErr = "description must be a string"; return false; }
     if (doc.contains("version") && !doc["version"].is_string()) { topErr = "version must be a string"; return false; }
     if (!doc.contains("rules") || !doc["rules"].is_array()) { topErr = "rules must be an array"; return false; }
     if (doc["rules"].size() > 10000) { topErr = "package exceeds 10000 rule limit"; return false; }
@@ -486,7 +738,8 @@ bool ValidateAndParsePackage(const RuleJson& doc, RulePackage& out, RuleJson& er
     RulePackage p;
     p.extra = doc;
     static const std::set<std::string> knownTop = {
-        "format", "format_version", "id", "version", "name", "description", "regex_dialect", "default_enabled", "rules"
+        "format", "format_version", "id", "version", "name", "description", "regex_dialect", "default_enabled",
+        "default_installed", "rules"
     };
     for (auto it = p.extra.begin(); it != p.extra.end();) {
         if (knownTop.count(it.key())) it = p.extra.erase(it); else ++it;
@@ -496,12 +749,13 @@ bool ValidateAndParsePackage(const RuleJson& doc, RulePackage& out, RuleJson& er
     p.id = rawId.empty() ? RuleGenerateUuid() : RuleUtf8ToWide(rawId);
     if (!RuleValidIdString(p.id)) { topErr = "invalid package id"; return false; }
     p.name = name;
-    p.description = JsonStr(doc, "description").empty() ? L"" : RuleUtf8ToWide(JsonStr(doc, "description"));
+    p.description = hasI18n ? nameDesc : (JsonStr(doc, "description").empty() ? L"" : RuleUtf8ToWide(JsonStr(doc, "description")));
     if (p.description.size() > 2000 || HasNul(p.description)) { topErr = "package description exceeds limit or contains NUL"; return false; }
     std::string ver = doc.contains("version") ? JsonStr(doc, "version") : std::string("1.0.0");
     if (ver.empty() || ver.size() > 32 || HasNul(RuleUtf8ToWide(ver))) { topErr = "invalid package version"; return false; }
     p.version = RuleUtf8ToWide(ver);
     p.defaultEnabled = doc.value("default_enabled", true);
+    p.defaultInstalled = doc.value("default_installed", true);
 
     std::set<std::wstring> seenIds;
     std::map<std::wstring, size_t> seenCanonical;
@@ -551,65 +805,21 @@ RuleJson PackageToFileJson(const RulePackage& p) {
     j["format_version"] = RULESET_FORMAT_VERSION;
     j["id"] = RuleWideToUtf8(p.id);
     j["version"] = RuleWideToUtf8(p.version.empty() ? L"1.0.0" : p.version);
-    j["name"] = RuleWideToUtf8(p.name);
-    if (!p.description.empty()) j["description"] = RuleWideToUtf8(p.description);
-    else j.erase("description");
+    bool hasI18n = j.contains("i18n") && j["i18n"].is_object();
+    if (hasI18n) {
+        j.erase("name");
+        j.erase("description");
+    } else {
+        j["name"] = RuleWideToUtf8(p.name);
+        if (!p.description.empty()) j["description"] = RuleWideToUtf8(p.description);
+        else j.erase("description");
+    }
     j["regex_dialect"] = "ecmascript";
     j["default_enabled"] = p.defaultEnabled;
+    j.erase("default_installed");
     j["rules"] = RuleJson::array();
     for (const auto& r : p.rules) j["rules"].push_back(PackRuleToJson(r, true));
     return j;
-}
-
-RulePackage EffectivePackageFromBaseAndOverlay(const RulePackage& base, const RuleJson& overlay) {
-    RulePackage out = base;
-    out.rules.clear();
-    RuleJson modified = overlay.is_object() && overlay.contains("modifiedRules") && overlay["modifiedRules"].is_object()
-        ? overlay["modifiedRules"] : RuleJson::object();
-    std::set<std::wstring> deleted;
-    if (overlay.is_object() && overlay.contains("deletedRuleIds") && overlay["deletedRuleIds"].is_array()) {
-        for (const auto& x : overlay["deletedRuleIds"]) if (x.is_string()) deleted.insert(RuleUtf8ToWide(x.get<std::string>()));
-    }
-    for (const auto& baseRule : base.rules) {
-        if (deleted.count(baseRule.id)) continue;
-        auto it = modified.find(RuleWideToUtf8(baseRule.id));
-        if (it != modified.end() && it->is_object()) {
-            PackRule mr;
-            std::string err;
-            if (PackRuleFromJson(*it, mr, err, true)) {
-                mr.id = baseRule.id;
-                out.rules.push_back(std::move(mr));
-                continue;
-            }
-        }
-        out.rules.push_back(baseRule);
-    }
-    for (const auto& [key, val] : modified.items()) {
-        bool inBase = false;
-        for (const auto& br : base.rules) if (RuleWideToUtf8(br.id) == key) { inBase = true; break; }
-        if (inBase || !val.is_object()) continue;
-        PackRule mr;
-        std::string err;
-        if (PackRuleFromJson(val, mr, err, true)) {
-            mr.id = RuleUtf8ToWide(key);
-            out.rules.push_back(std::move(mr));
-        }
-    }
-    if (overlay.is_object() && overlay.contains("addedRules") && overlay["addedRules"].is_array()) {
-        for (const auto& aj : overlay["addedRules"]) {
-            PackRule ar;
-            std::string err;
-            if (PackRuleFromJson(aj, ar, err, true)) out.rules.push_back(std::move(ar));
-        }
-    }
-    return out;
-}
-
-RuleJson ApplyRulesToOverlayRule(const RuleJson& overlay, const PackRule& edited) {
-    RuleJson out = overlay.is_object() ? overlay : RuleJson::object();
-    out["modifiedRules"] = out.value("modifiedRules", RuleJson::object());
-    out["modifiedRules"][RuleWideToUtf8(edited.id)] = PackRuleToJson(edited, false);
-    return out;
 }
 
 const std::vector<RulePackage>& GetBuiltinPackages() {
@@ -634,12 +844,22 @@ const std::vector<RulePackage>& GetBuiltinPackages() {
 }
 
 std::vector<RulePackage> BuildLibraryPackages(const RuleJson& settings) {
-    RuleJson overlays = settings.value("builtin_customizations", RuleJson::object());
-    if (!overlays.is_object() || overlays.contains("_enc")) overlays = RuleJson::object();
+    std::set<std::wstring> installedOfficial;
+    bool explicitInstalledList = settings.contains("installed_official_package_ids") &&
+        settings["installed_official_package_ids"].is_array();
+    if (explicitInstalledList) {
+        for (const auto& v : settings["installed_official_package_ids"]) {
+            if (v.is_string()) installedOfficial.insert(RuleUtf8ToWide(v.get<std::string>()));
+        }
+    }
     std::vector<RulePackage> out;
     for (const auto& b : GetBuiltinPackages()) {
-        RuleJson ov = overlays.value(RuleWideToUtf8(b.id), RuleJson::object());
-        RulePackage eff = EffectivePackageFromBaseAndOverlay(b, ov);
+        if (explicitInstalledList) {
+            if (!installedOfficial.count(b.id)) continue;
+        } else if (!b.defaultInstalled) {
+            continue;
+        }
+        RulePackage eff = b;
         eff.builtin = true;
         out.push_back(std::move(eff));
     }
@@ -672,21 +892,7 @@ std::vector<RulePackage> BuildLibraryPackages(const RuleJson& settings) {
             customs.push_back(std::move(cp));
         }
     }
-    bool hasDefaultCustom = false;
-    for (const auto& cp : customs) {
-        if (cp.id == CUSTOM_DEFAULT_PACKAGE_ID) hasDefaultCustom = true;
-        out.push_back(cp);
-    }
-    bool hideImplicit = settings.contains("hide_implicit_custom_rules") && settings["hide_implicit_custom_rules"].is_boolean()
-        ? settings["hide_implicit_custom_rules"].get<bool>() : false;
-    if (!hasDefaultCustom && !hideImplicit) {
-        RulePackage def;
-        def.id = CUSTOM_DEFAULT_PACKAGE_ID;
-        def.name = L"Custom rules";
-        def.defaultEnabled = true;
-        def.builtin = false;
-        out.push_back(def);
-    }
+    for (const auto& cp : customs) out.push_back(cp);
     return out;
 }
 
@@ -710,15 +916,6 @@ std::vector<RulePackage> OrderLibraryPackages(std::vector<RulePackage> packages,
         if (!used.count(p.id)) ordered.push_back(p);
     }
     return ordered;
-}
-
-std::vector<std::wstring> DefaultEnabledPackageIds() {
-    std::vector<std::wstring> ids;
-    for (const auto& b : GetBuiltinPackages()) {
-        if (b.defaultEnabled) ids.push_back(b.id);
-    }
-    ids.push_back(CUSTOM_DEFAULT_PACKAGE_ID);
-    return ids;
 }
 
 std::shared_ptr<const CompiledRuleSet> CompiledRuleSet::Build(const std::vector<PackRule>& rules) {
@@ -944,26 +1141,61 @@ bool RunRuleSelfTest() {
         auto sel2 = FindRedactionSpans(L"PII PII", *cs2, {}, false);
         if (sel2.selected.size() != 2 || sel2.selected[0].start != 0 || sel2.selected[1].start != 4) return false;
     }
-    if (!ValidateLuhn(L"4111111111111111") || ValidateLuhn(L"4111111111111112")) return false;
-    if (!ValidateIban(L"GB82 WEST 1234 5698 7654 32") || ValidateIban(L"GB82 WEST 1234 5698 7654 33")) return false;
+    auto checkValidator = [](const wchar_t* validator, const wchar_t* input, bool expected) {
+        return ApplyRuleValidator(validator, input) == expected;
+    };
+    if (!checkValidator(L"luhn", L"4111111111111111", true)) return false;
+    if (!checkValidator(L"luhn", L"4111111111111112", false)) return false;
+    if (!checkValidator(L"iban", L"GB82 WEST 1234 5698 7654 32", true)) return false;
+    if (!checkValidator(L"iban", L"GB82 WEST 1234 5698 7654 33", false)) return false;
+    if (!checkValidator(L"br-cpf", L"390.533.447-05", true)) return false;
+    if (!checkValidator(L"br-cpf", L"231.002.999-00", false)) return false;
+    if (!checkValidator(L"br-cpf", L"111.111.111-11", false)) return false;
+    if (!checkValidator(L"br-cpf", L"000.000.000-00", false)) return false;
+    if (!checkValidator(L"fr-nir", L"2 95 10 99 126 111 93", true)) return false;
+    if (!checkValidator(L"fr-nir", L"2 53 07 2A 073 004 43", true)) return false;
+    if (!checkValidator(L"fr-nir", L"2 53 07 2B 073 004 70", true)) return false;
+    if (!checkValidator(L"fr-nir", L"253072C07300443", false)) return false;
+    if (!checkValidator(L"fr-nir", L"295109912611199", false)) return false;
+    if (!checkValidator(L"it-codice-fiscale", L"RCCMNL83S18D969H", true)) return false;
+    if (!checkValidator(L"it-codice-fiscale", L"CNTCHR83T41D969D", true)) return false;
+    if (!checkValidator(L"it-codice-fiscale", L"RCCMNL83S18D969A", false)) return false;
+    if (!checkValidator(L"kr-rrn", L"971013-9019902", true)) return false;
+    if (!checkValidator(L"kr-rrn", L"971013-9019903", false)) return false;
+    if (!checkValidator(L"cn-resident-id", L"11010519491231002X", true)) return false;
+    if (!checkValidator(L"cn-resident-id", L"11010519491231002x", true)) return false;
+    if (!checkValidator(L"cn-resident-id", L"360426199101010071", true)) return false;
+    if (!checkValidator(L"cn-resident-id", L"110105194912310029", false)) return false;
+    if (!checkValidator(L"de-svnr", L"15 070649 C 103", true)) return false;
+    if (!checkValidator(L"de-svnr", L"15070649C103", true)) return false;
+    if (!checkValidator(L"de-svnr", L"50 150256 W493", true)) return false;
+    if (!checkValidator(L"de-svnr", L"15 070649 C 102", false)) return false;
+
+    PackRule badValidator;
+    badValidator.type = L"regex";
+    badValidator.value = L"abc[0-9]+";
+    badValidator.validator = L"made-up-validator";
+    std::string err;
+    if (ValidatePackRuleFields(badValidator, err)) return false;
+    badValidator.validator = L"br-cpf";
+    if (!ValidatePackRuleFields(badValidator, err)) return false;
 
     PackRule badEmpty;
     badEmpty.type = L"regex";
     badEmpty.value = L"a*";
-    std::string err;
     if (ValidatePackRuleFields(badEmpty, err)) return false;
     PackRule badMidI;
     badMidI.type = L"regex";
     badMidI.value = L"foo(?i)bar";
     if (ValidatePackRuleFields(badMidI, err)) return false;
 
-    // Package validation & overlay merge
     RuleJson doc = {
         {"format", RULESET_FORMAT},
         {"format_version", 1},
-        {"name", "Test Pack"},
+        {"i18n", {{"en", {{"name", "Test Pack"}, {"description", "Desc"}, {"default", true}}}}},
         {"rules", RuleJson::array({
-            {{"id", "rule-one"}, {"type", "keyword"}, {"value", "Alpha"}},
+            {{"id", "rule-one"}, {"type", "keyword"}, {"value", "Alpha"},
+             {"i18n", {{"en", {{"name", "Rule One"}, {"default", true}}}}}},
             {{"id", "rule-two"}, {"type", "keyword"}, {"value", "Beta"}}
         })}
     };
@@ -972,14 +1204,27 @@ bool RunRuleSelfTest() {
     std::string topErr;
     int topStatus = 0;
     if (!ValidateAndParsePackage(doc, pkg, errors, topErr, topStatus)) return false;
-    if (pkg.rules.size() != 2 || pkg.rules[0].name != L"") return false;
-    RuleJson ov;
-    PackRule edited = pkg.rules[0];
-    edited.value = L"Gamma";
-    ov["modifiedRules"] = RuleJson::object({{RuleWideToUtf8(edited.id), PackRuleToJson(edited, false)}});
-    ov["deletedRuleIds"] = RuleJson::array({RuleWideToUtf8(pkg.rules[1].id)});
-    auto eff = EffectivePackageFromBaseAndOverlay(pkg, ov);
-    if (eff.rules.size() != 1 || eff.rules[0].value != L"Gamma") return false;
+    if (pkg.name != L"Test Pack" || pkg.description != L"Desc") return false;
+    if (pkg.rules.size() != 2 || pkg.rules[0].name != L"Rule One" || pkg.rules[1].name != L"") return false;
+    if (!PackageToFileJson(pkg).contains("i18n") || PackageToFileJson(pkg).contains("name")) return false;
+
+    RuleJson badBoth = doc;
+    badBoth["name"] = "Duplicate root";
+    if (ValidateAndParsePackage(badBoth, pkg, errors, topErr, topStatus)) return false;
+    RuleJson badTwoDefaults = doc;
+    badTwoDefaults["i18n"]["de"] = {{"name", "Zwei"}, {"default", true}};
+    if (ValidateAndParsePackage(badTwoDefaults, pkg, errors, topErr, topStatus)) return false;
+    RuleJson badNoDefault = doc;
+    badNoDefault["i18n"]["en"].erase("default");
+    if (ValidateAndParsePackage(badNoDefault, pkg, errors, topErr, topStatus)) return false;
+    RuleJson badRuleI18nKey = doc;
+    badRuleI18nKey["rules"][0]["i18n"]["en"]["value"] = "evil";
+    if (ValidateAndParsePackage(badRuleI18nKey, pkg, errors, topErr, topStatus)) return false;
+
+    if (GetBuiltinPackages().size() != 4) return false;
+    size_t builtinRuleTotal = 0;
+    for (const auto& b : GetBuiltinPackages()) builtinRuleTotal += b.rules.size();
+    if (builtinRuleTotal != 37) return false;
     return true;
 }
 
