@@ -158,9 +158,6 @@
   "Rules_SearchPlaceholder": {
     "en": "Search packages or rules"
   },
-  "Rules_StatusPackageDisabledFormat": {
-    "en": "Disabled {0} (moved to Disabled packages)"
-  },
   "Rules_StatusRuleRemoved": {
     "en": "Rule removed (Reset to default restores built-in rules)"
   },
@@ -14269,5 +14266,11 @@
   },
   "Rules_DeleteBuiltinConfirmMessage": {
     "en": "This removes the built-in package from all profiles. You can add it back anytime with Add built-in packages."
+  },
+  "Rules_ProfileScopeFormat": {
+    "en": "Profile: {0}"
+  },
+  "Rules_BuiltinShortBtn": {
+    "en": "Built-in..."
   }
 }

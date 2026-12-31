@@ -390,7 +390,8 @@ namespace winrt::AgentRedactor::implementation
         PackagesSubTabBtn().Content(box_value(LS(L"Rules_PackagesTab")));
         AllowlistSubTabBtn().Content(box_value(LS(L"Rules_AllowlistTab")));
         NewPackageBtn().Content(box_value(LS(L"Rules_NewPackageButton")));
-        AddBuiltinPackagesBtn().Content(box_value(LS(L"Rules_AddBuiltinPackagesBtn")));
+        AddBuiltinPackagesBtn().Content(box_value(LS(L"Rules_BuiltinShortBtn")));
+        ToolTipService::SetToolTip(AddBuiltinPackagesBtn(), box_value(LS(L"Rules_AddBuiltinPackagesBtn")));
         ImportPackageBtn().Content(box_value(LS(L"Rules_ImportButton")));
         ExportPackageBtn().Content(box_value(LS(L"Rules_ExportButton")));
         PkgSearchBox().PlaceholderText(LS(L"Rules_SearchPlaceholder"));
@@ -415,7 +416,7 @@ namespace winrt::AgentRedactor::implementation
         AllowAddBtn().Content(box_value(LS(L"HomePage_Regex_AddButton/Content")));
         UpdateAddRuleToggleUi();
 
-        ScopeText().Text(LF(L"Rules_ScopeFormat", { SelectedProfileAlias() }));
+        ScopeText().Text(LF(L"Rules_ProfileScopeFormat", { SelectedProfileAlias() }));
         UpdateSubTabVisibility();
         UpdateAddFormForType();
         UpdateAllowAddFormForType();
@@ -438,7 +439,7 @@ namespace winrt::AgentRedactor::implementation
     {
         PackagesPanel().Visibility(rulesSubTab_ == 0 ? Visibility::Visible : Visibility::Collapsed);
         AllowlistPanel().Visibility(rulesSubTab_ == 1 ? Visibility::Visible : Visibility::Collapsed);
-        PackageToolbarPanel().Visibility(rulesSubTab_ == 0 ? Visibility::Visible : Visibility::Collapsed);
+        PackageActionFooter().Visibility(rulesSubTab_ == 0 ? Visibility::Visible : Visibility::Collapsed);
         bool dark = IsDarkMode();
         SetAccentButton(PackagesSubTabBtn(), rulesSubTab_ == 0, dark);
         SetAccentButton(AllowlistSubTabBtn(), rulesSubTab_ == 1, dark);
@@ -950,7 +951,6 @@ namespace winrt::AgentRedactor::implementation
         int status = 0;
         if (ApiSend(L"PUT", L"/profiles/" + profileId_ + L"/packages/" + pkgId,
             MakeBody({{"enabled", enabled}}), out, status)) {
-            if (!enabled) ShowStatus(LF(L"Rules_StatusPackageDisabledFormat", { PackageDisplayNameForId(pkgId) }));
             LoadPackages(true);
         } else {
             ShowStatus(JStr(out, "message"));
@@ -1001,8 +1001,8 @@ namespace winrt::AgentRedactor::implementation
         NewRuleCaseCheck().IsChecked(false);
         NewRuleWholeWordCheck().Visibility(newIsRegex_ ? Visibility::Collapsed : Visibility::Visible);
         NewRuleValueBox().PlaceholderText(newIsRegex_
-            ? LS(L"HomePage_Regex_Placeholder.PlaceholderText")
-            : LS(L"HomePage_Keywords_Placeholder.PlaceholderText"));
+            ? LS(L"HomePage_Regex_Placeholder/PlaceholderText")
+            : LS(L"HomePage_Keywords_Placeholder/PlaceholderText"));
         loadingUi_ = false;
     }
 
@@ -1214,7 +1214,7 @@ namespace winrt::AgentRedactor::implementation
             ContentDialog dlg;
             dlg.XamlRoot(lifetime->XamlRoot());
             dlg.Title(box_value(LS(L"Rules_AddBuiltinPackagesBtn")));
-            dlg.PrimaryButtonText(LS(L"HomePage_Regex_AddButton.Content"));
+            dlg.PrimaryButtonText(LS(L"HomePage_Regex_AddButton/Content"));
             dlg.CloseButtonText(LS(L"Dialog_CancelButton"));
             dlg.DefaultButton(ContentDialogButton::Primary);
             dlg.IsPrimaryButtonEnabled(false);

@@ -765,9 +765,6 @@
   <data name="Rules_RuleCountFormat" xml:space="preserve">
     <value>{0} rules</value>
   </data>
-  <data name="Rules_StatusPackageDisabledFormat" xml:space="preserve">
-    <value>Disabled {0} (moved to Disabled packages)</value>
-  </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
     <value>Rule removed (Reset to default restores built-in rules)</value>
   </data>
@@ -980,5 +977,11 @@
   </data>
   <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
     <value>This removes the built-in package from all profiles. You can add it back anytime with Add built-in packages.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profile: {0}</value>
+  </data>
+  <data name="Rules_BuiltinShortBtn" xml:space="preserve">
+    <value>Built-in...</value>
   </data>
 </root>

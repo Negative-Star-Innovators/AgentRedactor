@@ -25,6 +25,7 @@
 #include <QPushButton>
 #include <QRadioButton>
 #include <QScrollArea>
+#include <QSizePolicy>
 #include <QStackedWidget>
 #include <QStringList>
 #include <QTimer>
@@ -181,10 +182,10 @@ void MainWindow::buildRulesPage() {
     importPackageBtn_->setObjectName(QStringLiteral("importPackageBtn"));
     exportPackageBtn_ = new QPushButton(rulesPage_);
     exportPackageBtn_->setObjectName(QStringLiteral("exportPackageBtn"));
-    subBar->addWidget(newPackageBtn_);
-    subBar->addWidget(addBuiltinBtn_);
-    subBar->addWidget(importPackageBtn_);
-    subBar->addWidget(exportPackageBtn_);
+    rulesScopeLabel_ = new QLabel(rulesPage_);
+    rulesScopeLabel_->setObjectName(QStringLiteral("rulesScopeLabel"));
+    rulesScopeLabel_->setProperty("hint", true);
+    subBar->addWidget(rulesScopeLabel_);
     auto* subBarHost = new QWidget(rulesPage_);
     subBarHost->setAccessibleName(QStringLiteral("rulesSubTabBar"));
     subBarHost->setLayout(subBar);
@@ -194,6 +195,11 @@ void MainWindow::buildRulesPage() {
     connect(addBuiltinBtn_, &QPushButton::clicked, this, &MainWindow::onAddBuiltinPackages);
     connect(importPackageBtn_, &QPushButton::clicked, this, &MainWindow::onImportPackage);
     connect(exportPackageBtn_, &QPushButton::clicked, this, &MainWindow::onExportPackage);
+    connect(profileList_, &QListWidget::currentRowChanged, this, [this](int) {
+        if (!rulesScopeLabel_) return;
+        QString alias = (profileList_ && profileList_->currentItem()) ? profileList_->currentItem()->text() : QString();
+        rulesScopeLabel_->setText(tr("Profile: %1").arg(alias));
+    });
 
     rulesSubStack_ = new QStackedWidget(rulesPage_);
     rulesSubStack_->setObjectName(QStringLiteral("rulesSubStack"));
@@ -224,6 +230,18 @@ void MainWindow::buildRulesPage() {
     disabledGroupBtn_->setObjectName(QStringLiteral("disabledPackagesGroupBtn"));
     disabledGroupBtn_->setAccessibleName(tr("Disabled packages"));
     leftLayout->addWidget(disabledGroupBtn_);
+    auto* pkgActionGrid = new QGridLayout;
+    pkgActionGrid->setContentsMargins(0, 4, 0, 0);
+    pkgActionGrid->setHorizontalSpacing(4);
+    pkgActionGrid->setVerticalSpacing(4);
+    for (auto* b : { newPackageBtn_, addBuiltinBtn_, importPackageBtn_, exportPackageBtn_ }) {
+        b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    }
+    pkgActionGrid->addWidget(newPackageBtn_, 0, 0);
+    pkgActionGrid->addWidget(addBuiltinBtn_, 0, 1);
+    pkgActionGrid->addWidget(importPackageBtn_, 1, 0);
+    pkgActionGrid->addWidget(exportPackageBtn_, 1, 1);
+    leftLayout->addLayout(pkgActionGrid);
     pkgSplit->addWidget(leftBox);
 
     auto* rightDetail = new QVBoxLayout;
@@ -453,8 +471,14 @@ void MainWindow::retranslateRulesUi() {
     if (!rulesPage_) return;
     rulesPackagesSubBtn_->setText(tr("Packages"));
     rulesAllowlistSubBtn_->setText(tr("Allowlist"));
+    if (rulesScopeLabel_) {
+        QString alias = (profileList_ && profileList_->currentItem()) ? profileList_->currentItem()->text() : QString();
+        rulesScopeLabel_->setText(tr("Profile: %1").arg(alias));
+    }
     newPackageBtn_->setText(tr("New package"));
-    addBuiltinBtn_->setText(tr("Add built-in packages"));
+    addBuiltinBtn_->setText(tr("Built-in..."));
+    addBuiltinBtn_->setToolTip(tr("Add built-in packages"));
+    addBuiltinBtn_->setAccessibleName(tr("Add built-in packages"));
     importPackageBtn_->setText(tr("Import..."));
     exportPackageBtn_->setText(tr("Export..."));
     disabledGroupBtn_->setText(QStringLiteral("%1 %2 (%3)")
@@ -529,10 +553,6 @@ void MainWindow::showRulesSubTab(int index) {
         ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }") : QString());
     rulesAllowlistSubBtn_->setStyleSheet(index == 1
         ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }") : QString());
-    newPackageBtn_->setVisible(index == 0);
-    addBuiltinBtn_->setVisible(index == 0);
-    importPackageBtn_->setVisible(index == 0);
-    exportPackageBtn_->setVisible(index == 0);
     if (index == 0 && !isRulesRowEditing()) loadPackagesOverview(true);
     if (index == 1) loadAllowlist();
 }

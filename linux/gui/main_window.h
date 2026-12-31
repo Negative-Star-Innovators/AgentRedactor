@@ -283,6 +283,7 @@ private:
     QPushButton* addBuiltinBtn_ = nullptr;
     QPushButton* importPackageBtn_ = nullptr;
     QPushButton* exportPackageBtn_ = nullptr;
+    QLabel* rulesScopeLabel_ = nullptr;
 
     QLabel* pkgTitleLabel_ = nullptr;
     QLabel* pkgMetaLabel_ = nullptr;

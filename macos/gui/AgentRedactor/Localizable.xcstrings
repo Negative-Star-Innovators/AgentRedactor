@@ -531,16 +531,6 @@
         }
       }
     },
-    "Rules_StatusPackageDisabledFormat" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disabled {0} (moved to Disabled packages)"
-          }
-        }
-      }
-    },
     "Rules_StatusRuleRemoved" : {
       "localizations" : {
         "en" : {
@@ -83145,6 +83135,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This removes the built-in package from all profiles. You can add it back anytime with Add built-in packages."
+          }
+        }
+      }
+    },
+    "Rules_ProfileScopeFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile: {0}"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinShortBtn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built-in..."
           }
         }
       }

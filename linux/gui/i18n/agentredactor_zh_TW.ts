@@ -507,6 +507,10 @@
       <translation type="unfinished" />
     </message>
     <message>
+      <source>Profile: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Search packages</source>
       <translation type="unfinished" />
     </message>
@@ -596,6 +600,10 @@
     </message>
     <message>
       <source>New package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in...</source>
       <translation type="unfinished" />
     </message>
     <message>
@@ -695,6 +703,14 @@
       <translation type="unfinished" />
     </message>
     <message>
+      <source>Keyword text</source>
+      <translation>關鍵字文字</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>正規表示式模式</translation>
+    </message>
+    <message>
       <source>Yes</source>
       <translation>是</translation>
     </message>
@@ -713,14 +729,6 @@
     <message>
       <source>Regex ignore case</source>
       <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>關鍵字文字</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>正規表示式模式</translation>
     </message>
     <message>
       <source>Delete</source>

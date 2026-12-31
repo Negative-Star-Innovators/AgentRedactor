@@ -48,23 +48,13 @@ struct RulesView: View {
             HStack(spacing: 8) {
                 subTabButton(index: 0, label: LocString("Rules_PackagesTab"), identifier: "rules.subtab.packages")
                 subTabButton(index: 1, label: LocString("Rules_AllowlistTab"), identifier: "rules.subtab.allowlist")
+                Spacer()
                 if let profile = currentProfile {
-                    Text(LocFormat("Rules_ScopeFormat", profile.alias))
+                    Text(LocFormat("Rules_ProfileScopeFormat", profile.alias))
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                         .padding(.leading, 6)
-                }
-                Spacer()
-                if subTab == 0 {
-                    Button(LocString("Rules_NewPackageButton")) { openNewPackageSheet() }
-                        .accessibilityIdentifier("packages.new")
-                    Button(LocString("Rules_AddBuiltinPackagesBtn")) { showBuiltinSheet = true }
-                        .accessibilityIdentifier("packages.add-builtin")
-                    Button(LocString("Rules_ImportButton")) { importClicked() }
-                        .accessibilityIdentifier("packages.import")
-                    Button(LocString("Rules_ExportButton")) { exportClicked() }
-                        .disabled(appState.packageDetailMeta == nil)
-                        .accessibilityIdentifier("packages.export")
                 }
             }
 
@@ -215,6 +205,38 @@ struct RulesView: View {
                             packageRowButton(meta)
                         }
                     }
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+                        Button { openNewPackageSheet() } label: {
+                            Text(LocString("Rules_NewPackageButton")).font(.caption).frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                        .accessibilityIdentifier("packages.new")
+
+                        Button { showBuiltinSheet = true } label: {
+                            Text(LocString("Rules_BuiltinShortBtn")).font(.caption).frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                        .help(LocString("Rules_AddBuiltinPackagesBtn"))
+                        .accessibilityIdentifier("packages.add-builtin")
+
+                        Button { importClicked() } label: {
+                            Text(LocString("Rules_ImportButton")).font(.caption).frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                        .accessibilityIdentifier("packages.import")
+
+                        Button { exportClicked() } label: {
+                            Text(LocString("Rules_ExportButton")).font(.caption).frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                        .disabled(appState.packageDetailMeta == nil)
+                        .accessibilityIdentifier("packages.export")
+                    }
+                    .padding(.top, 4)
                 }
             }
             .frame(width: 255, alignment: .top)

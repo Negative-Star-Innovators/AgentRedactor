@@ -25,19 +25,9 @@
                 <Button x:Name="AllowlistSubTabBtn" Content="Allowlist" Padding="14,6"
                     AutomationProperties.AutomationId="RulesSubTab_Allowlist"/>
             </StackPanel>
-            <TextBlock Grid.Column="1" x:Name="ScopeText" FontSize="12" Opacity="0.75"
-                VerticalAlignment="Center" TextWrapping="Wrap" Margin="4,0,4,0"/>
-            <StackPanel Grid.Column="2" x:Name="PackageToolbarPanel" Orientation="Horizontal"
-                Spacing="8" VerticalAlignment="Center">
-                <Button x:Name="NewPackageBtn" Content="New package" Padding="12,5"
-                    AutomationProperties.AutomationId="NewPackageBtn"/>
-                <Button x:Name="AddBuiltinPackagesBtn" Content="Add built-in packages" Padding="12,5"
-                    AutomationProperties.AutomationId="AddBuiltinPackagesBtn"/>
-                <Button x:Name="ImportPackageBtn" Content="Import..." Padding="12,5"
-                    AutomationProperties.AutomationId="ImportPackageBtn"/>
-                <Button x:Name="ExportPackageBtn" Content="Export..." Padding="12,5"
-                    AutomationProperties.AutomationId="ExportPackageBtn"/>
-            </StackPanel>
+            <TextBlock Grid.Column="2" x:Name="ScopeText" FontSize="12" Opacity="0.75"
+                VerticalAlignment="Center" HorizontalAlignment="Right"
+                TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="12,0,0,0"/>
         </Grid>
 
         <!-- Main content -->
@@ -83,6 +73,7 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <TextBox x:Name="PkgSearchBox" PlaceholderText="Search packages or rules"
                             Margin="0,0,0,6" AutomationProperties.AutomationId="PackageSearchBox"/>
@@ -96,6 +87,24 @@
                                 <StackPanel x:Name="DisabledPackagesPanel" Spacing="4" HorizontalAlignment="Stretch"/>
                             </StackPanel>
                         </ScrollViewer>
+                        <Grid x:Name="PackageActionFooter" Grid.Row="2" Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Button Grid.Row="0" Grid.Column="0" x:Name="NewPackageBtn" Content="New package" Padding="6,4" FontSize="12" Margin="0,0,4,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                AutomationProperties.AutomationId="NewPackageBtn"/>
+                            <Button Grid.Row="0" Grid.Column="1" x:Name="AddBuiltinPackagesBtn" Content="Built-in..." Padding="6,4" FontSize="12" Margin="4,0,0,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                AutomationProperties.AutomationId="AddBuiltinPackagesBtn"/>
+                            <Button Grid.Row="1" Grid.Column="0" x:Name="ImportPackageBtn" Content="Import..." Padding="6,4" FontSize="12" Margin="0,0,4,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                AutomationProperties.AutomationId="ImportPackageBtn"/>
+                            <Button Grid.Row="1" Grid.Column="1" x:Name="ExportPackageBtn" Content="Export..." Padding="6,4" FontSize="12" Margin="4,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                AutomationProperties.AutomationId="ExportPackageBtn"/>
+                        </Grid>
                     </Grid>
                 </Border>
 
