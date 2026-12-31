@@ -428,6 +428,7 @@ namespace winrt::AgentRedactor::implementation
         UpdateAddFormForType();
         UpdateAllowAddFormForType();
         RenderPackageList();
+        LoadPackageDetail();
     }
 
     void RulesPage::PackagesTab_Click(IInspectable const&, RoutedEventArgs const&)
