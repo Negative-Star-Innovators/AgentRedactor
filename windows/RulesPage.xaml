@@ -96,13 +96,13 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Button Grid.Row="0" Grid.Column="0" x:Name="NewPackageBtn" Content="New package" Padding="6,4" FontSize="12" Margin="0,0,4,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            <Button Grid.Row="0" Grid.Column="0" x:Name="NewPackageBtn" Content="New" Padding="6,4" FontSize="12" Margin="0,0,4,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 AutomationProperties.AutomationId="NewPackageBtn"/>
-                            <Button Grid.Row="0" Grid.Column="1" x:Name="AddBuiltinPackagesBtn" Content="Built-in..." Padding="6,4" FontSize="12" Margin="4,0,0,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            <Button Grid.Row="0" Grid.Column="1" x:Name="AddBuiltinPackagesBtn" Content="Built-in" Padding="6,4" FontSize="12" Margin="4,0,0,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 AutomationProperties.AutomationId="AddBuiltinPackagesBtn"/>
-                            <Button Grid.Row="1" Grid.Column="0" x:Name="ImportPackageBtn" Content="Import..." Padding="6,4" FontSize="12" Margin="0,0,4,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            <Button Grid.Row="1" Grid.Column="0" x:Name="ImportPackageBtn" Content="Import" Padding="6,4" FontSize="12" Margin="0,0,4,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 AutomationProperties.AutomationId="ImportPackageBtn"/>
-                            <Button Grid.Row="1" Grid.Column="1" x:Name="ExportPackageBtn" Content="Export..." Padding="6,4" FontSize="12" Margin="4,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            <Button Grid.Row="1" Grid.Column="1" x:Name="ExportPackageBtn" Content="Export" Padding="6,4" FontSize="12" Margin="4,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 AutomationProperties.AutomationId="ExportPackageBtn"/>
                         </Grid>
                     </Grid>

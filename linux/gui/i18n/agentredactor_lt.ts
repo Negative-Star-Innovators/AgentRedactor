@@ -599,11 +599,15 @@
       <translation type="unfinished" />
     </message>
     <message>
+      <source>New</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>New package</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <source>Built-in...</source>
+      <source>Built-in</source>
       <translation type="unfinished" />
     </message>
     <message>
@@ -611,7 +615,15 @@
       <translation type="unfinished" />
     </message>
     <message>
+      <source>Import</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Import...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export</source>
       <translation type="unfinished" />
     </message>
     <message>
@@ -676,10 +688,6 @@
     </message>
     <message>
       <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Built-in</source>
       <translation type="unfinished" />
     </message>
     <message>

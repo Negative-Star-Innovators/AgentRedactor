@@ -207,32 +207,39 @@ struct RulesView: View {
                     }
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
                         Button { openNewPackageSheet() } label: {
-                            Text(LocString("Rules_NewPackageButton")).font(.caption).frame(maxWidth: .infinity)
+                            Text(LocString("Rules_NewShortBtn")).font(.caption).frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
                         .controlSize(.small)
+                        .help(LocString("Rules_NewPackageButton"))
+                        .accessibilityLabel(Text(LocString("Rules_NewPackageButton")))
                         .accessibilityIdentifier("packages.new")
 
                         Button { showBuiltinSheet = true } label: {
-                            Text(LocString("Rules_BuiltinShortBtn")).font(.caption).frame(maxWidth: .infinity)
+                            Text(LocString("Rules_BuiltinBadge")).font(.caption).frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
                         .controlSize(.small)
                         .help(LocString("Rules_AddBuiltinPackagesBtn"))
+                        .accessibilityLabel(Text(LocString("Rules_AddBuiltinPackagesBtn")))
                         .accessibilityIdentifier("packages.add-builtin")
 
                         Button { importClicked() } label: {
-                            Text(LocString("Rules_ImportButton")).font(.caption).frame(maxWidth: .infinity)
+                            Text(LocString("Rules_ImportShortBtn")).font(.caption).frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
                         .controlSize(.small)
+                        .help(LocString("Rules_ImportButton"))
+                        .accessibilityLabel(Text(LocString("Rules_ImportButton")))
                         .accessibilityIdentifier("packages.import")
 
                         Button { exportClicked() } label: {
-                            Text(LocString("Rules_ExportButton")).font(.caption).frame(maxWidth: .infinity)
+                            Text(LocString("Rules_ExportShortBtn")).font(.caption).frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
                         .controlSize(.small)
+                        .help(LocString("Rules_ExportButton"))
+                        .accessibilityLabel(Text(LocString("Rules_ExportButton")))
                         .disabled(appState.packageDetailMeta == nil)
                         .accessibilityIdentifier("packages.export")
                     }

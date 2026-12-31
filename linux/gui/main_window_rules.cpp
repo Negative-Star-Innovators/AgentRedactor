@@ -475,12 +475,18 @@ void MainWindow::retranslateRulesUi() {
         QString alias = (profileList_ && profileList_->currentItem()) ? profileList_->currentItem()->text() : QString();
         rulesScopeLabel_->setText(tr("Profile: %1").arg(alias));
     }
-    newPackageBtn_->setText(tr("New package"));
-    addBuiltinBtn_->setText(tr("Built-in..."));
+    newPackageBtn_->setText(tr("New"));
+    newPackageBtn_->setToolTip(tr("New package"));
+    newPackageBtn_->setAccessibleName(tr("New package"));
+    addBuiltinBtn_->setText(tr("Built-in"));
     addBuiltinBtn_->setToolTip(tr("Add built-in packages"));
     addBuiltinBtn_->setAccessibleName(tr("Add built-in packages"));
-    importPackageBtn_->setText(tr("Import..."));
-    exportPackageBtn_->setText(tr("Export..."));
+    importPackageBtn_->setText(tr("Import"));
+    importPackageBtn_->setToolTip(tr("Import..."));
+    importPackageBtn_->setAccessibleName(tr("Import..."));
+    exportPackageBtn_->setText(tr("Export"));
+    exportPackageBtn_->setToolTip(tr("Export..."));
+    exportPackageBtn_->setAccessibleName(tr("Export..."));
     disabledGroupBtn_->setText(QStringLiteral("%1 %2 (%3)")
         .arg(disabledPackagesExpanded_ ? QString::fromUtf8("▼") : QString::fromUtf8("▶"))
         .arg(tr("Disabled packages"))

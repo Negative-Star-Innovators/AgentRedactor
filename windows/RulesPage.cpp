@@ -389,11 +389,18 @@ namespace winrt::AgentRedactor::implementation
     {
         PackagesSubTabBtn().Content(box_value(LS(L"Rules_PackagesTab")));
         AllowlistSubTabBtn().Content(box_value(LS(L"Rules_AllowlistTab")));
-        NewPackageBtn().Content(box_value(LS(L"Rules_NewPackageButton")));
-        AddBuiltinPackagesBtn().Content(box_value(LS(L"Rules_BuiltinShortBtn")));
+        NewPackageBtn().Content(box_value(LS(L"Rules_NewShortBtn")));
+        ToolTipService::SetToolTip(NewPackageBtn(), box_value(LS(L"Rules_NewPackageButton")));
+        AutomationProperties::SetName(NewPackageBtn(), LS(L"Rules_NewPackageButton"));
+        AddBuiltinPackagesBtn().Content(box_value(LS(L"Rules_BuiltinBadge")));
         ToolTipService::SetToolTip(AddBuiltinPackagesBtn(), box_value(LS(L"Rules_AddBuiltinPackagesBtn")));
-        ImportPackageBtn().Content(box_value(LS(L"Rules_ImportButton")));
-        ExportPackageBtn().Content(box_value(LS(L"Rules_ExportButton")));
+        AutomationProperties::SetName(AddBuiltinPackagesBtn(), LS(L"Rules_AddBuiltinPackagesBtn"));
+        ImportPackageBtn().Content(box_value(LS(L"Rules_ImportShortBtn")));
+        ToolTipService::SetToolTip(ImportPackageBtn(), box_value(LS(L"Rules_ImportButton")));
+        AutomationProperties::SetName(ImportPackageBtn(), LS(L"Rules_ImportButton"));
+        ExportPackageBtn().Content(box_value(LS(L"Rules_ExportShortBtn")));
+        ToolTipService::SetToolTip(ExportPackageBtn(), box_value(LS(L"Rules_ExportButton")));
+        AutomationProperties::SetName(ExportPackageBtn(), LS(L"Rules_ExportButton"));
         PkgSearchBox().PlaceholderText(LS(L"Rules_SearchPlaceholder"));
         DetailRenameBtn().Content(box_value(LS(L"Rules_RenameLabel")));
         DetailDuplicateBtn().Content(box_value(LS(L"Rules_DuplicateAsCustomLabel")));

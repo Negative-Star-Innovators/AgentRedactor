@@ -981,7 +981,13 @@
   <data name="Rules_ProfileScopeFormat" xml:space="preserve">
     <value>Profile: {0}</value>
   </data>
-  <data name="Rules_BuiltinShortBtn" xml:space="preserve">
-    <value>Built-in...</value>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Export</value>
   </data>
 </root>

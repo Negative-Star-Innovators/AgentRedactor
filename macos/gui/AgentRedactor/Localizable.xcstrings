@@ -83149,12 +83149,32 @@
         }
       }
     },
-    "Rules_BuiltinShortBtn" : {
+    "Rules_NewShortBtn" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Built-in..."
+            "value" : "New"
+          }
+        }
+      }
+    },
+    "Rules_ImportShortBtn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import"
+          }
+        }
+      }
+    },
+    "Rules_ExportShortBtn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export"
           }
         }
       }

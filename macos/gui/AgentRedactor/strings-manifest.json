@@ -14270,7 +14270,13 @@
   "Rules_ProfileScopeFormat": {
     "en": "Profile: {0}"
   },
-  "Rules_BuiltinShortBtn": {
-    "en": "Built-in..."
+  "Rules_NewShortBtn": {
+    "en": "New"
+  },
+  "Rules_ImportShortBtn": {
+    "en": "Import"
+  },
+  "Rules_ExportShortBtn": {
+    "en": "Export"
   }
 }
