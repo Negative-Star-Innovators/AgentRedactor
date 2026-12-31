@@ -1246,7 +1246,7 @@ int CmdPackages(const Ctx& ctx) {
             if (JStr(p, "id") == sel || WideLower(JStr(p, "name")) == selLower) { found = p; break; }
         }
         if (found.is_null() || found.empty()) { ctx.Error(L"built-in package not found: " + sel); return 1; }
-        json body = {{"packageIds", json::array({JStr(found, "id")})}, {"enableOnProfile", false}};
+        json body = {{"packageIds", json::array({Utils::WideToUtf8(JStr(found, "id"))})}, {"enableOnProfile", false}};
         if (ctx.opts.profile) {
             json profile;
             if (!ctx.SelectProfile(profile)) return 1;
@@ -1520,6 +1520,8 @@ int CmdRules(const Ctx& ctx) {
                 L"\t" + JStr(r, "name") + L"\t" + JStr(r, "value");
             if (JStr(r, "type") == L"keyword") line += r.value("case_sensitive", true) ? L"  (case-sensitive)" : L"  (ignore case)";
             if (r.value("whole_word", false)) line += L"  (whole word)";
+            std::wstring val = JStr(r, "validator");
+            if (!val.empty()) line += L"  (validator=" + val + L")";
             ctx.Print(line);
         }
         return 0;

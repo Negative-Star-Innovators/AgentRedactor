@@ -151,12 +151,12 @@ def test_official_package_readonly_and_per_profile_toggles(engine) -> None:
     pid = _ctl(engine, "GET", "/profiles")[0]["id"]
 
     status, body = _ctl_status(engine, "PUT", f"/packages/{pkg}", {"name": "Hijacked", "description": "x"})
-    assert status == 400 and body.get("code") == "official_readonly", (status, body)
+    assert status == 400 and body.get("error") == "official_readonly", (status, body)
     assert "read-only" in body.get("message", "")
 
     status, body = _ctl_status(engine, "POST", f"/packages/{pkg}/rules",
                               {"type": "keyword", "value": "CustomInBuiltinKw"})
-    assert status == 400 and body.get("code") == "official_readonly", (status, body)
+    assert status == 400 and body.get("error") == "official_readonly", (status, body)
 
     r = engine.run_cli("rules", "add", pkg, "keyword", "CustomInBuiltinKw")
     assert r.returncode != 0
@@ -168,11 +168,11 @@ def test_official_package_readonly_and_per_profile_toggles(engine) -> None:
     rid = rule["id"]
 
     status, body = _ctl_status(engine, "PUT", f"/packages/{pkg}/rules/{rid}", {"name": "Renamed"})
-    assert status == 400 and body.get("code") == "official_readonly", (status, body)
+    assert status == 400 and body.get("error") == "official_readonly", (status, body)
     status, body = _ctl_status(engine, "DELETE", f"/packages/{pkg}/rules/{rid}")
-    assert status == 400 and body.get("code") == "official_readonly", (status, body)
+    assert status == 400 and body.get("error") == "official_readonly", (status, body)
     status, body = _ctl_status(engine, "POST", f"/packages/{pkg}/rules/{rid}/enabled", {"enabled": False})
-    assert status == 400 and body.get("code") == "official_readonly", (status, body)
+    assert status == 400 and body.get("error") == "official_readonly", (status, body)
 
     try:
         # Per-profile rule toggle works via API and persists override only for this profile.

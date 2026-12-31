@@ -772,6 +772,15 @@ void MainWindow::renderRuleRows() {
         nameBox->setReadOnly(builtin);
         topRow->addWidget(nameBox, 1);
 
+        auto* valueBox = new QLineEdit(rowWidget);
+        valueBox->setText(qUtf8(r.value("value", std::string())));
+        valueBox->setAccessibleName(isKw ? tr("Keyword text") : tr("Regex pattern"));
+        valueBox->setProperty("roleTag", QStringLiteral("value"));
+        valueBox->setReadOnly(builtin);
+        QFont f = valueBox->font();
+        f.setFamily(QStringLiteral("monospace"));
+        valueBox->setFont(f);
+
         if (!builtin) {
             if (isKw) {
                 auto* caseBtn = new QPushButton(r.value("case_sensitive", true) ? tr("Yes") : tr("No"), rowWidget);
@@ -821,15 +830,6 @@ void MainWindow::renderRuleRows() {
         }
 
         colLayout->addLayout(topRow);
-
-        auto* valueBox = new QLineEdit(rowWidget);
-        valueBox->setText(qUtf8(r.value("value", std::string())));
-        valueBox->setAccessibleName(isKw ? tr("Keyword text") : tr("Regex pattern"));
-        valueBox->setProperty("roleTag", QStringLiteral("value"));
-        valueBox->setReadOnly(builtin);
-        QFont f = valueBox->font();
-        f.setFamily(QStringLiteral("monospace"));
-        valueBox->setFont(f);
         colLayout->addWidget(valueBox, 1);
 
         connect(enabled, &QCheckBox::toggled, this, [this, enabled, pkgCopy, ridCopy](bool on) {
