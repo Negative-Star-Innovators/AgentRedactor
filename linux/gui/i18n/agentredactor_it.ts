@@ -96,15 +96,15 @@
     </message>
     <message>
       <source>Proxy</source>
-      <translation type="unfinished" />
+      <translation>Proxy</translation>
     </message>
     <message>
       <source>Rules</source>
-      <translation type="unfinished" />
+      <translation>Regole</translation>
     </message>
     <message>
       <source>AI Detection</source>
-      <translation type="unfinished" />
+      <translation>Rilevamento IA</translation>
     </message>
     <message>
       <source>Test</source>
@@ -112,7 +112,7 @@
     </message>
     <message>
       <source>Activity</source>
-      <translation type="unfinished" />
+      <translation>Attività</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -216,7 +216,7 @@
     </message>
     <message>
       <source>Discard</source>
-      <translation type="unfinished" />
+      <translation>Scarta</translation>
     </message>
     <message>
       <source>Reset to default</source>
@@ -488,11 +488,11 @@
     </message>
     <message>
       <source>The engine rejected the change.</source>
-      <translation type="unfinished" />
+      <translation>Il motore ha rifiutato la modifica.</translation>
     </message>
     <message>
       <source>Custom rules</source>
-      <translation type="unfinished" />
+      <translation>Regole personalizzate</translation>
     </message>
     <message>
       <source>(unnamed)</source>
@@ -500,55 +500,55 @@
     </message>
     <message>
       <source>Packages</source>
-      <translation type="unfinished" />
+      <translation>Pacchetti</translation>
     </message>
     <message>
       <source>Allowlist</source>
-      <translation type="unfinished" />
+      <translation>Elenco consentiti</translation>
     </message>
     <message>
       <source>Profile: %1</source>
-      <translation type="unfinished" />
+      <translation>Profilo: %1</translation>
     </message>
     <message>
       <source>Search packages</source>
-      <translation type="unfinished" />
+      <translation>Cerca pacchetti</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
-      <translation type="unfinished" />
+      <translation>Cerca pacchetti o regole</translation>
     </message>
     <message>
       <source>Package list</source>
-      <translation type="unfinished" />
+      <translation>Elenco pacchetti</translation>
     </message>
     <message>
       <source>Disabled packages</source>
-      <translation type="unfinished" />
+      <translation>Pacchetti disabilitati</translation>
     </message>
     <message>
       <source>Package details</source>
-      <translation type="unfinished" />
+      <translation>Dettagli pacchetto</translation>
     </message>
     <message>
       <source>Enable package</source>
-      <translation type="unfinished" />
+      <translation>Abilita pacchetto</translation>
     </message>
     <message>
       <source>Move up</source>
-      <translation type="unfinished" />
+      <translation>Sposta su</translation>
     </message>
     <message>
       <source>Move down</source>
-      <translation type="unfinished" />
+      <translation>Sposta giù</translation>
     </message>
     <message>
       <source>Package rules</source>
-      <translation type="unfinished" />
+      <translation>Regole del pacchetto</translation>
     </message>
     <message>
       <source>Add rule</source>
-      <translation type="unfinished" />
+      <translation>Aggiungi regola</translation>
     </message>
     <message>
       <source>Keyword</source>
@@ -560,11 +560,11 @@
     </message>
     <message>
       <source>New rule value</source>
-      <translation type="unfinished" />
+      <translation>Nuovo valore regola</translation>
     </message>
     <message>
       <source>Rule name (optional)</source>
-      <translation type="unfinished" />
+      <translation>Nome regola (facoltativo)</translation>
     </message>
     <message>
       <source>Case sensitive</source>
@@ -572,131 +572,131 @@
     </message>
     <message>
       <source>Whole word</source>
-      <translation type="unfinished" />
+      <translation>Parola intera</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
-      <translation type="unfinished" />
+      <translation>Abilita elenco consentiti</translation>
     </message>
     <message>
       <source>Add to allowlist</source>
-      <translation type="unfinished" />
+      <translation>Aggiungi all'elenco consentiti</translation>
     </message>
     <message>
       <source>New allowlist value</source>
-      <translation type="unfinished" />
+      <translation>Nuovo valore elenco consentiti</translation>
     </message>
     <message>
       <source>Allowlist note (optional)</source>
-      <translation type="unfinished" />
+      <translation>Nota elenco consentiti (facoltativa)</translation>
     </message>
     <message>
       <source>Allowlist case sensitive</source>
-      <translation type="unfinished" />
+      <translation>Elenco consentiti sensibile a maiuscole/minuscole</translation>
     </message>
     <message>
       <source>Allowlist entries</source>
-      <translation type="unfinished" />
+      <translation>Voci elenco consentiti</translation>
     </message>
     <message>
       <source>New</source>
-      <translation type="unfinished" />
+      <translation>Nuovo</translation>
     </message>
     <message>
       <source>New package</source>
-      <translation type="unfinished" />
+      <translation>Nuovo pacchetto</translation>
     </message>
     <message>
       <source>Built-in</source>
-      <translation type="unfinished" />
+      <translation>Integrato</translation>
     </message>
     <message>
       <source>Add built-in packages</source>
-      <translation type="unfinished" />
+      <translation>Aggiungi pacchetti integrati</translation>
     </message>
     <message>
       <source>Import</source>
-      <translation type="unfinished" />
+      <translation>Importa</translation>
     </message>
     <message>
       <source>Import...</source>
-      <translation type="unfinished" />
+      <translation>Importa...</translation>
     </message>
     <message>
       <source>Export</source>
-      <translation type="unfinished" />
+      <translation>Esporta</translation>
     </message>
     <message>
       <source>Export...</source>
-      <translation type="unfinished" />
+      <translation>Esporta...</translation>
     </message>
     <message>
       <source>Rename</source>
-      <translation type="unfinished" />
+      <translation>Rinomina</translation>
     </message>
     <message>
       <source>Duplicate as custom</source>
-      <translation type="unfinished" />
+      <translation>Duplica come personalizzato</translation>
     </message>
     <message>
       <source>Delete package</source>
-      <translation type="unfinished" />
+      <translation>Elimina pacchetto</translation>
     </message>
     <message>
       <source>Enabled for this profile</source>
-      <translation type="unfinished" />
+      <translation>Abilitato per questo profilo</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
-      <translation type="unfinished" />
+      <translation>Abilita elenco consentiti per questo profilo</translation>
     </message>
     <message>
       <source>Run test</source>
-      <translation type="unfinished" />
+      <translation>Esegui test</translation>
     </message>
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
-      <translation type="unfinished" />
+      <translation>Incolla qui del testo di esempio per vedere l'anteprima degli oscuramenti e delle corrispondenze dell'elenco consentiti...</translation>
     </message>
     <message>
       <source>Rules only</source>
-      <translation type="unfinished" />
+      <translation>Solo regole</translation>
     </message>
     <message>
       <source>Model only</source>
-      <translation type="unfinished" />
+      <translation>Solo modello</translation>
     </message>
     <message>
       <source>Rules + Model</source>
-      <translation type="unfinished" />
+      <translation>Regole + Modello</translation>
     </message>
     <message>
       <source>Test rules</source>
-      <translation type="unfinished" />
+      <translation>Testa regole</translation>
     </message>
     <message>
       <source>Test input text</source>
-      <translation type="unfinished" />
+      <translation>Testo di input del test</translation>
     </message>
     <message>
       <source>Test output text</source>
-      <translation type="unfinished" />
+      <translation>Testo di output del test</translation>
     </message>
     <message>
       <source>Testing profile: %1</source>
-      <translation type="unfinished" />
+      <translation>Test del profilo: %1</translation>
     </message>
     <message>
       <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>Usato da %1 profilo/i | %2 | %3 regola/e</translation>
     </message>
     <message>
       <source>Custom</source>
-      <translation type="unfinished" />
+      <translation>Personalizzato</translation>
     </message>
     <message>
       <source>Adding to: %1</source>
-      <translation type="unfinished" />
+      <translation>Aggiunta a: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -708,7 +708,7 @@
     </message>
     <message>
       <source>Rule name</source>
-      <translation type="unfinished" />
+      <translation>Nome regola</translation>
     </message>
     <message>
       <source>Keyword text</source>
@@ -728,15 +728,15 @@
     </message>
     <message>
       <source>Keyword whole word</source>
-      <translation type="unfinished" />
+      <translation>Parola chiave parola intera</translation>
     </message>
     <message>
       <source>Ignore case</source>
-      <translation type="unfinished" />
+      <translation>Ignora maiuscole/minuscole</translation>
     </message>
     <message>
       <source>Regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>Regex ignora maiuscole/minuscole</translation>
     </message>
     <message>
       <source>Delete</source>
@@ -744,15 +744,15 @@
     </message>
     <message>
       <source>Saved</source>
-      <translation type="unfinished" />
+      <translation>Salvato</translation>
     </message>
     <message>
       <source>New rule ignore case</source>
-      <translation type="unfinished" />
+      <translation>Nuova regola ignora maiuscole/minuscole</translation>
     </message>
     <message>
       <source>New keyword case sensitive</source>
-      <translation type="unfinished" />
+      <translation>Nuova parola chiave sensibile a maiuscole/minuscole</translation>
     </message>
     <message>
       <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
@@ -764,175 +764,175 @@
     </message>
     <message>
       <source>Package name:</source>
-      <translation type="unfinished" />
+      <translation>Nome pacchetto:</translation>
     </message>
     <message>
       <source>Rename package</source>
-      <translation type="unfinished" />
+      <translation>Rinomina pacchetto</translation>
     </message>
     <message>
       <source>Package name</source>
-      <translation type="unfinished" />
+      <translation>Nome del pacchetto</translation>
     </message>
     <message>
       <source>Package description</source>
-      <translation type="unfinished" />
+      <translation>Descrizione pacchetto</translation>
     </message>
     <message>
       <source>Description</source>
-      <translation type="unfinished" />
+      <translation>Descrizione</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation type="unfinished" />
+      <translation> (copia)</translation>
     </message>
     <message>
       <source>Delete package?</source>
-      <translation type="unfinished" />
+      <translation>Eliminare il pacchetto?</translation>
     </message>
     <message>
       <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
-      <translation type="unfinished" />
+      <translation>Rimuovere questo pacchetto integrato da tutti i profili? Puoi riaggiungerlo in seguito con Aggiungi pacchetti integrati.</translation>
     </message>
     <message>
       <source>Delete this custom package and its rules from all profiles?</source>
-      <translation type="unfinished" />
+      <translation>Eliminare questo pacchetto personalizzato e le sue regole da tutti i profili?</translation>
     </message>
     <message>
       <source>Available to add</source>
-      <translation type="unfinished" />
+      <translation>Disponibili da aggiungere</translation>
     </message>
     <message>
       <source>All</source>
-      <translation type="unfinished" />
+      <translation>Tutti</translation>
     </message>
     <message>
       <source>Enable for current profile</source>
-      <translation type="unfinished" />
+      <translation>Abilita per il profilo corrente</translation>
     </message>
     <message>
       <source>%1 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>%1 regola/e</translation>
     </message>
     <message>
       <source>Added</source>
-      <translation type="unfinished" />
+      <translation>Aggiunto</translation>
     </message>
     <message>
       <source>Show rules: %1</source>
-      <translation type="unfinished" />
+      <translation>Mostra regole: %1</translation>
     </message>
     <message>
       <source>Built-in packages added.</source>
-      <translation type="unfinished" />
+      <translation>Pacchetti integrati aggiunti.</translation>
     </message>
     <message>
       <source>Could not export package.</source>
-      <translation type="unfinished" />
+      <translation>Impossibile esportare il pacchetto.</translation>
     </message>
     <message>
       <source>Export package</source>
-      <translation type="unfinished" />
+      <translation>Esporta pacchetto</translation>
     </message>
     <message>
       <source>Agent Redactor package (*.arpkg.json *.json)</source>
-      <translation type="unfinished" />
+      <translation>Pacchetto Agent Redactor (*.arpkg.json *.json)</translation>
     </message>
     <message>
       <source>Could not write package file.</source>
-      <translation type="unfinished" />
+      <translation>Impossibile scrivere il file del pacchetto.</translation>
     </message>
     <message>
       <source>Import package</source>
-      <translation type="unfinished" />
+      <translation>Importa pacchetto</translation>
     </message>
     <message>
       <source>Could not read package file.</source>
-      <translation type="unfinished" />
+      <translation>Impossibile leggere il file del pacchetto.</translation>
     </message>
     <message>
       <source>Invalid package</source>
-      <translation type="unfinished" />
+      <translation>Pacchetto non valido</translation>
     </message>
     <message>
       <source>The selected file is not valid JSON package data.</source>
-      <translation type="unfinished" />
+      <translation>Il file selezionato non contiene dati di pacchetto JSON validi.</translation>
     </message>
     <message>
       <source>Package validation failed.</source>
-      <translation type="unfinished" />
+      <translation>Convalida del pacchetto non riuscita.</translation>
     </message>
     <message>
       <source>Package already exists</source>
-      <translation type="unfinished" />
+      <translation>Il pacchetto esiste già</translation>
     </message>
     <message>
       <source>A package with the same name or ID already exists. Import as a new package instead?</source>
-      <translation type="unfinished" />
+      <translation>Esiste già un pacchetto con lo stesso nome o ID. Importarlo invece come nuovo pacchetto?</translation>
     </message>
     <message>
       <source>Import as new</source>
-      <translation type="unfinished" />
+      <translation>Importa come nuovo</translation>
     </message>
     <message>
       <source>Replace custom package</source>
-      <translation type="unfinished" />
+      <translation>Sostituisci pacchetto personalizzato</translation>
     </message>
     <message>
       <source>Rule added.</source>
-      <translation type="unfinished" />
+      <translation>Regola aggiunta.</translation>
     </message>
     <message>
       <source>Allowlist is off: entries are ignored.</source>
-      <translation type="unfinished" />
+      <translation>L'elenco consentiti è disattivato: le voci vengono ignorate.</translation>
     </message>
     <message>
       <source>Enable allowlist entry</source>
-      <translation type="unfinished" />
+      <translation>Abilita voce elenco consentiti</translation>
     </message>
     <message>
       <source>Allowlist case</source>
-      <translation type="unfinished" />
+      <translation>Maiuscole/minuscole elenco consentiti</translation>
     </message>
     <message>
       <source>Allowlist keyword value</source>
-      <translation type="unfinished" />
+      <translation>Valore parola chiave elenco consentiti</translation>
     </message>
     <message>
       <source>Allowlist regex value</source>
-      <translation type="unfinished" />
+      <translation>Valore regex elenco consentiti</translation>
     </message>
     <message>
       <source>Allowlist note</source>
-      <translation type="unfinished" />
+      <translation>Nota elenco consentiti</translation>
     </message>
     <message>
       <source>Note (optional)</source>
-      <translation type="unfinished" />
+      <translation>Nota (facoltativa)</translation>
     </message>
     <message>
       <source>Allowlist whole word</source>
-      <translation type="unfinished" />
+      <translation>Parola intera elenco consentiti</translation>
     </message>
     <message>
       <source>Allowlist regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>Regex elenco consentiti ignora maiuscole/minuscole</translation>
     </message>
     <message>
       <source>Text or regex to keep unredacted</source>
-      <translation type="unfinished" />
+      <translation>Testo o regex da mantenere non oscurato</translation>
     </message>
     <message>
       <source>Allowlist entry is very broad</source>
-      <translation type="unfinished" />
+      <translation>La voce dell'elenco consentiti è molto ampia</translation>
     </message>
     <message>
       <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
-      <translation type="unfinished" />
+      <translation>Questa voce potrebbe impedire l'oscuramento di molti segreti o di ampie parti dei prompt. Sei sicuro di volerla aggiungere?</translation>
     </message>
     <message>
       <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation type="unfinished" />
+      <translation>Oscurati (%1) e nell'elenco consentiti (%2)</translation>
     </message>
   </context>
   <context>

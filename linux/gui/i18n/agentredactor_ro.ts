@@ -96,23 +96,23 @@
     </message>
     <message>
       <source>Proxy</source>
-      <translation type="unfinished" />
+      <translation>Proxy</translation>
     </message>
     <message>
       <source>Rules</source>
-      <translation type="unfinished" />
+      <translation>Reguli</translation>
     </message>
     <message>
       <source>AI Detection</source>
-      <translation type="unfinished" />
+      <translation>Detecție AI</translation>
     </message>
     <message>
       <source>Test</source>
-      <translation type="unfinished" />
+      <translation>Testează</translation>
     </message>
     <message>
       <source>Activity</source>
-      <translation type="unfinished" />
+      <translation>Activitate</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -216,7 +216,7 @@
     </message>
     <message>
       <source>Discard</source>
-      <translation type="unfinished" />
+      <translation>Renunță</translation>
     </message>
     <message>
       <source>Reset to default</source>
@@ -232,7 +232,7 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Salva</translation>
+      <translation>Salvează</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
@@ -488,11 +488,11 @@
     </message>
     <message>
       <source>The engine rejected the change.</source>
-      <translation type="unfinished" />
+      <translation>Motorul a respins modificarea.</translation>
     </message>
     <message>
       <source>Custom rules</source>
-      <translation type="unfinished" />
+      <translation>Reguli personalizate</translation>
     </message>
     <message>
       <source>(unnamed)</source>
@@ -500,55 +500,55 @@
     </message>
     <message>
       <source>Packages</source>
-      <translation type="unfinished" />
+      <translation>Pachete</translation>
     </message>
     <message>
       <source>Allowlist</source>
-      <translation type="unfinished" />
+      <translation>Listă de permisiuni</translation>
     </message>
     <message>
       <source>Profile: %1</source>
-      <translation type="unfinished" />
+      <translation>Profil: %1</translation>
     </message>
     <message>
       <source>Search packages</source>
-      <translation type="unfinished" />
+      <translation>Caută pachete</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
-      <translation type="unfinished" />
+      <translation>Caută pachete sau reguli</translation>
     </message>
     <message>
       <source>Package list</source>
-      <translation type="unfinished" />
+      <translation>Listă de pachete</translation>
     </message>
     <message>
       <source>Disabled packages</source>
-      <translation type="unfinished" />
+      <translation>Pachete dezactivate</translation>
     </message>
     <message>
       <source>Package details</source>
-      <translation type="unfinished" />
+      <translation>Detalii pachet</translation>
     </message>
     <message>
       <source>Enable package</source>
-      <translation type="unfinished" />
+      <translation>Activează pachetul</translation>
     </message>
     <message>
       <source>Move up</source>
-      <translation type="unfinished" />
+      <translation>Mută în sus</translation>
     </message>
     <message>
       <source>Move down</source>
-      <translation type="unfinished" />
+      <translation>Mută în jos</translation>
     </message>
     <message>
       <source>Package rules</source>
-      <translation type="unfinished" />
+      <translation>Regulile pachetului</translation>
     </message>
     <message>
       <source>Add rule</source>
-      <translation type="unfinished" />
+      <translation>Adaugă regulă</translation>
     </message>
     <message>
       <source>Keyword</source>
@@ -560,11 +560,11 @@
     </message>
     <message>
       <source>New rule value</source>
-      <translation type="unfinished" />
+      <translation>Valoare regulă nouă</translation>
     </message>
     <message>
       <source>Rule name (optional)</source>
-      <translation type="unfinished" />
+      <translation>Nume regulă (opțional)</translation>
     </message>
     <message>
       <source>Case sensitive</source>
@@ -572,131 +572,131 @@
     </message>
     <message>
       <source>Whole word</source>
-      <translation type="unfinished" />
+      <translation>Cuvânt întreg</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
-      <translation type="unfinished" />
+      <translation>Activează lista de permisiuni</translation>
     </message>
     <message>
       <source>Add to allowlist</source>
-      <translation type="unfinished" />
+      <translation>Adaugă în lista de permisiuni</translation>
     </message>
     <message>
       <source>New allowlist value</source>
-      <translation type="unfinished" />
+      <translation>Valoare nouă în lista de permisiuni</translation>
     </message>
     <message>
       <source>Allowlist note (optional)</source>
-      <translation type="unfinished" />
+      <translation>Notă listă de permisiuni (opțional)</translation>
     </message>
     <message>
       <source>Allowlist case sensitive</source>
-      <translation type="unfinished" />
+      <translation>Listă de permisiuni sensibilă la majuscule/minuscule</translation>
     </message>
     <message>
       <source>Allowlist entries</source>
-      <translation type="unfinished" />
+      <translation>Intrări în lista de permisiuni</translation>
     </message>
     <message>
       <source>New</source>
-      <translation type="unfinished" />
+      <translation>Nou</translation>
     </message>
     <message>
       <source>New package</source>
-      <translation type="unfinished" />
+      <translation>Pachet nou</translation>
     </message>
     <message>
       <source>Built-in</source>
-      <translation type="unfinished" />
+      <translation>Integrat</translation>
     </message>
     <message>
       <source>Add built-in packages</source>
-      <translation type="unfinished" />
+      <translation>Adaugă pachete integrate</translation>
     </message>
     <message>
       <source>Import</source>
-      <translation type="unfinished" />
+      <translation>Importă</translation>
     </message>
     <message>
       <source>Import...</source>
-      <translation type="unfinished" />
+      <translation>Importă...</translation>
     </message>
     <message>
       <source>Export</source>
-      <translation type="unfinished" />
+      <translation>Exportă</translation>
     </message>
     <message>
       <source>Export...</source>
-      <translation type="unfinished" />
+      <translation>Exportă...</translation>
     </message>
     <message>
       <source>Rename</source>
-      <translation type="unfinished" />
+      <translation>Redenumește</translation>
     </message>
     <message>
       <source>Duplicate as custom</source>
-      <translation type="unfinished" />
+      <translation>Duplică drept personalizat</translation>
     </message>
     <message>
       <source>Delete package</source>
-      <translation type="unfinished" />
+      <translation>Șterge pachetul</translation>
     </message>
     <message>
       <source>Enabled for this profile</source>
-      <translation type="unfinished" />
+      <translation>Activat pentru acest profil</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
-      <translation type="unfinished" />
+      <translation>Activează lista de permisiuni pentru acest profil</translation>
     </message>
     <message>
       <source>Run test</source>
-      <translation type="unfinished" />
+      <translation>Rulează testul</translation>
     </message>
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
-      <translation type="unfinished" />
+      <translation>Lipește aici text exemplu pentru a previzualiza mascările și potrivirile din lista de permisiuni...</translation>
     </message>
     <message>
       <source>Rules only</source>
-      <translation type="unfinished" />
+      <translation>Doar reguli</translation>
     </message>
     <message>
       <source>Model only</source>
-      <translation type="unfinished" />
+      <translation>Doar model</translation>
     </message>
     <message>
       <source>Rules + Model</source>
-      <translation type="unfinished" />
+      <translation>Reguli + Model</translation>
     </message>
     <message>
       <source>Test rules</source>
-      <translation type="unfinished" />
+      <translation>Testează regulile</translation>
     </message>
     <message>
       <source>Test input text</source>
-      <translation type="unfinished" />
+      <translation>Text de intrare pentru test</translation>
     </message>
     <message>
       <source>Test output text</source>
-      <translation type="unfinished" />
+      <translation>Text de ieșire pentru test</translation>
     </message>
     <message>
       <source>Testing profile: %1</source>
-      <translation type="unfinished" />
+      <translation>Se testează profilul: %1</translation>
     </message>
     <message>
       <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>Utilizat de %1 profil(uri) | %2 | %3 regulă/reguli</translation>
     </message>
     <message>
       <source>Custom</source>
-      <translation type="unfinished" />
+      <translation>Personalizat</translation>
     </message>
     <message>
       <source>Adding to: %1</source>
-      <translation type="unfinished" />
+      <translation>Se adaugă la: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -708,7 +708,7 @@
     </message>
     <message>
       <source>Rule name</source>
-      <translation type="unfinished" />
+      <translation>Nume regulă</translation>
     </message>
     <message>
       <source>Keyword text</source>
@@ -728,15 +728,15 @@
     </message>
     <message>
       <source>Keyword whole word</source>
-      <translation type="unfinished" />
+      <translation>Cuvânt cheie cuvânt întreg</translation>
     </message>
     <message>
       <source>Ignore case</source>
-      <translation type="unfinished" />
+      <translation>Ignoră majusculele/minusculele</translation>
     </message>
     <message>
       <source>Regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>Regex ignoră majusculele/minusculele</translation>
     </message>
     <message>
       <source>Delete</source>
@@ -744,15 +744,15 @@
     </message>
     <message>
       <source>Saved</source>
-      <translation type="unfinished" />
+      <translation>Salvat</translation>
     </message>
     <message>
       <source>New rule ignore case</source>
-      <translation type="unfinished" />
+      <translation>Regulă nouă ignoră majusculele/minusculele</translation>
     </message>
     <message>
       <source>New keyword case sensitive</source>
-      <translation type="unfinished" />
+      <translation>Cuvânt cheie nou sensibil la majuscule/minuscule</translation>
     </message>
     <message>
       <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
@@ -764,175 +764,175 @@
     </message>
     <message>
       <source>Package name:</source>
-      <translation type="unfinished" />
+      <translation>Nume pachet:</translation>
     </message>
     <message>
       <source>Rename package</source>
-      <translation type="unfinished" />
+      <translation>Redenumește pachetul</translation>
     </message>
     <message>
       <source>Package name</source>
-      <translation type="unfinished" />
+      <translation>Numele pachetului</translation>
     </message>
     <message>
       <source>Package description</source>
-      <translation type="unfinished" />
+      <translation>Descriere pachet</translation>
     </message>
     <message>
       <source>Description</source>
-      <translation type="unfinished" />
+      <translation>Descriere</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation type="unfinished" />
+      <translation> (copie)</translation>
     </message>
     <message>
       <source>Delete package?</source>
-      <translation type="unfinished" />
+      <translation>Ștergi pachetul?</translation>
     </message>
     <message>
       <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
-      <translation type="unfinished" />
+      <translation>Elimini acest pachet integrat din toate profilurile? Îl poți adăuga înapoi mai târziu cu Adaugă pachete integrate.</translation>
     </message>
     <message>
       <source>Delete this custom package and its rules from all profiles?</source>
-      <translation type="unfinished" />
+      <translation>Ștergi acest pachet personalizat și regulile sale din toate profilurile?</translation>
     </message>
     <message>
       <source>Available to add</source>
-      <translation type="unfinished" />
+      <translation>Disponibile pentru adăugare</translation>
     </message>
     <message>
       <source>All</source>
-      <translation type="unfinished" />
+      <translation>Toate</translation>
     </message>
     <message>
       <source>Enable for current profile</source>
-      <translation type="unfinished" />
+      <translation>Activează pentru profilul curent</translation>
     </message>
     <message>
       <source>%1 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>%1 regulă/reguli</translation>
     </message>
     <message>
       <source>Added</source>
-      <translation type="unfinished" />
+      <translation>Adăugat</translation>
     </message>
     <message>
       <source>Show rules: %1</source>
-      <translation type="unfinished" />
+      <translation>Afișează regulile: %1</translation>
     </message>
     <message>
       <source>Built-in packages added.</source>
-      <translation type="unfinished" />
+      <translation>Pachetele integrate au fost adăugate.</translation>
     </message>
     <message>
       <source>Could not export package.</source>
-      <translation type="unfinished" />
+      <translation>Pachetul nu a putut fi exportat.</translation>
     </message>
     <message>
       <source>Export package</source>
-      <translation type="unfinished" />
+      <translation>Exportă pachet</translation>
     </message>
     <message>
       <source>Agent Redactor package (*.arpkg.json *.json)</source>
-      <translation type="unfinished" />
+      <translation>Pachet Agent Redactor (*.arpkg.json *.json)</translation>
     </message>
     <message>
       <source>Could not write package file.</source>
-      <translation type="unfinished" />
+      <translation>Fișierul de pachet nu a putut fi scris.</translation>
     </message>
     <message>
       <source>Import package</source>
-      <translation type="unfinished" />
+      <translation>Importă pachet</translation>
     </message>
     <message>
       <source>Could not read package file.</source>
-      <translation type="unfinished" />
+      <translation>Fișierul de pachet nu a putut fi citit.</translation>
     </message>
     <message>
       <source>Invalid package</source>
-      <translation type="unfinished" />
+      <translation>Pachet nevalid</translation>
     </message>
     <message>
       <source>The selected file is not valid JSON package data.</source>
-      <translation type="unfinished" />
+      <translation>Fișierul selectat nu conține date de pachet JSON valide.</translation>
     </message>
     <message>
       <source>Package validation failed.</source>
-      <translation type="unfinished" />
+      <translation>Validarea pachetului a eșuat.</translation>
     </message>
     <message>
       <source>Package already exists</source>
-      <translation type="unfinished" />
+      <translation>Pachetul există deja</translation>
     </message>
     <message>
       <source>A package with the same name or ID already exists. Import as a new package instead?</source>
-      <translation type="unfinished" />
+      <translation>Există deja un pachet cu același nume sau ID. Îl imporți ca pachet nou în schimb?</translation>
     </message>
     <message>
       <source>Import as new</source>
-      <translation type="unfinished" />
+      <translation>Importă ca nou</translation>
     </message>
     <message>
       <source>Replace custom package</source>
-      <translation type="unfinished" />
+      <translation>Înlocuiește pachetul personalizat</translation>
     </message>
     <message>
       <source>Rule added.</source>
-      <translation type="unfinished" />
+      <translation>Regulă adăugată.</translation>
     </message>
     <message>
       <source>Allowlist is off: entries are ignored.</source>
-      <translation type="unfinished" />
+      <translation>Lista de permisiuni este dezactivată: intrările sunt ignorate.</translation>
     </message>
     <message>
       <source>Enable allowlist entry</source>
-      <translation type="unfinished" />
+      <translation>Activează intrarea din lista de permisiuni</translation>
     </message>
     <message>
       <source>Allowlist case</source>
-      <translation type="unfinished" />
+      <translation>Majuscule/minuscule listă de permisiuni</translation>
     </message>
     <message>
       <source>Allowlist keyword value</source>
-      <translation type="unfinished" />
+      <translation>Valoare cuvânt cheie listă de permisiuni</translation>
     </message>
     <message>
       <source>Allowlist regex value</source>
-      <translation type="unfinished" />
+      <translation>Valoare regex listă de permisiuni</translation>
     </message>
     <message>
       <source>Allowlist note</source>
-      <translation type="unfinished" />
+      <translation>Notă listă de permisiuni</translation>
     </message>
     <message>
       <source>Note (optional)</source>
-      <translation type="unfinished" />
+      <translation>Notă (opțional)</translation>
     </message>
     <message>
       <source>Allowlist whole word</source>
-      <translation type="unfinished" />
+      <translation>Cuvânt întreg listă de permisiuni</translation>
     </message>
     <message>
       <source>Allowlist regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>Regex listă de permisiuni ignoră majusculele</translation>
     </message>
     <message>
       <source>Text or regex to keep unredacted</source>
-      <translation type="unfinished" />
+      <translation>Text sau regex de păstrat nemascat</translation>
     </message>
     <message>
       <source>Allowlist entry is very broad</source>
-      <translation type="unfinished" />
+      <translation>Intrarea din lista de permisiuni este foarte largă</translation>
     </message>
     <message>
       <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
-      <translation type="unfinished" />
+      <translation>Această intrare ar putea suprima mascarea pentru multe secrete sau părți mari din prompturi. Sigur dorești să o adaugi?</translation>
     </message>
     <message>
       <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation type="unfinished" />
+      <translation>Mascate (%1) și în lista de permisiuni (%2)</translation>
     </message>
   </context>
   <context>

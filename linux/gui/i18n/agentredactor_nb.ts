@@ -96,15 +96,15 @@
     </message>
     <message>
       <source>Proxy</source>
-      <translation type="unfinished" />
+      <translation>Proxy</translation>
     </message>
     <message>
       <source>Rules</source>
-      <translation type="unfinished" />
+      <translation>Regler</translation>
     </message>
     <message>
       <source>AI Detection</source>
-      <translation type="unfinished" />
+      <translation>KI-gjenkjenning</translation>
     </message>
     <message>
       <source>Test</source>
@@ -112,7 +112,7 @@
     </message>
     <message>
       <source>Activity</source>
-      <translation type="unfinished" />
+      <translation>Aktivitet</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -216,7 +216,7 @@
     </message>
     <message>
       <source>Discard</source>
-      <translation type="unfinished" />
+      <translation>Forkast</translation>
     </message>
     <message>
       <source>Reset to default</source>
@@ -232,7 +232,7 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Spare</translation>
+      <translation>Lagre</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
@@ -488,11 +488,11 @@
     </message>
     <message>
       <source>The engine rejected the change.</source>
-      <translation type="unfinished" />
+      <translation>Motoren avviste endringen.</translation>
     </message>
     <message>
       <source>Custom rules</source>
-      <translation type="unfinished" />
+      <translation>Egendefinerte regler</translation>
     </message>
     <message>
       <source>(unnamed)</source>
@@ -500,55 +500,55 @@
     </message>
     <message>
       <source>Packages</source>
-      <translation type="unfinished" />
+      <translation>Pakker</translation>
     </message>
     <message>
       <source>Allowlist</source>
-      <translation type="unfinished" />
+      <translation>Tillatelsesliste</translation>
     </message>
     <message>
       <source>Profile: %1</source>
-      <translation type="unfinished" />
+      <translation>Profil: %1</translation>
     </message>
     <message>
       <source>Search packages</source>
-      <translation type="unfinished" />
+      <translation>Søk i pakker</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
-      <translation type="unfinished" />
+      <translation>Søk i pakker eller regler</translation>
     </message>
     <message>
       <source>Package list</source>
-      <translation type="unfinished" />
+      <translation>Pakkeliste</translation>
     </message>
     <message>
       <source>Disabled packages</source>
-      <translation type="unfinished" />
+      <translation>Deaktiverte pakker</translation>
     </message>
     <message>
       <source>Package details</source>
-      <translation type="unfinished" />
+      <translation>Pakkedetaljer</translation>
     </message>
     <message>
       <source>Enable package</source>
-      <translation type="unfinished" />
+      <translation>Aktiver pakke</translation>
     </message>
     <message>
       <source>Move up</source>
-      <translation type="unfinished" />
+      <translation>Flytt opp</translation>
     </message>
     <message>
       <source>Move down</source>
-      <translation type="unfinished" />
+      <translation>Flytt ned</translation>
     </message>
     <message>
       <source>Package rules</source>
-      <translation type="unfinished" />
+      <translation>Pakkeregler</translation>
     </message>
     <message>
       <source>Add rule</source>
-      <translation type="unfinished" />
+      <translation>Legg til regel</translation>
     </message>
     <message>
       <source>Keyword</source>
@@ -560,11 +560,11 @@
     </message>
     <message>
       <source>New rule value</source>
-      <translation type="unfinished" />
+      <translation>Ny regelverdi</translation>
     </message>
     <message>
       <source>Rule name (optional)</source>
-      <translation type="unfinished" />
+      <translation>Regelnavn (valgfritt)</translation>
     </message>
     <message>
       <source>Case sensitive</source>
@@ -572,131 +572,131 @@
     </message>
     <message>
       <source>Whole word</source>
-      <translation type="unfinished" />
+      <translation>Helt ord</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
-      <translation type="unfinished" />
+      <translation>Aktiver tillatelsesliste</translation>
     </message>
     <message>
       <source>Add to allowlist</source>
-      <translation type="unfinished" />
+      <translation>Legg til i tillatelsesliste</translation>
     </message>
     <message>
       <source>New allowlist value</source>
-      <translation type="unfinished" />
+      <translation>Ny verdi for tillatelsesliste</translation>
     </message>
     <message>
       <source>Allowlist note (optional)</source>
-      <translation type="unfinished" />
+      <translation>Notat for tillatelsesliste (valgfritt)</translation>
     </message>
     <message>
       <source>Allowlist case sensitive</source>
-      <translation type="unfinished" />
+      <translation>Tillatelsesliste skiller mellom store/små bokstaver</translation>
     </message>
     <message>
       <source>Allowlist entries</source>
-      <translation type="unfinished" />
+      <translation>Oppføringer på tillatelseslisten</translation>
     </message>
     <message>
       <source>New</source>
-      <translation type="unfinished" />
+      <translation>Ny</translation>
     </message>
     <message>
       <source>New package</source>
-      <translation type="unfinished" />
+      <translation>Ny pakke</translation>
     </message>
     <message>
       <source>Built-in</source>
-      <translation type="unfinished" />
+      <translation>Innebygd</translation>
     </message>
     <message>
       <source>Add built-in packages</source>
-      <translation type="unfinished" />
+      <translation>Legg til innebygde pakker</translation>
     </message>
     <message>
       <source>Import</source>
-      <translation type="unfinished" />
+      <translation>Importer</translation>
     </message>
     <message>
       <source>Import...</source>
-      <translation type="unfinished" />
+      <translation>Importer...</translation>
     </message>
     <message>
       <source>Export</source>
-      <translation type="unfinished" />
+      <translation>Eksporter</translation>
     </message>
     <message>
       <source>Export...</source>
-      <translation type="unfinished" />
+      <translation>Eksporter...</translation>
     </message>
     <message>
       <source>Rename</source>
-      <translation type="unfinished" />
+      <translation>Gi nytt navn</translation>
     </message>
     <message>
       <source>Duplicate as custom</source>
-      <translation type="unfinished" />
+      <translation>Dupliser som egendefinert</translation>
     </message>
     <message>
       <source>Delete package</source>
-      <translation type="unfinished" />
+      <translation>Slett pakke</translation>
     </message>
     <message>
       <source>Enabled for this profile</source>
-      <translation type="unfinished" />
+      <translation>Aktivert for denne profilen</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
-      <translation type="unfinished" />
+      <translation>Aktiver tillatelsesliste for denne profilen</translation>
     </message>
     <message>
       <source>Run test</source>
-      <translation type="unfinished" />
+      <translation>Kjør test</translation>
     </message>
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
-      <translation type="unfinished" />
+      <translation>Lim inn eksempeltekst her for å forhåndsvise sladding og treff i tillatelseslisten...</translation>
     </message>
     <message>
       <source>Rules only</source>
-      <translation type="unfinished" />
+      <translation>Kun regler</translation>
     </message>
     <message>
       <source>Model only</source>
-      <translation type="unfinished" />
+      <translation>Kun modell</translation>
     </message>
     <message>
       <source>Rules + Model</source>
-      <translation type="unfinished" />
+      <translation>Regler + Modell</translation>
     </message>
     <message>
       <source>Test rules</source>
-      <translation type="unfinished" />
+      <translation>Test regler</translation>
     </message>
     <message>
       <source>Test input text</source>
-      <translation type="unfinished" />
+      <translation>Test-inndatatekst</translation>
     </message>
     <message>
       <source>Test output text</source>
-      <translation type="unfinished" />
+      <translation>Test-utdatatekst</translation>
     </message>
     <message>
       <source>Testing profile: %1</source>
-      <translation type="unfinished" />
+      <translation>Tester profil: %1</translation>
     </message>
     <message>
       <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>Brukes av %1 profil(er) | %2 | %3 regel/regler</translation>
     </message>
     <message>
       <source>Custom</source>
-      <translation type="unfinished" />
+      <translation>Egendefinert</translation>
     </message>
     <message>
       <source>Adding to: %1</source>
-      <translation type="unfinished" />
+      <translation>Legger til i: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -708,7 +708,7 @@
     </message>
     <message>
       <source>Rule name</source>
-      <translation type="unfinished" />
+      <translation>Regelnavn</translation>
     </message>
     <message>
       <source>Keyword text</source>
@@ -728,15 +728,15 @@
     </message>
     <message>
       <source>Keyword whole word</source>
-      <translation type="unfinished" />
+      <translation>Nøkkelord helt ord</translation>
     </message>
     <message>
       <source>Ignore case</source>
-      <translation type="unfinished" />
+      <translation>Ignorer store/små bokstaver</translation>
     </message>
     <message>
       <source>Regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>Regex ignorer store/små bokstaver</translation>
     </message>
     <message>
       <source>Delete</source>
@@ -744,15 +744,15 @@
     </message>
     <message>
       <source>Saved</source>
-      <translation type="unfinished" />
+      <translation>Lagret</translation>
     </message>
     <message>
       <source>New rule ignore case</source>
-      <translation type="unfinished" />
+      <translation>Ny regel ignorer store/små bokstaver</translation>
     </message>
     <message>
       <source>New keyword case sensitive</source>
-      <translation type="unfinished" />
+      <translation>Nytt nøkkelord skill mellom store/små bokstaver</translation>
     </message>
     <message>
       <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
@@ -764,175 +764,175 @@
     </message>
     <message>
       <source>Package name:</source>
-      <translation type="unfinished" />
+      <translation>Pakkenavn:</translation>
     </message>
     <message>
       <source>Rename package</source>
-      <translation type="unfinished" />
+      <translation>Gi pakken nytt navn</translation>
     </message>
     <message>
       <source>Package name</source>
-      <translation type="unfinished" />
+      <translation>Pakkenavn</translation>
     </message>
     <message>
       <source>Package description</source>
-      <translation type="unfinished" />
+      <translation>Pakkebeskrivelse</translation>
     </message>
     <message>
       <source>Description</source>
-      <translation type="unfinished" />
+      <translation>Beskrivelse</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation type="unfinished" />
+      <translation> (kopi)</translation>
     </message>
     <message>
       <source>Delete package?</source>
-      <translation type="unfinished" />
+      <translation>Slette pakke?</translation>
     </message>
     <message>
       <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
-      <translation type="unfinished" />
+      <translation>Fjerne denne innebygde pakken fra alle profiler? Du kan legge den til igjen senere med Legg til innebygde pakker.</translation>
     </message>
     <message>
       <source>Delete this custom package and its rules from all profiles?</source>
-      <translation type="unfinished" />
+      <translation>Slette denne egendefinerte pakken og reglene i den fra alle profiler?</translation>
     </message>
     <message>
       <source>Available to add</source>
-      <translation type="unfinished" />
+      <translation>Tilgjengelig å legge til</translation>
     </message>
     <message>
       <source>All</source>
-      <translation type="unfinished" />
+      <translation>Alle</translation>
     </message>
     <message>
       <source>Enable for current profile</source>
-      <translation type="unfinished" />
+      <translation>Aktiver for gjeldende profil</translation>
     </message>
     <message>
       <source>%1 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>%1 regel/regler</translation>
     </message>
     <message>
       <source>Added</source>
-      <translation type="unfinished" />
+      <translation>Lagt til</translation>
     </message>
     <message>
       <source>Show rules: %1</source>
-      <translation type="unfinished" />
+      <translation>Vis regler: %1</translation>
     </message>
     <message>
       <source>Built-in packages added.</source>
-      <translation type="unfinished" />
+      <translation>Innebygde pakker lagt til.</translation>
     </message>
     <message>
       <source>Could not export package.</source>
-      <translation type="unfinished" />
+      <translation>Kunne ikke eksportere pakke.</translation>
     </message>
     <message>
       <source>Export package</source>
-      <translation type="unfinished" />
+      <translation>Eksporter pakke</translation>
     </message>
     <message>
       <source>Agent Redactor package (*.arpkg.json *.json)</source>
-      <translation type="unfinished" />
+      <translation>Agent Redactor-pakke (*.arpkg.json *.json)</translation>
     </message>
     <message>
       <source>Could not write package file.</source>
-      <translation type="unfinished" />
+      <translation>Kunne ikke skrive pakkefil.</translation>
     </message>
     <message>
       <source>Import package</source>
-      <translation type="unfinished" />
+      <translation>Importer pakke</translation>
     </message>
     <message>
       <source>Could not read package file.</source>
-      <translation type="unfinished" />
+      <translation>Kunne ikke lese pakkefil.</translation>
     </message>
     <message>
       <source>Invalid package</source>
-      <translation type="unfinished" />
+      <translation>Ugyldig pakke</translation>
     </message>
     <message>
       <source>The selected file is not valid JSON package data.</source>
-      <translation type="unfinished" />
+      <translation>Den valgte filen er ikke gyldige JSON-pakkedata.</translation>
     </message>
     <message>
       <source>Package validation failed.</source>
-      <translation type="unfinished" />
+      <translation>Pakkevalidering mislyktes.</translation>
     </message>
     <message>
       <source>Package already exists</source>
-      <translation type="unfinished" />
+      <translation>Pakken finnes allerede</translation>
     </message>
     <message>
       <source>A package with the same name or ID already exists. Import as a new package instead?</source>
-      <translation type="unfinished" />
+      <translation>En pakke med samme navn eller ID finnes allerede. Importere som ny pakke i stedet?</translation>
     </message>
     <message>
       <source>Import as new</source>
-      <translation type="unfinished" />
+      <translation>Importer som ny</translation>
     </message>
     <message>
       <source>Replace custom package</source>
-      <translation type="unfinished" />
+      <translation>Erstatt egendefinert pakke</translation>
     </message>
     <message>
       <source>Rule added.</source>
-      <translation type="unfinished" />
+      <translation>Regel lagt til.</translation>
     </message>
     <message>
       <source>Allowlist is off: entries are ignored.</source>
-      <translation type="unfinished" />
+      <translation>Tillatelseslisten er av: oppføringer ignoreres.</translation>
     </message>
     <message>
       <source>Enable allowlist entry</source>
-      <translation type="unfinished" />
+      <translation>Aktiver oppføring i tillatelsesliste</translation>
     </message>
     <message>
       <source>Allowlist case</source>
-      <translation type="unfinished" />
+      <translation>Store/små bokstaver for tillatelsesliste</translation>
     </message>
     <message>
       <source>Allowlist keyword value</source>
-      <translation type="unfinished" />
+      <translation>Nøkkelordverdi for tillatelsesliste</translation>
     </message>
     <message>
       <source>Allowlist regex value</source>
-      <translation type="unfinished" />
+      <translation>Regex-verdi for tillatelsesliste</translation>
     </message>
     <message>
       <source>Allowlist note</source>
-      <translation type="unfinished" />
+      <translation>Notat for tillatelsesliste</translation>
     </message>
     <message>
       <source>Note (optional)</source>
-      <translation type="unfinished" />
+      <translation>Notat (valgfritt)</translation>
     </message>
     <message>
       <source>Allowlist whole word</source>
-      <translation type="unfinished" />
+      <translation>Helt ord for tillatelsesliste</translation>
     </message>
     <message>
       <source>Allowlist regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>Tillatelsesliste regex ignorer store/små bokstaver</translation>
     </message>
     <message>
       <source>Text or regex to keep unredacted</source>
-      <translation type="unfinished" />
+      <translation>Tekst eller regex som skal beholdes usladdet</translation>
     </message>
     <message>
       <source>Allowlist entry is very broad</source>
-      <translation type="unfinished" />
+      <translation>Oppføringen på tillatelseslisten er svært bred</translation>
     </message>
     <message>
       <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
-      <translation type="unfinished" />
+      <translation>Denne oppføringen kan hindre sladding av mange hemmeligheter eller store deler av ledetekster. Er du sikker på at du vil legge den til?</translation>
     </message>
     <message>
       <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation type="unfinished" />
+      <translation>Sladdet (%1) og på tillatelsesliste (%2)</translation>
     </message>
   </context>
   <context>

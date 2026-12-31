@@ -86,11 +86,18 @@ def test_export_and_merge_roundtrip(tmp_path: Path) -> None:
     ts_root = ET.parse(ts_path).getroot()
     tr_source = None
     for m in ts_root.iter("message"):
-        t = m.find("translation")
-        if (m.findtext("source") or "") and t is not None and t.get("type") == "unfinished":
-            tr_source = m.findtext("source")
+        src = m.findtext("source") or ""
+        if src and "%" not in src:
+            t = m.find("translation")
+            if t is None:
+                t = ET.SubElement(m, "translation")
+            t.text = src
+            t.set("type", "unfinished")
+            tr_source = src
             break
     assert tr_source is not None
+    ET.indent(ts_root)
+    ET.ElementTree(ts_root).write(ts_path, encoding="utf-8", xml_declaration=True)
     tr_val = f"{tr_source} (übersetzt \\ Test)"
     de_payload["linux_tr"][tr_source] = tr_val
 
@@ -153,10 +160,11 @@ def test_export_and_merge_roundtrip(tmp_path: Path) -> None:
     # Linux .ts updated and unfinished cleared.
     updated_ts = ET.parse(ts_path).getroot()
     matched = [m for m in updated_ts.iter("message") if m.findtext("source") == tr_source]
-    assert len(matched) == 1
-    tr_el = matched[0].find("translation")
-    assert tr_el.text == tr_val
-    assert "type" not in tr_el.attrib
+    assert len(matched) >= 1
+    for m in matched:
+        tr_el = m.find("translation")
+        assert tr_el.text == tr_val
+        assert "type" not in tr_el.attrib
 
 
 def test_merge_accepts_single_combined_multilocale_file(tmp_path: Path) -> None:

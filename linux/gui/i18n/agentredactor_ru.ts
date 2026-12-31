@@ -96,23 +96,23 @@
     </message>
     <message>
       <source>Proxy</source>
-      <translation type="unfinished" />
+      <translation>Прокси</translation>
     </message>
     <message>
       <source>Rules</source>
-      <translation type="unfinished" />
+      <translation>Правила</translation>
     </message>
     <message>
       <source>AI Detection</source>
-      <translation type="unfinished" />
+      <translation>ИИ-обнаружение</translation>
     </message>
     <message>
       <source>Test</source>
-      <translation type="unfinished" />
+      <translation>Проверка</translation>
     </message>
     <message>
       <source>Activity</source>
-      <translation type="unfinished" />
+      <translation>Активность</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -216,7 +216,7 @@
     </message>
     <message>
       <source>Discard</source>
-      <translation type="unfinished" />
+      <translation>Отменить</translation>
     </message>
     <message>
       <source>Reset to default</source>
@@ -232,7 +232,7 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Сохранять</translation>
+      <translation>Сохранить</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
@@ -488,11 +488,11 @@
     </message>
     <message>
       <source>The engine rejected the change.</source>
-      <translation type="unfinished" />
+      <translation>Движок отклонил изменение.</translation>
     </message>
     <message>
       <source>Custom rules</source>
-      <translation type="unfinished" />
+      <translation>Пользовательские правила</translation>
     </message>
     <message>
       <source>(unnamed)</source>
@@ -500,55 +500,55 @@
     </message>
     <message>
       <source>Packages</source>
-      <translation type="unfinished" />
+      <translation>Пакеты</translation>
     </message>
     <message>
       <source>Allowlist</source>
-      <translation type="unfinished" />
+      <translation>Список разрешённых</translation>
     </message>
     <message>
       <source>Profile: %1</source>
-      <translation type="unfinished" />
+      <translation>Профиль: %1</translation>
     </message>
     <message>
       <source>Search packages</source>
-      <translation type="unfinished" />
+      <translation>Поиск пакетов</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
-      <translation type="unfinished" />
+      <translation>Поиск пакетов или правил</translation>
     </message>
     <message>
       <source>Package list</source>
-      <translation type="unfinished" />
+      <translation>Список пакетов</translation>
     </message>
     <message>
       <source>Disabled packages</source>
-      <translation type="unfinished" />
+      <translation>Отключённые пакеты</translation>
     </message>
     <message>
       <source>Package details</source>
-      <translation type="unfinished" />
+      <translation>Сведения о пакете</translation>
     </message>
     <message>
       <source>Enable package</source>
-      <translation type="unfinished" />
+      <translation>Включить пакет</translation>
     </message>
     <message>
       <source>Move up</source>
-      <translation type="unfinished" />
+      <translation>Вверх</translation>
     </message>
     <message>
       <source>Move down</source>
-      <translation type="unfinished" />
+      <translation>Вниз</translation>
     </message>
     <message>
       <source>Package rules</source>
-      <translation type="unfinished" />
+      <translation>Правила пакета</translation>
     </message>
     <message>
       <source>Add rule</source>
-      <translation type="unfinished" />
+      <translation>Добавить правило</translation>
     </message>
     <message>
       <source>Keyword</source>
@@ -560,11 +560,11 @@
     </message>
     <message>
       <source>New rule value</source>
-      <translation type="unfinished" />
+      <translation>Новое значение правила</translation>
     </message>
     <message>
       <source>Rule name (optional)</source>
-      <translation type="unfinished" />
+      <translation>Название правила (необязательно)</translation>
     </message>
     <message>
       <source>Case sensitive</source>
@@ -572,131 +572,131 @@
     </message>
     <message>
       <source>Whole word</source>
-      <translation type="unfinished" />
+      <translation>Слово целиком</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
-      <translation type="unfinished" />
+      <translation>Включить список разрешённых</translation>
     </message>
     <message>
       <source>Add to allowlist</source>
-      <translation type="unfinished" />
+      <translation>Добавить в список разрешённых</translation>
     </message>
     <message>
       <source>New allowlist value</source>
-      <translation type="unfinished" />
+      <translation>Новое значение списка разрешённых</translation>
     </message>
     <message>
       <source>Allowlist note (optional)</source>
-      <translation type="unfinished" />
+      <translation>Примечание списка разрешённых (необязательно)</translation>
     </message>
     <message>
       <source>Allowlist case sensitive</source>
-      <translation type="unfinished" />
+      <translation>Список разрешённых с учётом регистра</translation>
     </message>
     <message>
       <source>Allowlist entries</source>
-      <translation type="unfinished" />
+      <translation>Записи списка разрешённых</translation>
     </message>
     <message>
       <source>New</source>
-      <translation type="unfinished" />
+      <translation>Создать</translation>
     </message>
     <message>
       <source>New package</source>
-      <translation type="unfinished" />
+      <translation>Новый пакет</translation>
     </message>
     <message>
       <source>Built-in</source>
-      <translation type="unfinished" />
+      <translation>Встроенный</translation>
     </message>
     <message>
       <source>Add built-in packages</source>
-      <translation type="unfinished" />
+      <translation>Добавить встроенные пакеты</translation>
     </message>
     <message>
       <source>Import</source>
-      <translation type="unfinished" />
+      <translation>Импорт</translation>
     </message>
     <message>
       <source>Import...</source>
-      <translation type="unfinished" />
+      <translation>Импорт...</translation>
     </message>
     <message>
       <source>Export</source>
-      <translation type="unfinished" />
+      <translation>Экспорт</translation>
     </message>
     <message>
       <source>Export...</source>
-      <translation type="unfinished" />
+      <translation>Экспорт...</translation>
     </message>
     <message>
       <source>Rename</source>
-      <translation type="unfinished" />
+      <translation>Переименовать</translation>
     </message>
     <message>
       <source>Duplicate as custom</source>
-      <translation type="unfinished" />
+      <translation>Дублировать как пользовательский</translation>
     </message>
     <message>
       <source>Delete package</source>
-      <translation type="unfinished" />
+      <translation>Удалить пакет</translation>
     </message>
     <message>
       <source>Enabled for this profile</source>
-      <translation type="unfinished" />
+      <translation>Включено для этого профиля</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
-      <translation type="unfinished" />
+      <translation>Включить список разрешённых для этого профиля</translation>
     </message>
     <message>
       <source>Run test</source>
-      <translation type="unfinished" />
+      <translation>Запустить проверку</translation>
     </message>
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
-      <translation type="unfinished" />
+      <translation>Вставьте сюда пример текста для предпросмотра маскирования и совпадений списка разрешённых...</translation>
     </message>
     <message>
       <source>Rules only</source>
-      <translation type="unfinished" />
+      <translation>Только правила</translation>
     </message>
     <message>
       <source>Model only</source>
-      <translation type="unfinished" />
+      <translation>Только модель</translation>
     </message>
     <message>
       <source>Rules + Model</source>
-      <translation type="unfinished" />
+      <translation>Правила + Модель</translation>
     </message>
     <message>
       <source>Test rules</source>
-      <translation type="unfinished" />
+      <translation>Проверка правил</translation>
     </message>
     <message>
       <source>Test input text</source>
-      <translation type="unfinished" />
+      <translation>Входной текст для проверки</translation>
     </message>
     <message>
       <source>Test output text</source>
-      <translation type="unfinished" />
+      <translation>Выходной текст проверки</translation>
     </message>
     <message>
       <source>Testing profile: %1</source>
-      <translation type="unfinished" />
+      <translation>Проверка профиля: %1</translation>
     </message>
     <message>
       <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>Используется в %1 профтле(ях) | %2 | %3 правил(а)</translation>
     </message>
     <message>
       <source>Custom</source>
-      <translation type="unfinished" />
+      <translation>Пользовательский</translation>
     </message>
     <message>
       <source>Adding to: %1</source>
-      <translation type="unfinished" />
+      <translation>Добавление в: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -708,7 +708,7 @@
     </message>
     <message>
       <source>Rule name</source>
-      <translation type="unfinished" />
+      <translation>Название правила</translation>
     </message>
     <message>
       <source>Keyword text</source>
@@ -728,15 +728,15 @@
     </message>
     <message>
       <source>Keyword whole word</source>
-      <translation type="unfinished" />
+      <translation>Ключевое слово целиком</translation>
     </message>
     <message>
       <source>Ignore case</source>
-      <translation type="unfinished" />
+      <translation>Игнорировать регистр</translation>
     </message>
     <message>
       <source>Regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>Regex игнорировать регистр</translation>
     </message>
     <message>
       <source>Delete</source>
@@ -744,15 +744,15 @@
     </message>
     <message>
       <source>Saved</source>
-      <translation type="unfinished" />
+      <translation>Сохранено</translation>
     </message>
     <message>
       <source>New rule ignore case</source>
-      <translation type="unfinished" />
+      <translation>Новое правило игнорировать регистр</translation>
     </message>
     <message>
       <source>New keyword case sensitive</source>
-      <translation type="unfinished" />
+      <translation>Новое ключевое слово с учётом регистра</translation>
     </message>
     <message>
       <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
@@ -764,175 +764,175 @@
     </message>
     <message>
       <source>Package name:</source>
-      <translation type="unfinished" />
+      <translation>Название пакета:</translation>
     </message>
     <message>
       <source>Rename package</source>
-      <translation type="unfinished" />
+      <translation>Переименовать пакет</translation>
     </message>
     <message>
       <source>Package name</source>
-      <translation type="unfinished" />
+      <translation>Название пакета</translation>
     </message>
     <message>
       <source>Package description</source>
-      <translation type="unfinished" />
+      <translation>Описание пакета</translation>
     </message>
     <message>
       <source>Description</source>
-      <translation type="unfinished" />
+      <translation>Описание</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation type="unfinished" />
+      <translation> (копия)</translation>
     </message>
     <message>
       <source>Delete package?</source>
-      <translation type="unfinished" />
+      <translation>Удалить пакет?</translation>
     </message>
     <message>
       <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
-      <translation type="unfinished" />
+      <translation>Удалить этот встроенный пакет из всех профилей? Вы сможете добавить его обратно позже через Добавить встроенные пакеты.</translation>
     </message>
     <message>
       <source>Delete this custom package and its rules from all profiles?</source>
-      <translation type="unfinished" />
+      <translation>Удалить этот пользовательский пакет и его правила из всех профилей?</translation>
     </message>
     <message>
       <source>Available to add</source>
-      <translation type="unfinished" />
+      <translation>Доступные для добавления</translation>
     </message>
     <message>
       <source>All</source>
-      <translation type="unfinished" />
+      <translation>Все</translation>
     </message>
     <message>
       <source>Enable for current profile</source>
-      <translation type="unfinished" />
+      <translation>Включить для текущего профиля</translation>
     </message>
     <message>
       <source>%1 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>%1 правил(о/а)</translation>
     </message>
     <message>
       <source>Added</source>
-      <translation type="unfinished" />
+      <translation>Добавлено</translation>
     </message>
     <message>
       <source>Show rules: %1</source>
-      <translation type="unfinished" />
+      <translation>Показать правила: %1</translation>
     </message>
     <message>
       <source>Built-in packages added.</source>
-      <translation type="unfinished" />
+      <translation>Встроенные пакеты добавлены.</translation>
     </message>
     <message>
       <source>Could not export package.</source>
-      <translation type="unfinished" />
+      <translation>Не удалось экспортировать пакет.</translation>
     </message>
     <message>
       <source>Export package</source>
-      <translation type="unfinished" />
+      <translation>Экспорт пакета</translation>
     </message>
     <message>
       <source>Agent Redactor package (*.arpkg.json *.json)</source>
-      <translation type="unfinished" />
+      <translation>Пакет Agent Redactor (*.arpkg.json *.json)</translation>
     </message>
     <message>
       <source>Could not write package file.</source>
-      <translation type="unfinished" />
+      <translation>Не удалось записать файл пакета.</translation>
     </message>
     <message>
       <source>Import package</source>
-      <translation type="unfinished" />
+      <translation>Импорт пакета</translation>
     </message>
     <message>
       <source>Could not read package file.</source>
-      <translation type="unfinished" />
+      <translation>Не удалось прочитать файл пакета.</translation>
     </message>
     <message>
       <source>Invalid package</source>
-      <translation type="unfinished" />
+      <translation>Недопустимый пакет</translation>
     </message>
     <message>
       <source>The selected file is not valid JSON package data.</source>
-      <translation type="unfinished" />
+      <translation>Выбранный файл не содержит корректных данных пакета JSON.</translation>
     </message>
     <message>
       <source>Package validation failed.</source>
-      <translation type="unfinished" />
+      <translation>Проверка пакета не удалась.</translation>
     </message>
     <message>
       <source>Package already exists</source>
-      <translation type="unfinished" />
+      <translation>Пакет уже существует</translation>
     </message>
     <message>
       <source>A package with the same name or ID already exists. Import as a new package instead?</source>
-      <translation type="unfinished" />
+      <translation>Пакет с таким же названием или ID уже существует. Импортировать вместо этого как новый пакет?</translation>
     </message>
     <message>
       <source>Import as new</source>
-      <translation type="unfinished" />
+      <translation>Импортировать как новый</translation>
     </message>
     <message>
       <source>Replace custom package</source>
-      <translation type="unfinished" />
+      <translation>Заменить пользовательский пакет</translation>
     </message>
     <message>
       <source>Rule added.</source>
-      <translation type="unfinished" />
+      <translation>Правило добавлено.</translation>
     </message>
     <message>
       <source>Allowlist is off: entries are ignored.</source>
-      <translation type="unfinished" />
+      <translation>Список разрешённых отключён: записи игнорируются.</translation>
     </message>
     <message>
       <source>Enable allowlist entry</source>
-      <translation type="unfinished" />
+      <translation>Включить запись списка разрешённых</translation>
     </message>
     <message>
       <source>Allowlist case</source>
-      <translation type="unfinished" />
+      <translation>Регистр списка разрешённых</translation>
     </message>
     <message>
       <source>Allowlist keyword value</source>
-      <translation type="unfinished" />
+      <translation>Значение ключевого слова списка разрешённых</translation>
     </message>
     <message>
       <source>Allowlist regex value</source>
-      <translation type="unfinished" />
+      <translation>Значение regex списка разрешённых</translation>
     </message>
     <message>
       <source>Allowlist note</source>
-      <translation type="unfinished" />
+      <translation>Примечание списка разрешённых</translation>
     </message>
     <message>
       <source>Note (optional)</source>
-      <translation type="unfinished" />
+      <translation>Примечание (необязательно)</translation>
     </message>
     <message>
       <source>Allowlist whole word</source>
-      <translation type="unfinished" />
+      <translation>Слово целиком списка разрешённых</translation>
     </message>
     <message>
       <source>Allowlist regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>Regex списка разрешённых игнорировать регистр</translation>
     </message>
     <message>
       <source>Text or regex to keep unredacted</source>
-      <translation type="unfinished" />
+      <translation>Текст или regex, который не нужно маскировать</translation>
     </message>
     <message>
       <source>Allowlist entry is very broad</source>
-      <translation type="unfinished" />
+      <translation>Запись в списке разрешённых слишком широкая</translation>
     </message>
     <message>
       <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
-      <translation type="unfinished" />
+      <translation>Эта запись может подавить маскирование многих секретов или больших частей промптов. Вы уверены, что хотите её добавить?</translation>
     </message>
     <message>
       <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation type="unfinished" />
+      <translation>Замаскировано (%1) и в списке разрешённых (%2)</translation>
     </message>
   </context>
   <context>

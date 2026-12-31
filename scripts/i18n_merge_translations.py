@@ -165,25 +165,28 @@ def update_ts_linux_tr(ts_path: Path, mapping: dict[str, str]) -> None:
         return
     tree = ET.parse(ts_path)
     root = tree.getroot()
-    remaining = dict(mapping)
+    found = set()
     for ctx in root.findall("context"):
         for msg in ctx.findall("message"):
             src = msg.findtext("source") or ""
-            if src in remaining:
+            if src in mapping:
+                found.add(src)
                 tr = msg.find("translation")
                 if tr is None:
                     tr = ET.SubElement(msg, "translation")
-                tr.text = remaining.pop(src)
+                tr.text = mapping[src]
                 tr.attrib.pop("type", None)
-    if remaining:
-        raise ValueError(f"Linux Qt source strings not found in {ts_path.name}: {list(remaining)[:5]}")
+    missing = set(mapping) - found
+    if missing:
+        raise ValueError(f"Linux Qt source strings not found in {ts_path.name}: {list(missing)[:5]}")
     ET.indent(tree)
     tree.write(ts_path, encoding="utf-8", xml_declaration=True)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--in", dest="in_dir", required=True, help="Folder of returned <tag>.json files")
+    ap.add_argument("--in", dest="in_dir", required=True,
+                    help="Folder of <tag>.json files or a combined JSON file {tag: payload}")
     ap.add_argument("--root", default=str(REPO_DEFAULT), help="Repository root")
     ap.add_argument("--skip-qt-sync", action="store_true",
                     help="Do not run sync_ts.py (for tests on minimal fixture trees)")

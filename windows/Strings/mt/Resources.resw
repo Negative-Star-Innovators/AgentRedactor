@@ -761,4 +761,256 @@ Kanal: {5} | Pakkett: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>It-test tal-prompt ma jistax ikun vojt. Uża "Irrisettja għad-default" biex tirrestawra l-prompt default.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Ma setax jiġi ssejvjat il-prompt. Il-magna ma aċċettatx l-aġġornament.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Il-profil ma setax jiġi ssejvjat għax il-magna ta' Agent Redactor mhix qed tirrispondi. Agħlaq u erġa' iftaħ Agent Redactor, imbagħad erġa' pprova.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proxy</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Regoli</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>Sejbien tal-IA</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Attività</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Is-settings japplikaw għall-profil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Integrat</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Personalizzat</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Użat minn {0} profili</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} regoli</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Regola mneħħija (Irrisettja għall-default jirrestawra r-regoli integrati)</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Pakketti</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Lista ta' permessi</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Attivati ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Pakketti diżattivati ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Pakkett ġdid</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Importa...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Esporta...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Fittex pakketti jew regoli</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Żid mal-pakkett: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Isem</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Mudell / kelma ewlenija</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Għażliet</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Isem (fakultattiv)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(bla isem)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Kelma ewlenija</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Kelma sħiħa</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Injora l-ittri kbar/żgħar</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Sensittiv għall-ittri kbar/żgħar</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Mexxi 'l fuq</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Mexxi 'l isfel</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Semmi mill-ġdid</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Ħassar il-pakkett</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Idduplika bħala pakkett personalizzat</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Tħassar il-pakkett tar-regoli?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Dan iħassar il-pakkett u r-regoli tiegħu għall-profili kollha li jużawh. Dan ma jistax jitreġġa' lura.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Pakkett ġdid ta' regoli</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Semmi l-pakkett mill-ġdid</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Isem il-pakkett</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Deskrizzjoni (fakultattiva)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Din ir-regola hija ssettjata individwalment għal dan il-profil.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Importa pakkett ta' regoli</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Timporta l-pakkett "{0}" ({1} regoli)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Attiva għall-profil: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Importa bħala kopja ġdida</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Ibdel il-pakkett personalizzat eżistenti ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Pakkett integrat ma jistax jiġi mibdul permezz tal-importazzjoni. Jista' jiġi importat bħala kopja personalizzata li tista' tiġi editjata.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Il-pakkett ma setax jiġi importat</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Fajl tal-pakkett mhux validu</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Pakkett esportat lejn {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Il-valuri fil-lista ta' permessi qatt ma jinħbew, anki meta regola jew il-mudell tal-IA jaqbel magħhom. Il-lista ta' permessi hija skont il-profil.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Jekk valur fil-lista ta' permessi huwa parti minn tqabbil akbar (pereżempju indirizz tal-email), dak it-tqabbil akbar kollu jinżamm.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Attiva l-lista ta' permessi għal dan il-profil</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Il-lista ta' permessi bħalissa hija mitfija għal dan il-profil.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Test jew regex biex jinżamm mhux moħbi</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Nota (fakultattiva)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Entrata wiesgħa fil-lista ta' permessi</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Din l-entrata hija qasira ħafna jew taqbel ma' sekwenzi qosra komuni u tista' twaqqaf ħafna affarijiet milli jinħbew. Żidha xorta waħda?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Ittestja r-regoli</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Waħħal test ta' eżempju biex tittestja r-regoli u l-lista ta' permessi (xejn ma jintbagħat fuq in-netwerk)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Inkludi s-sejbiet tal-mudell tal-IA</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Mexxi t-test</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Previżjoni moħbija</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Moħbi</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Miżmum mil-lista ta' permessi</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Armi</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Issejvja</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Bidliet mhux issejvjati</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Għandek bidliet mhux issejvjati fis-settings tal-proxy jew tal-prompt. Tissejvjahom qabel ma taqleb il-profil?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Żid pakketti integrati</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Żid regola</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Regoli personalizzati</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Disponibbli biex jiżdiedu</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Kollha</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Miżjud</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Il-pakketti integrati kollha diġà ġew miżjuda.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Attiva għall-profil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Pakketti integrati miżjuda.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Dan ineħħi l-pakkett integrat mill-profili kollha. Tista' terġa' żżidu fi kwalunkwe ħin b'Żid pakketti integrati.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Ġdid</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Importa</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Esporta</value>
+  </data>
 </root>

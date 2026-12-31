@@ -761,4 +761,256 @@ Canal: {5} | Pacote: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>O texto do prompt não pode ficar vazio. Use "Redefinir para o padrão" para restaurar o prompt padrão.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Não foi possível salvar o prompt. O mecanismo não aceitou a atualização.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Não foi possível salvar o perfil porque o mecanismo do Agent Redactor não está respondendo. Feche e reabra o Agent Redactor e tente novamente.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proxy</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Regras</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>Deteção de IA</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Atividade</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>As definições aplicam-se ao perfil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Integrado</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Utilizado por {0} perfis</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} regras</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Regra removida (Repor predefinições restaura as regras integradas)</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Pacotes</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Lista de permissões</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Ativados ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Pacotes desativados ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Novo pacote</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Importar...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Exportar...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Pesquisar pacotes ou regras</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Adicionar ao pacote: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Padrão / palavra-chave</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Opções</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Nome (opcional)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(sem nome)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Palavra-chave</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Palavra inteira</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Ignorar maiúsculas/minúsculas</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Sensível a maiúsculas/minúsculas</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Mover para cima</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Mover para baixo</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Mudar nome</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Eliminar pacote</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Duplicar como pacote personalizado</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Eliminar pacote de regras?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Isto elimina o pacote e as respetivas regras para todos os perfis que o utilizam. Esta ação não pode ser anulada.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Novo pacote de regras</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Mudar nome do pacote</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Nome do pacote</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Descrição (opcional)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Esta regra está definida individualmente para este perfil.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Importar pacote de regras</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Importar o pacote "{0}" ({1} regras)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Ativar para o perfil: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Importar como uma nova cópia</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Substituir pacote personalizado existente ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Um pacote integrado não pode ser substituído por importação. Pode ser importado como uma cópia personalizada editável.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Não foi possível importar o pacote</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Ficheiro de pacote inválido</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Pacote exportado para {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Os valores na lista de permissões nunca são ocultados, mesmo quando uma regra ou o modelo de IA corresponde a eles. A lista de permissões é por perfil.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Se um valor permitido fizer parte de uma correspondência maior (por exemplo, um endereço de e-mail), toda essa correspondência maior é mantida.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Ativar lista de permissões para este perfil</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>A lista de permissões está atualmente desativada para este perfil.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Texto ou regex a manter sem ocultação</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Nota (opcional)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Entrada abrangente na lista de permissões</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Esta entrada é muito curta ou corresponde a cadeias curtas comuns e pode impedir a ocultação de muitos dados. Adicionar mesmo assim?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Testar regras</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Cole texto de exemplo para testar regras e a lista de permissões (nada é enviado pela rede)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Incluir deteções do modelo de IA</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Executar teste</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Pré-visualização ocultada</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Ocultado</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Mantido pela lista de permissões</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Rejeitar</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Alterações não guardadas</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Tem alterações não guardadas nas definições de proxy ou de comando. Guardá-las antes de mudar de perfil?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Adicionar pacotes integrados</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Adicionar regra</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Regras personalizadas</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Disponíveis para adicionar</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Adicionado</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Todos os pacotes integrados já foram adicionados.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Ativar para o perfil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Pacotes integrados adicionados.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Isto remove o pacote integrado de todos os perfis. Pode voltar a adicioná-lo a qualquer momento com Adicionar pacotes integrados.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Perfil: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Importar</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
 </root>

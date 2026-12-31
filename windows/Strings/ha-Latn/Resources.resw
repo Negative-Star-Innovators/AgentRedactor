@@ -761,4 +761,256 @@ Tasha: {5} | Kunshi: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Rubutun umarni ba zai iya zama fanko ba. Yi amfani da "Sake saita zuwa tsoho" don dawo da umarnin tsoho.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Ba a iya ajiye umarnin ba. Injin bai karɓi sabuntawar ba.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Ba a iya ajiye bayanan martabar ba saboda injin Agent Redactor ba ya amsawa. Rufe ka sake buɗe Agent Redactor, sannan ka sake gwadawa."</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Wakilin sadarwa</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Dokoki</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>Gano na AI</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Ayyuka</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Saituna sun shafi bayanin martaba: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Na asali</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Na musamman</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Bayanin martaba {0} ke amfani da shi</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>Dokoki {0}</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>An cire doka (Sake saitawa zuwa tsoho yana dawo da dokokin asali)</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Fakiti</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Jerin izini</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>An kunna ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Fakitin da aka kashe ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Sabon fakiti</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Shigo da...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Fitar da...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Bincika fakiti ko dokoki</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Ƙara zuwa fakiti: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Nau'i</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Suna</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Tsari / kalmar bincike</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Zaɓuɓɓuka</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Suna (na zaɓi)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(marar suna)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Kalmar bincike</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Cikakkiyar kalma</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Yi watsi da girman haruffa</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Mai kula da girman haruffa</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Matsa sama</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Matsa ƙasa</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Sake suna</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Share fakiti</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Kwafa a matsayin fakiti na musamman</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>A share fakitin dokoki?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Wannan yana share fakitin da dokokinsa ga duk bayanan martabar da ke amfani da shi. Ba za a iya dawo da wannan ba.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Sabon fakitin dokoki</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Sake sunan fakiti</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Sunan fakiti</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Bayani (na zaɓi)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>An saita wannan dokar daban ga wannan bayanin martabar.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Shigo da fakitin dokoki</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>A shigo da fakiti "{0}" (dokoki {1})?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Kunna don bayanin martaba: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Shigo da shi a matsayin sabon kwafi</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Sauya fakitin musamman da ke akwai ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Ba za a iya sauya fakitin asali ta hanyar shigowa ba. Ana iya shigo da shi a matsayin kwafin musamman da za a iya gyarawa.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Ba a iya shigo da fakitin ba</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Fayil ɗin fakiti mara inganci</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>An fitar da fakiti zuwa {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Ba a taɓa ɓoye ƙimomin da ke cikin jerin izini ba, ko da kuwa doka ko samfurin AI ya dace da su. Jerin izini na kowane bayanin martaba ne.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Idan ƙimar da aka ba da izini tana cikin wani babban daidaito (misali adireshin imel), za a riƙe dukkan wannan babban daidaiton.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Kunna jerin izini don wannan bayanin martabar</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>A halin yanzu an kashe jerin izini don wannan bayanin martabar.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Rubutu ko regex da za a bari ba tare da ɓoyewa ba</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Bayanin kula (na zaɓi)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Shigarwar jerin izini mai faɗi sosai</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Wannan shigarwar tana da gajarta sosai ko kuma tana dacewa da gajerun jimlolin yau da kullun kuma tana iya hana ɓoye abubuwa da yawa. A ƙara ta duk da haka?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Gwada dokoki</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Manna rubutun samfuri don gwada dokoki da jerin izini (ba a aika komai ta hanyar sadarwa)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Haɗa da gano samfurin AI</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Gudanar da gwaji</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Samfurin abin da aka ɓoye</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>An ɓoye</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>An riƙe ta jerin izini</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Yar</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Ajiye</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Canje-canjen da ba a ajiye ba</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Kana da canje-canjen da ba a ajiye ba a saitunan wakili ko umarni. A ajiye su kafin sauya bayanin martaba?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Ƙara fakitin asali</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Ƙara doka</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Dokoki na musamman</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Akwai don ƙarawa</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Duka</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>An ƙara</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>An riga an ƙara dukkan fakitin asali.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Kunna don bayanin martaba: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>An ƙara fakitin asali.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Wannan yana cire fakitin asali daga duk bayanan martaba. Za ka iya sake ƙara shi kowane lokaci ta amfani da Ƙara fakitin asali.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Bayanin martaba: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Sabo</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Shigo</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Fitar</value>
+  </data>
 </root>

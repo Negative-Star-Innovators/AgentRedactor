@@ -761,4 +761,256 @@ OS: {2} {3} | สถาปัตยกรรม: {4}
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>ข้อความพรอมต์ต้องไม่ว่างเปล่า ใช้ "รีเซ็ตเป็นค่าเริ่มต้น" เพื่อกู้คืนพรอมต์เริ่มต้น</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>ไม่สามารถบันทึกพรอมต์ได้ เอ็นจินไม่ยอมรับการอัปเดต</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>ไม่สามารถบันทึกโปรไฟล์ได้เนื่องจากเอ็นจินของ Agent Redactor ไม่ตอบสนอง ปิดแล้วเปิด Agent Redactor ใหม่อีกครั้ง จากนั้นลองอีกครั้ง</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>พร็อกซี</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>กฎ</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>การตรวจจับด้วย AI</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>กิจกรรม</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>การตั้งค่าใช้กับโปรไฟล์: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>ในตัว</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>กำหนดเอง</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>ใช้งานโดย {0} โปรไฟล์</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} กฎ</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>ลบกฎแล้ว (รีเซ็ตเป็นค่าเริ่มต้นจะกู้คืนกฎในตัว)</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>แพ็กเกจ</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>รายการที่อนุญาต</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>เปิดใช้งานแล้ว ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>แพ็กเกจที่ปิดใช้งาน ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>แพ็กเกจใหม่</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>นำเข้า...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>ส่งออก...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>ค้นหาแพ็กเกจหรือกฎ</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>เพิ่มไปยังแพ็กเกจ: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>ประเภท</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>รูปแบบ / คำสำคัญ</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>ตัวเลือก</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>ชื่อ (ไม่บังคับ)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(ไม่มีชื่อ)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>คำสำคัญ</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>ทั้งคำ</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>ไม่สนตัวพิมพ์เล็ก/ใหญ่</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>ตรงตามตัวพิมพ์เล็ก/ใหญ่</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>เลื่อนขึ้น</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>เลื่อนลง</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>เปลี่ยนชื่อ</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>ลบแพ็กเกจ</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>ทำสำเนาเป็นแพ็กเกจกำหนดเอง</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>ลบแพ็กเกจกฎหรือไม่?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>การดำเนินการนี้จะลบแพ็กเกจและกฎในแพ็กเกจสำหรับทุกโปรไฟล์ที่ใช้งานอยู่ และไม่สามารถเลิกทำได้</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>แพ็กเกจกฎใหม่</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>เปลี่ยนชื่อแพ็กเกจ</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>ชื่อแพ็กเกจ</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>คำอธิบาย (ไม่บังคับ)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>กฎนี้ถูกตั้งค่าเฉพาะสำหรับโปรไฟล์นี้</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>นำเข้าแพ็กเกจกฎ</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>นำเข้าแพ็กเกจ "{0}" ({1} กฎ) หรือไม่?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>เปิดใช้งานสำหรับโปรไฟล์: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>นำเข้าเป็นสำเนาใหม่</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>แทนที่แพ็กเกจกำหนดเองที่มีอยู่ ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>ไม่สามารถแทนที่แพ็กเกจในตัวด้วยการนำเข้าได้ แต่สามารถนำเข้าเป็นสำเนากำหนดเองที่แก้ไขได้</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>ไม่สามารถนำเข้าแพ็กเกจได้</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>ไฟล์แพ็กเกจไม่ถูกต้อง</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>ส่งออกแพ็กเกจไปยัง {0} แล้ว</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>ค่าในรายการที่อนุญาตจะไม่ถูกปกปิดเลย แม้ว่ากฎหรือโมเดล AI จะตรวจจับตรงกัน รายการที่อนุญาตจะแยกตามโปรไฟล์</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>หากค่าที่อนุญาตเป็นส่วนหนึ่งของการจับคู่ที่ใหญ่กว่า (เช่น ที่อยู่อีเมล) ระบบจะคงการจับคู่ที่ใหญ่กว่านั้นไว้ทั้งหมด</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>เปิดใช้งานรายการที่อนุญาตสำหรับโปรไฟล์นี้</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>ขณะนี้รายการที่อนุญาตปิดอยู่สำหรับโปรไฟล์นี้</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>ข้อความหรือ regex ที่ต้องการคงไว้โดยไม่ปกปิด</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>หมายเหตุ (ไม่บังคับ)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>รายการที่อนุญาตมีความกว้างเกินไป</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>รายการนี้สั้นมากหรือตรงกับสตริงสั้นที่ใช้บ่อย และอาจทำให้ข้อมูลจำนวนมากไม่ถูกปกปิด ยังคงเพิ่มหรือไม่?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>ทดสอบกฎ</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>วางข้อความตัวอย่างเพื่อทดสอบกฎและรายการที่อนุญาต (ไม่มีการส่งข้อมูลผ่านเครือข่าย)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>รวมการตรวจจับของโมเดล AI</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>เริ่มทดสอบ</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>ตัวอย่างที่ปกปิดแล้ว</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>ปกปิดแล้ว</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>คงไว้ตามรายการที่อนุญาต</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>ละทิ้ง</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>การเปลี่ยนแปลงที่ยังไม่ได้บันทึก</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>คุณมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึกในการตั้งค่าพร็อกซีหรือพรอมต์ บันทึกก่อนเปลี่ยนโปรไฟล์หรือไม่?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>เพิ่มแพ็กเกจในตัว</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>เพิ่มกฎ</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>กฎกำหนดเอง</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>พร้อมให้เพิ่ม</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>เพิ่มแล้ว</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>เพิ่มแพ็กเกจในตัวทั้งหมดแล้ว</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>เปิดใช้งานสำหรับโปรไฟล์: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>เพิ่มแพ็กเกจในตัวแล้ว</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>การดำเนินการนี้จะลบแพ็กเกจในตัวออกจากทุกโปรไฟล์ คุณสามารถเพิ่มกลับได้ทุกเมื่อด้วย เพิ่มแพ็กเกจในตัว</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>โปรไฟล์: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>ใหม่</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>นำเข้า</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>ส่งออก</value>
+  </data>
 </root>

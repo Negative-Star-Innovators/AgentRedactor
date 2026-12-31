@@ -8,6 +8,214 @@
       "name": "Financial Cards & IBAN",
       "description": "Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97.",
       "default": true
+    },
+    "af": {
+      "name": "Finansiële kaarte en IBAN",
+      "description": "Betaalkaartnommers geverifieer deur Luhn-kontrolesom en IBAN-rekeningnommers geverifieer deur mod-97."
+    },
+    "ar": {
+      "name": "البطاقات المالية وIBAN",
+      "description": "أرقام بطاقات الدفع المتحقّق منها بمجموع التحقق Luhn وأرقام حسابات IBAN المتحقّق منها بـ mod-97."
+    },
+    "az-Latn": {
+      "name": "Maliyyə Kartları və IBAN",
+      "description": "Luhn yoxlama cəmi ilə təsdiqlənən ödəniş kartı nömrələri və mod-97 ilə təsdiqlənən IBAN hesab nömrələri."
+    },
+    "bg": {
+      "name": "Финансови карти и IBAN",
+      "description": "Номера на платежни карти, проверени чрез контролна сума на Luhn, и номера на сметки IBAN, проверени чрез mod-97."
+    },
+    "cs": {
+      "name": "Platební karty a IBAN",
+      "description": "Čísla platebních karet ověřená kontrolním součtem Luhn a čísla účtů IBAN ověřená pomocí mod-97."
+    },
+    "da": {
+      "name": "Betalingskort og IBAN",
+      "description": "Betalingskortnumre verificeret med Luhn-kontrolsum og IBAN-kontonumre verificeret med mod-97."
+    },
+    "de": {
+      "name": "Zahlungskarten & IBAN",
+      "description": "Durch Luhn-Prüfsumme verifizierte Zahlungskartennummern und durch mod-97 verifizierte IBAN-Kontonummern."
+    },
+    "el": {
+      "name": "Κάρτες πληρωμών & IBAN",
+      "description": "Αριθμοί καρτών πληρωμής επαληθευμένοι με άθροισμα ελέγχου Luhn και αριθμοί λογαριασμών IBAN επαληθευμένοι με mod-97."
+    },
+    "es": {
+      "name": "Tarjetas Financieras e IBAN",
+      "description": "Números de tarjetas de pago verificados mediante suma de comprobación Luhn y números de cuenta IBAN verificados mediante mod-97."
+    },
+    "et": {
+      "name": "Maksekaardid ja IBAN",
+      "description": "Luhni kontrollsummaga kontrollitud maksekaardinumbrid ja mod-97 kontrollitud IBAN-kontonumbrid."
+    },
+    "fi": {
+      "name": "Maksukortit ja IBAN",
+      "description": "Luhn-tarkistussummalla varmistetut maksukorttinumerot ja mod-97-varmistetut IBAN-tilinumerot."
+    },
+    "fil": {
+      "name": "Mga Card sa Pananalapi at IBAN",
+      "description": "Mga numero ng card sa pagbabayad na naberipika ng Luhn checksum at mga numero ng IBAN account na naberipika ng mod-97."
+    },
+    "fr": {
+      "name": "Cartes Bancaires et IBAN",
+      "description": "Numéros de cartes de paiement vérifiés par somme de contrôle Luhn et numéros de comptes IBAN vérifiés par mod-97."
+    },
+    "ha-Latn": {
+      "name": "Katunan Kuɗi da IBAN",
+      "description": "Lambobin katin biyan kuɗi da aka tabbatar ta Luhn da lambobin asusun IBAN da aka tabbatar ta mod-97."
+    },
+    "he": {
+      "name": "כרטיסי אשראי ו-IBAN",
+      "description": "מספרי כרטיסי תשלום המאומתים בסיכום ביקורת Luhn ומספרי חשבון IBAN המאומתים ב-mod-97."
+    },
+    "hi": {
+      "name": "वित्तीय कार्ड और IBAN",
+      "description": "Luhn चेकसम द्वारा सत्यापित भुगतान कार्ड नंबर और mod-97 द्वारा सत्यापित IBAN खाता संख्याएँ।"
+    },
+    "hr": {
+      "name": "Financijske kartice i IBAN",
+      "description": "Brojevi platnih kartica provjereni Luhnovim kontrolnim zbrojem i IBAN brojevi računa provjereni putem mod-97."
+    },
+    "hu": {
+      "name": "Bankkártyák és IBAN",
+      "description": "Luhn-ellenőrző összeggel ellenőrzött fizetési kártyaszámok és mod-97-tel ellenőrzött IBAN-számlaszámok."
+    },
+    "hy": {
+      "name": "Ֆինանսական քարտեր և IBAN",
+      "description": "Luhn ստուգիչ գումարով հաստատված վճարային քարտերի համարներ և mod-97-ով հաստատված IBAN հաշվեհամարներ:"
+    },
+    "id": {
+      "name": "Kartu Keuangan & IBAN",
+      "description": "Nomor kartu pembayaran yang diverifikasi checksum Luhn dan nomor rekening IBAN yang diverifikasi mod-97."
+    },
+    "ig-NG": {
+      "name": "Kaadị Ego na IBAN",
+      "description": "Nọmba kaadị ịkwụ ụgwọ e ji Luhn nyochaa na nọmba akaụntụ IBAN e ji mod-97 nyochaa."
+    },
+    "is": {
+      "name": "Greiðslukort og IBAN",
+      "description": "Greiðslukortanúmer staðfest með Luhn-gátsummu og IBAN-reikningsnúmer staðfest með mod-97."
+    },
+    "it": {
+      "name": "Carte Finanziarie e IBAN",
+      "description": "Numeri di carte di pagamento verificati tramite checksum Luhn e numeri di conto IBAN verificati tramite mod-97."
+    },
+    "ja": {
+      "name": "クレジットカード・IBAN",
+      "description": "Luhn チェックサムで検証された決済カード番号と mod-97 で検証された IBAN 口座番号。"
+    },
+    "ka": {
+      "name": "ფინანსური ბარათები და IBAN",
+      "description": "Luhn-ის საკონტროლო ჯამით შემოწმებული საგადახდო ბარათების ნომრები და mod-97-ით შემოწმებული IBAN ანგარიშის ნომრები."
+    },
+    "kk": {
+      "name": "Қаржы карталары және IBAN",
+      "description": "Luhn тексеру қосындысымен расталған төлем карталарының нөмірлері және mod-97 арқылы расталған IBAN шот нөмірлері."
+    },
+    "ko": {
+      "name": "결제 카드 및 IBAN",
+      "description": "Luhn 체크섬으로 검증된 결제 카드 번호와 mod-97로 검증된 IBAN 계좌 번호입니다."
+    },
+    "lb": {
+      "name": "Finanzkaarten & IBAN",
+      "description": "Bezuelkaartennummeren iwwerpréift mat Luhn-Prüfzomm an IBAN-Kontonummeren iwwerpréift mat mod-97."
+    },
+    "lt": {
+      "name": "Finansinės kortelės ir IBAN",
+      "description": "Luhn kontroline suma patikrinti mokėjimo kortelių numeriai ir mod-97 patikrinti IBAN sąskaitų numeriai."
+    },
+    "lv": {
+      "name": "Finanšu kartes un IBAN",
+      "description": "Maksājumu karšu numuri, kas verificēti ar Luhn kontrolsummu, un IBAN kontu numuri, kas verificēti ar mod-97."
+    },
+    "ms": {
+      "name": "Kad Kewangan & IBAN",
+      "description": "Nombor kad pembayaran yang disahkan oleh hasil tambah semak Luhn dan nombor akaun IBAN yang disahkan oleh mod-97."
+    },
+    "mt": {
+      "name": "Karti Finanzjarji u IBAN",
+      "description": "Numri ta' karti tal-ħlas ivverifikati permezz ta' checksum Luhn u numri tal-kont IBAN ivverifikati permezz ta' mod-97."
+    },
+    "nb": {
+      "name": "Finanskort og IBAN",
+      "description": "Betalingskortnumre verifisert med Luhn-kontrollsum og IBAN-kontonumre verifisert med mod-97."
+    },
+    "nl": {
+      "name": "Betaalkaarten & IBAN",
+      "description": "Betaalkaartnummers geverifieerd via Luhn-controlesom en IBAN-rekeningnummers geverifieerd via mod-97."
+    },
+    "pl": {
+      "name": "Karty płatnicze i IBAN",
+      "description": "Numery kart płatniczych weryfikowane sumą kontrolną Luhn oraz numery rachunków IBAN weryfikowane algorytmem mod-97."
+    },
+    "pt": {
+      "name": "Cartões Financeiros e IBAN",
+      "description": "Números de cartões de pagamento verificados pela soma de controlo Luhn e números de conta IBAN verificados por mod-97."
+    },
+    "ro": {
+      "name": "Carduri Financiare și IBAN",
+      "description": "Numere de carduri de plată verificate prin suma de control Luhn și numere de cont IBAN verificate prin mod-97."
+    },
+    "ru": {
+      "name": "Платёжные карты и IBAN",
+      "description": "Номера платёжных карт с проверкой контрольной суммы Luhn и номера счетов IBAN с проверкой mod-97."
+    },
+    "sk": {
+      "name": "Platobné karty a IBAN",
+      "description": "Čísla platobných kariet overené kontrolným súčtom Luhn a čísla účtov IBAN overené pomocou mod-97."
+    },
+    "sl": {
+      "name": "Finančne kartice in IBAN",
+      "description": "Številke plačilnih kartic, preverjene z Luhnovo kontrolno vsoto, in številke računov IBAN, preverjene z mod-97."
+    },
+    "sq": {
+      "name": "Kartat Financiare dhe IBAN",
+      "description": "Numra kartash pagese të verifikuar me shumën kontrolluese Luhn dhe numra llogarish IBAN të verifikuar me mod-97."
+    },
+    "sr-Latn": {
+      "name": "Finansijske kartice i IBAN",
+      "description": "Brojevi platnih kartica provereni Luhn kontrolnim zbirom i IBAN brojevi računa provereni pomoću mod-97."
+    },
+    "sv": {
+      "name": "Betalkort och IBAN",
+      "description": "Betalkortsnummer verifierade med Luhn-kontrollsumma och IBAN-kontonummer verifierade med mod-97."
+    },
+    "sw": {
+      "name": "Kadi za Kifedha na IBAN",
+      "description": "Nambari za kadi za malipo zilizothibitishwa kwa Luhn na nambari za akaunti za IBAN zilizothibitishwa kwa mod-97."
+    },
+    "ta": {
+      "name": "நிதி அட்டைகள் மற்றும் IBAN",
+      "description": "Luhn சரிபார்ப்புத் தொகையால் சரிபார்க்கப்பட்ட கட்டண அட்டை எண்கள் மற்றும் mod-97 ஆல் சரிபார்க்கப்பட்ட IBAN கணக்கு எண்கள்."
+    },
+    "th": {
+      "name": "บัตรการเงินและ IBAN",
+      "description": "หมายเลขบัตรชำระเงินที่ตรวจสอบด้วยผลรวมตรวจสอบ Luhn และหมายเลขบัญชี IBAN ที่ตรวจสอบด้วย mod-97"
+    },
+    "tr": {
+      "name": "Finansal Kartlar ve IBAN",
+      "description": "Luhn sağlama toplamı ile doğrulanan ödeme kartı numaraları ve mod-97 ile doğrulanan IBAN hesap numaraları."
+    },
+    "uk": {
+      "name": "Фінансові картки та IBAN",
+      "description": "Номери платіжних карток, перевірені контрольною сумою Luhn, та номери рахунків IBAN, перевірені за mod-97."
+    },
+    "ur": {
+      "name": "مالیاتی کارڈز اور IBAN",
+      "description": "Luhn چیک سم سے تصدیق شدہ ادائیگی کارڈ نمبرز اور mod-97 سے تصدیق شدہ IBAN اکاؤنٹ نمبرز۔"
+    },
+    "vi": {
+      "name": "Thẻ tài chính & IBAN",
+      "description": "Số thẻ thanh toán được xác minh bằng tổng kiểm tra Luhn và số tài khoản IBAN được xác minh bằng mod-97."
+    },
+    "zh-CN": {
+      "name": "金融卡号与 IBAN",
+      "description": "通过 Luhn 校验和验证的银行卡号以及通过 mod-97 验证的 IBAN 账号。"
+    },
+    "zh-TW": {
+      "name": "金融卡與 IBAN",
+      "description": "透過 Luhn 檢查碼驗證的付款卡號與透過 mod-97 驗證的 IBAN 帳號。"
     }
   },
   "regex_dialect": "ecmascript",
@@ -22,6 +230,162 @@
         "en": {
           "name": "Payment Card (unseparated, Luhn checked)",
           "default": true
+        },
+        "af": {
+          "name": "Betaalkaart (ongeskei, Luhn-gekontroleer)"
+        },
+        "ar": {
+          "name": "بطاقة دفع (بدون فواصل، تحقّق Luhn)"
+        },
+        "az-Latn": {
+          "name": "Ödəniş Kartı (ayrılmamış, Luhn yoxlanılmış)"
+        },
+        "bg": {
+          "name": "Платежна карта (без разделители, проверка Luhn)"
+        },
+        "cs": {
+          "name": "Platební karta (bez oddělovačů, ověření Luhn)"
+        },
+        "da": {
+          "name": "Betalingskort (sammenhængende, Luhn-kontrolleret)"
+        },
+        "de": {
+          "name": "Zahlungskarte (ohne Trennzeichen, Luhn-geprüft)"
+        },
+        "el": {
+          "name": "Κάρτα πληρωμής (χωρίς διαχωριστικά, έλεγχος Luhn)"
+        },
+        "es": {
+          "name": "Tarjeta de pago (sin separadores, verificación Luhn)"
+        },
+        "et": {
+          "name": "Maksekaart (eraldajateta, Luhn-kontrollitud)"
+        },
+        "fi": {
+          "name": "Maksukortti (erottamaton, Luhn-tarkistettu)"
+        },
+        "fil": {
+          "name": "Card sa Pagbabayad (walang paghihiwalay, nasuri ng Luhn)"
+        },
+        "fr": {
+          "name": "Carte de paiement (sans séparateur, contrôle Luhn)"
+        },
+        "ha-Latn": {
+          "name": "Katin Biyan Kuɗi (ba a raba ba, an duba ta Luhn)"
+        },
+        "he": {
+          "name": "כרטיס תשלום (ללא מפרידים, בדיקת Luhn)"
+        },
+        "hi": {
+          "name": "भुगतान कार्ड (बिना विभाजक, Luhn जाँच)"
+        },
+        "hr": {
+          "name": "Platna kartica (bez razdjelnika, Luhn provjera)"
+        },
+        "hu": {
+          "name": "Fizetési kártya (elválasztók nélkül, Luhn-ellenőrzött)"
+        },
+        "hy": {
+          "name": "Վճարային քարտ (առանց բաժանիչների, Luhn ստուգում)"
+        },
+        "id": {
+          "name": "Kartu Pembayaran (tanpa pemisah, periksa Luhn)"
+        },
+        "ig-NG": {
+          "name": "Kaadị Ịkwụ Ụgwọ (enweghị nkewa, nyocha Luhn)"
+        },
+        "is": {
+          "name": "Greiðslukort (án skilgreina, Luhn-athugað)"
+        },
+        "it": {
+          "name": "Carta di pagamento (senza separatori, controllo Luhn)"
+        },
+        "ja": {
+          "name": "決済カード（区切りなし・Luhn検証）"
+        },
+        "ka": {
+          "name": "საგადახდო ბარათი (გამყოფების გარეშე, Luhn შემოწმება)"
+        },
+        "kk": {
+          "name": "Төлем картасы (бөлгішсіз, Luhn тексерілген)"
+        },
+        "ko": {
+          "name": "결제 카드(구분자 없음, Luhn 검증)"
+        },
+        "lb": {
+          "name": "Bezuelkaart (ouni Trennzeechen, Luhn-gepréift)"
+        },
+        "lt": {
+          "name": "Mokėjimo kortelė (be skirtukų, Luhn patikra)"
+        },
+        "lv": {
+          "name": "Maksājuma karte (bez atdalītājiem, Luhn pārbaude)"
+        },
+        "ms": {
+          "name": "Kad Pembayaran (tanpa pemisah, semakan Luhn)"
+        },
+        "mt": {
+          "name": "Karta tal-Ħlas (mingħajr separaturi, verifika Luhn)"
+        },
+        "nb": {
+          "name": "Betalingskort (sammenhengende, Luhn-kontrollert)"
+        },
+        "nl": {
+          "name": "Betaalkaart (zonder scheidingstekens, Luhn-gecontroleerd)"
+        },
+        "pl": {
+          "name": "Karta płatnicza (bez separatorów, kontrola Luhn)"
+        },
+        "pt": {
+          "name": "Cartão de pagamento (sem separadores, verificação Luhn)"
+        },
+        "ro": {
+          "name": "Card de plată (fără separatori, verificare Luhn)"
+        },
+        "ru": {
+          "name": "Платёжная карта (без разделителей, проверка Luhn)"
+        },
+        "sk": {
+          "name": "Platobná karta (bez oddeľovačov, overenie Luhn)"
+        },
+        "sl": {
+          "name": "Plačilna kartica (brez ločil, Luhn preverjanje)"
+        },
+        "sq": {
+          "name": "Kartë pagese (pa ndarës, kontroll Luhn)"
+        },
+        "sr-Latn": {
+          "name": "Platna kartica (bez razdelnika, Luhn provera)"
+        },
+        "sv": {
+          "name": "Betalkort (utan avgränsare, Luhn-kontrollerat)"
+        },
+        "sw": {
+          "name": "Kadi ya Malipo (bila vitenganishi, ukaguzi wa Luhn)"
+        },
+        "ta": {
+          "name": "கட்டண அட்டை (பிரிப்பான் இல்லை, Luhn சரிபார்ப்பு)"
+        },
+        "th": {
+          "name": "บัตรชำระเงิน (ไม่มีตัวคั่น, ตรวจ Luhn)"
+        },
+        "tr": {
+          "name": "Ödeme Kartı (ayraçsız, Luhn denetimli)"
+        },
+        "uk": {
+          "name": "Платіжна картка (без роздільників, перевірка Luhn)"
+        },
+        "ur": {
+          "name": "ادائیگی کارڈ (بغیر جدا کار، Luhn جانچ شدہ)"
+        },
+        "vi": {
+          "name": "Thẻ thanh toán (không phân tách, kiểm tra Luhn)"
+        },
+        "zh-CN": {
+          "name": "支付卡号（无分隔符，Luhn 校验）"
+        },
+        "zh-TW": {
+          "name": "付款卡（無分隔符號，Luhn 檢查）"
         }
       },
       "enabled": true,
@@ -36,6 +400,162 @@
         "en": {
           "name": "Payment Card (4x4 grouped, Luhn checked)",
           "default": true
+        },
+        "af": {
+          "name": "Betaalkaart (4x4 gegroepeer, Luhn-gekontroleer)"
+        },
+        "ar": {
+          "name": "بطاقة دفع (مجمّعة 4x4، تحقّق Luhn)"
+        },
+        "az-Latn": {
+          "name": "Ödəniş Kartı (4x4 qruplaşdırılmış, Luhn yoxlanılmış)"
+        },
+        "bg": {
+          "name": "Платежна карта (групирана 4x4, проверка Luhn)"
+        },
+        "cs": {
+          "name": "Platební karta (skupiny 4x4, ověření Luhn)"
+        },
+        "da": {
+          "name": "Betalingskort (4x4-grupperet, Luhn-kontrolleret)"
+        },
+        "de": {
+          "name": "Zahlungskarte (4x4 gruppiert, Luhn-geprüft)"
+        },
+        "el": {
+          "name": "Κάρτα πληρωμής (ομαδοποίηση 4x4, έλεγχος Luhn)"
+        },
+        "es": {
+          "name": "Tarjeta de pago (agrupada 4x4, verificación Luhn)"
+        },
+        "et": {
+          "name": "Maksekaart (4x4 rühmitatud, Luhn-kontrollitud)"
+        },
+        "fi": {
+          "name": "Maksukortti (4x4-ryhmitelty, Luhn-tarkistettu)"
+        },
+        "fil": {
+          "name": "Card sa Pagbabayad (4x4 na nakagrupo, nasuri ng Luhn)"
+        },
+        "fr": {
+          "name": "Carte de paiement (groupée 4x4, contrôle Luhn)"
+        },
+        "ha-Latn": {
+          "name": "Katin Biyan Kuɗi (rukunin 4x4, an duba ta Luhn)"
+        },
+        "he": {
+          "name": "כרטיס תשלום (מקובץ 4x4, בדיקת Luhn)"
+        },
+        "hi": {
+          "name": "भुगतान कार्ड (4x4 समूहीकृत, Luhn जाँच)"
+        },
+        "hr": {
+          "name": "Platna kartica (grupirana 4x4, Luhn provjera)"
+        },
+        "hu": {
+          "name": "Fizetési kártya (4x4 csoportosított, Luhn-ellenőrzött)"
+        },
+        "hy": {
+          "name": "Վճարային քարտ (4x4 խմբավորված, Luhn ստուգում)"
+        },
+        "id": {
+          "name": "Kartu Pembayaran (grup 4x4, periksa Luhn)"
+        },
+        "ig-NG": {
+          "name": "Kaadị Ịkwụ Ụgwọ (nchịkọta 4x4, nyocha Luhn)"
+        },
+        "is": {
+          "name": "Greiðslukort (4x4-hópað, Luhn-athugað)"
+        },
+        "it": {
+          "name": "Carta di pagamento (raggruppata 4x4, controllo Luhn)"
+        },
+        "ja": {
+          "name": "決済カード（4x4区切り・Luhn検証）"
+        },
+        "ka": {
+          "name": "საგადახდო ბარათი (4x4 დაჯგუფებული, Luhn შემოწმება)"
+        },
+        "kk": {
+          "name": "Төлем картасы (4x4 топтастырылған, Luhn тексерілген)"
+        },
+        "ko": {
+          "name": "결제 카드(4x4 그룹, Luhn 검증)"
+        },
+        "lb": {
+          "name": "Bezuelkaart (4x4 gruppéiert, Luhn-gepréift)"
+        },
+        "lt": {
+          "name": "Mokėjimo kortelė (4x4 grupėmis, Luhn patikra)"
+        },
+        "lv": {
+          "name": "Maksājuma karte (4x4 grupēta, Luhn pārbaude)"
+        },
+        "ms": {
+          "name": "Kad Pembayaran (kumpulan 4x4, semakan Luhn)"
+        },
+        "mt": {
+          "name": "Karta tal-Ħlas (raggruppata 4x4, verifika Luhn)"
+        },
+        "nb": {
+          "name": "Betalingskort (4x4-gruppert, Luhn-kontrollert)"
+        },
+        "nl": {
+          "name": "Betaalkaart (4x4 gegroepeerd, Luhn-gecontroleerd)"
+        },
+        "pl": {
+          "name": "Karta płatnicza (grupy 4x4, kontrola Luhn)"
+        },
+        "pt": {
+          "name": "Cartão de pagamento (agrupado 4x4, verificação Luhn)"
+        },
+        "ro": {
+          "name": "Card de plată (grupat 4x4, verificare Luhn)"
+        },
+        "ru": {
+          "name": "Платёжная карта (группы 4x4, проверка Luhn)"
+        },
+        "sk": {
+          "name": "Platobná karta (skupiny 4x4, overenie Luhn)"
+        },
+        "sl": {
+          "name": "Plačilna kartica (skupine 4x4, Luhn preverjanje)"
+        },
+        "sq": {
+          "name": "Kartë pagese (grupim 4x4, kontroll Luhn)"
+        },
+        "sr-Latn": {
+          "name": "Platna kartica (grupisana 4x4, Luhn provera)"
+        },
+        "sv": {
+          "name": "Betalkort (4x4-grupperat, Luhn-kontrollerat)"
+        },
+        "sw": {
+          "name": "Kadi ya Malipo (makundi ya 4x4, ukaguzi wa Luhn)"
+        },
+        "ta": {
+          "name": "கட்டண அட்டை (4x4 தொகுப்பு, Luhn சரிபார்ப்பு)"
+        },
+        "th": {
+          "name": "บัตรชำระเงิน (จัดกลุ่ม 4x4, ตรวจ Luhn)"
+        },
+        "tr": {
+          "name": "Ödeme Kartı (4x4 gruplu, Luhn denetimli)"
+        },
+        "uk": {
+          "name": "Платіжна картка (групування 4x4, перевірка Luhn)"
+        },
+        "ur": {
+          "name": "ادائیگی کارڈ (4x4 گروپ، Luhn جانچ شدہ)"
+        },
+        "vi": {
+          "name": "Thẻ thanh toán (nhóm 4x4, kiểm tra Luhn)"
+        },
+        "zh-CN": {
+          "name": "支付卡号（4x4 分组，Luhn 校验）"
+        },
+        "zh-TW": {
+          "name": "付款卡（4x4 分組，Luhn 檢查）"
         }
       },
       "enabled": true,
@@ -50,6 +570,162 @@
         "en": {
           "name": "Amex Card (4-6-5 grouped, Luhn checked)",
           "default": true
+        },
+        "af": {
+          "name": "Amex-kaart (4-6-5 gegroepeer, Luhn-gekontroleer)"
+        },
+        "ar": {
+          "name": "بطاقة Amex (مجمّعة 4-6-5، تحقّق Luhn)"
+        },
+        "az-Latn": {
+          "name": "Amex Kartı (4-6-5 qruplaşdırılmış, Luhn yoxlanılmış)"
+        },
+        "bg": {
+          "name": "Карта Amex (групирана 4-6-5, проверка Luhn)"
+        },
+        "cs": {
+          "name": "Karta Amex (skupiny 4-6-5, ověření Luhn)"
+        },
+        "da": {
+          "name": "Amex-kort (4-6-5-grupperet, Luhn-kontrolleret)"
+        },
+        "de": {
+          "name": "Amex-Karte (4-6-5 gruppiert, Luhn-geprüft)"
+        },
+        "el": {
+          "name": "Κάρτα Amex (ομαδοποίηση 4-6-5, έλεγχος Luhn)"
+        },
+        "es": {
+          "name": "Tarjeta Amex (agrupada 4-6-5, verificación Luhn)"
+        },
+        "et": {
+          "name": "Amex-kaart (4-6-5 rühmitatud, Luhn-kontrollitud)"
+        },
+        "fi": {
+          "name": "Amex-kortti (4-6-5-ryhmitelty, Luhn-tarkistettu)"
+        },
+        "fil": {
+          "name": "Amex Card (4-6-5 na nakagrupo, nasuri ng Luhn)"
+        },
+        "fr": {
+          "name": "Carte Amex (groupée 4-6-5, contrôle Luhn)"
+        },
+        "ha-Latn": {
+          "name": "Katin Amex (rukunin 4-6-5, an duba ta Luhn)"
+        },
+        "he": {
+          "name": "כרטיס Amex (מקובץ 4-6-5, בדיקת Luhn)"
+        },
+        "hi": {
+          "name": "Amex कार्ड (4-6-5 समूहीकृत, Luhn जाँच)"
+        },
+        "hr": {
+          "name": "Amex kartica (grupirana 4-6-5, Luhn provjera)"
+        },
+        "hu": {
+          "name": "Amex-kártya (4-6-5 csoportosított, Luhn-ellenőrzött)"
+        },
+        "hy": {
+          "name": "Amex քարտ (4-6-5 խմբավորված, Luhn ստուգում)"
+        },
+        "id": {
+          "name": "Kartu Amex (grup 4-6-5, periksa Luhn)"
+        },
+        "ig-NG": {
+          "name": "Kaadị Amex (nchịkọta 4-6-5, nyocha Luhn)"
+        },
+        "is": {
+          "name": "Amex-kort (4-6-5-hópað, Luhn-athugað)"
+        },
+        "it": {
+          "name": "Carta Amex (raggruppata 4-6-5, controllo Luhn)"
+        },
+        "ja": {
+          "name": "Amex カード（4-6-5区切り・Luhn検証）"
+        },
+        "ka": {
+          "name": "Amex ბარათი (4-6-5 დაჯგუფებული, Luhn შემოწმება)"
+        },
+        "kk": {
+          "name": "Amex картасы (4-6-5 топтастырылған, Luhn тексерілген)"
+        },
+        "ko": {
+          "name": "Amex 카드(4-6-5 그룹, Luhn 검증)"
+        },
+        "lb": {
+          "name": "Amex-Kaart (4-6-5 gruppéiert, Luhn-gepréift)"
+        },
+        "lt": {
+          "name": "Amex kortelė (4-6-5 grupėmis, Luhn patikra)"
+        },
+        "lv": {
+          "name": "Amex karte (4-6-5 grupēta, Luhn pārbaude)"
+        },
+        "ms": {
+          "name": "Kad Amex (kumpulan 4-6-5, semakan Luhn)"
+        },
+        "mt": {
+          "name": "Karta Amex (raggruppata 4-6-5, verifika Luhn)"
+        },
+        "nb": {
+          "name": "Amex-kort (4-6-5-gruppert, Luhn-kontrollert)"
+        },
+        "nl": {
+          "name": "Amex-kaart (4-6-5 gegroepeerd, Luhn-gecontroleerd)"
+        },
+        "pl": {
+          "name": "Karta Amex (grupy 4-6-5, kontrola Luhn)"
+        },
+        "pt": {
+          "name": "Cartão Amex (agrupado 4-6-5, verificação Luhn)"
+        },
+        "ro": {
+          "name": "Card Amex (grupat 4-6-5, verificare Luhn)"
+        },
+        "ru": {
+          "name": "Карта Amex (группы 4-6-5, проверка Luhn)"
+        },
+        "sk": {
+          "name": "Karta Amex (skupiny 4-6-5, overenie Luhn)"
+        },
+        "sl": {
+          "name": "Kartica Amex (skupine 4-6-5, Luhn preverjanje)"
+        },
+        "sq": {
+          "name": "Kartë Amex (grupim 4-6-5, kontroll Luhn)"
+        },
+        "sr-Latn": {
+          "name": "Amex kartica (grupisana 4-6-5, Luhn provera)"
+        },
+        "sv": {
+          "name": "Amex-kort (4-6-5-grupperat, Luhn-kontrollerat)"
+        },
+        "sw": {
+          "name": "Kadi ya Amex (makundi ya 4-6-5, ukaguzi wa Luhn)"
+        },
+        "ta": {
+          "name": "Amex அட்டை (4-6-5 தொகுப்பு, Luhn சரிபார்ப்பு)"
+        },
+        "th": {
+          "name": "บัตร Amex (จัดกลุ่ม 4-6-5, ตรวจ Luhn)"
+        },
+        "tr": {
+          "name": "Amex Kartı (4-6-5 gruplu, Luhn denetimli)"
+        },
+        "uk": {
+          "name": "Картка Amex (групування 4-6-5, перевірка Luhn)"
+        },
+        "ur": {
+          "name": "Amex کارڈ (4-6-5 گروپ، Luhn جانچ شدہ)"
+        },
+        "vi": {
+          "name": "Thẻ Amex (nhóm 4-6-5, kiểm tra Luhn)"
+        },
+        "zh-CN": {
+          "name": "Amex 卡号（4-6-5 分组，Luhn 校验）"
+        },
+        "zh-TW": {
+          "name": "Amex 卡（4-6-5 分組，Luhn 檢查）"
         }
       },
       "enabled": true,
@@ -64,6 +740,162 @@
         "en": {
           "name": "IBAN Account Number (mod-97 checked)",
           "default": true
+        },
+        "af": {
+          "name": "IBAN-rekeningnommer (mod-97-gekontroleer)"
+        },
+        "ar": {
+          "name": "رقم حساب IBAN (تحقّق mod-97)"
+        },
+        "az-Latn": {
+          "name": "IBAN Hesab Nömrəsi (mod-97 yoxlanılmış)"
+        },
+        "bg": {
+          "name": "Номер на сметка IBAN (проверка mod-97)"
+        },
+        "cs": {
+          "name": "Číslo účtu IBAN (ověření mod-97)"
+        },
+        "da": {
+          "name": "IBAN-kontonummer (mod-97-kontrolleret)"
+        },
+        "de": {
+          "name": "IBAN-Kontonummer (mod-97-geprüft)"
+        },
+        "el": {
+          "name": "Αριθμός λογαριασμού IBAN (έλεγχος mod-97)"
+        },
+        "es": {
+          "name": "Número de cuenta IBAN (verificación mod-97)"
+        },
+        "et": {
+          "name": "IBAN-kontonumber (mod-97 kontrollitud)"
+        },
+        "fi": {
+          "name": "IBAN-tilinumero (mod-97-tarkistettu)"
+        },
+        "fil": {
+          "name": "Numero ng IBAN Account (nasuri ng mod-97)"
+        },
+        "fr": {
+          "name": "Numéro de compte IBAN (contrôle mod-97)"
+        },
+        "ha-Latn": {
+          "name": "Lambar Asusun IBAN (an duba ta mod-97)"
+        },
+        "he": {
+          "name": "מספר חשבון IBAN (בדיקת mod-97)"
+        },
+        "hi": {
+          "name": "IBAN खाता संख्या (mod-97 जाँच)"
+        },
+        "hr": {
+          "name": "IBAN broj računa (mod-97 provjera)"
+        },
+        "hu": {
+          "name": "IBAN-számlaszám (mod-97-ellenőrzött)"
+        },
+        "hy": {
+          "name": "IBAN հաշվեհամար (mod-97 ստուգում)"
+        },
+        "id": {
+          "name": "Nomor Rekening IBAN (periksa mod-97)"
+        },
+        "ig-NG": {
+          "name": "Nọmba Akaụntụ IBAN (nyocha mod-97)"
+        },
+        "is": {
+          "name": "IBAN-reikningsnúmer (mod-97-athugað)"
+        },
+        "it": {
+          "name": "Numero di conto IBAN (controllo mod-97)"
+        },
+        "ja": {
+          "name": "IBAN 口座番号（mod-97検証）"
+        },
+        "ka": {
+          "name": "IBAN ანგარიშის ნომერი (mod-97 შემოწმება)"
+        },
+        "kk": {
+          "name": "IBAN шот нөмірі (mod-97 тексерілген)"
+        },
+        "ko": {
+          "name": "IBAN 계좌 번호(mod-97 검증)"
+        },
+        "lb": {
+          "name": "IBAN-Kontonummer (mod-97-gepréift)"
+        },
+        "lt": {
+          "name": "IBAN sąskaitos numeris (mod-97 patikra)"
+        },
+        "lv": {
+          "name": "IBAN konta numurs (mod-97 pārbaude)"
+        },
+        "ms": {
+          "name": "Nombor Akaun IBAN (semakan mod-97)"
+        },
+        "mt": {
+          "name": "Numru tal-Kont IBAN (verifika mod-97)"
+        },
+        "nb": {
+          "name": "IBAN-kontonummer (mod-97-kontrollert)"
+        },
+        "nl": {
+          "name": "IBAN-rekeningnummer (mod-97-gecontroleerd)"
+        },
+        "pl": {
+          "name": "Numer rachunku IBAN (kontrola mod-97)"
+        },
+        "pt": {
+          "name": "Número de conta IBAN (verificação mod-97)"
+        },
+        "ro": {
+          "name": "Număr de cont IBAN (verificare mod-97)"
+        },
+        "ru": {
+          "name": "Номер счёта IBAN (проверка mod-97)"
+        },
+        "sk": {
+          "name": "Číslo účtu IBAN (overenie mod-97)"
+        },
+        "sl": {
+          "name": "Številka računa IBAN (mod-97 preverjanje)"
+        },
+        "sq": {
+          "name": "Numri i llogarisë IBAN (kontroll mod-97)"
+        },
+        "sr-Latn": {
+          "name": "IBAN broj računa (mod-97 provera)"
+        },
+        "sv": {
+          "name": "IBAN-kontonummer (mod-97-kontrollerat)"
+        },
+        "sw": {
+          "name": "Nambari ya Akaunti ya IBAN (ukaguzi wa mod-97)"
+        },
+        "ta": {
+          "name": "IBAN கணக்கு எண் (mod-97 சரிபார்ப்பு)"
+        },
+        "th": {
+          "name": "หมายเลขบัญชี IBAN (ตรวจ mod-97)"
+        },
+        "tr": {
+          "name": "IBAN Hesap Numarası (mod-97 denetimli)"
+        },
+        "uk": {
+          "name": "Номер рахунку IBAN (перевірка mod-97)"
+        },
+        "ur": {
+          "name": "IBAN اکاؤنٹ نمبر (mod-97 جانچ شدہ)"
+        },
+        "vi": {
+          "name": "Số tài khoản IBAN (kiểm tra mod-97)"
+        },
+        "zh-CN": {
+          "name": "IBAN 账号（mod-97 校验）"
+        },
+        "zh-TW": {
+          "name": "IBAN 帳號（mod-97 檢查）"
         }
       },
       "enabled": true,

@@ -761,4 +761,256 @@
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Текст промпта не может быть пустым. Используйте «Сбросить по умолчанию», чтобы восстановить исходный промпт.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Не удалось сохранить промпт. Движок не принял обновление.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Не удалось сохранить профиль, так как движок Agent Redactor не отвечает. Закройте и снова откройте Agent Redactor, затем повторите попытку.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Прокси</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Правила</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>ИИ-обнаружение</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Активность</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Настройки применяются к профилю: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Встроенный</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Пользовательский</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Используется в {0} профилях</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} правил</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Правило удалено (Сброс по умолчанию восстанавливает встроенные правила)</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Пакеты</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Список разрешённых</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Включённые ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Отключённые пакеты ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Новый пакет</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Импорт...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Экспорт...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Поиск пакетов или правил</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Добавить в пакет: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Шаблон / ключевое слово</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Название (необязательно)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(без названия)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Ключевое слово</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Слово целиком</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Игнорировать регистр</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>С учётом регистра</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Вверх</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Вниз</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Переименовать</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Удалить пакет</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Дублировать как пользовательский пакет</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Удалить пакет правил?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Это удалит пакет и его правила для всех профилей, которые его используют. Действие необратимо.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Новый пакет правил</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Переименовать пакет</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Название пакета</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Описание (необязательно)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Это правило настроено индивидуально для данного профиля.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Импорт пакета правил</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Импортировать пакет «{0}» ({1} правил)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Включить для профиля: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Импортировать как новую копию</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Заменить существующий пользовательский пакет ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Встроенный пакет нельзя заменить при импорте. Его можно импортировать как редактируемую пользовательскую копию.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Не удалось импортировать пакет</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Недопустимый файл пакета</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Пакет экспортирован в {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Значения из списка разрешённых никогда не маскируются, даже при совпадении с правилом или моделью ИИ. Список разрешённых задаётся для каждого профиля.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Если разрешённое значение является частью более крупного совпадения (например, адреса электронной почты), сохраняется всё более крупное совпадение целиком.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Включить список разрешённых для этого профиля</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Список разрешённых сейчас отключён для этого профиля.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Текст или regex, который не нужно маскировать</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Примечание (необязательно)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Слишком широкая запись в списке разрешённых</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Эта запись очень короткая или совпадает с частыми короткими строками и может предотвратить маскирование многих данных. Всё равно добавить?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Проверка правил</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Вставьте пример текста для проверки правил и списка разрешённых (по сети ничего не отправляется)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Включить обнаружения модели ИИ</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Запустить проверку</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Предпросмотр после маскирования</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Замаскировано</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Сохранено списком разрешённых</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Несохранённые изменения</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>У вас есть несохранённые изменения в настройках прокси или промпта. Сохранить их перед переключением профиля?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Добавить встроенные пакеты</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Добавить правило</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Пользовательские правила</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Доступные для добавления</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Добавлено</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Все встроенные пакеты уже добавлены.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Включить для профиля: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Встроенные пакеты добавлены.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Это удалит встроенный пакет из всех профилей. Вы можете в любой момент добавить его обратно через Добавить встроенные пакеты.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Профиль: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Создать</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Импорт</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Экспорт</value>
+  </data>
 </root>

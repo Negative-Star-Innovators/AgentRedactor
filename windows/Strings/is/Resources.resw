@@ -761,4 +761,256 @@ Rás: {5} | Pakki: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Texti kvaðningar má ekki vera tómur. Notaðu „Endurstilla á sjálfgefið“ til að endurheimta sjálfgefnu kvaðninguna.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Ekki tókst að vista kvaðninguna. Vélin samþykkti ekki uppfærsluna.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Ekki tókst að vista sniðið vegna þess að vél Agent Redactor svarar ekki. Lokaðu og opnaðu Agent Redactor aftur og reyndu síðan aftur.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Milliþjónn</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Reglur</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>Gervigreindargreining</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Virkni</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Stillingar gilda fyrir snið: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Innbyggt</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Sérsniðið</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Notað af {0} sniðum</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} reglur</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Regla fjarlægð (Endurstilla á sjálfgefið endurheimtir innbyggðar reglur)</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Pakkar</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Leyfislisti</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Virkjað ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Óvirkir pakkar ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Nýr pakki</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Flytja inn...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Flytja út...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Leita í pökkum eða reglum</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Bæta í pakka: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Tegund</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Heiti</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Mynstur / lykilorð</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Valkostir</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Heiti (valfrjálst)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(ónefnt)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Lykilorð</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Heilt orð</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Hunsa há-/lágstafi</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Háð há-/lágstöfum</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Færa upp</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Færa niður</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Endurnefna</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Eyða pakka</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Tvöfalda sem sérsniðinn pakka</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Eyða reglupakka?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Þetta eyðir pakkanum og reglum hans fyrir öll snið sem nota hann. Ekki er hægt að afturkalla þetta.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Nýr reglupakki</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Endurnefna pakka</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Heiti pakka</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Lýsing (valfrjáls)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Þessi regla er stillt sérstaklega fyrir þetta snið.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Flytja inn reglupakka</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Flytja inn pakkann "{0}" ({1} reglur)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Virkja fyrir snið: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Flytja inn sem nýtt eintak</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Skipta út núverandi sérsniðnum pakka ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Ekki er hægt að skipta út innbyggðum pakka með innflutningi. Hægt er að flytja hann inn sem breytanlegt sérsniðið eintak.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Ekki tókst að flytja inn pakka</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Ógild pakkaskrá</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Pakki fluttur út í {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Gildi á leyfislista eru aldrei hulin, jafnvel þótt regla eða gervigreindarlíkan samsvari þeim. Leyfislisti er bundinn við hvert snið.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Ef leyft gildi er hluti af stærri samsvörun (til dæmis netfangi) er allri þeirri stærri samsvörun haldið.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Virkja leyfislista fyrir þetta snið</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Leyfislisti er sem stendur óvirkur fyrir þetta snið.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Texti eða regex sem á að halda óhuldu</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Athugasemd (valfrjáls)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Víðtæk færsla á leyfislista</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Þessi færsla er mjög stutt eða samsvarar algengum stuttum strengjum og gæti komið í veg fyrir að margt sé hulið. Bæta henni samt við?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Prófa reglur</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Límdu sýnistexta til að prófa reglur og leyfislista (ekkert er sent yfir netið)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Hafa með greiningar gervigreindarlíkans</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Keyra próf</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Hulin forskoðun</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Hulið</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Haldið af leyfislista</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Fleygja</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Vista</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Óvistaðar breytingar</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Þú átt óvistaðar breytingar á stillingum milliþjóns eða kvaðningar. Vista þær áður en skipt er um snið?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Bæta við innbyggðum pökkum</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Bæta við reglu</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Sérsniðnar reglur</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Tiltækt til að bæta við</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Allt</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Bætt við</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Öllum innbyggðum pökkum hefur þegar verið bætt við.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Virkja fyrir snið: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Innbyggðum pökkum bætt við.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Þetta fjarlægir innbyggða pakkann af öllum sniðum. Þú getur bætt honum við aftur hvenær sem er með Bæta við innbyggðum pökkum.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Snið: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Nýtt</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Flytja inn</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Flytja út</value>
+  </data>
 </root>

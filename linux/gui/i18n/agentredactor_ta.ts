@@ -96,23 +96,23 @@
     </message>
     <message>
       <source>Proxy</source>
-      <translation type="unfinished" />
+      <translation>ப்ராக்ஸி</translation>
     </message>
     <message>
       <source>Rules</source>
-      <translation type="unfinished" />
+      <translation>விதிகள்</translation>
     </message>
     <message>
       <source>AI Detection</source>
-      <translation type="unfinished" />
+      <translation>AI கண்டறிதல்</translation>
     </message>
     <message>
       <source>Test</source>
-      <translation type="unfinished" />
+      <translation>சோதனை</translation>
     </message>
     <message>
       <source>Activity</source>
-      <translation type="unfinished" />
+      <translation>செயல்பாடு</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -216,7 +216,7 @@
     </message>
     <message>
       <source>Discard</source>
-      <translation type="unfinished" />
+      <translation>நிராகரி</translation>
     </message>
     <message>
       <source>Reset to default</source>
@@ -232,7 +232,7 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>சேமிக்கவும்</translation>
+      <translation>சேமி</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
@@ -488,11 +488,11 @@
     </message>
     <message>
       <source>The engine rejected the change.</source>
-      <translation type="unfinished" />
+      <translation>பொறி மாற்றத்தை நிராகரித்தது.</translation>
     </message>
     <message>
       <source>Custom rules</source>
-      <translation type="unfinished" />
+      <translation>தனிப்பயன் விதிகள்</translation>
     </message>
     <message>
       <source>(unnamed)</source>
@@ -500,55 +500,55 @@
     </message>
     <message>
       <source>Packages</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்புகள்</translation>
     </message>
     <message>
       <source>Allowlist</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல்</translation>
     </message>
     <message>
       <source>Profile: %1</source>
-      <translation type="unfinished" />
+      <translation>சுயவிவரம்: %1</translation>
     </message>
     <message>
       <source>Search packages</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்புகளைத் தேடு</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்புகள் அல்லது விதிகளைத் தேடு</translation>
     </message>
     <message>
       <source>Package list</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்புப் பட்டியல்</translation>
     </message>
     <message>
       <source>Disabled packages</source>
-      <translation type="unfinished" />
+      <translation>முடக்கப்பட்ட தொகுப்புகள்</translation>
     </message>
     <message>
       <source>Package details</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பு விவரங்கள்</translation>
     </message>
     <message>
       <source>Enable package</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பை இயக்கு</translation>
     </message>
     <message>
       <source>Move up</source>
-      <translation type="unfinished" />
+      <translation>மேலே நகர்த்து</translation>
     </message>
     <message>
       <source>Move down</source>
-      <translation type="unfinished" />
+      <translation>கீழே நகர்த்து</translation>
     </message>
     <message>
       <source>Package rules</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பு விதிகள்</translation>
     </message>
     <message>
       <source>Add rule</source>
-      <translation type="unfinished" />
+      <translation>விதியைச் சேர்</translation>
     </message>
     <message>
       <source>Keyword</source>
@@ -560,11 +560,11 @@
     </message>
     <message>
       <source>New rule value</source>
-      <translation type="unfinished" />
+      <translation>புதிய விதி மதிப்பு</translation>
     </message>
     <message>
       <source>Rule name (optional)</source>
-      <translation type="unfinished" />
+      <translation>விதிப் பெயர் (விருப்பம்)</translation>
     </message>
     <message>
       <source>Case sensitive</source>
@@ -572,131 +572,131 @@
     </message>
     <message>
       <source>Whole word</source>
-      <translation type="unfinished" />
+      <translation>முழு சொல்</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியலை இயக்கு</translation>
     </message>
     <message>
       <source>Add to allowlist</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியலில் சேர்</translation>
     </message>
     <message>
       <source>New allowlist value</source>
-      <translation type="unfinished" />
+      <translation>புதிய அனுமதிப் பட்டியல் மதிப்பு</translation>
     </message>
     <message>
       <source>Allowlist note (optional)</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் குறிப்பு (விருப்பம்)</translation>
     </message>
     <message>
       <source>Allowlist case sensitive</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் எழுத்து வடிவு உணர்திறன்</translation>
     </message>
     <message>
       <source>Allowlist entries</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் உள்ளீடுகள்</translation>
     </message>
     <message>
       <source>New</source>
-      <translation type="unfinished" />
+      <translation>புதியது</translation>
     </message>
     <message>
       <source>New package</source>
-      <translation type="unfinished" />
+      <translation>புதிய தொகுப்பு</translation>
     </message>
     <message>
       <source>Built-in</source>
-      <translation type="unfinished" />
+      <translation>உள்ளமைந்த</translation>
     </message>
     <message>
       <source>Add built-in packages</source>
-      <translation type="unfinished" />
+      <translation>உள்ளமைந்த தொகுப்புகளைச் சேர்</translation>
     </message>
     <message>
       <source>Import</source>
-      <translation type="unfinished" />
+      <translation>இறக்குமதி</translation>
     </message>
     <message>
       <source>Import...</source>
-      <translation type="unfinished" />
+      <translation>இறக்குமதி...</translation>
     </message>
     <message>
       <source>Export</source>
-      <translation type="unfinished" />
+      <translation>ஏற்றுமதி</translation>
     </message>
     <message>
       <source>Export...</source>
-      <translation type="unfinished" />
+      <translation>ஏற்றுமதி...</translation>
     </message>
     <message>
       <source>Rename</source>
-      <translation type="unfinished" />
+      <translation>மறுபெயரிடு</translation>
     </message>
     <message>
       <source>Duplicate as custom</source>
-      <translation type="unfinished" />
+      <translation>தனிப்பயனாக நகலெடு</translation>
     </message>
     <message>
       <source>Delete package</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பை நீக்கு</translation>
     </message>
     <message>
       <source>Enabled for this profile</source>
-      <translation type="unfinished" />
+      <translation>இந்தச் சுயவிவரத்திற்கு இயக்கப்பட்டது</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
-      <translation type="unfinished" />
+      <translation>இந்தச் சுயவிவரத்திற்கு அனுமதிப் பட்டியலை இயக்கு</translation>
     </message>
     <message>
       <source>Run test</source>
-      <translation type="unfinished" />
+      <translation>சோதனையை இயக்கு</translation>
     </message>
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
-      <translation type="unfinished" />
+      <translation>மறைப்புகளையும் அனுமதிப் பட்டியல் பொருத்தங்களையும் முன்னோட்டமிட மாதிரி உரையை இங்கே ஒட்டவும்...</translation>
     </message>
     <message>
       <source>Rules only</source>
-      <translation type="unfinished" />
+      <translation>விதிகள் மட்டும்</translation>
     </message>
     <message>
       <source>Model only</source>
-      <translation type="unfinished" />
+      <translation>மாதிரி மட்டும்</translation>
     </message>
     <message>
       <source>Rules + Model</source>
-      <translation type="unfinished" />
+      <translation>விதிகள் + மாதிரி</translation>
     </message>
     <message>
       <source>Test rules</source>
-      <translation type="unfinished" />
+      <translation>விதிகளைச் சோதி</translation>
     </message>
     <message>
       <source>Test input text</source>
-      <translation type="unfinished" />
+      <translation>சோதனை உள்ளீட்டு உரை</translation>
     </message>
     <message>
       <source>Test output text</source>
-      <translation type="unfinished" />
+      <translation>சோதனை வெளியீட்டு உரை</translation>
     </message>
     <message>
       <source>Testing profile: %1</source>
-      <translation type="unfinished" />
+      <translation>சுயவிவரத்தைச் சோதிக்கிறது: %1</translation>
     </message>
     <message>
       <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>%1 சுயவிவரங்களால் பயன்படுத்தப்படுகிறது | %2 | %3 விதிகள்</translation>
     </message>
     <message>
       <source>Custom</source>
-      <translation type="unfinished" />
+      <translation>தனிப்பயன்</translation>
     </message>
     <message>
       <source>Adding to: %1</source>
-      <translation type="unfinished" />
+      <translation>இதில் சேர்க்கிறது: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -708,7 +708,7 @@
     </message>
     <message>
       <source>Rule name</source>
-      <translation type="unfinished" />
+      <translation>விதிப் பெயர்</translation>
     </message>
     <message>
       <source>Keyword text</source>
@@ -728,15 +728,15 @@
     </message>
     <message>
       <source>Keyword whole word</source>
-      <translation type="unfinished" />
+      <translation>முக்கியச்சொல் முழு சொல்</translation>
     </message>
     <message>
       <source>Ignore case</source>
-      <translation type="unfinished" />
+      <translation>எழுத்து வடிவைப் புறக்கணி</translation>
     </message>
     <message>
       <source>Regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>Regex எழுத்து வடிவைப் புறக்கணி</translation>
     </message>
     <message>
       <source>Delete</source>
@@ -744,15 +744,15 @@
     </message>
     <message>
       <source>Saved</source>
-      <translation type="unfinished" />
+      <translation>சேமிக்கப்பட்டது</translation>
     </message>
     <message>
       <source>New rule ignore case</source>
-      <translation type="unfinished" />
+      <translation>புதிய விதி எழுத்து வடிவைப் புறக்கணி</translation>
     </message>
     <message>
       <source>New keyword case sensitive</source>
-      <translation type="unfinished" />
+      <translation>புதிய முக்கியச்சொல் எழுத்து வடிவு உணர்திறன்</translation>
     </message>
     <message>
       <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
@@ -764,175 +764,175 @@
     </message>
     <message>
       <source>Package name:</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்புப் பெயர்:</translation>
     </message>
     <message>
       <source>Rename package</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பை மறுபெயரிடு</translation>
     </message>
     <message>
       <source>Package name</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்புப் பெயர்</translation>
     </message>
     <message>
       <source>Package description</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பு விளக்கம்</translation>
     </message>
     <message>
       <source>Description</source>
-      <translation type="unfinished" />
+      <translation>விளக்கம்</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation type="unfinished" />
+      <translation> (நகல்)</translation>
     </message>
     <message>
       <source>Delete package?</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பை நீக்கவா?</translation>
     </message>
     <message>
       <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
-      <translation type="unfinished" />
+      <translation>அனைத்து சுயவிவரங்களிலிருந்தும் இந்த உள்ளமைந்த தொகுப்பை நீக்கவா? உள்ளமைந்த தொகுப்புகளைச் சேர் மூலம் பின்னர் மீண்டும் சேர்க்கலாம்.</translation>
     </message>
     <message>
       <source>Delete this custom package and its rules from all profiles?</source>
-      <translation type="unfinished" />
+      <translation>அனைத்து சுயவிவரங்களிலிருந்தும் இந்தத் தனிப்பயன் தொகுப்பையும் அதன் விதிகளையும் நீக்கவா?</translation>
     </message>
     <message>
       <source>Available to add</source>
-      <translation type="unfinished" />
+      <translation>சேர்க்கக் கிடைப்பவை</translation>
     </message>
     <message>
       <source>All</source>
-      <translation type="unfinished" />
+      <translation>அனைத்தும்</translation>
     </message>
     <message>
       <source>Enable for current profile</source>
-      <translation type="unfinished" />
+      <translation>தற்போதைய சுயவிவரத்திற்கு இயக்கு</translation>
     </message>
     <message>
       <source>%1 rule(s)</source>
-      <translation type="unfinished" />
+      <translation>%1 விதி(கள்)</translation>
     </message>
     <message>
       <source>Added</source>
-      <translation type="unfinished" />
+      <translation>சேர்க்கப்பட்டது</translation>
     </message>
     <message>
       <source>Show rules: %1</source>
-      <translation type="unfinished" />
+      <translation>விதிகளைக் காட்டு: %1</translation>
     </message>
     <message>
       <source>Built-in packages added.</source>
-      <translation type="unfinished" />
+      <translation>உள்ளமைந்த தொகுப்புகள் சேர்க்கப்பட்டன.</translation>
     </message>
     <message>
       <source>Could not export package.</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பை ஏற்றுமதி செய்ய முடியவில்லை.</translation>
     </message>
     <message>
       <source>Export package</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பை ஏற்றுமதி செய்</translation>
     </message>
     <message>
       <source>Agent Redactor package (*.arpkg.json *.json)</source>
-      <translation type="unfinished" />
+      <translation>Agent Redactor தொகுப்பு (*.arpkg.json *.json)</translation>
     </message>
     <message>
       <source>Could not write package file.</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பு கோப்பை எழுத முடியவில்லை.</translation>
     </message>
     <message>
       <source>Import package</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பை இறக்குமதி செய்</translation>
     </message>
     <message>
       <source>Could not read package file.</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பு கோப்பைப் படிக்க முடியவில்லை.</translation>
     </message>
     <message>
       <source>Invalid package</source>
-      <translation type="unfinished" />
+      <translation>தவறான தொகுப்பு</translation>
     </message>
     <message>
       <source>The selected file is not valid JSON package data.</source>
-      <translation type="unfinished" />
+      <translation>தேர்ந்தெடுக்கப்பட்ட கோப்பு சரியான JSON தொகுப்புத் தரவு அல்ல.</translation>
     </message>
     <message>
       <source>Package validation failed.</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பு சரிபார்ப்பு தோல்வியடைந்தது.</translation>
     </message>
     <message>
       <source>Package already exists</source>
-      <translation type="unfinished" />
+      <translation>தொகுப்பு ஏற்கனவே உள்ளது</translation>
     </message>
     <message>
       <source>A package with the same name or ID already exists. Import as a new package instead?</source>
-      <translation type="unfinished" />
+      <translation>அதே பெயர் அல்லது ID கொண்ட தொகுப்பு ஏற்கனவே உள்ளது. அதற்குப் பதிலாக புதிய தொகுப்பாக இறக்குமதி செய்யவா?</translation>
     </message>
     <message>
       <source>Import as new</source>
-      <translation type="unfinished" />
+      <translation>புதியதாக இறக்குமதி செய்</translation>
     </message>
     <message>
       <source>Replace custom package</source>
-      <translation type="unfinished" />
+      <translation>தனிப்பயன் தொகுப்பை மாற்று</translation>
     </message>
     <message>
       <source>Rule added.</source>
-      <translation type="unfinished" />
+      <translation>விதி சேர்க்கப்பட்டது.</translation>
     </message>
     <message>
       <source>Allowlist is off: entries are ignored.</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் முடக்கப்பட்டுள்ளது: உள்ளீடுகள் புறக்கணிக்கப்படும்.</translation>
     </message>
     <message>
       <source>Enable allowlist entry</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் உள்ளீட்டை இயக்கு</translation>
     </message>
     <message>
       <source>Allowlist case</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் எழுத்து வடிவு</translation>
     </message>
     <message>
       <source>Allowlist keyword value</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் முக்கியச்சொல் மதிப்பு</translation>
     </message>
     <message>
       <source>Allowlist regex value</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் regex மதிப்பு</translation>
     </message>
     <message>
       <source>Allowlist note</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் குறிப்பு</translation>
     </message>
     <message>
       <source>Note (optional)</source>
-      <translation type="unfinished" />
+      <translation>குறிப்பு (விருப்பம்)</translation>
     </message>
     <message>
       <source>Allowlist whole word</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் முழு சொல்</translation>
     </message>
     <message>
       <source>Allowlist regex ignore case</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் regex எழுத்து வடிவைப் புறக்கணி</translation>
     </message>
     <message>
       <source>Text or regex to keep unredacted</source>
-      <translation type="unfinished" />
+      <translation>மறைக்காமல் வைத்திருக்க வேண்டிய உரை அல்லது regex</translation>
     </message>
     <message>
       <source>Allowlist entry is very broad</source>
-      <translation type="unfinished" />
+      <translation>அனுமதிப் பட்டியல் உள்ளீடு மிகவும் பரந்தது</translation>
     </message>
     <message>
       <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
-      <translation type="unfinished" />
+      <translation>இந்த உள்ளீடு பல ரகசியங்கள் அல்லது ப்ராம்ப்டுகளின் பெரிய பகுதிகளை மறைப்பதைத் தடுக்கலாம். நிச்சயமாக இதைச் சேர்க்க விரும்புகிறீர்களா?</translation>
     </message>
     <message>
       <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation type="unfinished" />
+      <translation>மறைக்கப்பட்டவை (%1) மற்றும் அனுமதிப் பட்டியலில் உள்ளவை (%2)</translation>
     </message>
   </context>
   <context>

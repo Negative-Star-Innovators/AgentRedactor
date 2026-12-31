@@ -761,4 +761,256 @@
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Промпт мәтіні бос болмауы керек. Әдепкі промптты қалпына келтіру үшін «Әдепкіге қалпына келтіру» түймесін пайдаланыңыз.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Промптты сақтау мүмкін болмады. Қозғалтқыш жаңартуды қабылдамады.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Agent Redactor қозғалтқышы жауап бермегендіктен профильді сақтау мүмкін болмады. Agent Redactor бағдарламасын жауып, қайта ашыңыз, содан кейін қайталап көріңіз.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Прокси</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Ережелер</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>ЖИ анықтауы</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Белсенділік</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Параметрлер мына профильге қолданылады: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Кіріктірілген</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Арнаулы</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>{0} профиль пайдаланады</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} ереже</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Ереже жойылды (Әдепкіге қалпына келтіру кіріктірілген ережелерді қалпына келтіреді)</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Пакеттер</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Рұқсат тізімі</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Қосылған ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Өшірілген пакеттер ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Жаңа пакет</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Импорттау...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Экспорттау...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Пакеттерді немесе ережелерді іздеу</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Пакетке қосу: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Түрі</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Атауы</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Үлгі / кілтсөз</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Опциялар</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Атауы (міндетті емес)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(атаусыз)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Кілтсөз</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Тұтас сөз</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Регистрді елемеу</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Регистрге сезімтал</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Жоғары жылжыту</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Төмен жылжыту</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Атын өзгерту</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Пакетті жою</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Арнаулы пакет ретінде көшіру</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Ережелер пакетін жою керек пе?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Бұл пакетті және оның ережелерін оны пайдаланатын барлық профильдерден жояды. Бұл әрекетті қайтару мүмкін емес.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Жаңа ережелер пакеті</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Пакет атын өзгерту</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Пакет атауы</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Сипаттама (міндетті емес)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Бұл ереже осы профиль үшін жеке орнатылған.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Ережелер пакетін импорттау</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>"{0}" пакетін ({1} ереже) импорттау керек пе?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Профиль үшін қосу: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Жаңа көшірме ретінде импорттау</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Бар арнаулы пакетті ауыстыру ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Кіріктірілген пакетті импорттау арқылы ауыстыру мүмкін емес. Оны өңделетін арнаулы көшірме ретінде импорттауға болады.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Пакетті импорттау мүмкін болмады</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Жарамсыз пакет файлы</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Пакет мына жерге экспортталды: {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Рұқсат тізіміндегі мәндер ереже немесе ЖИ үлгісі сәйкес келсе де ешқашан жасырылмайды. Рұқсат тізімі әр профильге жеке орнатылады.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Егер рұқсат етілген мән үлкенірек сәйкестіктің (мысалы, электрондық пошта мекенжайының) бөлігі болса, бүкіл үлкен сәйкестік сақталады.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Осы профиль үшін рұқсат тізімін қосу</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Қазіргі уақытта бұл профиль үшін рұқсат тізімі өшірулі.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Жасырылмай сақталатын мәтін немесе regex</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Ескертпе (міндетті емес)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Рұқсат тізіміндегі тым кең жазба</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Бұл жазба өте қысқа немесе жиі кездесетін қысқа жолдарға сәйкес келеді және көптеген деректерді жасыруға кедергі келтіруі мүмкін. Бәрібір қосу керек пе?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Ережелерді тексеру</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Ережелер мен рұқсат тізімін тексеру үшін үлгі мәтінді қойыңыз (желі арқылы ештеңе жіберілмейді)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>ЖИ үлгісінің анықтауларын қосу</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Тексеруді іске қосу</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Жасырылған алдын ала қарау</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Жасырылған</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Рұқсат тізімімен сақталған</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Бас тарту</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Сақтау</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Сақталмаған өзгерістер</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Прокси немесе сұрау параметрлерінде сақталмаған өзгерістер бар. Профильді ауыстырмас бұрын сақтау керек пе?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Кіріктірілген пакеттерді қосу</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Ереже қосу</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Арнаулы ережелер</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Қосуға қолжетімді</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Барлығы</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Қосылған</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Барлық кіріктірілген пакеттер әлдеқашан қосылған.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Профиль үшін қосу: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Кіріктірілген пакеттер қосылды.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Бұл кіріктірілген пакетті барлық профильдерден жояды. Оны кез келген уақытта Кіріктірілген пакеттерді қосу арқылы қайта қосуға болады.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Профиль: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Жаңа</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Импорт</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Экспорт</value>
+  </data>
 </root>

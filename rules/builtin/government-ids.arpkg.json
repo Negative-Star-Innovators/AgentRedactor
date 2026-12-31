@@ -8,6 +8,214 @@
       "name": "Government & National IDs",
       "description": "National ID formats from multiple countries. Turn on only the countries relevant to you.",
       "default": true
+    },
+    "af": {
+      "name": "Regerings- en nasionale ID's",
+      "description": "Nasionale ID-formate uit verskeie lande. Skakel slegs die lande aan wat vir jou relevant is."
+    },
+    "ar": {
+      "name": "الهويات الحكومية والوطنية",
+      "description": "صيغ الهويات الوطنية من بلدان متعددة. فعّل البلدان ذات الصلة بك فقط."
+    },
+    "az-Latn": {
+      "name": "Dövlət və Milli Şəxsiyyət Vəsiqələri",
+      "description": "Müxtəlif ölkələrin milli şəxsiyyət formatları. Yalnız sizə aid olan ölkələri aktiv edin."
+    },
+    "bg": {
+      "name": "Държавни и национални идентификатори",
+      "description": "Формати на национални идентификатори от различни държави. Включете само държавите, които са приложими за вас."
+    },
+    "cs": {
+      "name": "Státní a národní identifikátory",
+      "description": "Formáty národních identifikátorů z různých zemí. Zapněte pouze země, které jsou pro vás relevantní."
+    },
+    "da": {
+      "name": "Offentlige og nationale ID'er",
+      "description": "Nationale ID-formater fra flere lande. Slå kun de lande til, der er relevante for dig."
+    },
+    "de": {
+      "name": "Behördliche & nationale Ausweise",
+      "description": "Nationale Ausweisformate aus mehreren Ländern. Aktivieren Sie nur die für Sie relevanten Länder."
+    },
+    "el": {
+      "name": "Κρατικά & εθνικά αναγνωριστικά",
+      "description": "Μορφές εθνικών αναγνωριστικών από πολλές χώρες. Ενεργοποιήστε μόνο τις χώρες που σας αφορούν."
+    },
+    "es": {
+      "name": "Documentos Nacionales y Gubernamentales",
+      "description": "Formatos de identificación nacional de varios países. Activa solo los países relevantes para ti."
+    },
+    "et": {
+      "name": "Riiklikud isikutunnistused",
+      "description": "Mitme riigi isikutunnistuste vormingud. Lülita sisse ainult endale asjakohased riigid."
+    },
+    "fi": {
+      "name": "Viranomais- ja kansalliset tunnukset",
+      "description": "Useiden maiden kansalliset tunnusmuodot. Ota käyttöön vain sinulle olennaiset maat."
+    },
+    "fil": {
+      "name": "Mga ID ng Gobyerno at Pambansa",
+      "description": "Mga format ng pambansang ID mula sa maraming bansa. I-on lamang ang mga bansang nauugnay sa iyo."
+    },
+    "fr": {
+      "name": "Identifiants Gouvernementaux et Nationaux",
+      "description": "Formats d'identifiants nationaux de plusieurs pays. N'activez que les pays qui vous concernent."
+    },
+    "ha-Latn": {
+      "name": "Katunan Shaida na Gwamnati da Ƙasa",
+      "description": "Tsare-tsaren ID na ƙasa daga ƙasashe da yawa. Kunna ƙasashen da suka shafe ka kawai."
+    },
+    "he": {
+      "name": "מזהים ממשלתיים ולאומיים",
+      "description": "תבניות זיהוי לאומיות ממדינות שונות. הפעל רק את המדינות הרלוונטיות עבורך."
+    },
+    "hi": {
+      "name": "सरकारी और राष्ट्रीय पहचान पत्र",
+      "description": "कई देशों के राष्ट्रीय ID प्रारूप। केवल अपने लिए प्रासंगिक देश चालू करें।"
+    },
+    "hr": {
+      "name": "Državne i nacionalne iskaznice",
+      "description": "Formati nacionalnih identifikacijskih oznaka iz više zemalja. Uključite samo zemlje koje su vam relevantne."
+    },
+    "hu": {
+      "name": "Állami és nemzeti azonosítók",
+      "description": "Több ország nemzeti azonosító formátumai. Csak az Ön számára releváns országokat kapcsolja be."
+    },
+    "hy": {
+      "name": "Պետական և ազգային նույնականացուցիչներ",
+      "description": "Տարբեր երկրների ազգային նույնականացման ձևաչափեր: Միացրեք միայն ձեզ համար արդիական երկրները:"
+    },
+    "id": {
+      "name": "Identitas Pemerintah & Nasional",
+      "description": "Format ID nasional dari berbagai negara. Aktifkan hanya negara yang relevan bagi Anda."
+    },
+    "ig-NG": {
+      "name": "Njirimara Gọọmentị na Mba",
+      "description": "Ụdị njirimara mba sitere n'ọtụtụ mba. Gbanye naanị mba ndị metụtara gị."
+    },
+    "is": {
+      "name": "Opinber og þjóðleg auðkenni",
+      "description": "Snið þjóðlegra auðkenna frá mörgum löndum. Kveiktu aðeins á þeim löndum sem eiga við um þig."
+    },
+    "it": {
+      "name": "Documenti Governativi e Nazionali",
+      "description": "Formati di documenti nazionali di diversi paesi. Attiva solo i paesi pertinenti per te."
+    },
+    "ja": {
+      "name": "公的・国民ID",
+      "description": "各国の国民ID形式。必要な国のみ有効にしてください。"
+    },
+    "ka": {
+      "name": "სახელმწიფო და ეროვნული ID-ები",
+      "description": "სხვადასხვა ქვეყნის ეროვნული ID ფორმატები. ჩართეთ მხოლოდ თქვენთვის საჭირო ქვეყნები."
+    },
+    "kk": {
+      "name": "Мемлекеттік және ұлттық ЖСН/ID-лер",
+      "description": "Бірнеше елдің ұлттық сәйкестендіру пішімдері. Тек өзіңізге қатысты елдерді қосыңыз."
+    },
+    "ko": {
+      "name": "정부 및 국가 신분증",
+      "description": "여러 국가의 국가 신분증 형식입니다. 본인과 관련된 국가만 켜세요."
+    },
+    "lb": {
+      "name": "Staatlech & national Ausweiser",
+      "description": "National Ausweisformater aus verschiddene Länner. Schalt nëmmen déi Länner an, déi fir Iech relevant sinn."
+    },
+    "lt": {
+      "name": "Valstybiniai ir nacionaliniai ID",
+      "description": "Įvairių šalių nacionalinių ID formatai. Įjunkite tik jums aktualias šalis."
+    },
+    "lv": {
+      "name": "Valsts un nacionālie ID",
+      "description": "Dažādu valstu nacionālo ID formāti. Ieslēdziet tikai sev aktuālās valstis."
+    },
+    "ms": {
+      "name": "ID Kerajaan & Kebangsaan",
+      "description": "Format ID kebangsaan daripada pelbagai negara. Hidupkan hanya negara yang berkaitan dengan anda."
+    },
+    "mt": {
+      "name": "Dokumenti tal-Gvern u Nazzjonali",
+      "description": "Formati ta' identifikazzjoni nazzjonali minn diversi pajjiżi. Ixgħel biss il-pajjiżi rilevanti għalik."
+    },
+    "nb": {
+      "name": "Offentlige og nasjonale ID-er",
+      "description": "Nasjonale ID-formater fra flere land. Slå på bare landene som er relevante for deg."
+    },
+    "nl": {
+      "name": "Overheids- & nationale ID's",
+      "description": "Nationale ID-indelingen uit meerdere landen. Schakel alleen de landen in die voor u relevant zijn."
+    },
+    "pl": {
+      "name": "Dokumenty państwowe i krajowe",
+      "description": "Krajowe formaty identyfikatorów z wielu państw. Włącz tylko kraje istotne dla Ciebie."
+    },
+    "pt": {
+      "name": "Identificações Governamentais e Nacionais",
+      "description": "Formatos de identificação nacional de vários países. Ative apenas os países relevantes para si."
+    },
+    "ro": {
+      "name": "Acte Guvernamentale și Naționale",
+      "description": "Formate de identificare națională din mai multe țări. Activează doar țările relevante pentru tine."
+    },
+    "ru": {
+      "name": "Государственные и национальные удостоверения",
+      "description": "Форматы национальных идентификаторов разных стран. Включайте только актуальные для вас страны."
+    },
+    "sk": {
+      "name": "Štátne a národné identifikátory",
+      "description": "Formáty národných identifikátorov z viacerých krajín. Zapnite iba krajiny, ktoré sú pre vás relevantné."
+    },
+    "sl": {
+      "name": "Državni in nacionalni identifikatorji",
+      "description": "Formati nacionalnih identifikatorjev iz več držav. Vklopite le države, ki so pomembne za vas."
+    },
+    "sq": {
+      "name": "ID Qeveritare dhe Kombëtare",
+      "description": "Formate identifikimi kombëtar nga disa vende. Aktivizoni vetëm vendet që janë të rëndësishme për ju."
+    },
+    "sr-Latn": {
+      "name": "Državni i nacionalni identifikatori",
+      "description": "Formati nacionalnih identifikacionih brojeva iz više zemalja. Uključite samo zemlje koje su vam relevantne."
+    },
+    "sv": {
+      "name": "Statliga och nationella ID:n",
+      "description": "Nationella ID-format från flera länder. Slå bara på de länder som är relevanta för dig."
+    },
+    "sw": {
+      "name": "Vitambulisho vya Serikali na Kitaifa",
+      "description": "Miundo ya vitambulisho vya kitaifa kutoka nchi mbalimbali. Washa nchi zinazokuhusu pekee."
+    },
+    "ta": {
+      "name": "அரசு மற்றும் தேசிய அடையாள எண்கள்",
+      "description": "பல நாடுகளின் தேசிய அடையாள வடிவங்கள். உங்களுக்குத் தொடர்புடைய நாடுகளை மட்டும் இயக்கவும்."
+    },
+    "th": {
+      "name": "บัตรประจำตัวภาครัฐและแห่งชาติ",
+      "description": "รูปแบบรหัสประจำตัวประชาชนจากหลายประเทศ เปิดใช้เฉพาะประเทศที่เกี่ยวข้องกับคุณ"
+    },
+    "tr": {
+      "name": "Resmi ve Ulusal Kimlikler",
+      "description": "Birden fazla ülkenin ulusal kimlik biçimleri. Yalnızca sizin için geçerli olan ülkeleri açın."
+    },
+    "uk": {
+      "name": "Державні та національні посвідчення",
+      "description": "Формати національних ідентифікаторів різних країн. Увімкніть лише країни, які актуальні для вас."
+    },
+    "ur": {
+      "name": "حکومتی اور قومی شناختی نمبرز",
+      "description": "متعدد ممالک کے قومی شناختی فارمیٹس۔ صرف اپنے لیے متعلقہ ممالک فعال کریں۔"
+    },
+    "vi": {
+      "name": "Giấy tờ tùy thân & Định danh quốc gia",
+      "description": "Định dạng định danh quốc gia từ nhiều quốc gia. Chỉ bật các quốc gia liên quan đến bạn."
+    },
+    "zh-CN": {
+      "name": "政府与国家身份证件",
+      "description": "多个国家/地区的身份证件格式。请仅启用与您相关的国家/地区。"
+    },
+    "zh-TW": {
+      "name": "政府與國家身分證件",
+      "description": "多個國家的身分證件格式。請僅開啟與您相關的國家。"
     }
   },
   "regex_dialect": "ecmascript",
@@ -22,6 +230,162 @@
         "en": {
           "name": "United States — Social Security Number (SSN)",
           "default": true
+        },
+        "af": {
+          "name": "Verenigde State — Sosiale Sekerheidsnommer (SSN)"
+        },
+        "ar": {
+          "name": "الولايات المتحدة — رقم الضمان الاجتماعي (SSN)"
+        },
+        "az-Latn": {
+          "name": "ABŞ — Sosial Təminat Nömrəsi (SSN)"
+        },
+        "bg": {
+          "name": "САЩ — Номер за социално осигуряване (SSN)"
+        },
+        "cs": {
+          "name": "USA — Číslo sociálního zabezpečení (SSN)"
+        },
+        "da": {
+          "name": "USA — Social Security Number (SSN)"
+        },
+        "de": {
+          "name": "USA — Sozialversicherungsnummer (SSN)"
+        },
+        "el": {
+          "name": "ΗΠΑ — Αριθμός Κοινωνικής Ασφάλισης (SSN)"
+        },
+        "es": {
+          "name": "Estados Unidos — Número de Seguro Social (SSN)"
+        },
+        "et": {
+          "name": "USA — Sotsiaalkindlustusnumber (SSN)"
+        },
+        "fi": {
+          "name": "Yhdysvallat — Sosiaaliturvatunnus (SSN)"
+        },
+        "fil": {
+          "name": "Estados Unidos — Social Security Number (SSN)"
+        },
+        "fr": {
+          "name": "États-Unis — Numéro de sécurité sociale (SSN)"
+        },
+        "ha-Latn": {
+          "name": "Amurka — Lambar Tsaron Zamantakewa (SSN)"
+        },
+        "he": {
+          "name": "ארצות הברית — מספר ביטוח לאומי (SSN)"
+        },
+        "hi": {
+          "name": "संयुक्त राज्य — सामाजिक सुरक्षा संख्या (SSN)"
+        },
+        "hr": {
+          "name": "SAD — Broj socijalnog osiguranja (SSN)"
+        },
+        "hu": {
+          "name": "Egyesült Államok — Társadalombiztosítási szám (SSN)"
+        },
+        "hy": {
+          "name": "ԱՄՆ — Սոցիալական ապահովության համար (SSN)"
+        },
+        "id": {
+          "name": "Amerika Serikat — Nomor Jaminan Sosial (SSN)"
+        },
+        "ig-NG": {
+          "name": "United States — Nọmba Nchekwa Ọha (SSN)"
+        },
+        "is": {
+          "name": "Bandaríkin — Almannatrygginganúmer (SSN)"
+        },
+        "it": {
+          "name": "Stati Uniti — Numero di previdenza sociale (SSN)"
+        },
+        "ja": {
+          "name": "米国 — 社会保障番号 (SSN)"
+        },
+        "ka": {
+          "name": "აშშ — სოციალური უზრუნველყოფის ნომერი (SSN)"
+        },
+        "kk": {
+          "name": "АҚШ — Әлеуметтік сақтандыру нөмірі (SSN)"
+        },
+        "ko": {
+          "name": "미국 — 사회보장번호 (SSN)"
+        },
+        "lb": {
+          "name": "USA — Sozialversécherungsnummer (SSN)"
+        },
+        "lt": {
+          "name": "JAV — Socialinio draudimo numeris (SSN)"
+        },
+        "lv": {
+          "name": "ASV — Sociālās apdrošināšanas numurs (SSN)"
+        },
+        "ms": {
+          "name": "Amerika Syarikat — Nombor Keselamatan Sosial (SSN)"
+        },
+        "mt": {
+          "name": "Stati Uniti — Numru tas-Sigurtà Soċjali (SSN)"
+        },
+        "nb": {
+          "name": "USA — Social Security Number (SSN)"
+        },
+        "nl": {
+          "name": "Verenigde Staten — Social Security Number (SSN)"
+        },
+        "pl": {
+          "name": "USA — Numer ubezpieczenia społecznego (SSN)"
+        },
+        "pt": {
+          "name": "Estados Unidos — Número de Segurança Social (SSN)"
+        },
+        "ro": {
+          "name": "Statele Unite — Număr de securitate socială (SSN)"
+        },
+        "ru": {
+          "name": "США — Номер социального страхования (SSN)"
+        },
+        "sk": {
+          "name": "USA — Číslo sociálneho zabezpečenia (SSN)"
+        },
+        "sl": {
+          "name": "ZDA — Številka socialnega zavarovanja (SSN)"
+        },
+        "sq": {
+          "name": "SHBA — Numri i Sigurimeve Shoqërore (SSN)"
+        },
+        "sr-Latn": {
+          "name": "SAD — Broj socijalnog osiguranja (SSN)"
+        },
+        "sv": {
+          "name": "USA — Social Security Number (SSN)"
+        },
+        "sw": {
+          "name": "Marekani — Nambari ya Usalama wa Jamii (SSN)"
+        },
+        "ta": {
+          "name": "அமெரிக்கா — சமூகப் பாதுகாப்பு எண் (SSN)"
+        },
+        "th": {
+          "name": "สหรัฐอเมริกา — หมายเลขประกันสังคม (SSN)"
+        },
+        "tr": {
+          "name": "ABD — Sosyal Güvenlik Numarası (SSN)"
+        },
+        "uk": {
+          "name": "США — Номер соціального страхування (SSN)"
+        },
+        "ur": {
+          "name": "ریاستہائے متحدہ — سوشل سیکیورٹی نمبر (SSN)"
+        },
+        "vi": {
+          "name": "Hoa Kỳ — Số An sinh Xã hội (SSN)"
+        },
+        "zh-CN": {
+          "name": "美国 — 社会安全号码 (SSN)"
+        },
+        "zh-TW": {
+          "name": "美國 — 社會安全號碼 (SSN)"
         }
       },
       "enabled": true,
@@ -35,6 +399,162 @@
         "en": {
           "name": "Brazil — CPF",
           "default": true
+        },
+        "af": {
+          "name": "Brasilië — CPF"
+        },
+        "ar": {
+          "name": "البرازيل — CPF"
+        },
+        "az-Latn": {
+          "name": "Braziliya — CPF"
+        },
+        "bg": {
+          "name": "Бразилия — CPF"
+        },
+        "cs": {
+          "name": "Brazílie — CPF"
+        },
+        "da": {
+          "name": "Brasilien — CPF"
+        },
+        "de": {
+          "name": "Brasilien — CPF"
+        },
+        "el": {
+          "name": "Βραζιλία — CPF"
+        },
+        "es": {
+          "name": "Brasil — CPF"
+        },
+        "et": {
+          "name": "Brasiilia — CPF"
+        },
+        "fi": {
+          "name": "Brasilia — CPF"
+        },
+        "fil": {
+          "name": "Brazil — CPF"
+        },
+        "fr": {
+          "name": "Brésil — CPF"
+        },
+        "ha-Latn": {
+          "name": "Brazil — CPF"
+        },
+        "he": {
+          "name": "ברזיל — CPF"
+        },
+        "hi": {
+          "name": "ब्राज़ील — CPF"
+        },
+        "hr": {
+          "name": "Brazil — CPF"
+        },
+        "hu": {
+          "name": "Brazília — CPF"
+        },
+        "hy": {
+          "name": "Բրազիլիա — CPF"
+        },
+        "id": {
+          "name": "Brasil — CPF"
+        },
+        "ig-NG": {
+          "name": "Brazil — CPF"
+        },
+        "is": {
+          "name": "Brasilía — CPF"
+        },
+        "it": {
+          "name": "Brasile — CPF"
+        },
+        "ja": {
+          "name": "ブラジル — CPF"
+        },
+        "ka": {
+          "name": "ბრაზილია — CPF"
+        },
+        "kk": {
+          "name": "Бразилия — CPF"
+        },
+        "ko": {
+          "name": "브라질 — CPF"
+        },
+        "lb": {
+          "name": "Brasilien — CPF"
+        },
+        "lt": {
+          "name": "Brazilija — CPF"
+        },
+        "lv": {
+          "name": "Brazīlija — CPF"
+        },
+        "ms": {
+          "name": "Brazil — CPF"
+        },
+        "mt": {
+          "name": "Brażil — CPF"
+        },
+        "nb": {
+          "name": "Brasil — CPF"
+        },
+        "nl": {
+          "name": "Brazilië — CPF"
+        },
+        "pl": {
+          "name": "Brazylia — CPF"
+        },
+        "pt": {
+          "name": "Brasil — CPF"
+        },
+        "ro": {
+          "name": "Brazilia — CPF"
+        },
+        "ru": {
+          "name": "Бразилия — CPF"
+        },
+        "sk": {
+          "name": "Brazília — CPF"
+        },
+        "sl": {
+          "name": "Brazilija — CPF"
+        },
+        "sq": {
+          "name": "Brazil — CPF"
+        },
+        "sr-Latn": {
+          "name": "Brazil — CPF"
+        },
+        "sv": {
+          "name": "Brasilien — CPF"
+        },
+        "sw": {
+          "name": "Brazili — CPF"
+        },
+        "ta": {
+          "name": "பிரேசில் — CPF"
+        },
+        "th": {
+          "name": "บราซิล — CPF"
+        },
+        "tr": {
+          "name": "Brezilya — CPF"
+        },
+        "uk": {
+          "name": "Бразилія — CPF"
+        },
+        "ur": {
+          "name": "برازیل — CPF"
+        },
+        "vi": {
+          "name": "Brazil — CPF"
+        },
+        "zh-CN": {
+          "name": "巴西 — CPF"
+        },
+        "zh-TW": {
+          "name": "巴西 — CPF"
         }
       },
       "enabled": true,
@@ -49,6 +569,162 @@
         "en": {
           "name": "France — Social Security Number (NIR / INSEE)",
           "default": true
+        },
+        "af": {
+          "name": "Frankryk — Sosiale Sekerheidsnommer (NIR / INSEE)"
+        },
+        "ar": {
+          "name": "فرنسا — رقم الضمان الاجتماعي (NIR / INSEE)"
+        },
+        "az-Latn": {
+          "name": "Fransa — Sosial Təminat Nömrəsi (NIR / INSEE)"
+        },
+        "bg": {
+          "name": "Франция — Номер за социално осигуряване (NIR / INSEE)"
+        },
+        "cs": {
+          "name": "Francie — Číslo sociálního zabezpečení (NIR / INSEE)"
+        },
+        "da": {
+          "name": "Frankrig — Socialsikringsnummer (NIR / INSEE)"
+        },
+        "de": {
+          "name": "Frankreich — Sozialversicherungsnummer (NIR / INSEE)"
+        },
+        "el": {
+          "name": "Γαλλία — Αριθμός Κοινωνικής Ασφάλισης (NIR / INSEE)"
+        },
+        "es": {
+          "name": "Francia — Número de Seguridad Social (NIR / INSEE)"
+        },
+        "et": {
+          "name": "Prantsusmaa — Sotsiaalkindlustusnumber (NIR / INSEE)"
+        },
+        "fi": {
+          "name": "Ranska — Sosiaaliturvatunnus (NIR / INSEE)"
+        },
+        "fil": {
+          "name": "Pransya — Social Security Number (NIR / INSEE)"
+        },
+        "fr": {
+          "name": "France — Numéro de sécurité sociale (NIR / INSEE)"
+        },
+        "ha-Latn": {
+          "name": "Faransa — Lambar Tsaron Zamantakewa (NIR / INSEE)"
+        },
+        "he": {
+          "name": "צרפת — מספר ביטוח לאומי (NIR / INSEE)"
+        },
+        "hi": {
+          "name": "फ़्रांस — सामाजिक सुरक्षा संख्या (NIR / INSEE)"
+        },
+        "hr": {
+          "name": "Francuska — Broj socijalnog osiguranja (NIR / INSEE)"
+        },
+        "hu": {
+          "name": "Franciaország — Társadalombiztosítási szám (NIR / INSEE)"
+        },
+        "hy": {
+          "name": "Ֆրանսիա — Սոցիալական ապահովության համար (NIR / INSEE)"
+        },
+        "id": {
+          "name": "Prancis — Nomor Jaminan Sosial (NIR / INSEE)"
+        },
+        "ig-NG": {
+          "name": "France — Nọmba Nchekwa Ọha (NIR / INSEE)"
+        },
+        "is": {
+          "name": "Frakkland — Almannatrygginganúmer (NIR / INSEE)"
+        },
+        "it": {
+          "name": "Francia — Numero di sicurezza sociale (NIR / INSEE)"
+        },
+        "ja": {
+          "name": "フランス — 社会保障番号 (NIR / INSEE)"
+        },
+        "ka": {
+          "name": "საფრანგეთი — სოციალური უზრუნველყოფის ნომერი (NIR / INSEE)"
+        },
+        "kk": {
+          "name": "Франция — Әлеуметтік қамсыздандыру нөмірі (NIR / INSEE)"
+        },
+        "ko": {
+          "name": "프랑스 — 사회보장번호 (NIR / INSEE)"
+        },
+        "lb": {
+          "name": "Frankräich — Sozialversécherungsnummer (NIR / INSEE)"
+        },
+        "lt": {
+          "name": "Prancūzija — Socialinio draudimo numeris (NIR / INSEE)"
+        },
+        "lv": {
+          "name": "Francija — Sociālās drošības numurs (NIR / INSEE)"
+        },
+        "ms": {
+          "name": "Perancis — Nombor Keselamatan Sosial (NIR / INSEE)"
+        },
+        "mt": {
+          "name": "Franza — Numru tas-Sigurtà Soċjali (NIR / INSEE)"
+        },
+        "nb": {
+          "name": "Frankrike — Personnummer (NIR / INSEE)"
+        },
+        "nl": {
+          "name": "Frankrijk — Sociaalzekerheidsnummer (NIR / INSEE)"
+        },
+        "pl": {
+          "name": "Francja — Numer ubezpieczenia społecznego (NIR / INSEE)"
+        },
+        "pt": {
+          "name": "França — Número de Segurança Social (NIR / INSEE)"
+        },
+        "ro": {
+          "name": "Franța — Număr de securitate socială (NIR / INSEE)"
+        },
+        "ru": {
+          "name": "Франция — Номер социального страхования (NIR / INSEE)"
+        },
+        "sk": {
+          "name": "Francúzsko — Číslo sociálneho zabezpečenia (NIR / INSEE)"
+        },
+        "sl": {
+          "name": "Francija — Številka socialne varnosti (NIR / INSEE)"
+        },
+        "sq": {
+          "name": "Francë — Numri i Sigurimeve Shoqërore (NIR / INSEE)"
+        },
+        "sr-Latn": {
+          "name": "Francuska — Broj socijalnog osiguranja (NIR / INSEE)"
+        },
+        "sv": {
+          "name": "Frankrike — Socialförsäkringsnummer (NIR / INSEE)"
+        },
+        "sw": {
+          "name": "Ufaransa — Nambari ya Usalama wa Jamii (NIR / INSEE)"
+        },
+        "ta": {
+          "name": "பிரான்ஸ் — சமூகப் பாதுகாப்பு எண் (NIR / INSEE)"
+        },
+        "th": {
+          "name": "ฝรั่งเศส — หมายเลขประกันสังคม (NIR / INSEE)"
+        },
+        "tr": {
+          "name": "Fransa — Sosyal Güvenlik Numarası (NIR / INSEE)"
+        },
+        "uk": {
+          "name": "Франція — Номер соціального страхування (NIR / INSEE)"
+        },
+        "ur": {
+          "name": "فرانس — سوشل سیکیورٹی نمبر (NIR / INSEE)"
+        },
+        "vi": {
+          "name": "Pháp — Số An sinh Xã hội (NIR / INSEE)"
+        },
+        "zh-CN": {
+          "name": "法国 — 社会保障号码 (NIR / INSEE)"
+        },
+        "zh-TW": {
+          "name": "法國 — 社會安全號碼 (NIR / INSEE)"
         }
       },
       "enabled": true,
@@ -63,6 +739,162 @@
         "en": {
           "name": "Germany — Social Insurance Number (SVNR / RVNR)",
           "default": true
+        },
+        "af": {
+          "name": "Duitsland — Maatskaplike Versekeringsnommer (SVNR / RVNR)"
+        },
+        "ar": {
+          "name": "ألمانيا — رقم التأمين الاجتماعي (SVNR / RVNR)"
+        },
+        "az-Latn": {
+          "name": "Almaniya — Sosial Sığorta Nömrəsi (SVNR / RVNR)"
+        },
+        "bg": {
+          "name": "Германия — Номер за социално осигуряване (SVNR / RVNR)"
+        },
+        "cs": {
+          "name": "Německo — Číslo sociálního pojištění (SVNR / RVNR)"
+        },
+        "da": {
+          "name": "Tyskland — Socialforsikringsnummer (SVNR / RVNR)"
+        },
+        "de": {
+          "name": "Deutschland — Sozialversicherungsnummer (SVNR / RVNR)"
+        },
+        "el": {
+          "name": "Γερμανία — Αριθμός Κοινωνικής Ασφάλισης (SVNR / RVNR)"
+        },
+        "es": {
+          "name": "Alemania — Número de Seguro Social (SVNR / RVNR)"
+        },
+        "et": {
+          "name": "Saksamaa — Sotsiaalkindlustusnumber (SVNR / RVNR)"
+        },
+        "fi": {
+          "name": "Saksa — Sosiaalivakuutustunnus (SVNR / RVNR)"
+        },
+        "fil": {
+          "name": "Alemanya — Social Insurance Number (SVNR / RVNR)"
+        },
+        "fr": {
+          "name": "Allemagne — Numéro d'assurance sociale (SVNR / RVNR)"
+        },
+        "ha-Latn": {
+          "name": "Jamus — Lambar Inshorar Zamantakewa (SVNR / RVNR)"
+        },
+        "he": {
+          "name": "גרמניה — מספר ביטוח סוציאלי (SVNR / RVNR)"
+        },
+        "hi": {
+          "name": "जर्मनी — सामाजिक बीमा संख्या (SVNR / RVNR)"
+        },
+        "hr": {
+          "name": "Njemačka — Broj socijalnog osiguranja (SVNR / RVNR)"
+        },
+        "hu": {
+          "name": "Németország — Társadalombiztosítási szám (SVNR / RVNR)"
+        },
+        "hy": {
+          "name": "Գերմանիա — Սոցիալական ապահովագրության համար (SVNR / RVNR)"
+        },
+        "id": {
+          "name": "Jerman — Nomor Asuransi Sosial (SVNR / RVNR)"
+        },
+        "ig-NG": {
+          "name": "Germany — Nọmba Mkpa Ọha (SVNR / RVNR)"
+        },
+        "is": {
+          "name": "Þýskaland — Félagstrygginganúmer (SVNR / RVNR)"
+        },
+        "it": {
+          "name": "Germania — Numero di assicurazione sociale (SVNR / RVNR)"
+        },
+        "ja": {
+          "name": "ドイツ — 社会保険番号 (SVNR / RVNR)"
+        },
+        "ka": {
+          "name": "გერმანია — სოციალური დაზღვევის ნომერი (SVNR / RVNR)"
+        },
+        "kk": {
+          "name": "Германия — Әлеуметтік сақтандыру нөмірі (SVNR / RVNR)"
+        },
+        "ko": {
+          "name": "독일 — 사회보험번호 (SVNR / RVNR)"
+        },
+        "lb": {
+          "name": "Däitschland — Sozialversécherungsnummer (SVNR / RVNR)"
+        },
+        "lt": {
+          "name": "Vokietija — Socialinio draudimo numeris (SVNR / RVNR)"
+        },
+        "lv": {
+          "name": "Vācija — Sociālās apdrošināšanas numurs (SVNR / RVNR)"
+        },
+        "ms": {
+          "name": "Jerman — Nombor Insurans Sosial (SVNR / RVNR)"
+        },
+        "mt": {
+          "name": "Ġermanja — Numru tal-Assigurazzjoni Soċjali (SVNR / RVNR)"
+        },
+        "nb": {
+          "name": "Tyskland — Sosialforsikringsnummer (SVNR / RVNR)"
+        },
+        "nl": {
+          "name": "Duitsland — Socialeverzekeringsnummer (SVNR / RVNR)"
+        },
+        "pl": {
+          "name": "Niemcy — Numer ubezpieczenia społecznego (SVNR / RVNR)"
+        },
+        "pt": {
+          "name": "Alemanha — Número de Seguro Social (SVNR / RVNR)"
+        },
+        "ro": {
+          "name": "Germania — Număr de asigurare socială (SVNR / RVNR)"
+        },
+        "ru": {
+          "name": "Германия — Номер социального страхования (SVNR / RVNR)"
+        },
+        "sk": {
+          "name": "Nemecko — Číslo sociálneho poistenia (SVNR / RVNR)"
+        },
+        "sl": {
+          "name": "Nemčija — Številka socialnega zavarovanja (SVNR / RVNR)"
+        },
+        "sq": {
+          "name": "Gjermani — Numri i Sigurimit Shoqëror (SVNR / RVNR)"
+        },
+        "sr-Latn": {
+          "name": "Nemačka — Broj socijalnog osiguranja (SVNR / RVNR)"
+        },
+        "sv": {
+          "name": "Tyskland — Socialförsäkringsnummer (SVNR / RVNR)"
+        },
+        "sw": {
+          "name": "Ujerumani — Nambari ya Bima ya Jamii (SVNR / RVNR)"
+        },
+        "ta": {
+          "name": "ஜெர்மனி — சமூகக் காப்பீட்டு எண் (SVNR / RVNR)"
+        },
+        "th": {
+          "name": "เยอรมนี — หมายเลขประกันสังคม (SVNR / RVNR)"
+        },
+        "tr": {
+          "name": "Almanya — Sosyal Sigorta Numarası (SVNR / RVNR)"
+        },
+        "uk": {
+          "name": "Німеччина — Номер соціального страхування (SVNR / RVNR)"
+        },
+        "ur": {
+          "name": "جرمنی — سوشل انشورنس نمبر (SVNR / RVNR)"
+        },
+        "vi": {
+          "name": "Đức — Số Bảo hiểm Xã hội (SVNR / RVNR)"
+        },
+        "zh-CN": {
+          "name": "德国 — 社会保险号码 (SVNR / RVNR)"
+        },
+        "zh-TW": {
+          "name": "德國 — 社會保險號碼 (SVNR / RVNR)"
         }
       },
       "enabled": true,
@@ -77,6 +909,162 @@
         "en": {
           "name": "Italy — Codice Fiscale",
           "default": true
+        },
+        "af": {
+          "name": "Italië — Codice Fiscale"
+        },
+        "ar": {
+          "name": "إيطاليا — Codice Fiscale"
+        },
+        "az-Latn": {
+          "name": "İtaliya — Codice Fiscale"
+        },
+        "bg": {
+          "name": "Италия — Codice Fiscale"
+        },
+        "cs": {
+          "name": "Itálie — Codice Fiscale"
+        },
+        "da": {
+          "name": "Italien — Codice Fiscale"
+        },
+        "de": {
+          "name": "Italien — Codice Fiscale"
+        },
+        "el": {
+          "name": "Ιταλία — Codice Fiscale"
+        },
+        "es": {
+          "name": "Italia — Codice Fiscale"
+        },
+        "et": {
+          "name": "Itaalia — Codice Fiscale"
+        },
+        "fi": {
+          "name": "Italia — Codice Fiscale"
+        },
+        "fil": {
+          "name": "Italya — Codice Fiscale"
+        },
+        "fr": {
+          "name": "Italie — Codice Fiscale"
+        },
+        "ha-Latn": {
+          "name": "Italiya — Codice Fiscale"
+        },
+        "he": {
+          "name": "איטליה — Codice Fiscale"
+        },
+        "hi": {
+          "name": "इटली — Codice Fiscale"
+        },
+        "hr": {
+          "name": "Italija — Codice Fiscale"
+        },
+        "hu": {
+          "name": "Olaszország — Codice Fiscale"
+        },
+        "hy": {
+          "name": "Իտալիա — Codice Fiscale"
+        },
+        "id": {
+          "name": "Italia — Codice Fiscale"
+        },
+        "ig-NG": {
+          "name": "Italy — Codice Fiscale"
+        },
+        "is": {
+          "name": "Ítalía — Codice Fiscale"
+        },
+        "it": {
+          "name": "Italia — Codice Fiscale"
+        },
+        "ja": {
+          "name": "イタリア — Codice Fiscale"
+        },
+        "ka": {
+          "name": "იტალია — Codice Fiscale"
+        },
+        "kk": {
+          "name": "Италия — Codice Fiscale"
+        },
+        "ko": {
+          "name": "이탈리아 — Codice Fiscale"
+        },
+        "lb": {
+          "name": "Italien — Codice Fiscale"
+        },
+        "lt": {
+          "name": "Italija — Codice Fiscale"
+        },
+        "lv": {
+          "name": "Itālija — Codice Fiscale"
+        },
+        "ms": {
+          "name": "Itali — Codice Fiscale"
+        },
+        "mt": {
+          "name": "Italja — Codice Fiscale"
+        },
+        "nb": {
+          "name": "Italia — Codice Fiscale"
+        },
+        "nl": {
+          "name": "Italië — Codice Fiscale"
+        },
+        "pl": {
+          "name": "Włochy — Codice Fiscale"
+        },
+        "pt": {
+          "name": "Itália — Codice Fiscale"
+        },
+        "ro": {
+          "name": "Italia — Codice Fiscale"
+        },
+        "ru": {
+          "name": "Италия — Codice Fiscale"
+        },
+        "sk": {
+          "name": "Taliansko — Codice Fiscale"
+        },
+        "sl": {
+          "name": "Italija — Codice Fiscale"
+        },
+        "sq": {
+          "name": "Itali — Codice Fiscale"
+        },
+        "sr-Latn": {
+          "name": "Italija — Codice Fiscale"
+        },
+        "sv": {
+          "name": "Italien — Codice Fiscale"
+        },
+        "sw": {
+          "name": "Italia — Codice Fiscale"
+        },
+        "ta": {
+          "name": "இத்தாலி — Codice Fiscale"
+        },
+        "th": {
+          "name": "อิตาลี — Codice Fiscale"
+        },
+        "tr": {
+          "name": "İtalya — Codice Fiscale"
+        },
+        "uk": {
+          "name": "Італія — Codice Fiscale"
+        },
+        "ur": {
+          "name": "اٹلی — Codice Fiscale"
+        },
+        "vi": {
+          "name": "Ý — Codice Fiscale"
+        },
+        "zh-CN": {
+          "name": "意大利 — Codice Fiscale"
+        },
+        "zh-TW": {
+          "name": "義大利 — Codice Fiscale"
         }
       },
       "enabled": true,
@@ -91,6 +1079,162 @@
         "en": {
           "name": "India — Permanent Account Number (PAN)",
           "default": true
+        },
+        "af": {
+          "name": "Indië — Permanente Rekeningnommer (PAN)"
+        },
+        "ar": {
+          "name": "الهند — رقم الحساب الدائم (PAN)"
+        },
+        "az-Latn": {
+          "name": "Hindistan — Daimi Hesab Nömrəsi (PAN)"
+        },
+        "bg": {
+          "name": "Индия — Постоянен номер на сметка (PAN)"
+        },
+        "cs": {
+          "name": "Indie — Stálé číslo účtu (PAN)"
+        },
+        "da": {
+          "name": "Indien — Permanent kontonummer (PAN)"
+        },
+        "de": {
+          "name": "Indien — Permanente Kontonummer (PAN)"
+        },
+        "el": {
+          "name": "Ινδία — Μόνιμος Αριθμός Λογαριασμού (PAN)"
+        },
+        "es": {
+          "name": "India — Número de Cuenta Permanente (PAN)"
+        },
+        "et": {
+          "name": "India — Alaline kontonumber (PAN)"
+        },
+        "fi": {
+          "name": "Intia — Pysyvä tilinumero (PAN)"
+        },
+        "fil": {
+          "name": "India — Permanent Account Number (PAN)"
+        },
+        "fr": {
+          "name": "Inde — Numéro de compte permanent (PAN)"
+        },
+        "ha-Latn": {
+          "name": "Indiya — Lambar Asusu ta Dindindin (PAN)"
+        },
+        "he": {
+          "name": "הודו — מספר חשבון קבוע (PAN)"
+        },
+        "hi": {
+          "name": "भारत — स्थायी खाता संख्या (PAN)"
+        },
+        "hr": {
+          "name": "Indija — Stalni broj računa (PAN)"
+        },
+        "hu": {
+          "name": "India — Állandó számlaszám (PAN)"
+        },
+        "hy": {
+          "name": "Հնդկաստան — Մշտական հաշվեհամար (PAN)"
+        },
+        "id": {
+          "name": "India — Nomor Akun Permanen (PAN)"
+        },
+        "ig-NG": {
+          "name": "India — Nọmba Akaụntụ Na-adịgide Adịgide (PAN)"
+        },
+        "is": {
+          "name": "Indland — Varanlegt reikningsnúmer (PAN)"
+        },
+        "it": {
+          "name": "India — Numero di conto permanente (PAN)"
+        },
+        "ja": {
+          "name": "インド — 恒久口座番号 (PAN)"
+        },
+        "ka": {
+          "name": "ინდოეთი — მუდმივი ანგარიშის ნომერი (PAN)"
+        },
+        "kk": {
+          "name": "Үндістан — Тұрақты шот нөмірі (PAN)"
+        },
+        "ko": {
+          "name": "인도 — 영구 계좌 번호 (PAN)"
+        },
+        "lb": {
+          "name": "Indien — Permanent Kontonummer (PAN)"
+        },
+        "lt": {
+          "name": "Indija — Nuolatinis sąskaitos numeris (PAN)"
+        },
+        "lv": {
+          "name": "Indija — Pastāvīgais konta numurs (PAN)"
+        },
+        "ms": {
+          "name": "India — Nombor Akaun Kekal (PAN)"
+        },
+        "mt": {
+          "name": "Indja — Numru Permanenti tal-Kont (PAN)"
+        },
+        "nb": {
+          "name": "India — Permanent kontonummer (PAN)"
+        },
+        "nl": {
+          "name": "India — Permanent rekeningnummer (PAN)"
+        },
+        "pl": {
+          "name": "Indie — Stały numer konta (PAN)"
+        },
+        "pt": {
+          "name": "Índia — Número de Conta Permanente (PAN)"
+        },
+        "ro": {
+          "name": "India — Număr permanent de cont (PAN)"
+        },
+        "ru": {
+          "name": "Индия — Постоянный номер счёта (PAN)"
+        },
+        "sk": {
+          "name": "India — Stále číslo účtu (PAN)"
+        },
+        "sl": {
+          "name": "Indija — Stalna številka računa (PAN)"
+        },
+        "sq": {
+          "name": "Indi — Numri i Përhershëm i Llogarisë (PAN)"
+        },
+        "sr-Latn": {
+          "name": "Indija — Stalni broj računa (PAN)"
+        },
+        "sv": {
+          "name": "Indien — Permanent kontonummer (PAN)"
+        },
+        "sw": {
+          "name": "India — Nambari ya Akaunti ya Kudumu (PAN)"
+        },
+        "ta": {
+          "name": "இந்தியா — நிரந்தர கணக்கு எண் (PAN)"
+        },
+        "th": {
+          "name": "อินเดีย — หมายเลขบัญชีถาวร (PAN)"
+        },
+        "tr": {
+          "name": "Hindistan — Kalıcı Hesap Numarası (PAN)"
+        },
+        "uk": {
+          "name": "Індія — Постійний номер рахунку (PAN)"
+        },
+        "ur": {
+          "name": "بھارت — مستقل اکاؤنٹ نمبر (PAN)"
+        },
+        "vi": {
+          "name": "Ấn Độ — Số Tài khoản Vĩnh viễn (PAN)"
+        },
+        "zh-CN": {
+          "name": "印度 — 永久账号 (PAN)"
+        },
+        "zh-TW": {
+          "name": "印度 — 永久帳號 (PAN)"
         }
       },
       "enabled": true,
@@ -104,6 +1248,162 @@
         "en": {
           "name": "South Korea — Resident Registration Number (RRN)",
           "default": true
+        },
+        "af": {
+          "name": "Suid-Korea — Inwonerregistrasienommer (RRN)"
+        },
+        "ar": {
+          "name": "كوريا الجنوبية — رقم تسجيل المقيم (RRN)"
+        },
+        "az-Latn": {
+          "name": "Cənubi Koreya — Sakin Qeydiyyat Nömrəsi (RRN)"
+        },
+        "bg": {
+          "name": "Южна Корея — Регистрационен номер на жител (RRN)"
+        },
+        "cs": {
+          "name": "Jižní Korea — Registrační číslo rezidenta (RRN)"
+        },
+        "da": {
+          "name": "Sydkorea — Beboerregistreringsnummer (RRN)"
+        },
+        "de": {
+          "name": "Südkorea — Einwohner-Registrierungsnummer (RRN)"
+        },
+        "el": {
+          "name": "Νότια Κορέα — Αριθμός Μητρώου Κατοίκου (RRN)"
+        },
+        "es": {
+          "name": "Corea del Sur — Número de Registro de Residente (RRN)"
+        },
+        "et": {
+          "name": "Lõuna-Korea — Elaniku registrinumber (RRN)"
+        },
+        "fi": {
+          "name": "Etelä-Korea — Asukasrekisteritunnus (RRN)"
+        },
+        "fil": {
+          "name": "Timog Korea — Resident Registration Number (RRN)"
+        },
+        "fr": {
+          "name": "Corée du Sud — Numéro d'enregistrement de résident (RRN)"
+        },
+        "ha-Latn": {
+          "name": "Koriya ta Kudu — Lambar Rijistar Mazauni (RRN)"
+        },
+        "he": {
+          "name": "דרום קוריאה — מספר רישום תושב (RRN)"
+        },
+        "hi": {
+          "name": "दक्षिण कोरिया — निवासी पंजीकरण संख्या (RRN)"
+        },
+        "hr": {
+          "name": "Južna Koreja — Registracijski broj stanovnika (RRN)"
+        },
+        "hu": {
+          "name": "Dél-Korea — Lakossági nyilvántartási szám (RRN)"
+        },
+        "hy": {
+          "name": "Հարավային Կորեա — Բնակչի գրանցման համար (RRN)"
+        },
+        "id": {
+          "name": "Korea Selatan — Nomor Registrasi Penduduk (RRN)"
+        },
+        "ig-NG": {
+          "name": "South Korea — Nọmba Ndebanye Aha Onye Bi (RRN)"
+        },
+        "is": {
+          "name": "Suður-Kórea — Skráningarnúmer íbúa (RRN)"
+        },
+        "it": {
+          "name": "Corea del Sud — Numero di registrazione residente (RRN)"
+        },
+        "ja": {
+          "name": "韓国 — 住民登録番号 (RRN)"
+        },
+        "ka": {
+          "name": "სამხრეთ კორეა — რეზიდენტის რეგისტრაციის ნომერი (RRN)"
+        },
+        "kk": {
+          "name": "Оңтүстік Корея — Тұрғынды тіркеу нөмірі (RRN)"
+        },
+        "ko": {
+          "name": "대한민국 — 주민등록번호 (RRN)"
+        },
+        "lb": {
+          "name": "Südkorea — Awunner-Registréierungsnummer (RRN)"
+        },
+        "lt": {
+          "name": "Pietų Korėja — Gyventojo registracijos numeris (RRN)"
+        },
+        "lv": {
+          "name": "Dienvidkoreja — Iedzīvotāja reģistrācijas numurs (RRN)"
+        },
+        "ms": {
+          "name": "Korea Selatan — Nombor Pendaftaran Penduduk (RRN)"
+        },
+        "mt": {
+          "name": "Korea t'Isfel — Numru ta' Reġistrazzjoni tar-Residenti (RRN)"
+        },
+        "nb": {
+          "name": "Sør-Korea — Innbyggerregistreringsnummer (RRN)"
+        },
+        "nl": {
+          "name": "Zuid-Korea — Inwonersregistratienummer (RRN)"
+        },
+        "pl": {
+          "name": "Korea Południowa — Numer rejestracyjny mieszkańca (RRN)"
+        },
+        "pt": {
+          "name": "Coreia do Sul — Número de Registo de Residente (RRN)"
+        },
+        "ro": {
+          "name": "Coreea de Sud — Număr de înregistrare rezident (RRN)"
+        },
+        "ru": {
+          "name": "Южная Корея — Регистрационный номер резидента (RRN)"
+        },
+        "sk": {
+          "name": "Južná Kórea — Registračné číslo obyvateľa (RRN)"
+        },
+        "sl": {
+          "name": "Južna Koreja — Registrska številka prebivalca (RRN)"
+        },
+        "sq": {
+          "name": "Koreja e Jugut — Numri i Regjistrimit të Banorit (RRN)"
+        },
+        "sr-Latn": {
+          "name": "Južna Koreja — Registracioni broj stanovnika (RRN)"
+        },
+        "sv": {
+          "name": "Sydkorea — Invånarregistreringsnummer (RRN)"
+        },
+        "sw": {
+          "name": "Korea Kusini — Nambari ya Usajili wa Mkazi (RRN)"
+        },
+        "ta": {
+          "name": "தென் கொரியா — குடியிருப்பாளர் பதிவு எண் (RRN)"
+        },
+        "th": {
+          "name": "เกาหลีใต้ — หมายเลขทะเบียนผู้พำนัก (RRN)"
+        },
+        "tr": {
+          "name": "Güney Kore — Sakin Kayıt Numarası (RRN)"
+        },
+        "uk": {
+          "name": "Південна Корея — Реєстраційний номер резидента (RRN)"
+        },
+        "ur": {
+          "name": "جنوبی کوریا — رہائشی رجسٹریشن نمبر (RRN)"
+        },
+        "vi": {
+          "name": "Hàn Quốc — Số Đăng ký Cư dân (RRN)"
+        },
+        "zh-CN": {
+          "name": "韩国 — 居民登记号码 (RRN)"
+        },
+        "zh-TW": {
+          "name": "南韓 — 居民登錄號碼 (RRN)"
         }
       },
       "enabled": true,
@@ -118,6 +1418,162 @@
         "en": {
           "name": "China — Resident Identity Card Number",
           "default": true
+        },
+        "af": {
+          "name": "China — Inwoner-identiteitskaartnommer"
+        },
+        "ar": {
+          "name": "الصين — رقم بطاقة هوية المقيم"
+        },
+        "az-Latn": {
+          "name": "Çin — Sakin Şəxsiyyət Vəsiqəsi Nömrəsi"
+        },
+        "bg": {
+          "name": "Китай — Номер на лична карта на жител"
+        },
+        "cs": {
+          "name": "Čína — Číslo průkazu totožnosti rezidenta"
+        },
+        "da": {
+          "name": "Kina — Beboer-ID-kortnummer"
+        },
+        "de": {
+          "name": "China — Einwohner-Ausweisnummer"
+        },
+        "el": {
+          "name": "Κίνα — Αριθμός Δελτίου Ταυτότητας Κατοίκου"
+        },
+        "es": {
+          "name": "China — Número de Documento de Identidad de Residente"
+        },
+        "et": {
+          "name": "Hiina — Elaniku isikutunnistuse number"
+        },
+        "fi": {
+          "name": "Kiina — Asukkaan henkilökortin numero"
+        },
+        "fil": {
+          "name": "Tsina — Numero ng Resident Identity Card"
+        },
+        "fr": {
+          "name": "Chine — Numéro de carte d'identité de résident"
+        },
+        "ha-Latn": {
+          "name": "Sin — Lambar Katin Shaida na Mazauni"
+        },
+        "he": {
+          "name": "סין — מספר תעודת זהות של תושב"
+        },
+        "hi": {
+          "name": "चीन — निवासी पहचान पत्र संख्या"
+        },
+        "hr": {
+          "name": "Kina — Broj osobne iskaznice stanovnika"
+        },
+        "hu": {
+          "name": "Kína — Lakossági személyi igazolvány száma"
+        },
+        "hy": {
+          "name": "Չինաստան — Բնակչի անձը հաստատող քարտի համար"
+        },
+        "id": {
+          "name": "Tiongkok — Nomor Kartu Identitas Penduduk"
+        },
+        "ig-NG": {
+          "name": "China — Nọmba Kaadị Njirimara Onye Bi"
+        },
+        "is": {
+          "name": "Kína — Kenniskortanúmer íbúa"
+        },
+        "it": {
+          "name": "Cina — Numero della carta d'identità residente"
+        },
+        "ja": {
+          "name": "中国 — 居民身分証番号"
+        },
+        "ka": {
+          "name": "ჩინეთი — რეზიდენტის პირადობის მოწმობის ნომერი"
+        },
+        "kk": {
+          "name": "Қытай — Тұрғынның жеке куәлік нөмірі"
+        },
+        "ko": {
+          "name": "중국 — 거민신분증 번호"
+        },
+        "lb": {
+          "name": "China — Awunner-Identitéitskaartenummer"
+        },
+        "lt": {
+          "name": "Kinija — Gyventojo tapatybės kortelės numeris"
+        },
+        "lv": {
+          "name": "Ķīna — Iedzīvotāja personas apliecības numurs"
+        },
+        "ms": {
+          "name": "China — Nombor Kad Pengenalan Penduduk"
+        },
+        "mt": {
+          "name": "Ċina — Numru tal-Karta tal-Identità tar-Resident"
+        },
+        "nb": {
+          "name": "Kina — Innbygger-ID-kortnummer"
+        },
+        "nl": {
+          "name": "China — Identiteitskaartnummer van inwoner"
+        },
+        "pl": {
+          "name": "Chiny — Numer dowodu tożsamości mieszkańca"
+        },
+        "pt": {
+          "name": "China — Número do Cartão de Identidade de Residente"
+        },
+        "ro": {
+          "name": "China — Număr carte de identitate rezident"
+        },
+        "ru": {
+          "name": "Китай — Номер удостоверения личности резидента"
+        },
+        "sk": {
+          "name": "Čína — Číslo preukazu totožnosti obyvateľa"
+        },
+        "sl": {
+          "name": "Kitajska — Številka osebne izkaznice prebivalca"
+        },
+        "sq": {
+          "name": "Kinë — Numri i Kartës së Identitetit të Banorit"
+        },
+        "sr-Latn": {
+          "name": "Kina — Broj lične karte stanovnika"
+        },
+        "sv": {
+          "name": "Kina — ID-kortsnummer för invånare"
+        },
+        "sw": {
+          "name": "Uchina — Nambari ya Kadi ya Kitambulisho cha Mkazi"
+        },
+        "ta": {
+          "name": "சீனா — குடியிருப்பாளர் அடையாள அட்டை எண்"
+        },
+        "th": {
+          "name": "จีน — หมายเลขบัตรประจำตัวผู้พำนัก"
+        },
+        "tr": {
+          "name": "Çin — Sakin Kimlik Kartı Numarası"
+        },
+        "uk": {
+          "name": "Китай — Номер посвідчення особи резидента"
+        },
+        "ur": {
+          "name": "چین — رہائشی شناختی کارڈ نمبر"
+        },
+        "vi": {
+          "name": "Trung Quốc — Số Thẻ Căn cước Cư dân"
+        },
+        "zh-CN": {
+          "name": "中国 — 居民身份证号码"
+        },
+        "zh-TW": {
+          "name": "中國 — 居民身分證字號"
         }
       },
       "enabled": true,

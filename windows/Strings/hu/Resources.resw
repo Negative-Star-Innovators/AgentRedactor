@@ -761,4 +761,256 @@ Csatorna: {5} | Csomag: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>A prompt szövege nem lehet üres. Az alapértelmezett prompt visszaállításához használja az Alapértelmezés visszaállítása gombot.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>A prompt mentése nem sikerült. A motor nem fogadta el a frissítést.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>A profil mentése nem sikerült, mert az Agent Redactor motorja nem válaszol. Zárja be, majd nyissa meg újra az Agent Redactor alkalmazást, és próbálja meg ismét.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proxy</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Szabályok</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>AI-észlelés</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Tevékenység</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>A beállítások erre a profilra érvényesek: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Beépített</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Egyéni</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>{0} profil használja</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} szabály</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Szabály eltávolítva (Az alaphelyzetbe állítás visszaállítja a beépített szabályokat)</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Csomagok</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Engedélyezési lista</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Engedélyezve ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Letiltott csomagok ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Új csomag</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Importálás...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Exportálás...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Csomagok vagy szabályok keresése</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Hozzáadás a csomaghoz: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Típus</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Minta / kulcsszó</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Név (nem kötelező)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(névtelen)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Kulcsszó</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Teljes szó</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Kis- és nagybetűk figyelmen kívül hagyása</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Kis- és nagybetűk megkülönböztetése</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Mozgatás felfelé</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Mozgatás lefelé</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Átnevezés</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Csomag törlése</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Másolás egyéni csomagként</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Törli a szabálycsomagot?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Ez törli a csomagot és annak szabályait minden olyan profilból, amely használja. Ez nem vonható vissza.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Új szabálycsomag</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Csomag átnevezése</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Csomag neve</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Leírás (nem kötelező)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Ez a szabály egyedileg van beállítva ehhez a profilhoz.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Szabálycsomag importálása</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Importálja a(z) "{0}" csomagot ({1} szabály)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Engedélyezés a profilhoz: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Importálás új másolatként</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Meglévő egyéni csomag cseréje ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Beépített csomag nem cserélhető le importálással. Szerkeszthető egyéni másolatként importálható.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>A csomagot nem sikerült importálni</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Érvénytelen csomagfájl</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Csomag exportálva ide: {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Az engedélyezési listán szereplő értékek soha nem kerülnek kitakarásra, még akkor sem, ha egy szabály vagy az AI-modell egyezést talál velük. Az engedélyezési lista profilonkénti.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Ha egy engedélyezett érték egy nagyobb egyezés része (például egy e-mail-címé), a teljes nagyobb egyezés megmarad.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Engedélyezési lista bekapcsolása ehhez a profilhoz</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Az engedélyezési lista jelenleg ki van kapcsolva ehhez a profilhoz.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Szöveg vagy regex, amelyet kitakaratlanul kell hagyni</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Megjegyzés (nem kötelező)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Túl tág bejegyzés az engedélyezési listán</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Ez a bejegyzés nagyon rövid vagy gyakori rövid karakterláncokra illeszkedik, és sok adat kitakarását megakadályozhatja. Ennek ellenére hozzáadja?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Szabályok tesztelése</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Illesszen be mintaszöveget a szabályok és az engedélyezési lista teszteléséhez (semmi sem kerül elküldésre a hálózaton)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>AI-modell észleléseinek bevonása</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Teszt futtatása</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Kitakart előnézet</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Kitakart</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Engedélyezési lista által megtartva</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Elvetés</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Nem mentett módosítások</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Nem mentett módosításai vannak a proxy vagy a prompt beállításaiban. Menti őket profilváltás előtt?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Beépített csomagok hozzáadása</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Szabály hozzáadása</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Egyéni szabályok</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Hozzáadható</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Összes</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Hozzáadva</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Minden beépített csomag már hozzá van adva.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Engedélyezés a profilhoz: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Beépített csomagok hozzáadva.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Ez eltávolítja a beépített csomagot minden profilból. Bármikor visszaadhatja a Beépített csomagok hozzáadása gombbal.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Új</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Importálás</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Exportálás</value>
+  </data>
 </root>
