@@ -68,6 +68,26 @@ void InitializeLocalization()
 
 std::wstring LocString(std::wstring_view key)
 {
+    // Resolve against a fresh ResourceContext pinned to the active language override.
+    // ResourceLoader::GetForViewIndependentUse() caches resources on an internal context
+    // that lags SetGlobalQualifierValue right after an in-session language switch,
+    // causing partially stale labels until the next tab switch.
+    try {
+        std::wstring lang = GetCurrentLanguage();
+        auto rm = winrt::Windows::ApplicationModel::Resources::Core::ResourceManager::Current();
+        auto map = rm.MainResourceMap();
+        winrt::Windows::ApplicationModel::Resources::Core::ResourceContext ctx;
+        if (!lang.empty()) {
+            ctx.QualifierValues().Insert(L"Language", winrt::hstring(lang));
+        }
+        auto nr = map.GetValue(winrt::hstring(key), ctx);
+        if (nr) {
+            std::wstring val = std::wstring(nr.ValueAsString().c_str());
+            if (!val.empty()) return val;
+        }
+    } catch (...) {
+    }
+
     auto loader = GetResourceLoader();
     if (!loader) return std::wstring(key);
     try {
@@ -114,6 +134,12 @@ bool SetLanguageOverride(const std::wstring& language)
 
 std::wstring GetCurrentLanguage()
 {
+    try {
+        std::wstring primaryOverride = std::wstring(winrt::Windows::Globalization::ApplicationLanguages::PrimaryLanguageOverride().c_str());
+        if (!primaryOverride.empty()) return primaryOverride;
+    } catch (...) {
+    }
+
     try {
         auto context = winrt::Windows::ApplicationModel::Resources::Core::ResourceManager::Current().DefaultContext();
         auto qualifiers = context.QualifierValues();
