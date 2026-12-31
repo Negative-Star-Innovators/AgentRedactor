@@ -191,7 +191,6 @@ class CliEngine:
         data = json.loads(settings_path.read_text(encoding="utf-8"))
         data.pop("master_password", None)
         data.pop("custom_packages", None)
-        data.pop("builtin_customizations", None)
         for pr in data.get("profiles", []):
             if isinstance(pr, dict):
                 for k in ("allowlist", "keywords", "regex_patterns"):

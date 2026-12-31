@@ -5,6 +5,7 @@ from __future__ import annotations
 import http.server
 import json
 import threading
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -61,6 +62,24 @@ def _ctl(engine, method: str, path: str, body=None):
     with urllib.request.urlopen(req, timeout=15) as resp:
         raw = resp.read().decode("utf-8")
         return json.loads(raw) if raw else {}
+
+
+def _ctl_status(engine, method: str, path: str, body=None) -> tuple[int, dict]:
+    ctrl = json.loads((engine.config_dir / "control.json").read_text(encoding="utf-8"))
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{ctrl['port']}{path}",
+        data=data,
+        method=method,
+        headers={"Authorization": "Bearer " + ctrl["token"], "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            raw = resp.read().decode("utf-8")
+            return resp.status, (json.loads(raw) if raw else {})
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8")
+        return e.code, (json.loads(raw) if raw else {})
 
 
 def _proxy_round_trip(engine, text: str) -> tuple[str, str]:
@@ -122,34 +141,143 @@ def test_custom_package_crud_per_profile_enable_and_builtin_protection(engine) -
     assert engine.run_cli("packages", "rename", pkg_id, "TeamPackRenamed").returncode == 0
     assert engine.run_cli("packages", "rename", "TeamPackRenamed", "TeamPack").returncode == 0
 
-    r = engine.run_cli("packages", "delete", "com.agentredactor.packs.cloud-secrets")
-    assert r.returncode == 1
-
     assert engine.run_cli("packages", "delete", pkg_id).returncode == 0
     r = engine.run_cli("packages", "list")
     assert pkg_id not in r.stdout
 
 
-def test_editable_builtin_package_overlay_and_reset(engine) -> None:
+def test_official_package_readonly_and_per_profile_toggles(engine) -> None:
     pkg = "com.agentredactor.packs.cloud-secrets"
-    assert engine.run_cli("packages", "enable", pkg, "--profile", "1").returncode == 0
-    assert engine.run_cli("rules", "add", pkg, "keyword", "CustomInBuiltinKw", "--name", "customrow").returncode == 0
-    r = engine.run_cli("rules", "list", pkg)
-    assert "CustomInBuiltinKw" in r.stdout
+    pid = _ctl(engine, "GET", "/profiles")[0]["id"]
+
+    status, body = _ctl_status(engine, "PUT", f"/packages/{pkg}", {"name": "Hijacked", "description": "x"})
+    assert status == 400 and body.get("code") == "official_readonly", (status, body)
+    assert "read-only" in body.get("message", "")
+
+    status, body = _ctl_status(engine, "POST", f"/packages/{pkg}/rules",
+                              {"type": "keyword", "value": "CustomInBuiltinKw"})
+    assert status == 400 and body.get("code") == "official_readonly", (status, body)
+
+    r = engine.run_cli("rules", "add", pkg, "keyword", "CustomInBuiltinKw")
+    assert r.returncode != 0
+    r_list = engine.run_cli("rules", "list", pkg)
+    assert "CustomInBuiltinKw" not in r_list.stdout
+
+    detail = _ctl(engine, "GET", f"/packages/{pkg}/rules?profile={pid}")
+    rule = next(x for x in detail["rules"] if x["id"] == "aws-access-key-id")
+    rid = rule["id"]
+
+    status, body = _ctl_status(engine, "PUT", f"/packages/{pkg}/rules/{rid}", {"name": "Renamed"})
+    assert status == 400 and body.get("code") == "official_readonly", (status, body)
+    status, body = _ctl_status(engine, "DELETE", f"/packages/{pkg}/rules/{rid}")
+    assert status == 400 and body.get("code") == "official_readonly", (status, body)
+    status, body = _ctl_status(engine, "POST", f"/packages/{pkg}/rules/{rid}/enabled", {"enabled": False})
+    assert status == 400 and body.get("code") == "official_readonly", (status, body)
 
     try:
-        pid = _ctl(engine, "GET", "/profiles")[0]["id"]
-        prev = _ctl(engine, "POST", f"/profiles/{pid}/test-redaction",
-                    {"text": "CustomInBuiltinKw here", "includeAiModel": False})
-        assert "CustomInBuiltinKw" not in prev["redactedText"], prev
+        # Per-profile rule toggle works via API and persists override only for this profile.
+        status, body = _ctl_status(engine, "POST", f"/packages/{pkg}/rules/{rid}/enabled",
+                                  {"enabled": False, "profileId": pid})
+        assert status == 200, (status, body)
+        p_rules = _ctl(engine, "GET", f"/packages/{pkg}/rules?profile={pid}")["rules"]
+        assert next(x for x in p_rules if x["id"] == rid)["enabledForProfile"] is False
 
-        assert engine.run_cli("packages", "reset", pkg).returncode == 0
-        r = engine.run_cli("rules", "list", pkg)
-        assert "CustomInBuiltinKw" not in r.stdout
-        assert "aws-access-key-id" in r.stdout
+        # Per-profile package toggle via API and CLI.
+        status, body = _ctl_status(engine, "PUT", f"/profiles/{pid}/packages/{pkg}", {"enabled": False})
+        assert status == 200 and pkg not in body.get("enabledPackageIds", []), (status, body)
+        assert engine.run_cli("packages", "enable", pkg, "--profile", str(pid)).returncode == 0
     finally:
-        engine.run_cli("packages", "reset", pkg)
-        engine.run_cli("packages", "disable", pkg, "--profile", "1")
+        _ctl_status(engine, "POST", f"/packages/{pkg}/rules/{rid}/enabled", {"enabled": True, "profileId": pid})
+        _ctl_status(engine, "PUT", f"/profiles/{pid}/packages/{pkg}", {"enabled": True})
+
+
+def test_official_delete_restore_and_restart_persistence(engine) -> None:
+    pkg = "com.agentredactor.packs.government-ids"
+    profs = _ctl(engine, "GET", "/profiles")
+    pid = profs[0]["id"]
+    prof_selector = str(pid)
+    for pr in profs:
+        _ctl(engine, "PUT", f"/profiles/{pr['id']}/packages/{pkg}", {"enabled": False})
+
+    try:
+        assert engine.run_cli("packages", "delete", pkg).returncode == 0
+        assert pkg not in engine.run_cli("packages", "list").stdout
+        builtin_out = engine.run_cli("packages", "builtin").stdout
+        row = next(l for l in builtin_out.splitlines() if l.startswith(pkg))
+        assert "  available  " in row, row
+
+        # Restart engine: deleted official package must NOT resurrect.
+        engine.stop()
+        engine.start()
+        assert pkg not in engine.run_cli("packages", "list").stdout
+
+        # Restore to library without enabling on any profile.
+        assert engine.run_cli("packages", "restore", pkg).returncode == 0
+        assert pkg in engine.run_cli("packages", "list").stdout
+        cat = _ctl(engine, "GET", "/builtin-packages/catalog")
+        entry = next(x for x in cat["packages"] if x["id"] == pkg)
+        assert entry["installed"] is True
+        for pr in profs:
+            pov = _ctl(engine, "GET", f"/packages?profile={pr['id']}")["packages"]
+            assert next(x for x in pov if x["id"] == pkg)["enabledForProfile"] is False
+
+        # Restore + enable on one profile via CLI --profile.
+        assert engine.run_cli("packages", "restore", pkg, "--profile", prof_selector).returncode == 0
+        pov1 = _ctl(engine, "GET", f"/packages?profile={pid}")["packages"]
+        assert next(x for x in pov1 if x["id"] == pkg)["enabledForProfile"] is True
+    finally:
+        _ctl_status(engine, "POST", "/builtin-packages/install", {"packageIds": [pkg], "enableOnProfile": False})
+        for pr in _ctl(engine, "GET", "/profiles"):
+            _ctl_status(engine, "PUT", f"/profiles/{pr['id']}/packages/{pkg}", {"enabled": False})
+
+
+def test_cli_validator_flag_and_official_import_to_custom(engine, tmp_path: Path) -> None:
+    r = engine.run_cli("packages", "create", "ValPack")
+    assert r.returncode == 0, r.stdout
+    pkg_id = r.stdout.split("created package ")[1].split(" ")[0].strip()
+    patterns = {
+        "luhn": r"zzluhn[0-9]{6}",
+        "iban": r"zziban[0-9]{6}",
+        "br-cpf": r"zzcpf[0-9]{6}",
+        "fr-nir": r"zznir[0-9]{6}",
+        "it-codice-fiscale": r"zzit[0-9]{6}",
+        "kr-rrn": r"zzkr[0-9]{6}",
+        "cn-resident-id": r"zzcn[0-9]{6}",
+        "de-svnr": r"zzde[0-9]{6}",
+    }
+    try:
+        for vname, pat in patterns.items():
+            res = engine.run_cli("rules", "add", pkg_id, "regex", pat, "--validator", vname)
+            assert res.returncode == 0, (vname, res.stdout, res.stderr)
+        listing = engine.run_cli("rules", "list", pkg_id).stdout
+        for vname in patterns:
+            assert f"(validator={vname})" in listing
+
+        assert engine.run_cli("rules", "add", pkg_id, "regex", r"zzbad[0-9]+", "--validator", "bogus").returncode == 2
+        assert engine.run_cli("rules", "add", pkg_id, "keyword", "ValKw", "--validator", "luhn").returncode == 2
+
+        # Export official (i18n layout, no root name) -> import as editable custom package.
+        exp_file = tmp_path / "gov_official.arpkg.json"
+        assert engine.run_cli("packages", "export", "com.agentredactor.packs.government-ids", str(exp_file)).returncode == 0
+        doc = json.loads(exp_file.read_text(encoding="utf-8"))
+        assert "i18n" in doc and "name" not in doc
+        assert doc["i18n"]["en"]["default"] is True
+
+        before_ids = {p["id"] for p in _ctl(engine, "GET", "/packages")["packages"]}
+        imported = engine.run_cli("packages", "import", str(exp_file))
+        assert imported.returncode == 0, imported.stdout
+        after_pkgs = _ctl(engine, "GET", "/packages")["packages"]
+        new_pkgs = [p for p in after_pkgs if p["id"] not in before_ids]
+        assert len(new_pkgs) == 1, new_pkgs
+        cid = new_pkgs[0]["id"]
+        assert cid != "com.agentredactor.packs.government-ids"
+        assert new_pkgs[0]["builtin"] is False and new_pkgs[0]["ruleCount"] == len(doc["rules"])
+        assert engine.run_cli("packages", "rename", cid, "GovImportedEditable").returncode == 0
+        for line in _ctl(engine, "GET", f"/packages/{cid}/rules")["rules"][:1]:
+            assert engine.run_cli("rules", "remove", cid, line["id"]).returncode == 0
+        engine.run_cli("packages", "delete", cid)
+    finally:
+        engine.run_cli("packages", "delete", pkg_id)
 
 
 def test_proxy_redaction_allowlist_and_dry_run_stats(engine, echo_upstream) -> None:
