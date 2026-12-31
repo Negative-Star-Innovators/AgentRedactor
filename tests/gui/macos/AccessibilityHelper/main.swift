@@ -293,7 +293,13 @@ func run(_ arguments: [String]) throws {
         guard arguments.count == 4, let element = findIdentifier(pid, arguments[3]) else {
             throw HelperError.elementNotFound("title")
         }
-        print(attribute(element, kAXTitleAttribute) as? String ?? attribute(element, kAXValueAttribute) as? String ?? "")
+        if let title = attribute(element, kAXTitleAttribute) as? String, !title.isEmpty {
+            print(title)
+        } else if let st = find([element], matching: { attribute($0, kAXRoleAttribute) as? String == "AXStaticText" }) {
+            print(attribute(st, kAXValueAttribute) as? String ?? "")
+        } else {
+            print("")
+        }
     case "set-text":
         guard arguments.count == 5, let element = findIdentifier(pid, arguments[3]) else {
             throw HelperError.elementNotFound(arguments.count >= 4 ? arguments[3] : "identifier")
