@@ -159,6 +159,52 @@ def test_export_and_merge_roundtrip(tmp_path: Path) -> None:
     assert "type" not in tr_el.attrib
 
 
+def test_merge_accepts_single_combined_multilocale_file(tmp_path: Path) -> None:
+    root = _build_fixture_repo(tmp_path)
+    fr_payload = {
+        "gui": {"Rules_AddBuiltinPackagesBtn": "Ajouter des packages intégrés"},
+        "linux_tr": {},
+        "packages": {
+            "com.agentredactor.packs.cloud-secrets": {"name": "Clés cloud et IA"},
+        },
+        "rules": {},
+    }
+    de_payload = {
+        "gui": {"Rules_AddBuiltinPackagesBtn": "Integrierte Pakete hinzufügen"},
+        "linux_tr": {},
+        "packages": {
+            "com.agentredactor.packs.cloud-secrets": {"name": "Cloud- und KI-Paket"},
+        },
+        "rules": {},
+    }
+    combined_file = tmp_path / "combined_return.json"
+    combined_file.write_text(
+        json.dumps({"fr": fr_payload, "de": de_payload}, ensure_ascii=False), encoding="utf-8")
+
+    proc = subprocess.run(
+        [
+            sys.executable, str(root / "scripts" / "i18n_merge_translations.py"),
+            "--in", str(combined_file), "--root", str(root), "--skip-qt-sync",
+        ],
+        cwd=str(root), capture_output=True, text=True, encoding="utf-8", errors="replace", env=_py_env(),
+    )
+    assert proc.returncode == 0, proc.stderr
+
+    fr_resw = ET.parse(root / "windows" / "Strings" / "fr" / "Resources.resw").getroot()
+    de_resw = ET.parse(root / "windows" / "Strings" / "de" / "Resources.resw").getroot()
+    assert any(d.find("value").text == "Ajouter des packages intégrés" for d in fr_resw.findall("data"))
+    assert any(d.find("value").text == "Integrierte Pakete hinzufügen" for d in de_resw.findall("data"))
+
+    cloud_doc = next(
+        json.loads(p.read_text(encoding="utf-8"))
+        for p in (root / "rules" / "builtin").glob("*.arpkg.json")
+        if json.loads(p.read_text(encoding="utf-8"))["id"] == "com.agentredactor.packs.cloud-secrets"
+    )
+    assert cloud_doc["i18n"]["fr"]["name"] == "Clés cloud et IA"
+    assert cloud_doc["i18n"]["de"]["name"] == "Cloud- und KI-Paket"
+    assert cloud_doc["i18n"]["en"]["default"] is True
+
+
 def test_merge_rejects_bad_placeholders_atomically(tmp_path: Path) -> None:
     root = _build_fixture_repo(tmp_path)
     resw_de = root / "windows/Strings/de/Resources.resw"

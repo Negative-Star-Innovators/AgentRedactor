@@ -202,34 +202,71 @@ def main() -> int:
         pack_docs[d["id"]] = (p, d)
 
     en_resw = parse_resw(root / "windows" / "Strings" / "en" / "Resources.resw")
-    files = sorted(p for p in in_dir.glob("*.json") if not p.name.startswith("_"))
-    if not files:
-        print(f"No <tag>.json files found in {in_dir}", file=sys.stderr)
+    # Accept per-locale <tag>.json files (folder mode) OR one combined JSON mapping
+    # { "<tag>": {gui,linux_tr,packages,rules}, ... } (optionally wrapped in "translations").
+    meta_keys = {"target_languages", "languages", "translations", "gui", "linux_tr", "packages", "rules"}
+    candidates: list[tuple[str, str, object]] = []
+
+    def collect_from_object(obj, label: str, fallback_stem: str | None) -> None:
+        if not isinstance(obj, dict):
+            candidates.append((fallback_stem or label, label, obj))
+            return
+        inner = obj.get("translations") if isinstance(obj.get("translations"), dict) else None
+        if fallback_stem is None and (inner is not None or any(k in tag_set for k in obj)):
+            src = inner if inner is not None else obj
+            for t, val in src.items():
+                if str(t).startswith("_") or t in meta_keys:
+                    continue
+                candidates.append((str(t), f"{label}:{t}", val))
+        else:
+            candidates.append((fallback_stem or "", label, obj))
+
+    if in_dir.is_file():
+        try:
+            raw_top = json.loads(in_dir.read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"Invalid JSON in {in_dir}: {e}", file=sys.stderr)
+            return 2
+        collect_from_object(raw_top, in_dir.name, None)
+    else:
+        files = sorted(p for p in in_dir.glob("*.json") if not p.name.startswith("_"))
+        if not files:
+            print(f"No <tag>.json files found in {in_dir}", file=sys.stderr)
+            return 2
+        for f in files:
+            try:
+                obj = json.loads(f.read_text(encoding="utf-8"))
+            except Exception as e:
+                print(f"{f.name}: invalid JSON: {e}", file=sys.stderr)
+                return 2
+            if f.stem in tag_set:
+                candidates.append((f.stem, f.name, obj))
+            else:
+                collect_from_object(obj, f.name, None if isinstance(obj, dict) and (isinstance(obj.get("translations"), dict) or any(k in tag_set for k in obj)) else f.stem)
+
+    if not candidates:
+        print(f"No locale translation payloads found in {in_dir}", file=sys.stderr)
         return 2
 
     errors: list[str] = []
     # Validate everything first so a bad file cannot partially apply.
     prepared: dict[str, dict] = {}
-    for f in files:
-        tag = f.stem
+    raw_inputs: dict[str, dict] = {}
+    for tag, label, payload in candidates:
         if tag not in tag_set:
-            errors.append(f"{f.name}: tag '{tag}' is not a supported non-English locale")
-            continue
-        try:
-            payload = json.loads(f.read_text(encoding="utf-8"))
-        except Exception as e:
-            errors.append(f"{f.name}: invalid JSON: {e}")
+            errors.append(f"{label}: tag '{tag}' is not a supported non-English locale")
             continue
         if not isinstance(payload, dict):
-            errors.append(f"{f.name}: expected JSON object")
+            errors.append(f"{label}: expected JSON object")
             continue
+        raw_inputs[tag] = payload
         gui = payload.get("gui", {}) or {}
         linux_tr = payload.get("linux_tr", {}) or {}
         packages = payload.get("packages", {}) or {}
         rules = payload.get("rules", {}) or {}
         for name, sec in (("gui", gui), ("linux_tr", linux_tr), ("packages", packages), ("rules", rules)):
             if not isinstance(sec, dict):
-                errors.append(f"{f.name}: section {name} must be an object")
+                errors.append(f"{label}: section {name} must be an object")
 
         ts_path = root / "linux" / "gui" / "i18n" / f"agentredactor_{qt_locale(tag)}.ts"
         ts_sources = set()
@@ -242,78 +279,78 @@ def main() -> int:
         resw_updates = {}
         for k, v in gui.items():
             if k not in en_resw:
-                errors.append(f"{f.name} gui: unknown resw key {k}")
+                errors.append(f"{label} gui: unknown resw key {k}")
                 continue
             if not isinstance(v, str) or not v.strip():
-                errors.append(f"{f.name} gui[{k}]: value must be non-empty string")
+                errors.append(f"{label} gui[{k}]: value must be non-empty string")
                 continue
             if "\0" in v:
-                errors.append(f"{f.name} gui[{k}]: NUL not allowed")
+                errors.append(f"{label} gui[{k}]: NUL not allowed")
                 continue
             exp_ph = sorted(re.findall(r"\{\d+\}", en_resw[k]))
             got_ph = sorted(re.findall(r"\{\d+\}", v))
             if exp_ph != got_ph:
-                errors.append(f"{f.name} gui[{k}]: placeholders mismatch (expected {exp_ph}, got {got_ph})")
+                errors.append(f"{label} gui[{k}]: placeholders mismatch (expected {exp_ph}, got {got_ph})")
             if v != en_resw[k] or k not in loc_resw:
                 resw_updates[k] = v
 
         linux_clean = {}
         for src, v in linux_tr.items():
             if not ts_path.is_file() or src not in ts_sources:
-                errors.append(f"{f.name} linux_tr: source not found in .ts catalog: {src[:60]}")
+                errors.append(f"{label} linux_tr: source not found in .ts catalog: {src[:60]}")
             if not isinstance(v, str) or not v.strip():
-                errors.append(f"{f.name} linux_tr: translation must be non-empty for {src[:40]}")
+                errors.append(f"{label} linux_tr: translation must be non-empty for {src[:40]}")
                 continue
             exp_pct = sorted(re.findall(r"%\d+", src))
             got_pct = sorted(re.findall(r"%\d+", v))
             if exp_pct != got_pct:
-                errors.append(f"{f.name} linux_tr ({src[:40]}): % placeholders mismatch ({exp_pct} vs {got_pct})")
+                errors.append(f"{label} linux_tr ({src[:40]}): % placeholders mismatch ({exp_pct} vs {got_pct})")
             exp_ph = sorted(re.findall(r"\{\d+\}", src))
             got_ph = sorted(re.findall(r"\{\d+\}", v))
             if exp_ph != got_ph:
-                errors.append(f"{f.name} linux_tr ({src[:40]}): placeholders mismatch ({exp_ph} vs {got_ph})")
+                errors.append(f"{label} linux_tr ({src[:40]}): placeholders mismatch ({exp_ph} vs {got_ph})")
             if v != src:
                 linux_clean[src] = v
 
         pack_clean: dict[str, dict[str, str]] = {}
         for pid, fields in packages.items():
             if pid not in pack_docs or not isinstance(fields, dict):
-                errors.append(f"{f.name} packages: invalid package id {pid}")
+                errors.append(f"{label} packages: invalid package id {pid}")
                 continue
             extra_keys = set(fields) - {"name", "description"}
             if extra_keys:
-                errors.append(f"{f.name} packages[{pid}]: forbidden fields {sorted(extra_keys)}")
+                errors.append(f"{label} packages[{pid}]: forbidden fields {sorted(extra_keys)}")
                 continue
             entry = {}
             if "name" in fields:
                 nm = fields["name"]
                 if not isinstance(nm, str) or not nm.strip() or len(nm) > 100 or "\0" in nm:
-                    errors.append(f"{f.name} package {pid}: invalid name")
+                    errors.append(f"{label} package {pid}: invalid name")
                 else:
                     entry["name"] = nm.strip()
             if "description" in fields:
                 ds = fields["description"]
                 if not isinstance(ds, str) or len(ds) > 2000 or "\0" in ds:
-                    errors.append(f"{f.name} package {pid}: invalid description")
+                    errors.append(f"{label} package {pid}: invalid description")
                 elif ds.strip():
                     entry["description"] = ds
             if "name" not in entry:
-                errors.append(f"{f.name} packages[{pid}]: non-empty translated name required")
+                errors.append(f"{label} packages[{pid}]: non-empty translated name required")
             pack_clean[pid] = entry
 
         rule_clean: dict[str, dict[str, str]] = {}
         for pid, rmap in rules.items():
             if pid not in pack_docs or not isinstance(rmap, dict):
-                errors.append(f"{f.name} rules: invalid package id {pid}")
+                errors.append(f"{label} rules: invalid package id {pid}")
                 continue
             valid_rule_ids = {r["id"] for r in pack_docs[pid][1]["rules"]}
             r_out = {}
             for rid, rname in rmap.items():
                 if rid not in valid_rule_ids:
-                    errors.append(f"{f.name} rules[{pid}]: unknown rule id {rid}")
+                    errors.append(f"{label} rules[{pid}]: unknown rule id {rid}")
                     continue
                 if not isinstance(rname, str) or not rname.strip() or len(rname.strip()) > 120 or "\0" in rname:
-                    errors.append(f"{f.name} rule {pid}/{rid}: name must be 1-120 characters")
+                    errors.append(f"{label} rule {pid}/{rid}: name must be 1-120 characters")
                     continue
                 r_out[rid] = rname.strip()
             rule_clean[pid] = r_out
@@ -382,10 +419,7 @@ def main() -> int:
                     for pid, (_, d) in pack_docs.items()}
 
     for tag, prep in prepared.items():
-        try:
-            raw = json.loads((in_dir / f"{tag}.json").read_text(encoding="utf-8"))
-        except Exception:
-            raw = {}
+        raw = raw_inputs.get(tag, {})
         raw_gui = raw.get("gui") or {}
         raw_tr = raw.get("linux_tr") or {}
         raw_pkg = raw.get("packages") or {}
