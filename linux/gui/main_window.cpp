@@ -423,6 +423,8 @@ void MainWindow::buildUi() {
     aliasBox_ = new QLineEdit(profileCard);
     portBox_ = new QLineEdit(profileCard);
     urlBox_ = new QLineEdit(profileCard);
+    portBox_->setLayoutDirection(Qt::LeftToRight);
+    urlBox_->setLayoutDirection(Qt::LeftToRight);
     apiKeyBox_ = new QLineEdit(profileCard);
     apiKeyBox_->setEchoMode(QLineEdit::Password);
     profileForm->addRow(aliasLabel_, aliasBox_);
@@ -1929,9 +1931,14 @@ void MainWindow::changeEvent(QEvent* event) {
     if (event->type() == QEvent::LanguageChange) {
         retranslateUi();
         // Persistent/transient strings outside retranslateUi: the tray menu
-        // (built once) and the regex/keyword rows (rebuilt on profile load).
+        // (built once), plus package list/detail/rule and allowlist rows which
+        // are only rebuilt from cached/fresh package data.
         tray_->retranslate();
         if (!dirty_ && !promptDirty_ && !profiles_.empty()) reloadProfiles(true);
+        if (rulesPage_ && !isRulesRowEditing()) {
+            loadPackagesOverview(true);
+            if (rulesSubTab_ == 1) loadAllowlist();
+        }
     }
     QMainWindow::changeEvent(event);
 }

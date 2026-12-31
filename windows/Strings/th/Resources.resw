@@ -789,7 +789,7 @@ OS: {2} {3} | สถาปัตยกรรม: {4}
     <value>{0} กฎ</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>ลบกฎแล้ว (รีเซ็ตเป็นค่าเริ่มต้นจะกู้คืนกฎในตัว)</value>
+    <value>ลบกฎแล้ว</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>แพ็กเกจ</value>
@@ -1012,5 +1012,29 @@ OS: {2} {3} | สถาปัตยกรรม: {4}
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>ส่งออก</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>ทดสอบ</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>เฉพาะกฎ</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>เฉพาะโมเดล</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>กฎ + โมเดล</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>บันทึกแล้ว</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (สำเนา)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>เปิดใช้งานสำหรับโปรไฟล์นี้</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>รายการในรายการที่อนุญาต</value>
   </data>
 </root>

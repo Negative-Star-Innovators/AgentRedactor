@@ -789,7 +789,7 @@ OS: {2} {3} | 아키텍처: {4}
     <value>규칙 {0}개</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>규칙이 제거됨(기본값으로 재설정 시 기본 제공 규칙 복원)</value>
+    <value>규칙이 제거됨</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>패키지</value>
@@ -1012,5 +1012,29 @@ OS: {2} {3} | 아키텍처: {4}
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>내보내기</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>테스트</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>규칙만</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>모델만</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>규칙 + 모델</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>저장됨</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (복사본)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>이 프로필에 사용됨</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>허용 목록 항목</value>
   </data>
 </root>

@@ -789,7 +789,7 @@ Kanal: {5} | Pakkett: {6}</value></data>
     <value>{0} regoli</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Regola mneħħija (Irrisettja għall-default jirrestawra r-regoli integrati)</value>
+    <value>Regola mneħħija</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Pakketti</value>
@@ -1012,5 +1012,29 @@ Kanal: {5} | Pakkett: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Esporta</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Ittestja</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Regoli biss</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Mudell biss</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Regoli + Mudell</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Issejvjat</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopja)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Attivat għal dan il-profil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Entrati tal-lista ta' permessi</value>
   </data>
 </root>

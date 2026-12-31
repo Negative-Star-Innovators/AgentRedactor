@@ -789,7 +789,7 @@
     <value>{0} կանոն</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Կանոնը հեռացվեց (Կանխադրվածին վերականգնումը վերականգնում է ներկառուցված կանոնները)</value>
+    <value>Կանոնը հեռացվեց</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Փաթեթներ</value>
@@ -1012,5 +1012,29 @@
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Արտահանել</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Փորձարկում</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Միայն կանոններ</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Միայն մոդել</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Կանոններ + Մոդել</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Պահպանված է</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (պատճեն)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Միացված է այս պրոֆիլի համար</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Թույլատրված ցանկի գրառումներ</value>
   </data>
 </root>

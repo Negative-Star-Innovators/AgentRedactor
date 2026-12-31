@@ -789,7 +789,7 @@ Canal: {5} | Pachet: {6}</value></data>
     <value>{0} reguli</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Regulă eliminată (Resetarea la valorile implicite restaurează regulile integrate)</value>
+    <value>Regulă eliminată</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Pachete</value>
@@ -1012,5 +1012,29 @@ Canal: {5} | Pachet: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Exportă</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testează</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Doar reguli</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Doar model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Reguli + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Salvat</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (copie)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Activat pentru acest profil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Intrări în lista de permisiuni</value>
   </data>
 </root>

@@ -789,7 +789,7 @@ OS: {2} {3} | கட்டமைப்பு: {4}
     <value>{0} விதிகள்</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>விதி நீக்கப்பட்டது (இயல்புநிலைக்கு மீட்டமைப்பது உள்ளமைந்த விதிகளை மீட்டெடுக்கும்)</value>
+    <value>விதி நீக்கப்பட்டது</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>தொகுப்புகள்</value>
@@ -1012,5 +1012,29 @@ OS: {2} {3} | கட்டமைப்பு: {4}
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>ஏற்றுமதி</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>சோதனை</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>விதிகள் மட்டும்</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>மாதிரி மட்டும்</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>விதிகள் + மாதிரி</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>சேமிக்கப்பட்டது</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (நகல்)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>இந்தச் சுயவிவரத்திற்கு இயக்கப்பட்டது</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>அனுமதிப் பட்டியல் உள்ளீடுகள்</value>
   </data>
 </root>

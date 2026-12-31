@@ -454,7 +454,7 @@ namespace winrt::AgentRedactor::implementation
     {
         quickStartExpanded_ = expanded;
         QuickStartContentPanel().Visibility(expanded ? Visibility::Visible : Visibility::Collapsed);
-        QuickStartToggleBtn().Content(box_value(expanded ? L"\u25BC" : L"\u25B6"));
+        QuickStartToggleBtn().Content(box_value(expanded ? L"\u25BC" : (::AgentRedactor::IsCurrentLanguageRtl() ? L"\u25C0" : L"\u25B6")));
         if (persist) {
             auto app = ::AgentRedactor::AppState::Instance();
             if (app) {
@@ -880,6 +880,7 @@ namespace winrt::AgentRedactor::implementation
         auto lifetime = get_strong();
         try {
             ContentDialog dialog;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dialog);
             dialog.XamlRoot(lifetime->XamlRoot());
             ThemeContentDialogLocal(dialog, lifetime->IsDarkMode());
             dialog.Title(box_value(::AgentRedactor::LocString(L"Prompt_ResetTitle/Text")));
@@ -923,6 +924,10 @@ namespace winrt::AgentRedactor::implementation
 
     void HomePage::LocalizeStaticUI()
     {
+        ::AgentRedactor::ApplyCurrentFlowDirection(*this);
+        ::AgentRedactor::ApplyCurrentFlowDirection(TopTabBarGrid());
+        ::AgentRedactor::ApplyCurrentFlowDirection(LeftPanel());
+        ::AgentRedactor::ApplyCurrentFlowDirection(ContentHostGrid());
         ProfilesHeader().Text(::AgentRedactor::LocString(L"HomePage_ProfilesHeader/Text"));
         AddProfileBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_AddButton/Content")));
         RemoveProfileBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_RemoveButton/Content")));
@@ -930,7 +935,7 @@ namespace winrt::AgentRedactor::implementation
         ProxyTabText().Text(::AgentRedactor::LocString(L"Tab_Proxy"));
         RulesTabText().Text(::AgentRedactor::LocString(L"Tab_Rules"));
         AIDetectionTabText().Text(::AgentRedactor::LocString(L"Tab_AIDetection"));
-        TestTabText().Text(L"Test");
+        TestTabText().Text(::AgentRedactor::LocString(L"Tab_Test"));
         ActivityTabText().Text(::AgentRedactor::LocString(L"Tab_Activity"));
         QuickStartTitle().Text(::AgentRedactor::LocString(L"HomePage_QuickStart_Title/Text"));
         QuickStartStep1().Text(::AgentRedactor::LocString(L"HomePage_QuickStart_Step1/Text"));
@@ -961,9 +966,9 @@ namespace winrt::AgentRedactor::implementation
         ClearMatchesBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_SessionRedactions_ClearButton/Content")));
         SessionRedactionsDescription().Text(::AgentRedactor::LocString(L"HomePage_SessionRedactions_Description/Text"));
         SettingsBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"SettingsPage_Title/Text")));
-        TestModeRulesBtn().Content(winrt::box_value(L"Rules only"));
-        TestModeModelBtn().Content(winrt::box_value(L"Model only"));
-        TestModeAllBtn().Content(winrt::box_value(L"Rules + Model"));
+        TestModeRulesBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"Test_ModeRules")));
+        TestModeModelBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"Test_ModeModel")));
+        TestModeAllBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"Test_ModeAll")));
         TestRunBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"Test_RunButton")));
         TestCopyBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_CopyButton/Content")));
         TestClearBtn().Content(winrt::box_value(::AgentRedactor::LocString(L"HomePage_Statistics_ClearButton/Content")));
@@ -984,9 +989,12 @@ namespace winrt::AgentRedactor::implementation
             LoadMatchesList(true);
         }
         UpdateTopTabVisuals();
+        ::AgentRedactor::ApplyCurrentFlowDirection(RulesTabView());
         RulesTabView().LocalizeStaticUI();
         if (settingsNavigated_) {
+            ::AgentRedactor::ApplyCurrentFlowDirection(SettingsInnerFrame());
             if (auto sp = SettingsInnerFrame().Content().try_as<winrt::AgentRedactor::SettingsPage>()) {
+                ::AgentRedactor::ApplyCurrentFlowDirection(sp);
                 winrt::get_self<winrt::AgentRedactor::implementation::SettingsPage>(sp)->LocalizeStaticUI();
             }
         }
@@ -1030,6 +1038,7 @@ namespace winrt::AgentRedactor::implementation
         if (lifetime->activeDialog_) co_return;
         try {
             ContentDialog dlg;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dlg);
             dlg.XamlRoot(lifetime->XamlRoot());
             ThemeContentDialogLocal(dlg, lifetime->IsDarkMode());
             dlg.Title(box_value(::AgentRedactor::LocString(L"Profile_UnsavedChangesTitle")));
@@ -1121,6 +1130,7 @@ namespace winrt::AgentRedactor::implementation
         auto lifetime = get_strong();
         try {
             ContentDialog dialog;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dialog);
             dialog.XamlRoot(lifetime->XamlRoot());
             ThemeContentDialogLocal(dialog, lifetime->IsDarkMode());
             dialog.Title(box_value(::AgentRedactor::LocString(L"Dialog_RemoveProfile_Title")));
@@ -1268,6 +1278,7 @@ namespace winrt::AgentRedactor::implementation
         auto lifetime = get_strong();
         if (lifetime->activeDialog_) co_return;
         ContentDialog dialog;
+        ::AgentRedactor::ApplyCurrentFlowDirection(dialog);
         dialog.XamlRoot(lifetime->XamlRoot());
         ThemeContentDialogLocal(dialog, lifetime->IsDarkMode());
         dialog.Title(box_value(::AgentRedactor::LocString(L"Dialog_Error_Title")));
@@ -1283,6 +1294,7 @@ namespace winrt::AgentRedactor::implementation
         auto lifetime = get_strong();
         if (lifetime->activeDialog_) co_return;
         ContentDialog dialog;
+        ::AgentRedactor::ApplyCurrentFlowDirection(dialog);
         dialog.XamlRoot(lifetime->XamlRoot());
         ThemeContentDialogLocal(dialog, lifetime->IsDarkMode());
         dialog.Title(box_value(::AgentRedactor::LocString(L"Dialog_ValidationError_Title")));
@@ -1298,6 +1310,7 @@ namespace winrt::AgentRedactor::implementation
         auto lifetime = get_strong();
         if (lifetime->activeDialog_) co_return;
         ContentDialog dialog;
+        ::AgentRedactor::ApplyCurrentFlowDirection(dialog);
         dialog.XamlRoot(lifetime->XamlRoot());
         ThemeContentDialogLocal(dialog, lifetime->IsDarkMode());
         dialog.Title(box_value(::AgentRedactor::LocString(L"Dialog_SecurityWarning_Title")));

@@ -789,7 +789,7 @@ Tasha: {5} | Kunshi: {6}</value></data>
     <value>Dokoki {0}</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>An cire doka (Sake saitawa zuwa tsoho yana dawo da dokokin asali)</value>
+    <value>An cire doka</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Fakiti</value>
@@ -1012,5 +1012,29 @@ Tasha: {5} | Kunshi: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Fitar</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Gwaji</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Dokoki kawai</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Samfuri kawai</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Dokoki + Samfuri</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>An ajiye</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kwafi)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>An kunna don wannan bayanin martabar</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Shigarwar jerin izini</value>
   </data>
 </root>

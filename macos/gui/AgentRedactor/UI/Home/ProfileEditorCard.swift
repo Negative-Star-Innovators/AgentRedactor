@@ -61,6 +61,7 @@ struct ProfileEditorCard: View {
                             LocText("HomePage_CopyButton.Content")
                         }
                     }
+                    .environment(\.layoutDirection, .leftToRight)
                 }
                 HintText(key: "HomePage_LocalUrl_Hint.Text")
 
@@ -70,6 +71,7 @@ struct ProfileEditorCard: View {
                     TextField(LocString("HomePage_ForwardTo_Placeholder.PlaceholderText"), text: $upstreamUrl)
                         .textFieldStyle(.roundedBorder)
                         .onChange(of: upstreamUrl) { recomputeDirty() }
+                        .environment(\.layoutDirection, .leftToRight)
                 }
                 HintText(key: "HomePage_ForwardTo_Hint.Text")
 
@@ -84,6 +86,7 @@ struct ProfileEditorCard: View {
                     .textFieldStyle(.roundedBorder)
                     .accessibilityIdentifier("profile.api-key")
                     .onChange(of: apiKey) { dirty = true }
+                    .environment(\.layoutDirection, .leftToRight)
                 }
                 Toggle(isOn: $showKey) {
                     LocText("HomePage_ShowKeyCheck.Content")

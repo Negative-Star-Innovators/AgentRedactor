@@ -789,7 +789,7 @@
     <value>{0} правила</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Правилото е премахнато (Възстановяването по подразбиране връща вградените правила)</value>
+    <value>Правилото е премахнато</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Пакети</value>
@@ -1012,5 +1012,29 @@
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Експорт</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Тест</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Само правила</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Само модел</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Правила + Модел</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Запазено</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (копие)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Включено за този профил</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Записи в списъка с разрешени</value>
   </data>
 </root>

@@ -207,7 +207,7 @@ namespace winrt::AgentRedactor::implementation
                 loadingUi_ = false;
             } else {
                 detailDescOrig_ = txt;
-                ShowStatus(L"Saved");
+                ShowStatus(LS(L"Common_Saved"));
             }
         });
 
@@ -387,6 +387,7 @@ namespace winrt::AgentRedactor::implementation
 
     void RulesPage::LocalizeStaticUI()
     {
+        ::AgentRedactor::ApplyCurrentFlowDirection(*this);
         PackagesSubTabBtn().Content(box_value(LS(L"Rules_PackagesTab")));
         AllowlistSubTabBtn().Content(box_value(LS(L"Rules_AllowlistTab")));
         NewPackageBtn().Content(box_value(LS(L"Rules_NewShortBtn")));
@@ -402,6 +403,7 @@ namespace winrt::AgentRedactor::implementation
         ToolTipService::SetToolTip(ExportPackageBtn(), box_value(LS(L"Rules_ExportButton")));
         AutomationProperties::SetName(ExportPackageBtn(), LS(L"Rules_ExportButton"));
         PkgSearchBox().PlaceholderText(LS(L"Rules_SearchPlaceholder"));
+        DetailPkgDescBox().PlaceholderText(LS(L"Rules_PackageDescriptionLabel"));
         DetailRenameBtn().Content(box_value(LS(L"Rules_RenameLabel")));
         DetailDuplicateBtn().Content(box_value(LS(L"Rules_DuplicateAsCustomLabel")));
         DetailDeletePkgBtn().Content(box_value(LS(L"Rules_DeletePackageLabel")));
@@ -458,7 +460,9 @@ namespace winrt::AgentRedactor::implementation
         bool dark = IsDarkMode();
         AddRuleToggleBtn().Visibility(selectedIsBuiltin_ ? Visibility::Collapsed : Visibility::Visible);
         AddRuleCard().Visibility((addRuleExpanded_ && !selectedIsBuiltin_) ? Visibility::Visible : Visibility::Collapsed);
-        AddRuleToggleBtn().Content(box_value(std::wstring(addRuleExpanded_ ? L"\u25BC  " : L"\u25B6  ") + LS(L"Rules_AddRuleToggleLabel")));
+        const wchar_t* arrow = addRuleExpanded_ ? L"\u25BC  "
+            : (::AgentRedactor::IsCurrentLanguageRtl() ? L"\u25C0  " : L"\u25B6  ");
+        AddRuleToggleBtn().Content(box_value(std::wstring(arrow) + LS(L"Rules_AddRuleToggleLabel")));
         AddRuleToggleBtn().Background(BrushFrom(dark ? 40 : 250, dark ? 40 : 250, dark ? 40 : 250));
         AddRuleToggleBtn().Foreground(BrushFrom(dark ? 240 : 26, dark ? 240 : 26, dark ? 240 : 26));
         AddRuleToggleBtn().BorderBrush(BrushFrom(dark ? 70 : 215, dark ? 70 : 215, dark ? 70 : 215));
@@ -529,7 +533,9 @@ namespace winrt::AgentRedactor::implementation
             if (m.value("enabledForProfile", false)) enabledCount++; else disabledCount++;
         }
         EnabledGroupHeader().Text(LF(L"Rules_EnabledGroupFormat", { std::to_wstring(enabledCount) }));
-        DisabledGroupHeaderBtn().Content(box_value((disabledExpanded_ ? L"\u25BC  " : L"\u25B6  ") +
+        const wchar_t* disabledArrow = disabledExpanded_ ? L"\u25BC  "
+            : (::AgentRedactor::IsCurrentLanguageRtl() ? L"\u25C0  " : L"\u25B6  ");
+        DisabledGroupHeaderBtn().Content(box_value(std::wstring(disabledArrow) +
             LF(L"Rules_DisabledGroupFormat", { std::to_wstring(disabledCount) })));
         DisabledPackagesPanel().Visibility(disabledExpanded_ ? Visibility::Visible : Visibility::Collapsed);
 
@@ -897,6 +903,10 @@ namespace winrt::AgentRedactor::implementation
             valBox.Text(val);
             valBox.FontFamily(Microsoft::UI::Xaml::Media::FontFamily(L"Consolas"));
             valBox.FontSize(13);
+            if (!isKw) {
+                valBox.FlowDirection(FlowDirection::LeftToRight);
+                valBox.TextAlignment(TextAlignment::Left);
+            }
             valBox.Margin(ThicknessHelper::FromLengths(0, 8, 0, 0));
             SetAutoId(valBox, isKw ? L"KeywordTextBox_" + rid : L"RegexTextBox_" + rid);
             ThemeTb(valBox, dark);
@@ -1008,6 +1018,9 @@ namespace winrt::AgentRedactor::implementation
         NewRuleCaseCheck().Content(box_value(newIsRegex_ ? LS(L"Rules_IgnoreCaseLabel") : LS(L"Rules_CaseSensitiveLabel")));
         NewRuleCaseCheck().IsChecked(false);
         NewRuleWholeWordCheck().Visibility(newIsRegex_ ? Visibility::Collapsed : Visibility::Visible);
+        NewRuleValueBox().FlowDirection(newIsRegex_ || !::AgentRedactor::IsCurrentLanguageRtl()
+            ? FlowDirection::LeftToRight : FlowDirection::RightToLeft);
+        if (newIsRegex_) NewRuleValueBox().TextAlignment(TextAlignment::Left);
         NewRuleValueBox().PlaceholderText(newIsRegex_
             ? LS(L"HomePage_Regex_Placeholder/PlaceholderText")
             : LS(L"HomePage_Keywords_Placeholder/PlaceholderText"));
@@ -1065,6 +1078,7 @@ namespace winrt::AgentRedactor::implementation
         if (lifetime->activeDialog_) co_return;
         try {
             ContentDialog dlg;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dlg);
             dlg.XamlRoot(lifetime->XamlRoot());
             dlg.Title(box_value(title.empty() ? LS(L"Dialog_Error_Title") : title));
             dlg.Content(box_value(message));
@@ -1083,6 +1097,7 @@ namespace winrt::AgentRedactor::implementation
         if (lifetime->activeDialog_) co_return;
         try {
             ContentDialog dlg;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dlg);
             dlg.XamlRoot(lifetime->XamlRoot());
             dlg.Title(box_value(LS(isRename ? L"Rules_RenamePackageDialogTitle" : L"Rules_NewPackageDialogTitle")));
             dlg.PrimaryButtonText(LS(isRename ? L"Rules_RenameLabel" : L"Rules_NewPackageButton"));
@@ -1148,6 +1163,7 @@ namespace winrt::AgentRedactor::implementation
         auto lifetime = get_strong();
         if (lifetime->activeDialog_) co_return;
         ContentDialog dlg;
+        ::AgentRedactor::ApplyCurrentFlowDirection(dlg);
         dlg.XamlRoot(lifetime->XamlRoot());
         bool isBuiltinPkg = false;
         for (const auto& m : lifetime->packagesJson_) if (JStr(m, "id") == pkgId) isBuiltinPkg = m.value("builtin", false);
@@ -1177,7 +1193,7 @@ namespace winrt::AgentRedactor::implementation
         std::wstring srcName;
         for (const auto& m : lifetime->packagesJson_) if (JStr(m, "id") == pkgId) srcName = lifetime->PackageDisplayName(m);
         nlohmann::json body = MakeBody({
-            {"name", ::AgentRedactor::Utils::WideToUtf8(srcName + L" (copy)")},
+            {"name", ::AgentRedactor::Utils::WideToUtf8(srcName + LS(L"Rules_CopySuffix"))},
             {"duplicateFromPackageId", ::AgentRedactor::Utils::WideToUtf8(pkgId)},
             {"profileId", ::AgentRedactor::Utils::WideToUtf8(lifetime->profileId_)},
             {"enableOnProfile", true}
@@ -1220,6 +1236,7 @@ namespace winrt::AgentRedactor::implementation
 
         try {
             ContentDialog dlg;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dlg);
             dlg.XamlRoot(lifetime->XamlRoot());
             dlg.Title(box_value(LS(L"Rules_AddBuiltinPackagesBtn")));
             dlg.PrimaryButtonText(LS(L"HomePage_Regex_AddButton/Content"));
@@ -1455,6 +1472,9 @@ namespace winrt::AgentRedactor::implementation
         AllowTypeRegexRadio().IsChecked(allowIsRegex_);
         AllowNewCaseCheck().Content(box_value(allowIsRegex_ ? LS(L"Rules_IgnoreCaseLabel") : LS(L"Rules_CaseSensitiveLabel")));
         AllowNewWholeCheck().Visibility(allowIsRegex_ ? Visibility::Collapsed : Visibility::Visible);
+        AllowNewValueBox().FlowDirection(allowIsRegex_ || !::AgentRedactor::IsCurrentLanguageRtl()
+            ? FlowDirection::LeftToRight : FlowDirection::RightToLeft);
+        if (allowIsRegex_) AllowNewValueBox().TextAlignment(TextAlignment::Left);
         loadingUi_ = false;
     }
 
@@ -1601,6 +1621,10 @@ namespace winrt::AgentRedactor::implementation
             valBox.Text(val);
             valBox.FontFamily(Microsoft::UI::Xaml::Media::FontFamily(L"Consolas"));
             valBox.FontSize(13);
+            if (!isKw) {
+                valBox.FlowDirection(FlowDirection::LeftToRight);
+                valBox.TextAlignment(TextAlignment::Left);
+            }
             valBox.Margin(ThicknessHelper::FromLengths(8, 8, 0, 0));
             SetAutoId(valBox, L"AllowValue_" + eid);
             ThemeTb(valBox, dark);
@@ -1644,6 +1668,7 @@ namespace winrt::AgentRedactor::implementation
         bool ok = lifetime->ApiSend(L"POST", L"/profiles/" + lifetime->profileId_ + L"/allowlist", body, out, status);
         if (!ok && JStr(out, "error") == L"broad_allow_entry" && !lifetime->activeDialog_) {
             ContentDialog dlg;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dlg);
             dlg.XamlRoot(lifetime->XamlRoot());
             dlg.Title(box_value(LS(L"Allowlist_BroadTitle")));
             dlg.Content(box_value(LS(L"Allowlist_BroadMessage")));
@@ -1677,6 +1702,7 @@ namespace winrt::AgentRedactor::implementation
         bool ok = lifetime->ApiSend(L"PUT", path, patch, out, status);
         if (!ok && JStr(out, "error") == L"broad_allow_entry" && !lifetime->activeDialog_) {
             ContentDialog dlg;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dlg);
             dlg.XamlRoot(lifetime->XamlRoot());
             dlg.Title(box_value(LS(L"Allowlist_BroadTitle")));
             dlg.Content(box_value(LS(L"Allowlist_BroadMessage")));
@@ -1761,6 +1787,7 @@ namespace winrt::AgentRedactor::implementation
             }
 
             ContentDialog dlg;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dlg);
             dlg.XamlRoot(lifetime->XamlRoot());
             dlg.Title(box_value(LS(L"Rules_ImportDialogTitle")));
             dlg.PrimaryButtonText(LS(L"Rules_ImportButton"));

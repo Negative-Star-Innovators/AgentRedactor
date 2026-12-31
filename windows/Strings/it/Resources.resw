@@ -789,7 +789,7 @@ Canale: {5} | Pacchetto: {6}</value></data>
     <value>{0} regole</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Regola rimossa (Ripristina predefiniti ripristina le regole integrate)</value>
+    <value>Regola rimossa</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Pacchetti</value>
@@ -1012,5 +1012,29 @@ Canale: {5} | Pacchetto: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Esporta</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Solo regole</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Solo modello</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Regole + Modello</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Salvato</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (copia)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Abilitato per questo profilo</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Voci elenco consentiti</value>
   </data>
 </root>

@@ -33,6 +33,7 @@ namespace winrt::AgentRedactor::implementation
 
     void RegexPage::LocalizeStaticUI()
     {
+        ::AgentRedactor::ApplyCurrentFlowDirection(*this);
         Title().Text(::AgentRedactor::LocString(L"RegexPage_Title/Text").c_str());
         EditNewRegex().PlaceholderText(::AgentRedactor::LocString(L"RegexPage_Placeholder/PlaceholderText").c_str());
         AddButton().Content(winrt::box_value(::AgentRedactor::LocString(L"RegexPage_AddButton/Content")));

@@ -935,6 +935,48 @@ async def test_language_switch_retranslates_ui(gui: GuiContext) -> None:
 
 
 @pytest.mark.asyncio
+async def test_rtl_rules_layout_and_dynamic_rows(gui: GuiContext) -> None:
+    """RTL flips top bar, Rules sub-tabs, and package layout in-session without
+    a tab switch, and dynamically built rule rows retranslate in place both ways."""
+    app = gui.app
+    try:
+        r = gui.cli("rules", "add", "Custom rules", "keyword", "rtl_marker_word_xyz", "--name", "rtl-kw")
+        assert r.returncode == 0, r.stdout + r.stderr
+        r = gui.cli("set", "app-language", "en")
+        assert r.returncode == 0, r.stdout + r.stderr
+        app.ensure_custom_rules_package()
+        wait_until("English row accessible name",
+                   lambda: app.find_all("text", "Rule name"),
+                   lambda nodes: len(nodes) > 0, timeout=20)
+        proxy_en = app.find("button", "Proxy", timeout=10)
+        settings_en = app.find("button", "Settings", timeout=10)
+        assert proxy_en.get_extents(Atspi.CoordType.SCREEN).x < settings_en.get_extents(Atspi.CoordType.SCREEN).x
+
+        r = gui.cli("set", "app-language", "ar")
+        assert r.returncode == 0, r.stdout + r.stderr
+        # Do NOT call open_top_tab or any helper that changes tabs here.
+        wait_until("Arabic dynamic row accessible name without tab switch",
+                   lambda: app.find_all("text", "اسم القاعدة"),
+                   lambda nodes: len(nodes) > 0, timeout=25)
+        proxy_ar = app.find("button", "الوكيل", timeout=10)
+        settings_ar = app.find("button", "إعدادات", timeout=10)
+        assert proxy_ar.get_extents(Atspi.CoordType.SCREEN).x > settings_ar.get_extents(Atspi.CoordType.SCREEN).x
+
+        pkgs_btn = app.find("button", "الحزم", timeout=10)
+        allow_btn = app.find("button", "قائمة السماح", timeout=10)
+        assert pkgs_btn.get_extents(Atspi.CoordType.SCREEN).x > allow_btn.get_extents(Atspi.CoordType.SCREEN).x
+
+        r = gui.cli("set", "app-language", "en")
+        assert r.returncode == 0, r.stdout + r.stderr
+        wait_until("English dynamic row accessible name restored without tab switch",
+                   lambda: app.find_all("text", "Rule name"),
+                   lambda nodes: len(nodes) > 0, timeout=25)
+        assert not app.find_all("text", "اسم القاعدة")
+    finally:
+        gui.cli("set", "app-language", "en")
+
+
+@pytest.mark.asyncio
 async def test_support_report_preview_and_cancel(gui: GuiContext, client: aiohttp.ClientSession) -> None:
     app = gui.app
     await _send_chat(gui, client, "support report preview standard log")

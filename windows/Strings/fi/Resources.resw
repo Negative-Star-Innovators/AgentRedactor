@@ -789,7 +789,7 @@ Kanava: {5} | Paketti: {6}</value></data>
     <value>{0} sääntöä</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Sääntö poistettu (Oletusasetusten palautus palauttaa sisäiset säännöt)</value>
+    <value>Sääntö poistettu</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Paketit</value>
@@ -1012,5 +1012,29 @@ Kanava: {5} | Paketti: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Vie</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testaa</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Vain säännöt</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Vain malli</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Säännöt + Malli</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Tallennettu</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopio)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Käytössä tässä profiilissa</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Sallittujen luettelon merkinnät</value>
   </data>
 </root>

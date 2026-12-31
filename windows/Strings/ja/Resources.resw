@@ -789,7 +789,7 @@ OS: {2} {3} | アーキテクチャ: {4}
     <value>{0} 個のルール</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>ルールを削除しました（デフォルトにリセットすると組み込みルールが復元されます）</value>
+    <value>ルールを削除しました</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>パッケージ</value>
@@ -1012,5 +1012,29 @@ OS: {2} {3} | アーキテクチャ: {4}
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>エクスポート</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>ルールのみ</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>モデルのみ</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>ルール + モデル</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>保存しました</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (コピー)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>このプロファイルで有効</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>許可リスト項目</value>
   </data>
 </root>

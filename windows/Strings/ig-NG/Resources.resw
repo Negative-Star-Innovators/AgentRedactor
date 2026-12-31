@@ -789,7 +789,7 @@ OS: {2} {3} | Arch: {4}
     <value>Iwu {0}</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Ewepụla iwu (Tọgharia ka ọ bụrụ ndabara na-eweghachi iwu dị n'ime)</value>
+    <value>Ewepụla iwu</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Ngwugwu</value>
@@ -1012,5 +1012,29 @@ OS: {2} {3} | Arch: {4}
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Bupụ</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Ule</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Iwu naanị</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Ụdị naanị</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Iwu + Ụdị</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Echekwara</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (oyiri)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Agbanyere maka profaịlụ a</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Ntinye ndepụta ikike</value>
   </data>
 </root>

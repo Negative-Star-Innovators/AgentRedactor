@@ -789,7 +789,7 @@ Kênh: {5} | Gói: {6}</value></data>
     <value>{0} quy tắc</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Đã xóa quy tắc (Đặt lại về mặc định sẽ khôi phục các quy tắc tích hợp sẵn)</value>
+    <value>Đã xóa quy tắc</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Gói</value>
@@ -1012,5 +1012,29 @@ Kênh: {5} | Gói: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Xuất</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Kiểm tra</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Chỉ quy tắc</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Chỉ mô hình</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Quy tắc + Mô hình</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Đã lưu</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (bản sao)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Đã bật cho hồ sơ này</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Các mục danh sách cho phép</value>
   </data>
 </root>

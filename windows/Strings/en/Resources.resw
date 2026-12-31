@@ -766,7 +766,7 @@
     <value>{0} rules</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Rule removed (Reset to default restores built-in rules)</value>
+    <value>Rule removed</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Packages</value>
@@ -989,5 +989,29 @@
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Export</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Rules only</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Model only</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Rules + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (copy)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Enabled for this profile</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Allowlist entries</value>
   </data>
 </root>

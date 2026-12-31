@@ -789,7 +789,7 @@ Kanál: {5} | Balíček: {6}</value></data>
     <value>{0} pravidel</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Pravidlo odstraněno (Obnovení výchozího nastavení vrátí vestavěná pravidla)</value>
+    <value>Pravidlo odstraněno</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Balíčky</value>
@@ -1012,5 +1012,29 @@ Kanál: {5} | Balíček: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Export</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Pouze pravidla</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Pouze model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Pravidla + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Uloženo</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopie)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Povoleno pro tento profil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Položky seznamu povolených</value>
   </data>
 </root>

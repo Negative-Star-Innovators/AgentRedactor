@@ -8,6 +8,7 @@ import UniformTypeIdentifiers
 /// typing) without touching Proxy or AI card fields.
 struct RulesView: View {
     @EnvironmentObject var appState: AppState
+    @Environment(\.layoutDirection) private var layoutDirection
 
     @State private var subTab = 0
     @State private var searchText = ""
@@ -312,7 +313,7 @@ struct RulesView: View {
                             Task { _ = await appState.setPackageEnabledForProfile(meta.id, enabled: on) }
                         }
                     )) {
-                        Text("Enabled for this profile")
+                        Text(LocString("Rules_EnabledForProfile"))
                     }
                     .toggleStyle(.checkbox)
                     .accessibilityIdentifier("packages.enabled-for-profile")
@@ -358,7 +359,7 @@ struct RulesView: View {
     }
 
     private var rulesListCard: some View {
-        Card("Rules") {
+        Card("Tab_Rules") {
             if appState.packageDetailRules.isEmpty {
                 Text(LocString("Rules_NameOptionalPlaceholder"))
                     .foregroundStyle(.secondary)
@@ -384,7 +385,7 @@ struct RulesView: View {
                 HStack(spacing: 6) {
                     Image(systemName: addRuleExpanded ? "chevron.down" : "chevron.right")
                         .font(.caption)
-                    Text("Add rule")
+                    Text(LocString("Rules_AddRuleToggleLabel"))
                         .fontWeight(.semibold)
                     Spacer()
                 }
@@ -403,7 +404,7 @@ struct RulesView: View {
     }
 
     private var addRuleCard: some View {
-        Card("Add rule") {
+        Card("Rules_AddRuleToggleLabel") {
             HStack(spacing: 8) {
                 typeChoiceButton(isKeywordChoice: true, currentKeyword: $newRuleIsKeyword, idKeyword: "rules.new.type.keyword", idRegex: "rules.new.type.regex")
                 typeChoiceButton(isKeywordChoice: false, currentKeyword: $newRuleIsKeyword, idKeyword: "rules.new.type.keyword", idRegex: "rules.new.type.regex")
@@ -418,6 +419,7 @@ struct RulesView: View {
                 TextField(LocString("Rules_ValueColumn"), text: $newValue)
                     .textFieldStyle(.roundedBorder)
                     .accessibilityIdentifier("rules.new.value")
+                    .environment(\.layoutDirection, newRuleIsKeyword ? layoutDirection : .leftToRight)
                 TextField(LocString("Rules_NameOptionalPlaceholder"), text: $newName)
                     .textFieldStyle(.roundedBorder)
                     .frame(maxWidth: 200)
@@ -482,13 +484,14 @@ struct RulesView: View {
                 HintText(key: "Allowlist_OverlapHint")
             }
 
-            Card("Allowlist") {
+            Card("Rules_AllowlistTab") {
                 HStack(spacing: 8) {
                     typeChoiceButton(isKeywordChoice: true, currentKeyword: $allowIsKeyword, idKeyword: "allowlist.type.keyword", idRegex: "allowlist.type.regex")
                     typeChoiceButton(isKeywordChoice: false, currentKeyword: $allowIsKeyword, idKeyword: "allowlist.type.keyword", idRegex: "allowlist.type.regex")
                     TextField(LocString("Allowlist_ValuePlaceholder"), text: $allowValue)
                         .textFieldStyle(.roundedBorder)
                         .accessibilityIdentifier("allowlist.new.value")
+                        .environment(\.layoutDirection, allowIsKeyword ? layoutDirection : .leftToRight)
                     TextField(LocString("Allowlist_NotePlaceholder"), text: $allowNote)
                         .textFieldStyle(.roundedBorder)
                         .frame(maxWidth: 180)
@@ -516,7 +519,7 @@ struct RulesView: View {
                 }
             }
 
-            Card("Allowlist entries") {
+            Card("Allowlist_EntriesTitle") {
                 if appState.allowlist.entries.isEmpty {
                     Text(LocString("Rules_UnnamedLabel"))
                         .foregroundStyle(.secondary)
@@ -606,7 +609,7 @@ struct RulesView: View {
     }
 
     private func duplicatePackage(_ meta: RulePackageMeta) {
-        let suggested = meta.displayName + " (copy)"
+        let suggested = meta.displayName + LocString("Rules_CopySuffix")
         Task {
             switch await appState.createOrDuplicatePackage(name: suggested, duplicateFrom: meta.id) {
             case .success:
@@ -750,6 +753,7 @@ struct RulesView: View {
 
 private struct RuleRowView: View {
     @EnvironmentObject var appState: AppState
+    @Environment(\.layoutDirection) private var layoutDirection
     let pkgId: String
     let rule: PackRuleItem
 
@@ -834,12 +838,14 @@ private struct RuleRowView: View {
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("rules.row.\(rule.id).value")
+                    .environment(\.layoutDirection, rule.isKeyword ? layoutDirection : .leftToRight)
             } else {
                 TextField(LocString("Rules_ValueColumn"), text: $valueText)
                     .textFieldStyle(.roundedBorder)
                     .font(.system(.body, design: .monospaced))
                     .frame(maxWidth: .infinity)
                     .accessibilityIdentifier("rules.row.\(rule.id).value")
+                    .environment(\.layoutDirection, rule.isKeyword ? layoutDirection : .leftToRight)
             }
         }
         .padding(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
@@ -891,6 +897,7 @@ private struct RuleRowView: View {
 
 private struct AllowlistRowView: View {
     @EnvironmentObject var appState: AppState
+    @Environment(\.layoutDirection) private var layoutDirection
     let entry: AllowlistEntryModel
 
     @State private var valueText: String
@@ -920,6 +927,7 @@ private struct AllowlistRowView: View {
                 TextField(LocString("Rules_ValueColumn"), text: $valueText)
                     .textFieldStyle(.roundedBorder)
                     .accessibilityIdentifier("allowlist.row.\(entry.id).value")
+                    .environment(\.layoutDirection, entry.isKeyword ? layoutDirection : .leftToRight)
 
                 Spacer()
 

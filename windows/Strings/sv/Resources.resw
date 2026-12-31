@@ -789,7 +789,7 @@ Kanal: {5} | Paket: {6}</value></data>
     <value>{0} regler</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Regel borttagen (Återställ till standard återställer inbyggda regler)</value>
+    <value>Regel borttagen</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Paket</value>
@@ -1012,5 +1012,29 @@ Kanal: {5} | Paket: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Exportera</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testa</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Endast regler</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Endast modell</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Regler + Modell</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Sparat</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopia)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Aktiverat för denna profil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Poster i tillåtelselista</value>
   </data>
 </root>

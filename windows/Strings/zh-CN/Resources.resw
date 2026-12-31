@@ -789,7 +789,7 @@
     <value>{0} 条规则</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>规则已移除（重置为默认值可恢复内置规则）</value>
+    <value>规则已移除</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>规则包</value>
@@ -1012,5 +1012,29 @@
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>导出</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>仅规则</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>仅模型</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>规则 + 模型</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>已保存</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value>（副本）</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>已为此配置文件启用</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>允许列表条目</value>
   </data>
 </root>

@@ -789,7 +789,7 @@ Kanāls: {5} | Pakotne: {6}</value></data>
     <value>{0} noteikumi</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Noteikums noņemts (Atiestatīt uz noklusējumu atjauno iebūvētos noteikumus)</value>
+    <value>Noteikums noņemts</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Pakotnes</value>
@@ -1012,5 +1012,29 @@ Kanāls: {5} | Pakotne: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Eksportēt</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testēt</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Tikai noteikumi</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Tikai modelis</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Noteikumi + Modelis</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Saglabāts</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopija)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Iespējots šim profilam</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Atļauto saraksta ieraksti</value>
   </data>
 </root>

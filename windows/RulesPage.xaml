@@ -33,7 +33,7 @@
         <!-- Main content -->
         <Grid Grid.Row="1">
             <!-- Packages master-detail with package header banner above both columns -->
-            <Grid x:Name="PackagesPanel" HorizontalAlignment="Stretch">
+            <Grid x:Name="PackagesPanel" HorizontalAlignment="Stretch" ColumnSpacing="12">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
@@ -67,7 +67,7 @@
                     </StackPanel>
                 </Border>
 
-                <Border Grid.Row="1" Grid.Column="0" CornerRadius="8" BorderThickness="1" Padding="8" Margin="0,0,12,0"
+                <Border Grid.Row="1" Grid.Column="0" CornerRadius="8" BorderThickness="1" Padding="8" Margin="0"
                     x:Name="PkgListCardBorder">
                     <Grid>
                         <Grid.RowDefinitions>
@@ -87,7 +87,7 @@
                                 <StackPanel x:Name="DisabledPackagesPanel" Spacing="4" HorizontalAlignment="Stretch"/>
                             </StackPanel>
                         </ScrollViewer>
-                        <Grid x:Name="PackageActionFooter" Grid.Row="2" Margin="0,6,0,0">
+                        <Grid x:Name="PackageActionFooter" Grid.Row="2" Margin="0,6,0,0" ColumnSpacing="8" RowSpacing="4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="*"/>
@@ -96,13 +96,13 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Button Grid.Row="0" Grid.Column="0" x:Name="NewPackageBtn" Content="New" Padding="6,4" FontSize="12" Margin="0,0,4,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            <Button Grid.Row="0" Grid.Column="0" x:Name="NewPackageBtn" Content="New" Padding="6,4" FontSize="12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 AutomationProperties.AutomationId="NewPackageBtn"/>
-                            <Button Grid.Row="0" Grid.Column="1" x:Name="AddBuiltinPackagesBtn" Content="Built-in" Padding="6,4" FontSize="12" Margin="4,0,0,4" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            <Button Grid.Row="0" Grid.Column="1" x:Name="AddBuiltinPackagesBtn" Content="Built-in" Padding="6,4" FontSize="12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 AutomationProperties.AutomationId="AddBuiltinPackagesBtn"/>
-                            <Button Grid.Row="1" Grid.Column="0" x:Name="ImportPackageBtn" Content="Import" Padding="6,4" FontSize="12" Margin="0,0,4,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            <Button Grid.Row="1" Grid.Column="0" x:Name="ImportPackageBtn" Content="Import" Padding="6,4" FontSize="12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 AutomationProperties.AutomationId="ImportPackageBtn"/>
-                            <Button Grid.Row="1" Grid.Column="1" x:Name="ExportPackageBtn" Content="Export" Padding="6,4" FontSize="12" Margin="4,0,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            <Button Grid.Row="1" Grid.Column="1" x:Name="ExportPackageBtn" Content="Export" Padding="6,4" FontSize="12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 AutomationProperties.AutomationId="ExportPackageBtn"/>
                         </Grid>
                     </Grid>

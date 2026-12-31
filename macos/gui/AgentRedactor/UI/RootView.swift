@@ -104,7 +104,7 @@ struct RootView: View {
             topTabButton(tab: .proxy, label: LocString("Tab_Proxy"), identifier: "tab.proxy")
             topTabButton(tab: .rules, label: LocString("Tab_Rules"), identifier: "tab.rules")
             topTabButton(tab: .aiDetection, label: LocString("Tab_AIDetection"), identifier: "tab.ai")
-            topTabButton(tab: .test, label: "Test", identifier: "tab.test")
+            topTabButton(tab: .test, label: LocString("Tab_Test"), identifier: "tab.test")
             topTabButton(tab: .activity, label: LocString("Tab_Activity"), identifier: "tab.activity")
             Spacer(minLength: 12)
             topTabButton(tab: .settings, label: LocString("SettingsPage_Title.Text"), identifier: "settings.open")

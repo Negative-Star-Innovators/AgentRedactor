@@ -789,7 +789,7 @@ Saluran: {5} | Pakej: {6}</value></data>
     <value>{0} peraturan</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Peraturan dialih keluar (Tetapkan semula ke lalai memulihkan peraturan terbina dalam)</value>
+    <value>Peraturan dialih keluar</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Pakej</value>
@@ -1012,5 +1012,29 @@ Saluran: {5} | Pakej: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Eksport</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Uji</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Peraturan sahaja</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Model sahaja</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Peraturan + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Disimpan</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (salinan)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Didayakan untuk profil ini</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Entri senarai izin</value>
   </data>
 </root>

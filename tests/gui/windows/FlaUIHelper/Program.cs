@@ -285,6 +285,8 @@ namespace FlaUIHelper
                             return Click(automation, args);
                         case "get-text":
                             return GetTextValue(automation, args);
+                        case "get-bounds":
+                            return GetBounds(automation, args);
                         case "select-package":
                             return SelectPackageById(automation, args);
                         case "select-combo":
@@ -1347,6 +1349,30 @@ namespace FlaUIHelper
                 try { val = el.Properties.Name.ValueOrDefault; } catch { }
             }
             Console.WriteLine(val ?? "");
+            return 0;
+        }
+
+        private static AutomationElement FindElementForInspect(UIA3Automation automation, string[] args)
+        {
+            string id = GetArg(args, "--id");
+            if (string.IsNullOrEmpty(id)) throw new InvalidOperationException("Missing --id");
+            var window = PrepareWindow(automation);
+            try
+            {
+                var el = FindByAutomationIdRaw(window, id, TimeSpan.FromSeconds(5));
+                if (el != null) return el;
+            }
+            catch { }
+            var found = automation.GetDesktop().FindFirstDescendant(x => x.ByAutomationId(id));
+            if (found != null) return found;
+            throw new InvalidOperationException("Element not found for inspection: " + id);
+        }
+
+        private static int GetBounds(UIA3Automation automation, string[] args)
+        {
+            var el = FindElementForInspect(automation, args);
+            var r = el.BoundingRectangle;
+            Console.WriteLine($"{r.Left},{r.Top},{r.Width},{r.Height}");
             return 0;
         }
 

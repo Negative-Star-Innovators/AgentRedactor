@@ -789,7 +789,7 @@ Kanal: {5} | Paket: {6}</value></data>
     <value>{0} kural</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Kural kaldırıldı (Varsayılana sıfırla yerleşik kuralları geri yükler)</value>
+    <value>Kural kaldırıldı</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Paketler</value>
@@ -1012,5 +1012,29 @@ Kanal: {5} | Paket: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Dışa aktar</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Test et</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Yalnızca kurallar</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Yalnızca model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Kurallar + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Kaydedildi</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopya)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Bu profil için etkin</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>İzin listesi girdileri</value>
   </data>
 </root>

@@ -85,6 +85,21 @@ void clearLayoutWidgets(QLayout* layout) {
     }
 }
 
+QString collapsedDisclosure(Qt::LayoutDirection dir) {
+    return dir == Qt::RightToLeft ? QString::fromUtf8("\u25c0  ") : QString::fromUtf8("\u25b6  ");
+}
+
+void applyPatternBoxDirection(QLineEdit* edit, bool isRegex) {
+    if (!edit) return;
+    if (isRegex) {
+        edit->setLayoutDirection(Qt::LeftToRight);
+        edit->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    } else {
+        edit->unsetLayoutDirection();
+        edit->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    }
+}
+
 } // namespace
 
 std::wstring MainWindow::rulesProfileWid() const {
@@ -309,7 +324,6 @@ void MainWindow::buildRulesPage() {
     addRuleToggleBtn_->setObjectName(QStringLiteral("addRuleToggleBtn"));
     addRuleToggleBtn_->setAccessibleName(tr("Add rule"));
     addRuleToggleBtn_->setFlat(true);
-    addRuleToggleBtn_->setStyleSheet(QStringLiteral("text-align: left; font-weight: bold;"));
     rightDetail->addWidget(addRuleToggleBtn_);
 
     addCard_ = new QGroupBox(tr("Add rule"), pkgPage);
@@ -488,7 +502,7 @@ void MainWindow::retranslateRulesUi() {
     exportPackageBtn_->setToolTip(tr("Export..."));
     exportPackageBtn_->setAccessibleName(tr("Export..."));
     disabledGroupBtn_->setText(QStringLiteral("%1 %2 (%3)")
-        .arg(disabledPackagesExpanded_ ? QString::fromUtf8("▼") : QString::fromUtf8("▶"))
+        .arg(disabledPackagesExpanded_ ? QString::fromUtf8("▼") : collapsedDisclosure(layoutDirection()).trimmed())
         .arg(tr("Disabled packages"))
         .arg([&] {
             int n = 0;
@@ -523,7 +537,9 @@ void MainWindow::retranslateRulesUi() {
     if (testModeAllBtn_) testModeAllBtn_->setText(tr("Rules + Model"));
     if (addRuleToggleBtn_) {
         addRuleToggleBtn_->setAccessibleName(tr("Add rule"));
-        addRuleToggleBtn_->setText((addRuleExpanded_ ? QString::fromUtf8("▼  ") : QString::fromUtf8("▶  ")) + tr("Add rule"));
+        addRuleToggleBtn_->setStyleSheet(QStringLiteral("text-align: %1; font-weight: bold;")
+            .arg(layoutDirection() == Qt::RightToLeft ? QStringLiteral("right") : QStringLiteral("left")));
+        addRuleToggleBtn_->setText((addRuleExpanded_ ? QString::fromUtf8("▼  ") : collapsedDisclosure(layoutDirection())) + tr("Add rule"));
     }
     auto setBoxTitle = [this](const char* obj, const QString& title) {
         if (auto* g = findChild<QGroupBox*>(QString::fromLatin1(obj))) g->setTitle(title);
@@ -543,8 +559,11 @@ void MainWindow::retranslateRulesUi() {
 void MainWindow::updateQuickStartUi(bool expanded, bool persist) {
     quickStartExpanded_ = expanded;
     if (quickStartBody_) quickStartBody_->setVisible(expanded);
-    if (quickStartToggleBtn_)
-        quickStartToggleBtn_->setText((expanded ? QString::fromUtf8("▼  ") : QString::fromUtf8("▶  ")) + tr("How to use Agent Redactor"));
+    if (quickStartToggleBtn_) {
+        quickStartToggleBtn_->setStyleSheet(QStringLiteral("text-align: %1; font-weight: bold;")
+            .arg(layoutDirection() == Qt::RightToLeft ? QStringLiteral("right") : QStringLiteral("left")));
+        quickStartToggleBtn_->setText((expanded ? QString::fromUtf8("▼  ") : collapsedDisclosure(layoutDirection())) + tr("How to use Agent Redactor"));
+    }
     if (persist && !uiSettingsGuard_) {
         json out;
         appState_->client().PutJson(L"/settings/ui", json{{"quickstart_expanded", expanded}}, out);
@@ -737,7 +756,7 @@ void MainWindow::loadPackageDetail(const std::string& pkgId) {
     renderPackageList();
     renderRuleRows();
     if (addRuleToggleBtn_) {
-        addRuleToggleBtn_->setText((addRuleExpanded_ ? QString::fromUtf8("▼  ") : QString::fromUtf8("▶  ")) + tr("Add rule"));
+        addRuleToggleBtn_->setText((addRuleExpanded_ ? QString::fromUtf8("▼  ") : collapsedDisclosure(layoutDirection())) + tr("Add rule"));
     }
 }
 
@@ -806,6 +825,7 @@ void MainWindow::renderRuleRows() {
         QFont f = valueBox->font();
         f.setFamily(QStringLiteral("monospace"));
         valueBox->setFont(f);
+        applyPatternBoxDirection(valueBox, !isKw);
 
         if (!builtin) {
             if (isKw) {
@@ -955,6 +975,7 @@ void MainWindow::updateAddRuleFormForType() {
     }
     if (newRuleWholeWordCheck_) newRuleWholeWordCheck_->setVisible(!isRegex);
     if (newRuleValueBox_) newRuleValueBox_->setPlaceholderText(isRegex ? tr("e.g. sk-[a-zA-Z0-9]{20,}") : tr("e.g. password"));
+    applyPatternBoxDirection(newRuleValueBox_, isRegex);
 }
 
 void MainWindow::onTogglePackageForProfile(bool enabled) {
@@ -1389,6 +1410,7 @@ void MainWindow::renderAllowlistRows() {
 
         auto* valBox = new QLineEdit(qUtf8(e.value("value", std::string())), rowWidget);
         valBox->setAccessibleName(isKw ? tr("Allowlist keyword value") : tr("Allowlist regex value"));
+        applyPatternBoxDirection(valBox, !isKw);
         rowLayout->addWidget(valBox, 2);
 
         auto* nameBox = new QLineEdit(qUtf8(e.value("name", std::string())), rowWidget);
@@ -1462,6 +1484,7 @@ void MainWindow::updateAllowAddFormForType() {
     allowNewCaseCheck_->setText(isRegex ? tr("Ignore case") : tr("Case sensitive"));
     allowNewWholeCheck_->setVisible(!isRegex);
     allowNewValueBox_->setPlaceholderText(tr("Text or regex to keep unredacted"));
+    applyPatternBoxDirection(allowNewValueBox_, isRegex);
 }
 
 void MainWindow::onToggleAllowlistMaster(bool on) {

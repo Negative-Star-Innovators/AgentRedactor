@@ -789,7 +789,7 @@ Rás: {5} | Pakki: {6}</value></data>
     <value>{0} reglur</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Regla fjarlægð (Endurstilla á sjálfgefið endurheimtir innbyggðar reglur)</value>
+    <value>Regla fjarlægð</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Pakkar</value>
@@ -1012,5 +1012,29 @@ Rás: {5} | Pakki: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Flytja út</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Prófa</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Aðeins reglur</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Aðeins líkan</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Reglur + Líkan</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Vistað</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (afrit)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Virkjað fyrir þetta snið</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Færslur á leyfislista</value>
   </data>
 </root>

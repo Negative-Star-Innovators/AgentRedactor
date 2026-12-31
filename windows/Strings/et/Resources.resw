@@ -789,7 +789,7 @@ Kanal: {5} | Pakett: {6}</value></data>
     <value>{0} reeglit</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Reegel eemaldatud (Vaikeseadete taastamine taastab sisseehitatud reeglid)</value>
+    <value>Reegel eemaldatud</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Paketid</value>
@@ -1012,5 +1012,29 @@ Kanal: {5} | Pakett: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Ekspordi</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testi</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Ainult reeglid</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Ainult mudel</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Reeglid + Mudel</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Salvestatud</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (koopia)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Lubatud sellele profiilile</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Lubatud loendi kirjed</value>
   </data>
 </root>

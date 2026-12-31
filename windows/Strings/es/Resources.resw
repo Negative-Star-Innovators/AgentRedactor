@@ -789,7 +789,7 @@ Canal: {5} | Paquete: {6}</value></data>
     <value>{0} reglas</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Regla eliminada (Restablecer a valores predeterminados restaura las reglas integradas)</value>
+    <value>Regla eliminada</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Paquetes</value>
@@ -1012,5 +1012,29 @@ Canal: {5} | Paquete: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Exportar</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Probar</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Solo reglas</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Solo modelo</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Reglas + Modelo</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Guardado</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (copia)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Habilitado para este perfil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Entradas de la lista de permitidos</value>
   </data>
 </root>

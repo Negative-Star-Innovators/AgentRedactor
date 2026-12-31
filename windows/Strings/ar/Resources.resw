@@ -789,7 +789,7 @@
     <value>{0} قواعد</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>تمت إزالة القاعدة (إعادة التعيين للافتراضي تستعيد القواعد المدمجة)</value>
+    <value>تمت إزالة القاعدة</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>الحزم</value>
@@ -1012,5 +1012,29 @@
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>تصدير</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>اختبار</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>القواعد فقط</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>النموذج فقط</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>القواعد + النموذج</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>تم الحفظ</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (نسخة)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>مفعّلة لهذا الملف الشخصي</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>إدخالات قائمة السماح</value>
   </data>
 </root>

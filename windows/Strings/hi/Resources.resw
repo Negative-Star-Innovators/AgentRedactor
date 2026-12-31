@@ -789,7 +789,7 @@ OS: {2} {3} | आर्किटेक्चर: {4}
     <value>{0} नियम</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>नियम हटाया गया (डिफ़ॉल्ट पर रीसेट करने से अंतर्निहित नियम पुनर्स्थापित होते हैं)</value>
+    <value>नियम हटाया गया</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>पैकेज</value>
@@ -1012,5 +1012,29 @@ OS: {2} {3} | आर्किटेक्चर: {4}
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>निर्यात</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>परीक्षण</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>केवल नियम</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>केवल मॉडल</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>नियम + मॉडल</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>सहेजा गया</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (प्रति)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>इस प्रोफ़ाइल के लिए सक्षम</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>अनुमति सूची प्रविष्टियाँ</value>
   </data>
 </root>

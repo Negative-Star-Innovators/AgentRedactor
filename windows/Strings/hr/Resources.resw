@@ -789,7 +789,7 @@ Kanal: {5} | Paket: {6}</value></data>
     <value>{0} pravila</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Pravilo uklonjeno (Vraćanje na zadano vraća ugrađena pravila)</value>
+    <value>Pravilo uklonjeno</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Paketi</value>
@@ -1012,5 +1012,29 @@ Kanal: {5} | Paket: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Izvezi</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Samo pravila</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Samo model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Pravila + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Spremljeno</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopija)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Omogućeno za ovaj profil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Unosi popisa dopuštenih</value>
   </data>
 </root>

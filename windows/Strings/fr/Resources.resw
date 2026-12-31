@@ -789,7 +789,7 @@ Canal : {5} | Paquet : {6}</value></data>
     <value>{0} règles</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Règle supprimée (Réinitialiser par défaut restaure les règles intégrées)</value>
+    <value>Règle supprimée</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Paquets</value>
@@ -1012,5 +1012,29 @@ Canal : {5} | Paquet : {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Exporter</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Tester</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Règles uniquement</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Modèle uniquement</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Règles + Modèle</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Enregistré</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (copie)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Activé pour ce profil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Entrées de la liste d'autorisation</value>
   </data>
 </root>

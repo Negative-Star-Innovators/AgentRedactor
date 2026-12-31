@@ -53,6 +53,14 @@ open macos/build/AgentRedactor.app
   For an explicitly English-first change such as problem reporting, append the
   English entries to both files and preserve all existing translations and
   catalog formatting rather than committing unrelated generator normalization.
+  Always pass keys present in `strings-manifest.json` to `LocString`/`LocFormat`/
+  `LocText`/`Card` — `LocString` returns the raw key as fallback, so `Card("Add rule")`
+  or `Text("...")` English literals bypass translations. `RootView` applies
+  `.environment(\.layoutDirection, loc.layoutDirection)` and `.id(loc.effectiveTag)`
+  so RTL/LTR switches rebuild cleanly; regex `TextField`/`Text` values (and
+  URL/port/API-key fields in `ProfileEditorCard.swift`) must stay LTR via
+  `.environment(\.layoutDirection, .leftToRight)` (or ternary on `isKeyword`) so
+  bidi layout does not scramble regex punctuation.
   Package and rule `i18n` labels (`PackageModels.swift` `I18nLabels`) resolve via
   `LocalizationManager.shared.effectiveTag` -> base tag -> entry with `default == true`
   -> literal `name`; custom packages do not use `i18n`. Official `.arpkg.json` files

@@ -789,7 +789,7 @@ OS: {2} {3} | არქიტექტურა: {4}
     <value>{0} წესი</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>წესი წაიშალა (ნაგულისხმევზე დაბრუნება აღადგენს ჩაშენებულ წესებს)</value>
+    <value>წესი წაიშალა</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>პაკეტები</value>
@@ -1012,5 +1012,29 @@ OS: {2} {3} | არქიტექტურა: {4}
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>ექსპორტი</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>ტესტი</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>მხოლოდ წესები</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>მხოლოდ მოდელი</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>წესები + მოდელი</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>შენახულია</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (ასლი)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>ჩართულია ამ პროფილისთვის</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>დაშვებულთა სიის ჩანაწერები</value>
   </data>
 </root>

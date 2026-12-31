@@ -789,7 +789,7 @@ OS: {2} {3} | آرکیٹیکچر: {4}
     <value>{0} قواعد</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>قاعدہ ہٹا دیا گیا (ڈیفالٹ پر بحال کرنے سے بلٹ اِن قواعد واپس آ جاتے ہیں)</value>
+    <value>قاعدہ ہٹا دیا گیا</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>پیکجز</value>
@@ -1012,5 +1012,29 @@ OS: {2} {3} | آرکیٹیکچر: {4}
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>برآمد</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>جانچ</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>صرف قواعد</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>صرف ماڈل</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>قواعد + ماڈل</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>محفوظ ہو گیا</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (نقل)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>اس پروفائل کے لیے فعال</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>اجازتی فہرست کے اندراجات</value>
   </data>
 </root>

@@ -789,7 +789,7 @@
     <value>{0} κανόνες</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Ο κανόνας αφαιρέθηκε (Η επαναφορά στις προεπιλογές επαναφέρει τους ενσωματωμένους κανόνες)</value>
+    <value>Ο κανόνας αφαιρέθηκε</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Πακέτα</value>
@@ -1012,5 +1012,29 @@
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Εξαγωγή</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Δοκιμή</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Μόνο κανόνες</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Μόνο μοντέλο</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Κανόνες + Μοντέλο</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Αποθηκεύτηκε</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (αντίγραφο)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Ενεργοποιημένο για αυτό το προφίλ</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Καταχωρίσεις λίστας επιτρεπόμενων</value>
   </data>
 </root>

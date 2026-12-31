@@ -789,7 +789,7 @@
     <value>{0} כללים</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>הכלל הוסר (איפוס לברירת מחדל משחזר כללים מובנים)</value>
+    <value>הכלל הוסר</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>חבילות</value>
@@ -1012,5 +1012,29 @@
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>ייצוא</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>בדיקה</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>כללים בלבד</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>מודל בלבד</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>כללים + מודל</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>נשמר</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (עותק)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>מופעל עבור פרופיל זה</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>רשומות ברשימת ההיתרים</value>
   </data>
 </root>

@@ -85,6 +85,18 @@ def get_text(pid: int, identifier: str) -> str:
     return _run("get-text", str(pid), identifier)
 
 
+def get_rect(pid: int, identifier: str) -> tuple[float, float, float, float]:
+    out = _run("rect", str(pid), identifier)
+    parts = out.strip().split(",")
+    if len(parts) != 4:
+        raise RuntimeError(f"Unexpected rect output for {identifier}: {out}")
+    return tuple(float(p) for p in parts)  # type: ignore[return-value]
+
+
+def get_title(pid: int, identifier: str) -> str:
+    return _run("title", str(pid), identifier)
+
+
 def select_popup(pid: int, identifier: str, title: str) -> None:
     _run("select-popup", str(pid), identifier, title)
 

@@ -16,9 +16,9 @@ struct TestView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                modeButton(0, label: "Rules only", identifier: "test.mode.rules")
-                modeButton(1, label: "Model only", identifier: "test.mode.model")
-                modeButton(2, label: "Rules + Model", identifier: "test.mode.all")
+                modeButton(0, label: LocString("Test_ModeRules"), identifier: "test.mode.rules")
+                modeButton(1, label: LocString("Test_ModeModel"), identifier: "test.mode.model")
+                modeButton(2, label: LocString("Test_ModeAll"), identifier: "test.mode.all")
                 Spacer(minLength: 8)
                 if let profile = appState.selectedProfile {
                     Text(LocFormat("Rules_ScopeFormat", profile.alias))

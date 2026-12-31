@@ -789,7 +789,7 @@ Channel: {5} | Package: {6}</value></data>
     <value>{0} na panuntunan</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Inalis ang panuntunan (Ibinabalik ng I-reset sa default ang mga built-in na panuntunan)</value>
+    <value>Inalis ang panuntunan</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Mga Pakete</value>
@@ -1012,5 +1012,29 @@ Channel: {5} | Package: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>I-export</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Subukan</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Mga panuntunan lamang</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Modelo lamang</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Mga Panuntunan + Modelo</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Na-save</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopya)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Naka-enable para sa profile na ito</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Mga entry sa listahan ng pinapayagan</value>
   </data>
 </root>

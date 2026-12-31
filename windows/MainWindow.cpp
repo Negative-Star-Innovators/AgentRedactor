@@ -134,6 +134,7 @@ namespace winrt::AgentRedactor::implementation
         }
 
         ContentDialog dialog;
+        ::AgentRedactor::ApplyCurrentFlowDirection(dialog);
         dialog.XamlRoot(lifetime->Content().XamlRoot());
         ThemeContentDialog(dialog, dark);
         dialog.Title(box_value(::AgentRedactor::LocString(L"Dialog_Quit_Title")));
@@ -235,6 +236,7 @@ namespace winrt::AgentRedactor::implementation
                 statusText.TextWrapping(TextWrapping::WrapWholeWords);
 
                 Controls::ContentDialog dialog;
+                ::AgentRedactor::ApplyCurrentFlowDirection(dialog);
                 dialog.XamlRoot(xamlRoot);
                 dialog.Title(box_value(::AgentRedactor::LocString(L"ModelDownload_Title")));
                 dialog.Content(statusText);
@@ -565,6 +567,7 @@ namespace winrt::AgentRedactor::implementation
         // above every page (Window.Content stays the XAML root grid).
         frame_ = Frame();
         frame_.Padding(Thickness{ 0 });
+        ::AgentRedactor::ApplyCurrentFlowDirection(RootGrid());
         ::AgentRedactor::ApplyCurrentFlowDirection(frame_);
         frame_.NavigationFailed([](IInspectable const&, Navigation::NavigationFailedEventArgs const& args) {
             try {
@@ -613,6 +616,8 @@ namespace winrt::AgentRedactor::implementation
         // Re-localize the session-lock overlay (app name + Unlock button) so
         // it follows an in-session language change.
         LocalizeLockOverlay();
+        ::AgentRedactor::ApplyCurrentFlowDirection(RootGrid());
+        ::AgentRedactor::ApplyCurrentFlowDirection(LockOverlay());
 
         // Re-localize whichever page is currently in the frame.
         if (auto content = frame.Content()) {

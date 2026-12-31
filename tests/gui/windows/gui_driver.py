@@ -419,6 +419,20 @@ def click(automation_id: str) -> None:
     _run_helper("click", "--id", automation_id)
 
 
+def get_bounds(automation_id: str) -> tuple[float, float, float, float]:
+    """Return (left, top, width, height) for an element by AutomationId."""
+    out = _run_helper("get-bounds", "--id", automation_id)
+    for line in out.splitlines():
+        line = line.strip()
+        parts = line.split(",")
+        if len(parts) == 4:
+            try:
+                return tuple(float(p) for p in parts)  # type: ignore[return-value]
+            except ValueError:
+                continue
+    raise AssertionError(f"Unexpected get-bounds output for {automation_id}: {out}")
+
+
 def select_combo_item(automation_id: str, value: str) -> None:
     """Expand a ComboBox dropdown and select its ListItem by visible text via SelectionItem pattern."""
     _run_helper("select-combo", "--id", automation_id, "--value", value)

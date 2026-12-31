@@ -789,7 +789,7 @@ Kanaal: {5} | Pakket: {6}</value></data>
     <value>{0} regels</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Regel verwijderd (Standaard herstellen zet ingebouwde regels terug)</value>
+    <value>Regel verwijderd</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Pakketten</value>
@@ -1012,5 +1012,29 @@ Kanaal: {5} | Pakket: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Export</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testen</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Alleen regels</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Alleen model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Regels + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Opgeslagen</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopie)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Ingeschakeld voor dit profiel</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Vermeldingen op toelatingslijst</value>
   </data>
 </root>

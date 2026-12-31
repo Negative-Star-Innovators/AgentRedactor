@@ -789,7 +789,7 @@ Kanał: {5} | Pakiet: {6}</value></data>
     <value>{0} reguł</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Usunięto regułę (Przywrócenie domyślnych przywraca reguły wbudowane)</value>
+    <value>Usunięto regułę</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Pakiety</value>
@@ -1012,5 +1012,29 @@ Kanał: {5} | Pakiet: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Eksportuj</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testuj</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Tylko reguły</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Tylko model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Reguły + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Zapisano</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopia)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Włączone dla tego profilu</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Wpisy listy dozwolonych</value>
   </data>
 </root>

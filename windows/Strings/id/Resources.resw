@@ -789,7 +789,7 @@ Saluran: {5} | Paket: {6}</value></data>
     <value>{0} aturan</value>
   </data>
   <data name="Rules_StatusRuleRemoved" xml:space="preserve">
-    <value>Aturan dihapus (Atur ulang ke bawaan memulihkan aturan bawaan)</value>
+    <value>Aturan dihapus</value>
   </data>
   <data name="Rules_PackagesTab" xml:space="preserve">
     <value>Paket</value>
@@ -1012,5 +1012,29 @@ Saluran: {5} | Paket: {6}</value></data>
   </data>
   <data name="Rules_ExportShortBtn" xml:space="preserve">
     <value>Ekspor</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Uji</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Hanya aturan</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Hanya model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Aturan + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Disimpan</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (salinan)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Diaktifkan untuk profil ini</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Entri daftar izin</value>
   </data>
 </root>
