@@ -1233,16 +1233,15 @@ namespace winrt::AgentRedactor::implementation
             filterRow.Orientation(Orientation::Horizontal);
             filterRow.Spacing(16);
             filterRow.Margin(ThicknessHelper::FromLengths(0, 0, 0, 8));
-            RadioButton availRb;
-            availRb.GroupName(L"BuiltinAddFilter");
-            availRb.IsChecked(true);
+            Button availRb;
             availRb.Content(box_value(LS(L"Rules_BuiltinAvailableTab")));
-            availRb.Foreground(BrushFrom(dark ? 240 : 26, dark ? 240 : 26, dark ? 240 : 26));
+            availRb.Padding(ThicknessHelper::FromLengths(12, 5, 12, 5));
+            availRb.FontSize(13);
             SetAutoId(availRb, L"BuiltinAddFilterAvailable");
-            RadioButton allRb;
-            allRb.GroupName(L"BuiltinAddFilter");
+            Button allRb;
             allRb.Content(box_value(LS(L"Rules_BuiltinAllTab")));
-            allRb.Foreground(BrushFrom(dark ? 240 : 26, dark ? 240 : 26, dark ? 240 : 26));
+            allRb.Padding(ThicknessHelper::FromLengths(12, 5, 12, 5));
+            allRb.FontSize(13);
             SetAutoId(allRb, L"BuiltinAddFilterAll");
             filterRow.Children().Append(availRb);
             filterRow.Children().Append(allRb);
@@ -1276,7 +1275,9 @@ namespace winrt::AgentRedactor::implementation
             root.Children().Append(enableCb);
 
             auto renderList = std::make_shared<std::function<void()>>();
-            *renderList = [items, selected, showAll, searchBox, rowsPanel, dlg, enableCb, dark]() mutable {
+            *renderList = [items, selected, showAll, searchBox, rowsPanel, dlg, enableCb, dark, availRb, allRb]() mutable {
+                SetAccentButton(availRb, !*showAll, dark);
+                SetAccentButton(allRb, *showAll, dark);
                 rowsPanel.Children().Clear();
                 std::wstring q = ::AgentRedactor::RuleLowerAscii(searchBox.Text().c_str());
                 int shown = 0;
@@ -1391,8 +1392,8 @@ namespace winrt::AgentRedactor::implementation
                 }
             };
 
-            availRb.Checked([showAll, renderList](IInspectable const&, RoutedEventArgs const&) mutable { *showAll = false; (*renderList)(); });
-            allRb.Checked([showAll, renderList](IInspectable const&, RoutedEventArgs const&) mutable { *showAll = true; (*renderList)(); });
+            availRb.Click([showAll, renderList](IInspectable const&, RoutedEventArgs const&) mutable { *showAll = false; (*renderList)(); });
+            allRb.Click([showAll, renderList](IInspectable const&, RoutedEventArgs const&) mutable { *showAll = true; (*renderList)(); });
             searchBox.TextChanged([renderList](IInspectable const&, TextChangedEventArgs const&) mutable { (*renderList)(); });
 
             (*renderList)();

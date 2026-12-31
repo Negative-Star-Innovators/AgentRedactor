@@ -324,7 +324,7 @@ def main() -> int:
         }
 
     if errors:
-        print("Validation failed — no files written:", file=sys.stderr)
+        print("Validation failed - no files written:", file=sys.stderr)
         for e in errors[:80]:
             print("  " + e, file=sys.stderr)
         if len(errors) > 80:

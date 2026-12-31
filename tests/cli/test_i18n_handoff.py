@@ -6,6 +6,7 @@ Runs against an isolated minimal fixture tree in tmp_path — no engine or GUI n
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -43,9 +44,16 @@ def _build_fixture_repo(base: Path) -> Path:
     (root / "core" / "include").mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [sys.executable, str(root / "scripts" / "embed_builtin_rules.py")],
-        cwd=str(root), check=True,
+        cwd=str(root), check=True, env=_py_env(),
     )
     return root
+
+
+def _py_env() -> dict[str, str]:
+    env = dict(os.environ)
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    return env
 
 
 def _run_merge(root: Path, in_dir: Path) -> subprocess.CompletedProcess:
@@ -54,7 +62,7 @@ def _run_merge(root: Path, in_dir: Path) -> subprocess.CompletedProcess:
             sys.executable, str(root / "scripts" / "i18n_merge_translations.py"),
             "--in", str(in_dir), "--root", str(root), "--skip-qt-sync",
         ],
-        cwd=str(root), capture_output=True, text=True, encoding="utf-8",
+        cwd=str(root), capture_output=True, text=True, encoding="utf-8", errors="replace", env=_py_env(),
     )
 
 
@@ -64,7 +72,7 @@ def test_export_and_merge_roundtrip(tmp_path: Path) -> None:
     subprocess.run(
         [sys.executable, str(root / "scripts" / "i18n_export_templates.py"),
          "--out", str(out_dir), "--root", str(root)],
-        cwd=str(root), check=True,
+        cwd=str(root), check=True, env=_py_env(),
     )
     assert (out_dir / "de.json").is_file()
     assert (out_dir / "_en_reference.json").is_file()
