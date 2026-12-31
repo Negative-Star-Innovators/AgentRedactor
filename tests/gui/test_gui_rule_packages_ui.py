@@ -171,7 +171,7 @@ def _rules_page_is_mirrored() -> bool:
         pkgs_l = get_bounds("RulesSubTab_Packages")[0]
         allow_l = get_bounds("RulesSubTab_Allowlist")[0]
         scope_l = get_bounds("ScopeText")[0]
-        list_l = get_bounds("PkgListCardBorder")[0]
+        list_l = get_bounds("PackageSearchBox")[0]
         detail_l = get_bounds("RulesSectionTitle")[0]
         return pkgs_l > allow_l and scope_l < pkgs_l and list_l > detail_l
     except Exception:

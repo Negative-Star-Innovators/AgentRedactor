@@ -74,6 +74,12 @@ func findIdentifier(_ pid: pid_t, _ identifier: String) -> AXUIElement? {
     }
 }
 
+func plainString(_ raw: AnyObject?) -> String {
+    if let s = raw as? String { return s }
+    if let a = raw as? NSAttributedString { return a.string }
+    return ""
+}
+
 func checkboxValue(_ element: AXUIElement) -> Bool? {
     guard let v = attribute(element, kAXValueAttribute) else { return nil }
     if let n = v as? NSNumber { return n.boolValue }
@@ -293,13 +299,18 @@ func run(_ arguments: [String]) throws {
         guard arguments.count == 4, let element = findIdentifier(pid, arguments[3]) else {
             throw HelperError.elementNotFound("title")
         }
-        if let title = attribute(element, kAXTitleAttribute) as? String, !title.isEmpty {
-            print(title)
-        } else if let st = find([element], matching: { attribute($0, kAXRoleAttribute) as? String == "AXStaticText" }) {
-            print(attribute(st, kAXValueAttribute) as? String ?? "")
-        } else {
-            print("")
+        var candidates: [String] = [
+            plainString(attribute(element, kAXTitleAttribute)),
+            plainString(attribute(element, kAXDescriptionAttribute))
+        ]
+        walk(element) { node in
+            if attribute(node, kAXRoleAttribute) as? String == "AXStaticText" {
+                candidates.append(plainString(attribute(node, kAXValueAttribute)))
+                candidates.append(plainString(attribute(node, kAXTitleAttribute)))
+            }
         }
+        let best = candidates.first(where: { !$0.isEmpty && $0 != "selected" && $0 != "unselected" }) ?? ""
+        print(best)
     case "set-text":
         guard arguments.count == 5, let element = findIdentifier(pid, arguments[3]) else {
             throw HelperError.elementNotFound(arguments.count >= 4 ? arguments[3] : "identifier")
