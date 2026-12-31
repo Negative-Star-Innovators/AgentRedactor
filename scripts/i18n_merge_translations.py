@@ -312,8 +312,7 @@ def main() -> int:
             got_ph = sorted(re.findall(r"\{\d+\}", v))
             if exp_ph != got_ph:
                 errors.append(f"{label} linux_tr ({src[:40]}): placeholders mismatch ({exp_ph} vs {got_ph})")
-            if v != src:
-                linux_clean[src] = v
+            linux_clean[src] = v
 
         pack_clean: dict[str, dict[str, str]] = {}
         for pid, fields in packages.items():

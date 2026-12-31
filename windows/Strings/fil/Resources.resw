@@ -777,7 +777,7 @@ Channel: {5} | Package: {6}</value></data>
     <value>Nalalapat ang mga setting sa profile: {0}</value>
   </data>
   <data name="Rules_BuiltinBadge" xml:space="preserve">
-    <value>Built-in</value>
+    <value>Nakapaloob</value>
   </data>
   <data name="Rules_CustomBadge" xml:space="preserve">
     <value>Pasadya</value>
@@ -825,7 +825,7 @@ Channel: {5} | Package: {6}</value></data>
     <value>Pangalan</value>
   </data>
   <data name="Rules_ValueColumn" xml:space="preserve">
-    <value>Pattern / keyword</value>
+    <value>Padron / susing salita</value>
   </data>
   <data name="Rules_OptionsColumn" xml:space="preserve">
     <value>Mga Opsyon</value>
@@ -840,7 +840,7 @@ Channel: {5} | Package: {6}</value></data>
     <value>Regex</value>
   </data>
   <data name="Rules_KeywordType" xml:space="preserve">
-    <value>Keyword</value>
+    <value>Susing Salita</value>
   </data>
   <data name="Rules_WholeWordLabel" xml:space="preserve">
     <value>Buong salita</value>
@@ -1002,7 +1002,7 @@ Channel: {5} | Package: {6}</value></data>
     <value>Inaalis nito ang built-in na pakete mula sa lahat ng profile. Maaari mo itong idagdag muli anumang oras gamit ang Magdagdag ng mga built-in na pakete.</value>
   </data>
   <data name="Rules_ProfileScopeFormat" xml:space="preserve">
-    <value>Profile: {0}</value>
+    <value>Propayl: {0}</value>
   </data>
   <data name="Rules_NewShortBtn" xml:space="preserve">
     <value>Bago</value>

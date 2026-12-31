@@ -147,7 +147,22 @@ def test_export_and_merge_roundtrip(tmp_path: Path) -> None:
 
     # Header regenerated.
     header = (root / "core" / "include" / "builtin_rules_data.h").read_text(encoding="utf-8")
-    assert "Cloud- und KI-Schlüssel" in header
+    import re
+    # Reassemble adjacent C++ raw string literals per package (chunks <=16000 chars each).
+    entries = []
+    cur = []
+    for line in header.splitlines():
+        m = re.fullmatch(r'R"ARPKG\((.*)\)ARPKG"(,?)(?:\s*)', line)
+        if not m:
+            continue
+        cur.append(m.group(1))
+        if m.group(2) == ",":
+            entries.append(json.loads("".join(cur)))
+            cur = []
+    assert not cur and len(entries) == 4
+    hdr_cloud = next(e for e in entries if e["id"] == cloud_id)
+    assert hdr_cloud["i18n"]["de"]["name"] == "Cloud- und KI-Schlüssel"
+    assert hdr_cloud["i18n"]["en"]["default"] is True
 
     # macOS catalogs updated.
     mf = json.loads((root / "macos/gui/AgentRedactor/strings-manifest.json").read_text(encoding="utf-8"))

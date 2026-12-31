@@ -508,7 +508,7 @@
     </message>
     <message>
       <source>Profile: %1</source>
-      <translation>Profile: %1</translation>
+      <translation>Propayl: %1</translation>
     </message>
     <message>
       <source>Search packages</source>
@@ -608,7 +608,7 @@
     </message>
     <message>
       <source>Built-in</source>
-      <translation>Built-in</translation>
+      <translation>Nakapaloob</translation>
     </message>
     <message>
       <source>Add built-in packages</source>

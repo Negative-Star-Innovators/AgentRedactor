@@ -4586,7 +4586,7 @@
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Built-in"
+            "value" : "Nakapaloob"
           }
         },
         "fr" : {
@@ -11348,7 +11348,7 @@
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keyword"
+            "value" : "Susing Salita"
           }
         },
         "fr" : {
@@ -18432,7 +18432,7 @@
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pattern / keyword"
+            "value" : "Padron / susing salita"
           }
         },
         "fr" : {
@@ -108176,7 +108176,7 @@
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Profile: {0}"
+            "value" : "Propayl: {0}"
           }
         },
         "fr" : {
