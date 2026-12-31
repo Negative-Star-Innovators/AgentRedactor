@@ -44,38 +44,11 @@
   "Rules_BuiltinBadge": {
     "en": "Built-in"
   },
-  "Rules_BuiltinPackCloudDesc": {
-    "en": "High-signal API key prefixes from cloud, AI, and developer platforms."
-  },
-  "Rules_BuiltinPackCloudName": {
-    "en": "Cloud & AI API Keys"
-  },
-  "Rules_BuiltinPackFinDesc": {
-    "en": "Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97."
-  },
-  "Rules_BuiltinPackFinName": {
-    "en": "Financial Cards & IBAN"
-  },
-  "Rules_BuiltinPackGovDesc": {
-    "en": "National ID formats from multiple countries (opt-in). Each country rule can be toggled individually."
-  },
-  "Rules_BuiltinPackGovName": {
-    "en": "Government IDs"
-  },
-  "Rules_BuiltinPackKeysDesc": {
-    "en": "PEM private keys, bearer tokens, JWTs, and labeled secret assignments."
-  },
-  "Rules_BuiltinPackKeysName": {
-    "en": "Private Keys & Credentials"
-  },
   "Rules_CaseSensitiveLabel": {
     "en": "Case sensitive"
   },
   "Rules_CustomBadge": {
     "en": "Custom"
-  },
-  "Rules_CustomizedBadge": {
-    "en": "Modified"
   },
   "Rules_DeletePackageConfirmMessage": {
     "en": "This deletes the package and its rules for all profiles that use it. This cannot be undone."
@@ -175,12 +148,6 @@
   },
   "Rules_RenamePackageDialogTitle": {
     "en": "Rename package"
-  },
-  "Rules_ResetPackageConfirmMessage": {
-    "en": "This restores the original rules of this package, discards your rule edits and rules added here, and resets its rule toggles. Whether the package is enabled for each profile is kept."
-  },
-  "Rules_ResetPackageConfirmTitle": {
-    "en": "Reset package to default?"
   },
   "Rules_RuleCountFormat": {
     "en": "{0} rules"
@@ -14272,5 +14239,35 @@
     "vi": "URL chuyển tiếp đến phải bắt đầu bằng http:// hoặc https://.",
     "zh-CN": "转发 URL 必须以 http:// 或 https:// 开头。",
     "zh-TW": "轉送 URL 必須以 http:// 或 https:// 開頭。"
+  },
+  "Rules_AddBuiltinPackagesBtn": {
+    "en": "Add built-in packages"
+  },
+  "Rules_AddRuleToggleLabel": {
+    "en": "Add rule"
+  },
+  "Rules_CustomRulesName": {
+    "en": "Custom rules"
+  },
+  "Rules_BuiltinAvailableTab": {
+    "en": "Available to add"
+  },
+  "Rules_BuiltinAllTab": {
+    "en": "All"
+  },
+  "Rules_BuiltinAddedBadge": {
+    "en": "Added"
+  },
+  "Rules_NoBuiltinPackagesToAdd": {
+    "en": "All built-in packages are already added."
+  },
+  "Rules_EnableOnCurrentProfileFormat": {
+    "en": "Enable for profile: {0}"
+  },
+  "Rules_BuiltinPackagesAddedStatus": {
+    "en": "Built-in packages added."
+  },
+  "Rules_DeleteBuiltinConfirmMessage": {
+    "en": "This removes the built-in package from all profiles. You can add it back anytime with Add built-in packages."
   }
 }

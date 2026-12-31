@@ -151,86 +151,6 @@
         }
       }
     },
-    "Rules_BuiltinPackCloudDesc" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "High-signal API key prefixes from cloud, AI, and developer platforms."
-          }
-        }
-      }
-    },
-    "Rules_BuiltinPackCloudName" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cloud & AI API Keys"
-          }
-        }
-      }
-    },
-    "Rules_BuiltinPackFinDesc" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97."
-          }
-        }
-      }
-    },
-    "Rules_BuiltinPackFinName" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Financial Cards & IBAN"
-          }
-        }
-      }
-    },
-    "Rules_BuiltinPackGovDesc" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "National ID formats from multiple countries (opt-in). Each country rule can be toggled individually."
-          }
-        }
-      }
-    },
-    "Rules_BuiltinPackGovName" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Government IDs"
-          }
-        }
-      }
-    },
-    "Rules_BuiltinPackKeysDesc" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PEM private keys, bearer tokens, JWTs, and labeled secret assignments."
-          }
-        }
-      }
-    },
-    "Rules_BuiltinPackKeysName" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Keys & Credentials"
-          }
-        }
-      }
-    },
     "Rules_CaseSensitiveLabel" : {
       "localizations" : {
         "en" : {
@@ -247,16 +167,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Custom"
-          }
-        }
-      }
-    },
-    "Rules_CustomizedBadge" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modified"
           }
         }
       }
@@ -587,26 +497,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rename package"
-          }
-        }
-      }
-    },
-    "Rules_ResetPackageConfirmMessage" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This restores the original rules of this package, discards your rule edits and rules added here, and resets its rule toggles. Whether the package is enabled for each profile is kept."
-          }
-        }
-      }
-    },
-    "Rules_ResetPackageConfirmTitle" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reset package to default?"
           }
         }
       }
@@ -83155,6 +83045,106 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "報告問題"
+          }
+        }
+      }
+    },
+    "Rules_AddBuiltinPackagesBtn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add built-in packages"
+          }
+        }
+      }
+    },
+    "Rules_AddRuleToggleLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add rule"
+          }
+        }
+      }
+    },
+    "Rules_CustomRulesName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom rules"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinAvailableTab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available to add"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinAllTab" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinAddedBadge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added"
+          }
+        }
+      }
+    },
+    "Rules_NoBuiltinPackagesToAdd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All built-in packages are already added."
+          }
+        }
+      }
+    },
+    "Rules_EnableOnCurrentProfileFormat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable for profile: {0}"
+          }
+        }
+      }
+    },
+    "Rules_BuiltinPackagesAddedStatus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built-in packages added."
+          }
+        }
+      }
+    },
+    "Rules_DeleteBuiltinConfirmMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This removes the built-in package from all profiles. You can add it back anytime with Add built-in packages."
           }
         }
       }

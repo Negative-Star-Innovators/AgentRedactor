@@ -35,12 +35,24 @@
       <translation>Haikuweza kuangalia sasisho. Jaribu tena baadaye.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Wasifu</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Washa</translation>
     </message>
     <message>
       <source>Off</source>
       <translation>Imezimwa</translation>
+    </message>
+    <message>
+      <source>Validation Error</source>
+      <translation>Hitilafu ya Uhalalishaji</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Kizingiti cha ujasiri lazima kiwe kati ya 0.0 na 1.0.</translation>
     </message>
     <message>
       <source>How to use Agent Redactor</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Mfano wa Utambuzi unaotumia AI</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Mistarifa ya Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Maneno Muhimu</translation>
     </message>
     <message>
       <source>Password</source>
@@ -91,6 +95,26 @@
       <translation>Maelekezo (Prompt)</translation>
     </message>
     <message>
+      <source>Proxy</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Jina:</translation>
     </message>
@@ -109,10 +133,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Kiwango cha Kujiamini:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Wasifu</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +163,6 @@
       <translation>Tarajia majibu kidogo ya polepole wakati ukiwashwa. Mfano unachunguza kila ujumbe kwa ndani.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Maandishi yanayolingana na mistarifa hii yatafutwa kabla ya kutumwa kwenye API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Ujumbe unaao maneno haya utawekwa alama kwa ajili ya kufutwa</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Kufutwa halisi kiliyogunduliwa katika kipindi cha sasa.</translation>
     </message>
@@ -169,14 +181,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>mfano https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>mfano sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>mfano password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +215,10 @@
       <translation>Hifadhi maelekezo</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Weka upya kwenye chaguo-msingi</translation>
     </message>
@@ -229,10 +237,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Tumia muundo wa AI kwa utambuzi wa PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Kutofautisha herufi kubwa/ndogo</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -311,36 +315,12 @@
       <translation>Kizingiti cha kujiamini</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Muundo mpya wa regex</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Neno muhimu jipya</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Marekebisho ya kikao</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Nenosiri kuu</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Imewashwa</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Mistarifa ya Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Herufi kubwa/ndogo</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Neno Muhimu</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Chaguo-msingi</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Washa muundo</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Muundo wa regex</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Futa</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Hitilafu ya Uhalalishaji</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Mtiririko wa regex usiosahihi.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Washa nenomsingi</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ndiyo</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Hapana</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Maandishi ya neno kuu</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Bandari lazima iwe kati ya 1024 na 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL ya Sambaza Kwa lazima ianze na http:// au https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Kizingiti cha ujasiri lazima kiwe kati ya 0.0 na 1.0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Onyo la Usalama</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Unatumia URL ya upstream ya HTTP (isiyosimbwa). Ufunguo wako wa API utatumwa kama maandishi ghafi kupitia mtandao.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Hitilafu</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Wasifu haukuweza kuhifadhiwa kwa sababu injini ya Agent Redactor haijibu. Funga kisha ufungue tena Agent Redactor, halafu ujaribu tena.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Wasifu %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Hitilafu</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Bandari %1 tayari inatumika</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Kiingilio hiki tayari kipo.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,438 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Je, ungependa kuachana na Kirekebishaji cha Wakala? Injini inaendelea kufanya kazi kwa nyuma.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(bila jina)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package list</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Neno Muhimu</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Kutofautisha herufi kubwa/ndogo</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enabled for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Adding to: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Washa nenomsingi</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Washa muundo</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ndiyo</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Hapana</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Maandishi ya neno kuu</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Muundo wa regex</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Futa</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>mfano sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>mfano password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>All</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Added</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Redacted (%1) and allowlisted (%2)</source>
+      <translation type="unfinished" />
     </message>
   </context>
   <context>

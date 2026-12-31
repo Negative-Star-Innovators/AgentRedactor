@@ -589,7 +589,7 @@ namespace FlaUIHelper
                 "PackageSearchBox", "NewRuleValueBox", "NewRuleNameBox", "AddRuleBtn", "AddRuleToggleBtn",
                 "NewRuleCaseCheck", "NewRuleWholeWordCheck", "NewRuleTypeKeyword", "NewRuleTypeRegex",
                 "DisabledPackagesGroupHeader", "RenamePackageBtn", "DuplicatePackageBtn", "DeletePackageBtn",
-                "ResetPackageBtn", "PackageDescriptionBox",
+                "AddBuiltinPackagesBtn", "PackageDescriptionBox",
             };
 
         private static readonly System.Collections.Generic.HashSet<string> AllowlistControlIds =

@@ -28,7 +28,7 @@ struct RulesView: View {
 
     @State private var errorAlert: ErrorAlert?
     @State private var confirmDeletePkg = false
-    @State private var confirmResetPkg = false
+    @State private var showBuiltinSheet = false
 
     @State private var showPackageSheet = false
     @State private var packageSheetIsNew = true
@@ -58,6 +58,8 @@ struct RulesView: View {
                 if subTab == 0 {
                     Button(LocString("Rules_NewPackageButton")) { openNewPackageSheet() }
                         .accessibilityIdentifier("packages.new")
+                    Button(LocString("Rules_AddBuiltinPackagesBtn")) { showBuiltinSheet = true }
+                        .accessibilityIdentifier("packages.add-builtin")
                     Button(LocString("Rules_ImportButton")) { importClicked() }
                         .accessibilityIdentifier("packages.import")
                     Button(LocString("Rules_ExportButton")) { exportClicked() }
@@ -98,17 +100,12 @@ struct RulesView: View {
             }
             Button(LocString("Dialog_CancelButton"), role: .cancel) {}
         } message: {
-            LocText("Rules_DeletePackageConfirmMessage")
+            Text(appState.packageDetailMeta?.builtin == true
+                 ? LocString("Rules_DeleteBuiltinConfirmMessage")
+                 : LocString("Rules_DeletePackageConfirmMessage"))
         }
-        .alert(LocString("Rules_ResetPackageConfirmTitle"), isPresented: $confirmResetPkg) {
-            Button(LocString("Rules_ResetPackageConfirmTitle")) {
-                if let id = appState.selectedPackageID {
-                    Task { _ = await appState.resetPackage(id: id) }
-                }
-            }
-            Button(LocString("Dialog_CancelButton"), role: .cancel) {}
-        } message: {
-            LocText("Rules_ResetPackageConfirmMessage")
+        .sheet(isPresented: $showBuiltinSheet) {
+            BuiltinPackagesSheet()
         }
         .sheet(isPresented: $showPackageSheet) {
             packageEditorSheet
@@ -223,7 +220,9 @@ struct RulesView: View {
             .frame(width: 255, alignment: .top)
 
             VStack(spacing: 14) {
-                addRuleSection
+                if appState.packageDetailMeta?.builtin != true {
+                    addRuleSection
+                }
                 rulesListCard
             }
             .frame(maxWidth: .infinity, alignment: .top)
@@ -247,11 +246,6 @@ struct RulesView: View {
                     Text(meta.builtin ? LocString("Rules_BuiltinBadge") : LocString("Rules_CustomBadge"))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
-                    if meta.customized {
-                        Text(LocString("Rules_CustomizedBadge"))
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
                 }
             }
             .padding(.horizontal, 8)
@@ -311,18 +305,10 @@ struct RulesView: View {
                         duplicatePackage(meta)
                     }
                     .accessibilityIdentifier("packages.duplicate")
-                    if !meta.builtin {
-                        Button(LocString("Rules_DeletePackageLabel"), role: .destructive) {
-                            confirmDeletePkg = true
-                        }
-                        .accessibilityIdentifier("packages.delete")
+                    Button(LocString("Rules_DeletePackageLabel"), role: .destructive) {
+                        confirmDeletePkg = true
                     }
-                    if meta.builtin && meta.customized {
-                        Button(LocString("Prompt_ResetToDefault")) {
-                            confirmResetPkg = true
-                        }
-                        .accessibilityIdentifier("packages.reset")
-                    }
+                    .accessibilityIdentifier("packages.delete")
                     Spacer()
                     Button(LocString("Rules_MoveUp")) {
                         Task { _ = await appState.movePackage(meta.id, delta: -1) }
@@ -515,6 +501,7 @@ struct RulesView: View {
     }
 
     private func addRuleFromForm() {
+        guard appState.packageDetailMeta?.builtin != true else { return }
         guard let pkgId = appState.selectedPackageID else { return }
         let raw = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !raw.isEmpty else { return }
@@ -741,11 +728,13 @@ private struct RuleRowView: View {
     @State private var nameText: String
     @State private var errorAlert: ErrorAlert?
 
+    private var isBuiltin: Bool { appState.packageDetailMeta?.builtin ?? false }
+
     init(pkgId: String, rule: PackRuleItem) {
         self.pkgId = pkgId
         self.rule = rule
         _valueText = State(initialValue: rule.value)
-        _nameText = State(initialValue: rule.name)
+        _nameText = State(initialValue: rule.displayName)
     }
 
     var body: some View {
@@ -765,12 +754,20 @@ private struct RuleRowView: View {
                     .foregroundStyle(.secondary)
                     .frame(width: 52, alignment: .leading)
 
-                TextField(LocString("Rules_NameOptionalPlaceholder"), text: $nameText)
-                    .textFieldStyle(.roundedBorder)
-                    .frame(maxWidth: .infinity)
-                    .accessibilityIdentifier("rules.row.\(rule.id).name")
+                if isBuiltin {
+                    Text(rule.displayName)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("rules.row.\(rule.id).name")
+                } else {
+                    TextField(LocString("Rules_NameOptionalPlaceholder"), text: $nameText)
+                        .textFieldStyle(.roundedBorder)
+                        .frame(maxWidth: .infinity)
+                        .accessibilityIdentifier("rules.row.\(rule.id).name")
+                }
 
-                if rule.isKeyword {
+                if isBuiltin {
+                    EmptyView()
+                } else if rule.isKeyword {
                     Button(LocString(rule.caseSensitive ? "Common_Yes" : "Common_No")) {
                         Task { _ = await appState.updatePackageRule(pkgId: pkgId, ruleId: rule.id, patch: ["case_sensitive": !rule.caseSensitive]) }
                     }
@@ -791,29 +788,41 @@ private struct RuleRowView: View {
                     .accessibilityIdentifier("rules.row.\(rule.id).ignore-case")
                 }
 
-                Button(role: .destructive) {
-                    Task { _ = await appState.deletePackageRule(pkgId: pkgId, ruleId: rule.id) }
-                } label: {
-                    Image(systemName: "trash")
+                if !isBuiltin {
+                    Button(role: .destructive) {
+                        Task { _ = await appState.deletePackageRule(pkgId: pkgId, ruleId: rule.id) }
+                    } label: {
+                        Image(systemName: "trash")
+                    }
+                    .accessibilityLabel(Text(LocString("Dialog_RemoveButton")))
+                    .accessibilityIdentifier("rules.row.\(rule.id).delete")
                 }
-                .accessibilityLabel(Text(LocString("Dialog_RemoveButton")))
-                .accessibilityIdentifier("rules.row.\(rule.id).delete")
             }
 
-            TextField(LocString("Rules_ValueColumn"), text: $valueText)
-                .textFieldStyle(.roundedBorder)
-                .font(.system(.body, design: .monospaced))
-                .frame(maxWidth: .infinity)
-                .accessibilityIdentifier("rules.row.\(rule.id).value")
+            if isBuiltin {
+                Text(rule.value)
+                    .font(.system(.body, design: .monospaced))
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("rules.row.\(rule.id).value")
+            } else {
+                TextField(LocString("Rules_ValueColumn"), text: $valueText)
+                    .textFieldStyle(.roundedBorder)
+                    .font(.system(.body, design: .monospaced))
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("rules.row.\(rule.id).value")
+            }
         }
         .padding(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
         .onChange(of: rule.value) { newVal in
             if valueText != newVal { valueText = newVal }
         }
-        .onChange(of: rule.name) { newVal in
-            if nameText != newVal { nameText = newVal }
+        .onChange(of: rule.name) { _ in
+            let next = isBuiltin ? rule.displayName : rule.name
+            if nameText != next { nameText = next }
         }
         .task(id: valueText) {
+            guard !isBuiltin else { return }
             let trimmed = valueText.trimmingCharacters(in: .whitespacesAndNewlines)
             let oldTrimmed = rule.value.trimmingCharacters(in: .whitespacesAndNewlines)
             guard trimmed != oldTrimmed, !trimmed.isEmpty else { return }
@@ -830,7 +839,7 @@ private struct RuleRowView: View {
             }
         }
         .task(id: nameText) {
-            guard nameText != rule.name else { return }
+            guard !isBuiltin, nameText != rule.name else { return }
             try? await Task.sleep(nanoseconds: 850_000_000)
             guard !Task.isCancelled else { return }
             _ = await appState.updatePackageRule(pkgId: pkgId, ruleId: rule.id, patch: ["name": nameText])
@@ -934,6 +943,175 @@ private struct AllowlistRowView: View {
             try? await Task.sleep(nanoseconds: 750_000_000)
             guard !Task.isCancelled else { return }
             _ = await appState.updateAllowlistEntry(entryId: entry.id, patch: ["value": trimmed])
+        }
+    }
+}
+
+// MARK: - Local bundled package browser / restore dialog
+
+private struct BuiltinPackagesSheet: View {
+    @EnvironmentObject var appState: AppState
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var items: [BuiltinCatalogPackage] = []
+    @State private var query = ""
+    @State private var showAll = false
+    @State private var selectedIds: Set<String> = []
+    @State private var expandedIds: Set<String> = []
+    @State private var enableOnProfile = true
+    @State private var loaded = false
+    @State private var adding = false
+    @State private var errorText = ""
+
+    private var filtered: [BuiltinCatalogPackage] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return items.filter { pkg in
+            if !showAll && pkg.installed { return false }
+            if q.isEmpty { return true }
+            return pkg.meta.displayName.lowercased().contains(q)
+                || pkg.meta.displayDescription.lowercased().contains(q)
+                || pkg.meta.name.lowercased().contains(q)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(LocString("Rules_AddBuiltinPackagesBtn"))
+                .font(.title3)
+                .fontWeight(.semibold)
+
+            Picker("", selection: $showAll) {
+                Text(LocString("Rules_BuiltinAvailableTab")).tag(false)
+                Text(LocString("Rules_BuiltinAllTab")).tag(true)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .frame(maxWidth: 340, alignment: .leading)
+            .accessibilityIdentifier("builtin.filter")
+
+            TextField(LocString("Rules_SearchPlaceholder"), text: $query)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("builtin.search")
+
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 8) {
+                    if filtered.isEmpty {
+                        Text(LocString("Rules_NoBuiltinPackagesToAdd"))
+                            .foregroundStyle(.secondary)
+                            .padding(.vertical, 16)
+                    } else {
+                        ForEach(filtered) { pkg in
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack(alignment: .top, spacing: 8) {
+                                    Toggle(isOn: Binding(
+                                        get: { selectedIds.contains(pkg.id) },
+                                        set: { on in
+                                            if on {
+                                                selectedIds.insert(pkg.id)
+                                                enableOnProfile = pkg.meta.defaultEnabled
+                                            } else {
+                                                selectedIds.remove(pkg.id)
+                                            }
+                                        }
+                                    )) {
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text(pkg.meta.displayName)
+                                                .font(.callout)
+                                                .fontWeight(.medium)
+                                                .foregroundStyle(.primary)
+                                            if !pkg.meta.displayDescription.isEmpty {
+                                                Text(pkg.meta.displayDescription)
+                                                    .font(.caption)
+                                                    .foregroundStyle(.secondary)
+                                            }
+                                            Text(LocFormat("Rules_RuleCountFormat", String(pkg.rules.count))
+                                                 + (pkg.installed ? "  |  " + LocString("Rules_BuiltinAddedBadge") : ""))
+                                                .font(.caption2)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                    }
+                                    .toggleStyle(.checkbox)
+                                    .disabled(pkg.installed)
+                                    .accessibilityIdentifier("builtin.item.\(pkg.id)")
+                                    Spacer()
+                                    Button(expandedIds.contains(pkg.id) ? "▾" : "▸") {
+                                        if expandedIds.contains(pkg.id) {
+                                            expandedIds.remove(pkg.id)
+                                        } else {
+                                            expandedIds.insert(pkg.id)
+                                        }
+                                    }
+                                    .buttonStyle(.borderless)
+                                    .accessibilityIdentifier("builtin.expand.\(pkg.id)")
+                                }
+                                if expandedIds.contains(pkg.id) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        ForEach(pkg.rules) { r in
+                                            Text("\(r.displayName): \(r.value)")
+                                                .font(.system(size: 11, design: .monospaced))
+                                                .foregroundStyle(.secondary)
+                                                .textSelection(.enabled)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                        }
+                                    }
+                                    .padding(.leading, 24)
+                                    .padding(.bottom, 4)
+                                }
+                            }
+                            .padding(.bottom, 4)
+                            Divider()
+                        }
+                    }
+                }
+            }
+            .frame(minHeight: 280, maxHeight: .infinity)
+
+            if !errorText.isEmpty {
+                Text(errorText)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            HStack(spacing: 12) {
+                Toggle(LocFormat("Rules_EnableOnCurrentProfileFormat", appState.selectedProfile?.alias ?? ""), isOn: $enableOnProfile)
+                    .toggleStyle(.checkbox)
+                    .accessibilityIdentifier("builtin.enable-on-profile")
+                Spacer()
+                Button(LocString("Dialog_CancelButton")) { dismiss() }
+                    .accessibilityIdentifier("builtin.cancel")
+                Button(LocString("HomePage_Regex_AddButton.Content")) {
+                    Task { await addSelected() }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(selectedIds.isEmpty || adding)
+                .accessibilityIdentifier("builtin.add-selected")
+            }
+        }
+        .padding(20)
+        .frame(minWidth: 640, idealWidth: 680, maxWidth: .infinity,
+               minHeight: 480, idealHeight: 540, maxHeight: .infinity)
+        .task {
+            if loaded { return }
+            loaded = true
+            items = await appState.loadBuiltinCatalog()
+            if let firstAvailable = items.first(where: { !$0.installed }) {
+                enableOnProfile = firstAvailable.meta.defaultEnabled
+            }
+        }
+    }
+
+    private func addSelected() async {
+        let ordered = items.map { $0.id }.filter { selectedIds.contains($0) }
+        guard !ordered.isEmpty else { return }
+        adding = true
+        defer { adding = false }
+        let res = await appState.installBuiltinPackages(ids: ordered, enableOnProfile: enableOnProfile)
+        switch res {
+        case .success:
+            dismiss()
+        case .failure(let error):
+            errorText = error.surfacedMessage
         }
     }
 }

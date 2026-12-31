@@ -19,6 +19,7 @@ namespace winrt::AgentRedactor::implementation
         void PackagesTab_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void AllowlistTab_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void NewPackage_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
+        void AddBuiltinPackages_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void ImportPackage_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
         void ExportPackage_Click(IInspectable const&, Microsoft::UI::Xaml::RoutedEventArgs const&);
 
@@ -44,12 +45,13 @@ namespace winrt::AgentRedactor::implementation
         std::wstring SelectedProfileAlias();
         std::wstring PackageDisplayName(const nlohmann::json& meta) const;
         std::wstring PackageDisplayDesc(const nlohmann::json& meta) const;
+        std::wstring RuleDisplayName(const nlohmann::json& r) const;
 
         void TogglePackageEnabled(std::wstring pkgId, bool enabled);
         void MovePackage(std::wstring pkgId, int delta);
         winrt::fire_and_forget ShowPackageDialogAsync(bool isRename, std::wstring pkgId, std::wstring initialName, std::wstring initialDesc);
         winrt::fire_and_forget ConfirmDeletePackageAsync(std::wstring pkgId, std::wstring pkgName);
-        winrt::fire_and_forget ConfirmResetPackageAsync(std::wstring pkgId);
+        winrt::fire_and_forget ShowAddBuiltinPackagesDialogAsync();
         winrt::fire_and_forget DuplicatePackageAsync(std::wstring pkgId);
 
         winrt::fire_and_forget ShowRuleErrorDialogAsync(std::wstring title, std::wstring message);
@@ -69,6 +71,7 @@ namespace winrt::AgentRedactor::implementation
         bool newIsRegex_ = false;
         bool addRuleExpanded_ = false;
         bool detailDescReadonly_ = true;
+        bool selectedIsBuiltin_ = false;
 
         std::wstring profileId_;
         std::wstring selectedPackageId_;

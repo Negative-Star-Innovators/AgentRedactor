@@ -1191,12 +1191,22 @@ extension AppState {
     }
 
     @MainActor
+    func loadBuiltinCatalog() async -> [BuiltinCatalogPackage] {
+        let result = await runOnEngineQueueResult { try self.client.getRaw("/builtin-packages/catalog") }
+        guard case .success(let resp) = result, let dict = try? arCheckResponse(resp) else { return [] }
+        return (dict["packages"] as? [Any] ?? []).compactMap(BuiltinCatalogPackage.fromJSON)
+    }
+
+    @MainActor
     @discardableResult
-    func resetPackage(id: String) async -> Result<Void, Error> {
+    func installBuiltinPackages(ids: [String], enableOnProfile: Bool) async -> Result<Void, Error> {
+        var body: [String: Any] = ["packageIds": ids, "enableOnProfile": enableOnProfile]
+        if let pid = selectedProfileID { body["profileId"] = pid }
         let result = await runOnEngineQueueResult {
-            try arCheckResponse(self.client.postRaw("/packages/\(id)/reset", body: [:]))
+            try arCheckResponse(self.client.postRaw("/builtin-packages/install", body: body))
         }
         if case .success = result {
+            if let first = ids.first { selectedPackageID = first }
             await loadPackages(preserveSelection: true)
         }
         return result.map { _ in () }
@@ -1205,7 +1215,7 @@ extension AppState {
     @MainActor
     func exportPackageData(id: String) async -> Result<Data, Error> {
         let result = await runOnEngineQueueResult { () throws -> Data in
-            let resp = try self.client.getRaw("/packages/\(id)/export?includeCustomizations=true")
+            let resp = try self.client.getRaw("/packages/\(id)/export")
             let dict = try arCheckResponse(resp)
             return try JSONSerialization.data(withJSONObject: dict, options: [.prettyPrinted])
         }

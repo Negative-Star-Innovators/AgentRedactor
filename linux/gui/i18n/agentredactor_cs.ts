@@ -35,12 +35,24 @@
       <translation>Nepodařilo se zkontrolovat aktualizace. Zkuste to znovu později.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profily</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Na</translation>
     </message>
     <message>
       <source>Off</source>
       <translation>Vypnuto</translation>
+    </message>
+    <message>
+      <source>Validation Error</source>
+      <translation>Chyba ověření</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Prah spolehlivosti musí být mezi 0,0 a 1,0.</translation>
     </message>
     <message>
       <source>How to use Agent Redactor</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Model detekce poháněný umělou inteligencí</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex vzory</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Klíčová slova</translation>
     </message>
     <message>
       <source>Password</source>
@@ -91,6 +95,26 @@
       <translation>Výzva (prompt)</translation>
     </message>
     <message>
+      <source>Proxy</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Jméno:</translation>
     </message>
@@ -109,10 +133,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Práh spolehlivosti:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profily</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +163,6 @@
       <translation>Po povolení očekávejte mírně pomalejší odpovědi. Model lokálně skenuje každou zprávu.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Text odpovídající těmto vzorům bude redigován před odesláním do API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Zprávy obsahující tato slova budou označeny k redigování</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Skutečné redigace zjištěné v aktuální relaci.</translation>
     </message>
@@ -169,14 +181,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>např. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>např. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>např. heslo</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +215,10 @@
       <translation>Uložit výzvu</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Obnovit výchozí</translation>
     </message>
@@ -229,10 +237,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Použijte model AI pro detekci PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Rozlišovat velikost písmen</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -311,36 +315,12 @@
       <translation>Práh důvěry</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Nový vzor regulárního výrazu</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Nové klíčové slovo</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Redakce relací</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Hlavní heslo</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Povoleno</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex vzor</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Velikost písmen</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Klíčové slovo</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Výchozí</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Povolit vzor</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex vzor</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Vymazat</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Chyba ověření</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Neplatná regex syntaxe.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Povolit klíčové slovo</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ano</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Ne</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Text klíčového slova</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Port musí být mezi 1024 a 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL pro přeposlání musí začínat http:// nebo https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Prah spolehlivosti musí být mezi 0,0 a 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Bezpečnostní varování</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Používáte HTTP upstream URL (nešifrované). Váš API klíč bude odeslán po síti jako prostý text.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Chyba</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Profil se nepodařilo uložit, protože engine Agent Redactor neodpovídá. Zavřete a znovu otevřete Agent Redactor a poté to zkuste znovu.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Chyba</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Port %1 je již používán</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Tato položka již existuje.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,438 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Ukončit Agent Redactor? Motor běží na pozadí.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(bez názvu)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package list</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Klíčové slovo</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Rozlišovat velikost písmen</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enabled for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Adding to: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Povolit klíčové slovo</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Povolit vzor</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ano</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Ne</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Text klíčového slova</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex vzor</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Vymazat</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>např. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>např. heslo</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>All</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Added</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Redacted (%1) and allowlisted (%2)</source>
+      <translation type="unfinished" />
     </message>
   </context>
   <context>

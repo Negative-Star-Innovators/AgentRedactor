@@ -35,12 +35,24 @@
       <translation>புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>சுயவிவரங்கள்</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>அன்று</translation>
     </message>
     <message>
       <source>Off</source>
       <translation>ஆஃப்</translation>
+    </message>
+    <message>
+      <source>Validation Error</source>
+      <translation>சரிபார்ப்புப் பிழை</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>நம்பகத்தன்மை வரம்பு 0.0 மற்றும் 1.0 க்கு இடையில் இருக்க வேண்டும்.</translation>
     </message>
     <message>
       <source>How to use Agent Redactor</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI இயக்கிய கண்டறிதல் மாதிரி</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex முறைகள்</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>முக்கியசொற்கள்</translation>
     </message>
     <message>
       <source>Password</source>
@@ -91,6 +95,26 @@
       <translation>ப்ராம்ப்ட்</translation>
     </message>
     <message>
+      <source>Proxy</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Name:</source>
       <translation>பெயர்:</translation>
     </message>
@@ -109,10 +133,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>நம்பிக்கை வரம்பு:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>சுயவிவரங்கள்</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +163,6 @@
       <translation>இயக்கப்படும்போது சற்று மெதுவான பதில்களை எதிர்பார்க்கவும். மாதிரி ஒவ்வொரு செய்தியையும் உள்ளூரில் பரிசோதிக்கிறது.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>இந்த முறைகளுடன் பொருந்தும் உரை API க்கு அனுப்புவதற்கு முன் மறைக்கப்படும்</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>இந்த சொற்களைக் கொண்ட செய்திகள் மறைப்புக்காகக் குறிக்கப்படும்</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>தற்போதைய அமர்வில் கண்டறியப்பட்ட உண்மையான மறைப்புகள்.</translation>
     </message>
@@ -169,14 +181,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>எ.கா. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>எ.கா. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>எ.கா. password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +215,10 @@
       <translation>ப்ராம்ப்ட்டைச் சேமி</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>இயல்புநிலைக்கு மீட்டமை</translation>
     </message>
@@ -229,10 +237,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>PII கண்டறிதலுக்கு AI மாதிரியைப் பயன்படுத்தவும்</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>எழுத்துப்பிரிவு உணர்திறன்</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -311,36 +315,12 @@
       <translation>நம்பிக்கை வாசல்</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>புதிய ரீஜெக்ஸ் முறை</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>புதிய முக்கிய சொல்</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>அமர்வு திருத்தங்கள்</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>முதன்மை கடவுச்சொல்</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>இயக்கப்பட்டது</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex முறை</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>எழுத்துப்பிரிவு</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>முக்கியசொல்</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>இயல்புநிலை</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>பேட்டர்னை இயக்கு</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>ரெஜெக்ஸ் முறை</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>நீக்கு</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>சரிபார்ப்புப் பிழை</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>தவறான regex தொடரமைப்பு.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>முக்கிய சொல்லை இயக்கு</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>ஆம்</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>இல்லை</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>முக்கிய உரை</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>போர்ட் 1024 மற்றும் 65535 க்கு இடையில் இருக்க வேண்டும்.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Forward To URL http:// அல்லது https:// என தொடங்க வேண்டும்.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>நம்பகத்தன்மை வரம்பு 0.0 மற்றும் 1.0 க்கு இடையில் இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>பாதுகாப்பு எச்சரிக்கை</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>நீங்கள் HTTP (மறைக்கப்படாத) அப்ஸ்ட்ரீம் URL ஐப் பயன்படுத்துகிறீர்கள். உங்கள் API விசை பிளேன் டெக்ஸ்ட் மூலம் பிணையத்தில் அனுப்பப்படும்.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>பிழை</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Agent Redactor இயந்திரம் பதிலளிக்காததால் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. Agent Redactor ஐ மூடி மீண்டும் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>சுயவிவரம்%1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>பிழை</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>போர்ட் %1 ஏற்கனவே பயன்பாட்டில் உள்ளது</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>இந்த பதிவு ஏற்கனவே உள்ளது.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,438 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>ஏஜென்ட் ரெடாக்டரை விட்டு வெளியேறவா? எஞ்சின் பின்னணியில் இயங்கிக் கொண்டே இருக்கும்.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(பெயரிடப்படாதது)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package list</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>முக்கியசொல்</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>எழுத்துப்பிரிவு உணர்திறன்</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enabled for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Adding to: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>முக்கிய சொல்லை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>பேட்டர்னை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>ஆம்</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>இல்லை</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>முக்கிய உரை</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>ரெஜெக்ஸ் முறை</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>நீக்கு</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>எ.கா. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>எ.கா. password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>All</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Added</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Redacted (%1) and allowlisted (%2)</source>
+      <translation type="unfinished" />
     </message>
   </context>
   <context>

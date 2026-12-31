@@ -35,12 +35,24 @@
       <translation>Չհաջողվեց ստուգել թարմացումները։ Փորձեք ավելի ուշ։</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Պրոֆիլներ</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Միացված է</translation>
     </message>
     <message>
       <source>Off</source>
       <translation>Անջատված</translation>
+    </message>
+    <message>
+      <source>Validation Error</source>
+      <translation>Վավերացման սխալ</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Վստահության շեմը պետք է լինի 0,0-1,0 միջակայքում:</translation>
     </message>
     <message>
       <source>How to use Agent Redactor</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Արհեստական բանականությամբ աշխատող հայտնաբերման մոդել</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex նմուշներ</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Բանալի բառեր</translation>
     </message>
     <message>
       <source>Password</source>
@@ -91,6 +95,26 @@
       <translation>Հուշում (Prompt)</translation>
     </message>
     <message>
+      <source>Proxy</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Անունը:</translation>
     </message>
@@ -109,10 +133,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Վստահության շեմ.</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Պրոֆիլներ</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +163,6 @@
       <translation>Միացված ժամանակ ակնկալեք մի փոքր ավելի դանդաղ պատասխաններ: Մոդելը տեղում սկանավորում է յուրաքանչյուր հաղորդագրություն:</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Այս նմուշներին համապատասխանող տեքստը կջնջվի API-ին ուղարկելուց առաջ</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Այս բառերը պարունակող հաղորդագրությունները կնշվեն ջնջման համար</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Ընթացիկ նստաշրջանում հայտնաբերված իրական ջնջումներ:</translation>
     </message>
@@ -169,14 +181,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>օր. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>օր. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>օր. գաղտնաբառ</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +215,10 @@
       <translation>Պահպանել հուշումը</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Վերականգնել լռելյայնը</translation>
     </message>
@@ -229,10 +237,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Օգտագործեք AI մոդելը PII հայտնաբերման համար</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Հաշվի առնել ռեգիստրը</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -311,36 +315,12 @@
       <translation>Վստահության շեմ</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Նոր ռեգեքսի նախշ</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Նոր հիմնաբառ</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Նիստի խմբագրումներ</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Հիմնական գաղտնաբառը</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Միացված է</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex նմուշ</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Տառատեսակի ռեգիստր</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Բանալի բառ</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Լռելյայն</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Միացնել նախշը</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Ռեգեքս օրինակ</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Ջնջել</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Վավերացման սխալ</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Անվավեր regex շարահյուսություն:</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Միացնել հիմնաբառը</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Այո</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Ոչ</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Հիմնաբառի տեքստ</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Պորտը պետք է լինի 1024-65535 միջակայքում:</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Փոխանցման URL-ը պետք է սկսվի http:// կամ https://-ով:</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Վստահության շեմը պետք է լինի 0,0-1,0 միջակայքում:</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Անվտանգության զգուշացում</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Դուք օգտագործում եք HTTP upstream URL (գաղտնագրված չէ): Ձեր API բանալին ցանցով կուղարկվի որպես պարզ տեքստ:</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Սխալ</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Պրոֆիլը հնարավոր չեղավ պահպանել, քանի որ Agent Redactor-ի շարժիչը չի արձագանքում։ Փակեք և նորից բացեք Agent Redactor-ը, ապա կրկին փորձեք։</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Պրոֆիլ %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Սխալ</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Պորտ %1-ն արդեն օգտագործվում է</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Այս գրառումն արդեն գոյություն ունի։</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,438 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Հրաժարվե՞լ Agent Redactor-ից: Շարժիչը շարունակում է աշխատել հետին պլանում:</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(անանուն)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package list</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Բանալի բառ</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Հաշվի առնել ռեգիստրը</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enabled for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Adding to: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Միացնել հիմնաբառը</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Միացնել նախշը</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Այո</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Ոչ</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Հիմնաբառի տեքստ</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Ռեգեքս օրինակ</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Ջնջել</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>օր. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>օր. գաղտնաբառ</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>All</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Added</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Redacted (%1) and allowlisted (%2)</source>
+      <translation type="unfinished" />
     </message>
   </context>
   <context>

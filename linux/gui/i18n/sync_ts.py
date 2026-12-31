@@ -34,6 +34,7 @@ FILE_CONTEXT = {
     "tray_icon.cpp": "TrayIcon",
     "password_dialog.cpp": None,  # split by qualifier
     "support_report_dialog.cpp": "SupportReportDialog",
+    "main_window_rules.cpp": "MainWindow",
 }
 
 

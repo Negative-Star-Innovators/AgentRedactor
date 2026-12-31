@@ -142,7 +142,7 @@ private:
     void onRenamePackage();
     void onDuplicatePackage();
     void onDeletePackage();
-    void onResetPackage();
+    void onAddBuiltinPackages();
     void onExportPackage();
     void onImportPackage();
     void onAddRuleFromForm();
@@ -153,6 +153,7 @@ private:
     bool isRulesRowEditing() const;
     QString packageDisplayName(const json& meta) const;
     QString packageDescriptionText(const json& meta) const;
+    QString ruleDisplayName(const json& r) const;
     bool ruleApiGet(const std::wstring& path, json& out);
     bool ruleApiPost(const std::wstring& path, const json& body, json& out, bool showError = true);
     bool ruleApiPut(const std::wstring& path, const json& body, json& out, bool showError = true);
@@ -279,6 +280,7 @@ private:
     QListWidget* packageList_ = nullptr;
     QPushButton* disabledGroupBtn_ = nullptr;
     QPushButton* newPackageBtn_ = nullptr;
+    QPushButton* addBuiltinBtn_ = nullptr;
     QPushButton* importPackageBtn_ = nullptr;
     QPushButton* exportPackageBtn_ = nullptr;
 
@@ -291,7 +293,6 @@ private:
     QPushButton* renamePackageBtn_ = nullptr;
     QPushButton* duplicatePackageBtn_ = nullptr;
     QPushButton* deletePackageBtn_ = nullptr;
-    QPushButton* resetPackageBtn_ = nullptr;
 
     QWidget* ruleRowsWidget_ = nullptr;
     QVBoxLayout* ruleRowsLayout_ = nullptr;

@@ -35,12 +35,24 @@
       <translation>Päivityksiä ei voitu tarkistaa. Yritä myöhemmin uudelleen.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profiilit</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Päällä</translation>
     </message>
     <message>
       <source>Off</source>
       <translation>Pois</translation>
+    </message>
+    <message>
+      <source>Validation Error</source>
+      <translation>Vahvistusvirhe</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Luottamusrajan on oltava välillä 0,0–1,0.</translation>
     </message>
     <message>
       <source>How to use Agent Redactor</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Tekoälyä hyödyntävä havaintomalli</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex-kuviot</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Avainsanat</translation>
     </message>
     <message>
       <source>Password</source>
@@ -91,6 +95,26 @@
       <translation>Kehote</translation>
     </message>
     <message>
+      <source>Proxy</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Name:</source>
       <translation>Nimi:</translation>
     </message>
@@ -109,10 +133,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Luottamusraja:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profiilit</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +163,6 @@
       <translation>Odota hieman hitaampia vastauksia, kun käytössä. Malli skannaa jokaisen viestin paikallisesti.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Nämä kuviot vastaava teksti peitataan ennen API:lle lähettämistä</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Viestit, jotka sisältävät nämä sanat, merkitään peitattaviksi</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Nykyisessä istunnossa havaittuja todellisia peittämisiä.</translation>
     </message>
@@ -169,14 +181,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>esim. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>esim. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>esim. salasana</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +215,10 @@
       <translation>Tallenna kehote</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Palauta oletusasetukset</translation>
     </message>
@@ -229,10 +237,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Käytä AI-mallia PII-tunnistukseen</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Kirjainkoko huomioidaan</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -311,36 +315,12 @@
       <translation>Luottamusraja</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Uusi regex-kuvio</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Uusi avainsana</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Istunnon muokkaukset</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Pääsalasana</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Käytössä</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex-kuvio</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Kirjainkoko</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Avainsana</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Oletus</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Ota kuvio käyttöön</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex-kuvio</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Poistaa</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Vahvistusvirhe</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Virheellinen regex-syntaksi.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Ota avainsana käyttöön</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Kyllä</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Ei</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Avainsanateksti</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Portin on oltava välillä 1024–65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Välitys-URL:n on alettava http:// tai https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Luottamusrajan on oltava välillä 0,0–1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Turvallisuusvaroitus</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Käytät HTTP-ylävirta-URL-osoitetta (salaamaton). API-avaimesi lähetetään selkokielisenä verkon yli.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Virhe</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Profiilia ei voitu tallentaa, koska Agent Redactor -moottori ei vastaa. Sulje ja avaa Agent Redactor uudelleen ja yritä sitten uudelleen.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profiili %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Virhe</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Portti %1 on jo käytössä</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Tämä merkintä on jo olemassa.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,438 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Lopettaako Agent Redactor? Moottori jatkaa toimintaansa taustalla.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(nimeämätön)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package list</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Avainsana</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Kirjainkoko huomioidaan</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enabled for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Adding to: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Ota avainsana käyttöön</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Ota kuvio käyttöön</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Kyllä</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Ei</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Avainsanateksti</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex-kuvio</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Poistaa</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>esim. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>esim. salasana</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Description</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>All</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Added</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <source>Redacted (%1) and allowlisted (%2)</source>
+      <translation type="unfinished" />
     </message>
   </context>
   <context>

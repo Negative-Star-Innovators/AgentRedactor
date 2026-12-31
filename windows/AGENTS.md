@@ -12,7 +12,7 @@ Two executables are built from this folder (both land in `build\<Platform>\Relea
   case from the old name, and Windows filesystems are case-insensitive — the
   two outputs cannot share a directory otherwise.)
 - `agentredactor.exe` — the engine (`AgentRedactorEngine.vcxproj`, console subsystem,
-  dual-mode). Owns settings (schema v4: rule packages + allowlist), PII detection, the proxy data plane, and a localhost
+  dual-mode). Owns settings (schema v5: rule packages + allowlist), PII detection, the proxy data plane, and a localhost
   control API (127.0.0.1 only, bearer token in `<configDir>/control.json`).
   Run the engine bare (`agentredactor.exe` with no args) or with `--console`
   for a foreground debug run; there is NO `engine run` / `engine stop` CLI
@@ -48,7 +48,7 @@ Key sources:
 - `../core/src/` / `../core/include/` — OS-agnostic C++ core (proxy, PII detector, settings, redaction engines, etc.), compiled directly by both vcxprojs; `core/CMakeLists.txt` is scaffolding for future platform builds.
 - `src/` / `include/` — Windows-only sources (system tray, secure storage/DPAPI, update manager).
 - `HomePage.xaml` / `HomePage.cpp` / `HomePage.h` — persistent top-tab shell + Proxy, AI Detection, Activity panels.
-- `RulesPage.xaml` / `RulesPage.cpp` / `RulesPage.h` / `RulesPage.idl` — `RulesPage` `UserControl` embedded in `HomePage`'s Rules tab: Packages/Allowlist sub-tabs, package master-detail, rule rows, add forms, and collapsible local dry-run `Test rules` panel. Legacy `RegexPage.*` / `KeywordsPage.*` remain in the project file unused.
+- `RulesPage.xaml` / `RulesPage.cpp` / `RulesPage.h` / `RulesPage.idl` — `RulesPage` `UserControl` embedded in `HomePage`'s Rules tab: Packages/Allowlist sub-tabs, package master-detail, rule rows (read-only on official packages), add forms (custom packages only), local `Add built-in packages` dialog (`AddBuiltinPackagesBtn`). Dry-run lives on `HomePage`'s top-level Test tab. Legacy `RegexPage.*` / `KeywordsPage.*` remain in the project file unused.
 - `SettingsPage.xaml` / `SettingsPage.cpp` — global Settings cards; shown inside `HomePage`'s `SettingsInnerFrame` (`BtnBack` collapsed).
 - `MainWindow.xaml` — window host + lock overlay (`frame_` hosts `HomePage`).
 - `SupportReportDialog.*` — C++-constructed report-a-problem dialog and build metadata; `SupportReportClient.*` posts the reviewed payload directly to the Cloudflare Worker (no engine dependency for submission).
@@ -90,9 +90,9 @@ agentredactor profiles list                   table incl. request/redaction stat
 agentredactor profiles add <alias> [--port N] [--upstream-url U] [--api-key K]
 agentredactor profiles delete <id>
 agentredactor pii-types list|enable|disable <type> [--profile P]
-agentredactor packages list|show|create|rename|delete|enable|disable|reset|export|import ...
+agentredactor packages list|show|create|rename|delete|enable|disable|builtin|restore|export|import ...
 agentredactor rules list <package> [--profile P]
-agentredactor rules add <package> <regex|keyword> <value> [--name N] [--ignore-case] ...
+agentredactor rules add <package> <regex|keyword> <value> [--name N] [--ignore-case] [--group N] [--validator NAME] ... (custom packages only)
 agentredactor rules remove|enable|disable <package> <ruleId|name|value> ...
 agentredactor allowlist list|add|remove|enable|disable ...
 agentredactor regex ... | keywords ...        RETIRED non-mutating stubs (exit code 2)
@@ -415,7 +415,7 @@ Key pieces of the self-release channel:
 | Startup / tray-only launch | `App.cpp`, `../core/include/constants.h` (`RegisterStartupTask`) |
 | Main window sizing | `MainWindow.cpp` |
 | Top-tab shell + Proxy/AI/Activity tabs | `HomePage.xaml`, `HomePage.cpp` (persistent top bar `TopTab_Proxy`/`TopTab_Rules`/`TopTab_AIDetection`/`TopTab_Test`/`TopTab_Activity` left, `SettingsButton` + `ReportProblemButton` right; left `ProfileList` rail always visible below top bar; 6 kept-alive panels (`PanelProxy`, `PanelRules`, `PanelAI`, `PanelTest` at index 3, `PanelActivity` at index 4, `PanelSettings` at index 5)). Proxy tab order: collapsible QuickStart (persisted in global `ui.quickstart_expanded`), Proxy card, Prompt card; all tab cards stretch full pane width with uniform 22px horizontal padding (no MaxWidth centering), Settings shares same padding/left edge. AI Detection tab holds AI card; Activity tab holds Statistics + Session Redactions. Lock overlay in `MainWindow` collapses `frame_` (covers top bar + rail). |
-| Rules tab (Packages / Allowlist) | `RulesPage.xaml`, `RulesPage.cpp` (embedded `UserControl`; two sub-tabs `RulesSubTab_Packages` / `RulesSubTab_Allowlist`; package detail header banner (`PkgDetailHeaderCard`) spans full width above both columns, with 280px left package list and `*` rule list below, `PkgRow_<id>` Button rows with full-name wrap and `PkgEnable_<id>` toggles; collapsible `AddRuleToggleBtn`/`AddRuleCard` add-rule bar above rule rows; `Keyword*`/`Regex*`/`Rule*` UUID-keyed AutomationIds on flat divider-separated rows (bottom 1px hairline, transparent background, no per-rule card box)). |
+| Rules tab (Packages / Allowlist) | `RulesPage.xaml`, `RulesPage.cpp` (embedded `UserControl`; two sub-tabs `RulesSubTab_Packages` / `RulesSubTab_Allowlist`; package detail header banner (`PkgDetailHeaderCard`) spans full width above both columns, with 280px left package list and `*` rule list below, `PkgRow_<id>` Button rows with full-name wrap and `PkgEnable_<id>` toggles; `AddBuiltinPackagesBtn` toolbar button opens local `ShowAddBuiltinPackagesDialogAsync` (`/builtin-packages/catalog` + `POST /builtin-packages/install`); official packages show read-only rule name/value boxes, hide rule options/Add-rule bar, and still allow Delete + per-profile toggles; custom packages have collapsible `AddRuleToggleBtn`/`AddRuleCard` add-rule bar above rule rows; `Keyword*`/`Regex*`/`Rule*` UUID-keyed AutomationIds on flat divider-separated rows; `PackageDisplayName`/`RuleDisplayName` resolve `i18n` by current MRT tag -> base tag -> `default:true` entry -> root fallback, `user.custom.default` label localized via `Rules_CustomRulesName`). |
 | Test tab | `HomePage.xaml`, `HomePage.cpp` (top-level `TopTab_Test` between AI Detection and Activity; shared `TestInputBox`/`TestOutputBox` and 3-mode buttons `TestMode_Rules`/`TestMode_Model`/`TestMode_All` (`testMode_` 0 Rules only / 1 Model only / 2 Rules + Model, default 0) sending `includeRules`/`includeAiModel` to `POST /profiles/<id>/test-redaction`; `TestRunBtn`/`TestCopyBtn`/`TestClearBtn`/`TestSummaryText`; mode switch clears output+summary keeping input, profile switch clears results, Clear button wipes input+output+summary; scope label `TestScopeText` uses profile `currentProfileId_` (`Rules_ScopeFormat`)). Profile rail column width is 195px. |
 | Global Settings page | `SettingsPage.xaml`, `SettingsPage.cpp` (rendered inside `HomePage`'s `SettingsInnerFrame` on tab index 4; `BtnBack` collapsed because Settings is now a top-right tab. Contains Language, Start on Boot, Windows Hello password, Logs, Updates; `SettingsInnerFrame` navigated once). Tray menu Language/Start-on-Boot remain. |
 | Proxy engine | `../core/src/proxy_engine.cpp`, `../core/src/http_server.cpp` |
@@ -423,60 +423,73 @@ Key pieces of the self-release channel:
 | Per-user config dir | `%APPDATA%\AgentRedactor` — `settings.json` plus per-user state files such as `redaction_state.json` (placeholder label counters, no PII). Report-a-problem logs come from `agent_redactor.log` records tagged `[standard]` (current session) and the newest archived `sessions/*.log` (previous session), taking the last 100 records; `WriteLogLine` indents continuation lines so record headers are unambiguous. Tag rules (`core/include/logging.h`): `LOG`/`LOGF` write `[standard]` when `logging_enabled` is on (default for normal/redacted lines — headers via `MaskHeadersForLog`, URL query values via `MaskUrlQueryValues`); `LOG_SENSITIVE`/`LOG_SENSITIVEF` write `[sensitive]` ONLY when both `logging_enabled` and Show sensitive are on (hard-gated in `Utils::LogSensitiveMessage`; never in reports — used for raw keys, raw client bodies, raw matched PII, stage texts before full redaction, and setting string values other than `appLanguage`/`onnxProvider`, alongside a standard twin); `LOG_LOCAL` and `LOG_LIFECYCLE` write `[local-only]` (excluded from reports — lifecycle lines and per-chunk/label-ID debug spam). Only the engine rotates `agent_redactor.log` into `sessions/` at startup (GUI calls `InitializeLogging(..., false)`). Delete-all-logs (`DELETE /logs` -> `ClearLogs` -> `Utils::ClearLogFiles`) deletes `agent_redactor.log` and `sessions/*.log`; report preview uses `GET /support/diagnostics`. Keep any new per-user state file in this dir so clean/uninstall flows and the GUI-test `%APPDATA%` backup cover it automatically. |
 
 
-## Rule packages, allowlist, and scoped profile endpoints (settings schema v4)
+## Rule packages, allowlist, and scoped profile endpoints (settings schema v5)
 
 - Engine owns truth; GUIs and CLI only render state and send mutations over the
   loopback control API. GUIs never compute effective rule sets locally for the proxy.
-- Settings schema is **4** (`SETTINGS_SCHEMA_VERSION`). `Migrate3To4` is a marker
-  step in `settings_migrator.cpp`; actual rule extraction runs post-decrypt in
+- Settings schema is **5** (`SETTINGS_SCHEMA_VERSION`). `Migrate3To4` and
+  `Migrate4To5` are marker steps in `settings_migrator.cpp`; actual rule extraction
+  and official-library seeding run post-decrypt in
   `SettingsManager::PostDecryptMaintenanceLocked` so locked `_enc` fields are never
-  rewritten as plaintext.
-- Profile rule storage after migration:
-  - Root `custom_packages` (encrypted `custom_packages` envelope via
-    `custom_packages` `_enc` when non-empty) holds user custom packages, including
-    the implicit default package `user.custom.default` (`Custom rules`). It is
-    always present unless its empty shell is hidden; user custom packages can be
-    created, renamed, described, duplicated, exported/imported, reordered, and deleted.
-  - Built-in packages live in `rules/builtin/*.arpkg.json` (repo source of truth)
+  rewritten as plaintext. Seeding saves once via `SaveSettings` only when state
+  changed (so an untouched migrated/selftest profile stays byte-identical).
+- Storage and official vs custom model:
+  - Root `installed_official_package_ids` is the library membership list of
+    official package IDs AND the seed-once marker. `EnsureOfficialLibrarySeededLocked`
+    seeds it once from official packs with `default_installed: true` (all 4 ship
+    `default_installed: true` and `default_enabled: true` except Government IDs
+    which is `default_enabled: false`). Official packs are NEVER auto-resurrected
+    once deleted (`DeletePackage` removes from `installed_official_package_ids`,
+    all profiles' `enabled_package_ids`, `rule_overrides`, and `package_order`).
+  - Official (built-in) package definitions live in `rules/builtin/*.arpkg.json`
     and are embedded into `core/include/builtin_rules_data.h` by
-    `python scripts/embed_builtin_rules.py` (verify with `--check`). File format:
-    `format: "agent-redactor-ruleset"`, `format_version: 1`, `id`, `version`,
-    `name`, optional `description`, `regex_dialect: "ecmascript"`, `default_enabled`
-    (package default for NEW profiles), and `rules[]`. Rule fields: `id` (unique
-    within package), `type` (`regex`|`keyword`), `value`, optional `name`,
-    `description`, `enabled` (base default), keywords `case_sensitive` and
-    `whole_word`, regex optional `group` (capture index, default 0) and `validator`
-    (`luhn` or `iban`). `case_sensitive`/`whole_word`/`group`/`validator` are NOT
-    interchangeable between types (validator rejects cross-type fields). Keyword
-    limits: <=1024 chars; regex <=4096 chars; `name` <=120; description <=500;
-    regex must compile under ECMAScript (leading `(?i)` = ignore case; forced
-    engine-wide `icase` was removed, so bare regex patterns are case-sensitive)
-    and must not produce zero-length matches on `""`, `"a"`, `" "`, `"123"`.
-  - Built-in packages are non-deletable and modifiable via three-way overlays in
-    root `builtin_customizations` (`modifiedRules`, `deletedRuleIds`, `addedRules`):
-    user edits/toggles/adds/deletes on a built-in are stored as overlays on top of
-    upstream default rules, so app updates can ship new/fixed default rules without
-    wiping user customizations or re-enabling packages. `POST /packages/<id>/reset`
-    clears the overlay (and built-in rule toggles); package enabled state per profile
-    is preserved on reset. Built-in package name/description are localized in the
-    GUI via `Rules_BuiltinPack*` string keys, not read from English JSON names.
+    `python scripts/embed_builtin_rules.py` (verify with `--check`; also checked
+    by the `rule-package-precheck` job in `.github/workflows/build-linux.yml`).
+    App updates load official rules/translations straight from the binary.
+    **Official packages are read-only**: `UpdatePackage`, `AddPackageRule`,
+    `UpdatePackageRule`, `DeletePackageRule`, and base-rule `SetPackageRuleEnabled`
+    (without `profileId`) return `400 {"error":"official_readonly","message":"official package is read-only — duplicate as custom package to edit"}`.
+    Allowed on official: package enable per profile, rule enable per profile
+    (`rule_overrides` with `profileId`), export, delete from library, duplicate
+    as custom, and install/restore via `POST /builtin-packages/install`.
+  - File format (`.arpkg.json`): `format: "agent-redactor-ruleset"`, `format_version: 1`,
+    `id`, `version`, `regex_dialect: "ecmascript"`, `default_enabled` (package default
+    for NEW profiles), optional `default_installed` (library seed default, default
+    `true`), and `rules[]`. Labels are EITHER root `name` (+ optional `description`)
+    for plain custom packages OR an `i18n` object (mutually exclusive — root
+    `name`/`description` must be omitted when `i18n` is present). Each `i18n` locale
+    entry has non-empty `name` (<=100 pkg / <=120 rule chars), optional `description`
+    (<=2000 pkg / <=500 rule chars), and `"default": true` on EXACTLY ONE fallback
+    locale entry (English for built-ins; never duplicate `name`/`value` inside `i18n`).
+    Export writes `i18n` only for `i18n` packages; import always strips `i18n` into
+    plain root labels on the stored custom package.
+  - Rule fields: `id` (unique within package), `type` (`regex`|`keyword`), `value`,
+    optional `name`/`description` (or `i18n`), `enabled` (base default), keywords
+    `case_sensitive` and `whole_word`, regex optional `group` (capture index,
+    default 0) and `validator` — one of 8 fixed checksum names: `luhn`, `iban`,
+    `br-cpf`, `fr-nir`, `it-codice-fiscale`, `kr-rrn`, `cn-resident-id`, `de-svnr`
+    (implemented in `core/src/rule_core.cpp`; `luhn`/`iban`/`cpf` reject repeated-digit
+    or known invalid forms). `case_sensitive`/`whole_word`/`group`/`validator` are
+    NOT interchangeable between types. Keyword limits: <=1024 chars; regex <=4096;
+    regex must compile under ECMAScript (leading `(?i)` = ignore case; bare regex
+    is case-sensitive) and must not match zero-length strings on probes.
+  - Custom packages in root `custom_packages` (encrypted `_enc` envelope when
+    non-empty) are fully editable (rename/describe/add/edit/remove rules, reorder,
+    duplicate, export/import) and untouched by app updates. `user.custom.default`
+    (`Custom rules`) is created on fresh installs and after migration; deleting
+    it sets `custom_default_deleted: true` (explicit creation in `custom_packages`
+    vs implicit empty shell); `AddPackageRule` on missing `user.custom.default`
+    recreates it. Legacy per-profile `keywords`/`regex_patterns` migrate into
+    `user.custom.default` with per-profile `rule_overrides`, and each migrated
+    profile's `enabled_package_ids` keeps only `user.custom.default` (so upgraded
+    profiles redact EXACTLY what they redacted before). NEW profiles get
+    installed library packages with `defaultEnabled == true` (via
+    `DefaultEnabledIdsForSettings`) plus `user.custom.default`.
   - Per-profile state in `profiles[]`:
     - `enabled_package_ids` (array of package IDs enabled for that profile),
       `rule_overrides` (`"<pkgId>/<ruleId>": bool` per-profile rule enable overrides),
       `allowlist` (encrypted `_enc` array envelope when non-empty) and
       `allowlist_enabled` (default true), `rule_packages_migrated` flag.
-    - Upgrade migration moves the union of legacy per-profile `keywords` and
-      `regex_patterns` into `Custom rules` (`user.custom.default`) as deduplicated
-      rules with per-profile `rule_overrides` (and sets legacy arrays to `[]`).
-      Each migrated profile's `enabled_package_ids` is initialized to
-      `["user.custom.default"]` so upgraded profiles redact EXACTLY what they
-      redacted before (built-in packs become opt-in on existing profiles, never
-      auto-enabled silently). NEW installs/profiles get `DefaultEnabledPackageIds()`
-      (built-in packs with `default_enabled: true` + `user.custom.default`).
-      Migrated rules whose original base enabled state was off keep base `enabled:false`
-      + per-profile `rule_overrides`; `ComputeEffectiveRulesLocked` resolves active
-      rules and sets `copy.enabled = true` on resolved `resolvedRules` entries so
-      `Enabled` on resolved rules always means active.
     - `Profile` JSON still emits `keywords`/`regex_patterns` (empty `[]` post-migration)
       for legacy decoder compatibility, but `PUT /profiles/<id>` ignores incoming
       rule arrays and preserves package/allowlist fields. `SaveSettings` refuses to
@@ -484,6 +497,22 @@ Key pieces of the self-release channel:
       `proxyRuntimeProfiles_` snapshot after decrypt guard; while locked,
       `GetProxyProfileByPort` serves that snapshot so proxies keep redacting without
       exposing encrypted secrets to the proxy data plane via disk re-reads.
+  - Package/rule `i18n` localization in GUIs: resolve current tag -> base tag
+    (e.g. `zh-CN` -> `zh`) -> entry with `default: true` -> root fallback.
+    Official packages/rules apply localized labels; custom packages always show
+    literal stored `name`/`description`. Official export uses `PackageToFileJson`
+    preserving `i18n` without root labels; import strips `i18n` and gives official
+    `com.agentredactor.*` IDs a fresh UUID (except `--on-conflict replace` on an
+    already-installed official ID which returns 409 `builtin_package_replace`).
+  - Translations handoff: `python scripts/i18n_export_templates.py --out <folder>`
+    writes 52 `<tag>.json` files (only untranslated `gui` + `linux_tr` strings plus
+    all package/rule English labels) plus `_en_reference.json` and `_README.txt`.
+    `python scripts/i18n_merge_translations.py --in <folder>` validates all inputs
+    (non-empty strings, `{0}`/`%1` placeholder parity, i18n field whitelist and
+    length limits) BEFORE writing anything, then merges `.resw`, `.ts` (via
+    `sync_ts.py` then `linux_tr` overrides), `.arpkg.json` `i18n` entries, regenerates
+    `builtin_rules_data.h`, and surgically updates macOS `strings-manifest.json` +
+    `Localizable.xcstrings`. Round-trip tests live in `tests/cli/test_i18n_handoff.py`.
 - Redaction matching (`core/src/rule_core.cpp`, `proxy_engine.cpp`):
   - `CompiledRuleSet::Build` dedupes canonical rules and precompiles ECMAScript regexes
     (`ECMAScript|optimize` + `icase` only for `(?i)` patterns). Cached per session on
@@ -508,16 +537,20 @@ Key pieces of the self-release channel:
   `403 {"error":"locked"}` while master-password locked):
   - `GET /packages?profile=<id>` (`packages` + `packageOrder`; `enabledForProfile` on each),
     `GET /packages/<id>?profile=<id>` (`{"package": meta, "rules": [...]}` with
-    `enabledForProfile`/`overriddenForProfile`/`modifiedFromDefault`),
-    `POST /packages` (create or `duplicateFromPackageId`), `PUT`/`DELETE /packages/<id>`,
-    `POST /packages/reorder` (`{"order":[ids]}`), `POST /packages/<id>/reset`,
+    `enabledForProfile`/`overriddenForProfile`),
+    `POST /packages` (create or `duplicateFromPackageId` — official duplicate source allowed),
+    `PUT`/`DELETE /packages/<id>` (`PUT` official -> 400 `official_readonly`; `DELETE` works on both),
+    `GET /builtin-packages/catalog[?profile=<id>]` (all 4 official packs + `installed` flag + `rules` preview),
+    `POST /builtin-packages/install` (`{"packageIds":[...],"profileId":...,"enableOnProfile":bool}`),
+    `POST /packages/reorder` (`{"order":[ids]}`),
     `GET /packages/<id>/export` (top-level `.arpkg.json` document), `POST /packages/import`
     (body `document` object or `documentText`, `onConflict` `rename`|`replace`|`skip`,
     `dryRun` returns `conflict`/`ruleCount` etc. without mutating).
-  - Rules: `POST /packages/<pkg>/rules`, `GET /packages/<pkg>/rules?profile=...`,
-    `PUT`/`DELETE /packages/<pkg>/rules/<rid>`, `POST /packages/<pkg>/rules/<rid>/enabled`
-    (`{"enabled":bool,"profileId":...}`), `POST /packages/<pkg>/rules/bulk-enabled`,
-    `POST /packages/<pkg>/rules/<rid>/reset` (reset one modified built-in rule).
+  - Rules: `POST /packages/<pkg>/rules` (custom only), `GET /packages/<pkg>/rules?profile=...`,
+    `PUT`/`DELETE /packages/<pkg>/rules/<rid>` (custom only), `POST /packages/<pkg>/rules/<rid>/enabled`
+    (`{"enabled":bool,"profileId":...}` for official per-profile override; omitting `profileId`
+    sets custom base default and returns `official_readonly` on official packs),
+    `POST /packages/<pkg>/rules/bulk-enabled` (`{"profileId":...,"enabled":bool}`).
   - Per-profile package/allowlist: `PUT /profiles/<id>/packages/<pkgId>` `{"enabled":bool}`,
     `PUT /profiles/<id>/allowlist-enabled`, `GET`/`POST /profiles/<id>/allowlist`,
     `PUT`/`DELETE /profiles/<id>/allowlist/<entryId>` (broad allowlist entries return
@@ -550,7 +583,12 @@ Key pieces of the self-release channel:
     `SettingsButton`, `ReportProblemButton`. Rule rows keyed by rule UUID:
     `KeywordCheckBox_<id>`/`RegexCheckBox_<id>`, `KeywordTextBox_<id>`/`RegexTextBox_<id>`,
     `RuleName_<id>`, `KeywordCaseButton_<id>` (content `Yes`/`No`), `KeywordWholeWord_<id>`,
-    `RuleIgnoreCase_<id>`, `KeywordDeleteButton_<id>`/`RegexDeleteButton_<id>`.
+    `RuleIgnoreCase_<id>`, `KeywordDeleteButton_<id>`/`RegexDeleteButton_<id>`
+    (official rows show only `KeywordCheckBox_<id>`/`RegexCheckBox_<id>` and read-only text boxes).
+    Rules toolbar/dialog: `AddBuiltinPackagesBtn` (`NewPackageBtn`, `ImportPackageBtn`,
+    `ExportPackageBtn`), dialog `BuiltinAddFilterAvailable`, `BuiltinAddFilterAll`,
+    `BuiltinAddSearchBox`, `BuiltinAddCheck_<pkgId>`, `BuiltinPreviewToggle_<pkgId>`,
+    `BuiltinAddEnableProfileCheck`.
     Allowlist: `AllowlistMasterToggle`, `AllowlistNewValueBox`, `AllowlistAddBtn`,
     `AllowEnabled_<id>` etc.
 

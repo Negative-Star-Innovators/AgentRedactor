@@ -21,6 +21,48 @@ struct ProxyDraftState {
     var lastFetchedKey: String? = nil
 }
 
+struct I18nLabelEntry: Equatable {
+    var name: String
+    var description: String
+    var isDefault: Bool
+}
+
+struct I18nLabels: Equatable {
+    var entries: [String: I18nLabelEntry]
+
+    static func fromJSON(_ raw: Any?) -> I18nLabels? {
+        guard let map = raw as? [String: Any], !map.isEmpty else { return nil }
+        var out: [String: I18nLabelEntry] = [:]
+        for (tag, value) in map {
+            guard let entry = value as? [String: Any] else { continue }
+            out[tag] = I18nLabelEntry(
+                name: entry["name"] as? String ?? "",
+                description: entry["description"] as? String ?? "",
+                isDefault: entry["default"] as? Bool ?? false)
+        }
+        return out.isEmpty ? nil : I18nLabels(entries: out)
+    }
+
+    func label(_ field: String) -> String {
+        let tag = LocalizationManager.shared.effectiveTag
+        func read(_ t: String) -> String {
+            guard let e = entries[t] else { return "" }
+            return field == "name" ? e.name : e.description
+        }
+        var s = read(tag)
+        if !s.isEmpty { return s }
+        if let dash = tag.firstIndex(of: "-") {
+            s = read(String(tag[..<dash]))
+            if !s.isEmpty { return s }
+        }
+        for (_, e) in entries where e.isDefault {
+            let v = field == "name" ? e.name : e.description
+            if !v.isEmpty { return v }
+        }
+        return ""
+    }
+}
+
 struct RulePackageMeta: Identifiable, Equatable {
     var id: String
     var name: String
@@ -32,6 +74,7 @@ struct RulePackageMeta: Identifiable, Equatable {
     var enabledProfileCount: Int
     var enabledForProfile: Bool
     var customized: Bool
+    var i18n: I18nLabels? = nil
 
     static func fromJSON(_ raw: Any?) -> RulePackageMeta? {
         guard let dict = raw as? [String: Any], let id = dict["id"] as? String else { return nil }
@@ -45,27 +88,35 @@ struct RulePackageMeta: Identifiable, Equatable {
             ruleCount: dict["ruleCount"] as? Int ?? 0,
             enabledProfileCount: dict["enabledProfileCount"] as? Int ?? 0,
             enabledForProfile: dict["enabledForProfile"] as? Bool ?? false,
-            customized: dict["customized"] as? Bool ?? false)
+            customized: dict["customized"] as? Bool ?? false,
+            i18n: I18nLabels.fromJSON(dict["i18n"]))
     }
 
     var displayName: String {
-        switch id {
-        case "com.agentredactor.packs.cloud-secrets": return LocString("Rules_BuiltinPackCloudName")
-        case "com.agentredactor.packs.private-keys-credentials": return LocString("Rules_BuiltinPackKeysName")
-        case "com.agentredactor.packs.financial-cards-iban": return LocString("Rules_BuiltinPackFinName")
-        case "com.agentredactor.packs.government-ids": return LocString("Rules_BuiltinPackGovName")
-        default: return name.isEmpty ? LocString("Rules_UnnamedLabel") : name
-        }
+        if let i18n, !i18n.label("name").isEmpty { return i18n.label("name") }
+        if id == "user.custom.default" && name == "Custom rules" { return LocString("Rules_CustomRulesName") }
+        return name.isEmpty ? LocString("Rules_UnnamedLabel") : name
     }
 
     var displayDescription: String {
-        switch id {
-        case "com.agentredactor.packs.cloud-secrets": return LocString("Rules_BuiltinPackCloudDesc")
-        case "com.agentredactor.packs.private-keys-credentials": return LocString("Rules_BuiltinPackKeysDesc")
-        case "com.agentredactor.packs.financial-cards-iban": return LocString("Rules_BuiltinPackFinDesc")
-        case "com.agentredactor.packs.government-ids": return LocString("Rules_BuiltinPackGovDesc")
-        default: return description
+        if let i18n {
+            let d = i18n.label("description")
+            if !d.isEmpty { return d }
         }
+        return description
+    }
+}
+
+struct BuiltinCatalogPackage: Identifiable, Equatable {
+    var id: String { meta.id }
+    var meta: RulePackageMeta
+    var installed: Bool
+    var rules: [PackRuleItem]
+
+    static func fromJSON(_ raw: Any?) -> BuiltinCatalogPackage? {
+        guard let dict = raw as? [String: Any], let meta = RulePackageMeta.fromJSON(dict) else { return nil }
+        let rules = (dict["rules"] as? [Any] ?? []).compactMap(PackRuleItem.fromJSON)
+        return BuiltinCatalogPackage(meta: meta, installed: dict["installed"] as? Bool ?? false, rules: rules)
     }
 }
 
@@ -80,6 +131,12 @@ struct PackRuleItem: Identifiable, Equatable {
     var caseSensitive: Bool
     var wholeWord: Bool
     var modifiedFromDefault: Bool
+    var i18n: I18nLabels? = nil
+
+    var displayName: String {
+        if let i18n, !i18n.label("name").isEmpty { return i18n.label("name") }
+        return name
+    }
 
     var isKeyword: Bool { type == "keyword" }
     var ignoreCase: Bool { value.trimmingCharacters(in: .whitespaces).hasPrefix("(?i)") }
@@ -97,7 +154,8 @@ struct PackRuleItem: Identifiable, Equatable {
             enabledForProfile: dict["enabledForProfile"] as? Bool ?? enabled,
             caseSensitive: dict["case_sensitive"] as? Bool ?? true,
             wholeWord: dict["whole_word"] as? Bool ?? false,
-            modifiedFromDefault: dict["modifiedFromDefault"] as? Bool ?? false)
+            modifiedFromDefault: dict["modifiedFromDefault"] as? Bool ?? false,
+            i18n: I18nLabels.fromJSON(dict["i18n"]))
     }
 }
 

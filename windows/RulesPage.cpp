@@ -102,6 +102,34 @@ void SetAccentButton(Button const& btn, bool accent, bool dark) {
     btn.HorizontalContentAlignment(HorizontalAlignment::Center);
 }
 
+std::wstring I18nField(const nlohmann::json& obj, const char* field) {
+    auto it = obj.find("i18n");
+    if (it == obj.end() || !it->is_object()) return L"";
+    const auto& map = *it;
+    std::string tag = ::AgentRedactor::Utils::WideToUtf8(::AgentRedactor::GetCurrentLanguage());
+    auto readField = [&](const std::string& k) -> std::wstring {
+        auto e = map.find(k);
+        if (e == map.end() || !e->is_object()) return L"";
+        auto f = e->find(field);
+        if (f == e->end() || !f->is_string() || f->get<std::string>().empty()) return L"";
+        return ::AgentRedactor::Utils::Utf8ToWide(f->get<std::string>());
+    };
+    std::wstring out = readField(tag);
+    if (!out.empty()) return out;
+    size_t dash = tag.find('-');
+    if (dash != std::string::npos) {
+        out = readField(tag.substr(0, dash));
+        if (!out.empty()) return out;
+    }
+    for (auto m = map.begin(); m != map.end(); ++m) {
+        if (m.value().is_object() && m.value().value("default", false)) {
+            out = readField(m.key());
+            if (!out.empty()) return out;
+        }
+    }
+    return L"";
+}
+
 std::wstring FormatImportErrors(const nlohmann::json& out) {
     std::wstring msg = JStr(out, "message");
     if (msg.empty()) msg = LS(L"Rules_ImportFailedTitle");
@@ -129,6 +157,7 @@ namespace winrt::AgentRedactor::implementation
         PackagesSubTabBtn().Click({ this, &RulesPage::PackagesTab_Click });
         AllowlistSubTabBtn().Click({ this, &RulesPage::AllowlistTab_Click });
         NewPackageBtn().Click({ this, &RulesPage::NewPackage_Click });
+        AddBuiltinPackagesBtn().Click({ this, &RulesPage::AddBuiltinPackages_Click });
         ImportPackageBtn().Click({ this, &RulesPage::ImportPackage_Click });
         ExportPackageBtn().Click({ this, &RulesPage::ExportPackage_Click });
 
@@ -165,11 +194,8 @@ namespace winrt::AgentRedactor::implementation
                 }
             }
         });
-        DetailResetPkgBtn().Click([this](IInspectable const&, RoutedEventArgs const&) {
-            ConfirmResetPackageAsync(selectedPackageId_);
-        });
         DetailPkgDescBox().LostFocus([this](IInspectable const&, RoutedEventArgs const&) {
-            if (loadingUi_) return;
+            if (loadingUi_ || detailDescReadonly_) return;
             std::wstring txt = DetailPkgDescBox().Text().c_str();
             if (txt == detailDescOrig_) return;
             nlohmann::json out;
@@ -197,6 +223,7 @@ namespace winrt::AgentRedactor::implementation
         });
         AddRuleBtn().Click([this](IInspectable const&, RoutedEventArgs const&) { AddRuleFromForm(); });
         AddRuleToggleBtn().Click([this](IInspectable const&, RoutedEventArgs const&) {
+            if (selectedIsBuiltin_) return;
             addRuleExpanded_ = !addRuleExpanded_;
             UpdateAddRuleToggleUi();
         });
@@ -296,23 +323,33 @@ namespace winrt::AgentRedactor::implementation
 
     std::wstring RulesPage::PackageDisplayName(const nlohmann::json& meta) const
     {
-        std::wstring id = JStr(meta, "id");
-        if (id == L"com.agentredactor.packs.cloud-secrets") return LS(L"Rules_BuiltinPackCloudName");
-        if (id == L"com.agentredactor.packs.private-keys-credentials") return LS(L"Rules_BuiltinPackKeysName");
-        if (id == L"com.agentredactor.packs.financial-cards-iban") return LS(L"Rules_BuiltinPackFinName");
-        if (id == L"com.agentredactor.packs.government-ids") return LS(L"Rules_BuiltinPackGovName");
+        if (meta.contains("i18n")) {
+            std::wstring s = I18nField(meta, "name");
+            if (!s.empty()) return s;
+        }
+        if (JStr(meta, "id") == L"user.custom.default" && JStr(meta, "name") == L"Custom rules") {
+            return LS(L"Rules_CustomRulesName");
+        }
         std::wstring n = JStr(meta, "name");
         return n.empty() ? LS(L"Rules_UnnamedLabel") : n;
     }
 
     std::wstring RulesPage::PackageDisplayDesc(const nlohmann::json& meta) const
     {
-        std::wstring id = JStr(meta, "id");
-        if (id == L"com.agentredactor.packs.cloud-secrets") return LS(L"Rules_BuiltinPackCloudDesc");
-        if (id == L"com.agentredactor.packs.private-keys-credentials") return LS(L"Rules_BuiltinPackKeysDesc");
-        if (id == L"com.agentredactor.packs.financial-cards-iban") return LS(L"Rules_BuiltinPackFinDesc");
-        if (id == L"com.agentredactor.packs.government-ids") return LS(L"Rules_BuiltinPackGovDesc");
+        if (meta.contains("i18n")) {
+            std::wstring s = I18nField(meta, "description");
+            if (!s.empty()) return s;
+        }
         return JStr(meta, "description");
+    }
+
+    std::wstring RulesPage::RuleDisplayName(const nlohmann::json& r) const
+    {
+        if (r.contains("i18n")) {
+            std::wstring s = I18nField(r, "name");
+            if (!s.empty()) return s;
+        }
+        return JStr(r, "name");
     }
 
     void RulesPage::SetProfileId(hstring value)
@@ -353,13 +390,13 @@ namespace winrt::AgentRedactor::implementation
         PackagesSubTabBtn().Content(box_value(LS(L"Rules_PackagesTab")));
         AllowlistSubTabBtn().Content(box_value(LS(L"Rules_AllowlistTab")));
         NewPackageBtn().Content(box_value(LS(L"Rules_NewPackageButton")));
+        AddBuiltinPackagesBtn().Content(box_value(LS(L"Rules_AddBuiltinPackagesBtn")));
         ImportPackageBtn().Content(box_value(LS(L"Rules_ImportButton")));
         ExportPackageBtn().Content(box_value(LS(L"Rules_ExportButton")));
         PkgSearchBox().PlaceholderText(LS(L"Rules_SearchPlaceholder"));
         DetailRenameBtn().Content(box_value(LS(L"Rules_RenameLabel")));
         DetailDuplicateBtn().Content(box_value(LS(L"Rules_DuplicateAsCustomLabel")));
         DetailDeletePkgBtn().Content(box_value(LS(L"Rules_DeletePackageLabel")));
-        DetailResetPkgBtn().Content(box_value(LS(L"Prompt_ResetToDefault")));
         RulesSectionTitle().Text(LF(L"Rules_RuleCountFormat", { std::to_wstring(detailRulesJson_.size()) }));
         NewTypeKeywordRadio().Content(box_value(LS(L"Rules_KeywordType")));
         NewTypeRegexRadio().Content(box_value(LS(L"Rules_RegexType")));
@@ -410,8 +447,9 @@ namespace winrt::AgentRedactor::implementation
     void RulesPage::UpdateAddRuleToggleUi()
     {
         bool dark = IsDarkMode();
-        AddRuleCard().Visibility(addRuleExpanded_ ? Visibility::Visible : Visibility::Collapsed);
-        AddRuleToggleBtn().Content(box_value(std::wstring(addRuleExpanded_ ? L"\u25BC  " : L"\u25B6  ") + L"Add rule"));
+        AddRuleToggleBtn().Visibility(selectedIsBuiltin_ ? Visibility::Collapsed : Visibility::Visible);
+        AddRuleCard().Visibility((addRuleExpanded_ && !selectedIsBuiltin_) ? Visibility::Visible : Visibility::Collapsed);
+        AddRuleToggleBtn().Content(box_value(std::wstring(addRuleExpanded_ ? L"\u25BC  " : L"\u25B6  ") + LS(L"Rules_AddRuleToggleLabel")));
         AddRuleToggleBtn().Background(BrushFrom(dark ? 40 : 250, dark ? 40 : 250, dark ? 40 : 250));
         AddRuleToggleBtn().Foreground(BrushFrom(dark ? 240 : 26, dark ? 240 : 26, dark ? 240 : 26));
         AddRuleToggleBtn().BorderBrush(BrushFrom(dark ? 70 : 215, dark ? 70 : 215, dark ? 70 : 215));
@@ -450,8 +488,14 @@ namespace winrt::AgentRedactor::implementation
         }
         std::wstring prevSelection = selectedPackageId_;
         if (!found) {
-            if (!packagesJson_.empty()) selectedPackageId_ = JStr(packagesJson_[0], "id");
-            else selectedPackageId_.clear();
+            selectedPackageId_.clear();
+            for (const auto& m : packagesJson_) {
+                if (JStr(m, "id") == L"user.custom.default") {
+                    selectedPackageId_ = L"user.custom.default";
+                    break;
+                }
+            }
+            if (selectedPackageId_.empty() && !packagesJson_.empty()) selectedPackageId_ = JStr(packagesJson_[0], "id");
         }
         if (selectedPackageId_ != prevSelection) addRuleExpanded_ = false;
         RenderPackageList();
@@ -536,7 +580,7 @@ namespace winrt::AgentRedactor::implementation
             textCol.Children().Append(title);
 
             std::wstring badges = builtin ? LS(L"Rules_BuiltinBadge") : LS(L"Rules_CustomBadge");
-            if (m.value("customized", false)) badges += L"  |  " + LS(L"Rules_CustomizedBadge");
+    
             TextBlock sub;
             sub.Text(LF(L"Rules_UsedByFormat", { std::to_wstring(m.value("enabledProfileCount", 0)) }) + L"  |  " + badges);
             sub.FontSize(10);
@@ -591,9 +635,11 @@ namespace winrt::AgentRedactor::implementation
         ruleValueOrig_.clear();
         ruleNameOrig_.clear();
         if (selectedPackageId_.empty()) {
+            selectedIsBuiltin_ = false;
             DetailPkgTitle().Text(L"");
             DetailPkgMetaText().Text(L"");
             DetailPkgDescBox().Text(L"");
+            UpdateAddRuleToggleUi();
             return;
         }
         nlohmann::json detail;
@@ -603,22 +649,22 @@ namespace winrt::AgentRedactor::implementation
 
         DetailPkgTitle().Text(PackageDisplayName(meta));
         std::wstring badges = meta.value("builtin", false) ? LS(L"Rules_BuiltinBadge") : LS(L"Rules_CustomBadge");
-        if (meta.value("customized", false)) badges += L"  |  " + LS(L"Rules_CustomizedBadge");
         DetailPkgMetaText().Text(LF(L"Rules_UsedByFormat", { std::to_wstring(meta.value("enabledProfileCount", 0)) }) +
             L"  |  " + badges + L"  |  " + LF(L"Rules_RuleCountFormat", { std::to_wstring(meta.value("ruleCount", 0)) }));
 
         loadingUi_ = true;
         bool builtin = meta.value("builtin", false);
+        selectedIsBuiltin_ = builtin;
         detailDescOrig_ = PackageDisplayDesc(meta);
         detailDescReadonly_ = builtin;
         DetailPkgDescBox().Text(detailDescOrig_);
         RefreshDescBoxTheme();
+        if (builtin) addRuleExpanded_ = false;
         loadingUi_ = false;
 
         DetailRenameBtn().Visibility(builtin ? Visibility::Collapsed : Visibility::Visible);
-        DetailDeletePkgBtn().Visibility(builtin ? Visibility::Collapsed : Visibility::Visible);
+        DetailDeletePkgBtn().Visibility(Visibility::Visible);
         DetailDuplicateBtn().Visibility(builtin ? Visibility::Visible : Visibility::Collapsed);
-        DetailResetPkgBtn().Visibility((builtin && meta.value("customized", false)) ? Visibility::Visible : Visibility::Collapsed);
 
         AddToLabel().Text(LF(L"Rules_AddToLabelFormat", { PackageDisplayName(meta) }));
         RulesSectionTitle().Text(LF(L"Rules_RuleCountFormat", { std::to_wstring(detailRulesJson_.size()) }));
@@ -637,11 +683,11 @@ namespace winrt::AgentRedactor::implementation
         for (const auto& r : detailRulesJson_) {
             std::wstring rid = JStr(r, "id");
             std::wstring val = JStr(r, "value");
-            std::wstring nm = JStr(r, "name");
             bool isKw = (JStr(r, "type") == L"keyword");
+            std::wstring nm = selectedIsBuiltin_ ? RuleDisplayName(r) : JStr(r, "name");
 
             if (!q.empty()) {
-                std::wstring hay = ::AgentRedactor::RuleLowerAscii(nm + L" " + val);
+                std::wstring hay = ::AgentRedactor::RuleLowerAscii(nm + L" " + JStr(r, "name") + L" " + val);
                 if (hay.find(q) == std::wstring::npos) continue;
             }
 
@@ -708,27 +754,30 @@ namespace winrt::AgentRedactor::implementation
             nameBox.MinWidth(80);
             nameBox.Margin(ThicknessHelper::FromUniformLength(0));
             nameBox.Text(nm);
+            nameBox.IsReadOnly(selectedIsBuiltin_);
             nameBox.PlaceholderText(LS(L"Rules_NameOptionalPlaceholder"));
             nameBox.MinHeight(28);
             nameBox.VerticalAlignment(VerticalAlignment::Center);
             SetAutoId(nameBox, L"RuleName_" + rid);
             ThemeTb(nameBox, dark);
-            nameBox.LostFocus([this, rid, nameBox](IInspectable const&, RoutedEventArgs const&) {
-                if (loadingUi_) return;
-                std::wstring nv = nameBox.Text().c_str();
-                auto it = ruleNameOrig_.find(rid);
-                if (it != ruleNameOrig_.end() && it->second == nv) return;
-                nlohmann::json out;
-                int status = 0;
-                if (ApiSend(L"PUT", L"/packages/" + selectedPackageId_ + L"/rules/" + rid, MakeBody({{"name", ::AgentRedactor::Utils::WideToUtf8(nv)}}), out, status)) {
-                    ruleNameOrig_[rid] = nv;
-                } else {
-                    ShowStatus(JStr(out, "message"));
-                    loadingUi_ = true;
-                    nameBox.Text(ruleNameOrig_[rid]);
-                    loadingUi_ = false;
-                }
-            });
+            if (!selectedIsBuiltin_) {
+                nameBox.LostFocus([this, rid, nameBox](IInspectable const&, RoutedEventArgs const&) {
+                    if (loadingUi_) return;
+                    std::wstring nv = nameBox.Text().c_str();
+                    auto it = ruleNameOrig_.find(rid);
+                    if (it != ruleNameOrig_.end() && it->second == nv) return;
+                    nlohmann::json out;
+                    int status = 0;
+                    if (ApiSend(L"PUT", L"/packages/" + selectedPackageId_ + L"/rules/" + rid, MakeBody({{"name", ::AgentRedactor::Utils::WideToUtf8(nv)}}), out, status)) {
+                        ruleNameOrig_[rid] = nv;
+                    } else {
+                        ShowStatus(JStr(out, "message"));
+                        loadingUi_ = true;
+                        nameBox.Text(ruleNameOrig_[rid]);
+                        loadingUi_ = false;
+                    }
+                });
+            }
             Grid::SetColumn(nameBox, 2);
             topGrid.Children().Append(nameBox);
 
@@ -737,7 +786,9 @@ namespace winrt::AgentRedactor::implementation
             optionsPanel.Spacing(10);
             optionsPanel.VerticalAlignment(VerticalAlignment::Center);
 
-            if (isKw) {
+            if (selectedIsBuiltin_) {
+                optionsPanel.Visibility(Visibility::Collapsed);
+            } else if (isKw) {
                 Button caseBtn;
                 bool cs = r.value("case_sensitive", true);
                 caseBtn.Content(box_value(cs ? LS(L"Common_Yes") : LS(L"Common_No")));
@@ -811,17 +862,20 @@ namespace winrt::AgentRedactor::implementation
             delBtn.MinWidth(32); delBtn.MinHeight(28);
             delBtn.Padding(ThicknessHelper::FromLengths(4, 2, 4, 2));
             SetAutoId(delBtn, isKw ? L"KeywordDeleteButton_" + rid : L"RegexDeleteButton_" + rid);
-            delBtn.Click([this, rid](IInspectable const&, RoutedEventArgs const&) {
-                nlohmann::json out;
-                int status = 0;
-                if (ApiSend(L"DELETE", L"/packages/" + selectedPackageId_ + L"/rules/" + rid, nlohmann::json::object(), out, status)) {
-                    LoadPackageDetail();
-                    LoadPackages(true);
-                    ShowStatus(LS(L"Rules_StatusRuleRemoved"));
-                } else {
-                    ShowStatus(JStr(out, "message"));
-                }
-            });
+            delBtn.Visibility(selectedIsBuiltin_ ? Visibility::Collapsed : Visibility::Visible);
+            if (!selectedIsBuiltin_) {
+                delBtn.Click([this, rid](IInspectable const&, RoutedEventArgs const&) {
+                    nlohmann::json out;
+                    int status = 0;
+                    if (ApiSend(L"DELETE", L"/packages/" + selectedPackageId_ + L"/rules/" + rid, nlohmann::json::object(), out, status)) {
+                        LoadPackageDetail();
+                        LoadPackages(true);
+                        ShowStatus(LS(L"Rules_StatusRuleRemoved"));
+                    } else {
+                        ShowStatus(JStr(out, "message"));
+                    }
+                });
+            }
             Grid::SetColumn(delBtn, 4);
             topGrid.Children().Append(delBtn);
 
@@ -837,7 +891,8 @@ namespace winrt::AgentRedactor::implementation
             valBox.Margin(ThicknessHelper::FromLengths(0, 8, 0, 0));
             SetAutoId(valBox, isKw ? L"KeywordTextBox_" + rid : L"RegexTextBox_" + rid);
             ThemeTb(valBox, dark);
-            valBox.LostFocus([this, rid, valBox](IInspectable const&, RoutedEventArgs const&) {
+            valBox.IsReadOnly(selectedIsBuiltin_);
+            if (!selectedIsBuiltin_) valBox.LostFocus([this, rid, valBox](IInspectable const&, RoutedEventArgs const&) {
                 if (loadingUi_) return;
                 std::wstring nv = ::AgentRedactor::RuleTrim(valBox.Text().c_str());
                 auto it = ruleValueOrig_.find(rid);
@@ -946,14 +1001,14 @@ namespace winrt::AgentRedactor::implementation
         NewRuleCaseCheck().IsChecked(false);
         NewRuleWholeWordCheck().Visibility(newIsRegex_ ? Visibility::Collapsed : Visibility::Visible);
         NewRuleValueBox().PlaceholderText(newIsRegex_
-            ? LS(L"HomePage_Regex_Placeholder/PlaceholderText")
-            : LS(L"HomePage_Keywords_Placeholder/PlaceholderText"));
+            ? LS(L"HomePage_Regex_Placeholder.PlaceholderText")
+            : LS(L"HomePage_Keywords_Placeholder.PlaceholderText"));
         loadingUi_ = false;
     }
 
     void RulesPage::AddRuleFromForm()
     {
-        if (selectedPackageId_.empty()) return;
+        if (selectedPackageId_.empty() || selectedIsBuiltin_) return;
         std::wstring value = NewRuleValueBox().Text().c_str();
         if (::AgentRedactor::RuleTrim(value).empty()) {
             ShowRuleErrorDialogAsync(LS(L"Dialog_ValidationError_Title"), LS(L"Validation_InvalidRegexGeneric"));
@@ -1086,8 +1141,10 @@ namespace winrt::AgentRedactor::implementation
         if (lifetime->activeDialog_) co_return;
         ContentDialog dlg;
         dlg.XamlRoot(lifetime->XamlRoot());
+        bool isBuiltinPkg = false;
+        for (const auto& m : lifetime->packagesJson_) if (JStr(m, "id") == pkgId) isBuiltinPkg = m.value("builtin", false);
         dlg.Title(box_value(LS(L"Rules_DeletePackageConfirmTitle")));
-        dlg.Content(box_value(LS(L"Rules_DeletePackageConfirmMessage")));
+        dlg.Content(box_value(isBuiltinPkg ? LS(L"Rules_DeleteBuiltinConfirmMessage") : LS(L"Rules_DeletePackageConfirmMessage")));
         dlg.PrimaryButtonText(LS(L"Rules_DeletePackageLabel"));
         dlg.CloseButtonText(LS(L"Dialog_CancelButton"));
         dlg.DefaultButton(ContentDialogButton::Close);
@@ -1104,28 +1161,6 @@ namespace winrt::AgentRedactor::implementation
         } else {
             lifetime->ShowRuleErrorDialogAsync(LS(L"Dialog_Error_Title"), JStr(out, "message"));
         }
-    }
-
-    winrt::fire_and_forget RulesPage::ConfirmResetPackageAsync(std::wstring pkgId)
-    {
-        auto lifetime = get_strong();
-        if (lifetime->activeDialog_) co_return;
-        ContentDialog dlg;
-        dlg.XamlRoot(lifetime->XamlRoot());
-        dlg.Title(box_value(LS(L"Rules_ResetPackageConfirmTitle")));
-        dlg.Content(box_value(LS(L"Rules_ResetPackageConfirmMessage")));
-        dlg.PrimaryButtonText(LS(L"Prompt_ResetToDefault"));
-        dlg.CloseButtonText(LS(L"Dialog_CancelButton"));
-        dlg.DefaultButton(ContentDialogButton::Close);
-        lifetime->activeDialog_ = dlg;
-        auto result = co_await dlg.ShowAsync();
-        lifetime->activeDialog_ = nullptr;
-        if (result != ContentDialogResult::Primary) co_return;
-
-        nlohmann::json out;
-        int status = 0;
-        lifetime->ApiSend(L"POST", L"/packages/" + pkgId + L"/reset", nlohmann::json::object(), out, status);
-        lifetime->LoadPackages(true);
     }
 
     winrt::fire_and_forget RulesPage::DuplicatePackageAsync(std::wstring pkgId)
@@ -1155,6 +1190,239 @@ namespace winrt::AgentRedactor::implementation
     void RulesPage::NewPackage_Click(IInspectable const&, RoutedEventArgs const&)
     {
         ShowPackageDialogAsync(false, L"", L"", L"");
+    }
+
+    void RulesPage::AddBuiltinPackages_Click(IInspectable const&, RoutedEventArgs const&)
+    {
+        ShowAddBuiltinPackagesDialogAsync();
+    }
+
+    winrt::fire_and_forget RulesPage::ShowAddBuiltinPackagesDialogAsync()
+    {
+        auto lifetime = get_strong();
+        if (lifetime->activeDialog_) co_return;
+        nlohmann::json cat;
+        if (!lifetime->ApiGet(L"/builtin-packages/catalog?profile=" + lifetime->profileId_, cat)) co_return;
+        auto items = std::make_shared<std::vector<nlohmann::json>>();
+        if (cat.contains("packages") && cat["packages"].is_array()) {
+            for (const auto& item : cat["packages"]) items->push_back(item);
+        }
+        auto selected = std::make_shared<std::map<std::wstring, bool>>();
+        auto showAll = std::make_shared<bool>(false);
+
+        try {
+            ContentDialog dlg;
+            dlg.XamlRoot(lifetime->XamlRoot());
+            dlg.Title(box_value(LS(L"Rules_AddBuiltinPackagesBtn")));
+            dlg.PrimaryButtonText(LS(L"HomePage_Regex_AddButton.Content"));
+            dlg.CloseButtonText(LS(L"Dialog_CancelButton"));
+            dlg.DefaultButton(ContentDialogButton::Primary);
+            dlg.IsPrimaryButtonEnabled(false);
+            dlg.MaxWidth(880);
+
+            bool dark = lifetime->IsDarkMode();
+            Grid root;
+            root.MinWidth(660);
+            for (int i = 0; i < 4; ++i) {
+                RowDefinition rd;
+                rd.Height(GridLength{ 0, GridUnitType::Auto });
+                root.RowDefinitions().Append(rd);
+            }
+
+            StackPanel filterRow;
+            filterRow.Orientation(Orientation::Horizontal);
+            filterRow.Spacing(16);
+            filterRow.Margin(ThicknessHelper::FromLengths(0, 0, 0, 8));
+            RadioButton availRb;
+            availRb.GroupName(L"BuiltinAddFilter");
+            availRb.IsChecked(true);
+            availRb.Content(box_value(LS(L"Rules_BuiltinAvailableTab")));
+            availRb.Foreground(BrushFrom(dark ? 240 : 26, dark ? 240 : 26, dark ? 240 : 26));
+            SetAutoId(availRb, L"BuiltinAddFilterAvailable");
+            RadioButton allRb;
+            allRb.GroupName(L"BuiltinAddFilter");
+            allRb.Content(box_value(LS(L"Rules_BuiltinAllTab")));
+            allRb.Foreground(BrushFrom(dark ? 240 : 26, dark ? 240 : 26, dark ? 240 : 26));
+            SetAutoId(allRb, L"BuiltinAddFilterAll");
+            filterRow.Children().Append(availRb);
+            filterRow.Children().Append(allRb);
+            Grid::SetRow(filterRow, 0);
+            root.Children().Append(filterRow);
+
+            TextBox searchBox;
+            searchBox.PlaceholderText(LS(L"Rules_SearchPlaceholder"));
+            searchBox.Margin(ThicknessHelper::FromLengths(0, 0, 0, 8));
+            ThemeTb(searchBox, dark);
+            SetAutoId(searchBox, L"BuiltinAddSearchBox");
+            Grid::SetRow(searchBox, 1);
+            root.Children().Append(searchBox);
+
+            ScrollViewer sv;
+            sv.MaxHeight(360);
+            sv.VerticalScrollBarVisibility(ScrollBarVisibility::Auto);
+            sv.HorizontalScrollBarVisibility(ScrollBarVisibility::Disabled);
+            StackPanel rowsPanel;
+            sv.Content(rowsPanel);
+            Grid::SetRow(sv, 2);
+            root.Children().Append(sv);
+
+            CheckBox enableCb;
+            enableCb.Margin(ThicknessHelper::FromLengths(0, 10, 0, 0));
+            enableCb.Content(box_value(LF(L"Rules_EnableOnCurrentProfileFormat", { lifetime->SelectedProfileAlias() })));
+            enableCb.Foreground(BrushFrom(dark ? 240 : 26, dark ? 240 : 26, dark ? 240 : 26));
+            enableCb.IsChecked(true);
+            SetAutoId(enableCb, L"BuiltinAddEnableProfileCheck");
+            Grid::SetRow(enableCb, 3);
+            root.Children().Append(enableCb);
+
+            auto renderList = std::make_shared<std::function<void()>>();
+            *renderList = [items, selected, showAll, searchBox, rowsPanel, dlg, enableCb, dark]() mutable {
+                rowsPanel.Children().Clear();
+                std::wstring q = ::AgentRedactor::RuleLowerAscii(searchBox.Text().c_str());
+                int shown = 0;
+                for (const auto& it : *items) {
+                    std::wstring id = JStr(it, "id");
+                    bool installed = it.value("installed", false);
+                    std::wstring dispName = it.contains("i18n") ? I18nField(it, "name") : L"";
+                    if (dispName.empty()) dispName = JStr(it, "name");
+                    std::wstring dispDesc = it.contains("i18n") ? I18nField(it, "description") : L"";
+                    if (dispDesc.empty()) dispDesc = JStr(it, "description");
+                    std::wstring hay = ::AgentRedactor::RuleLowerAscii(dispName + L" " + dispDesc + L" " + JStr(it, "name"));
+                    if (!q.empty() && hay.find(q) == std::wstring::npos) continue;
+                    if (!*showAll && installed) continue;
+                    ++shown;
+
+                    Grid rowGrid;
+                    auto cd0 = ColumnDefinition(); cd0.Width(GridLength{ 1, GridUnitType::Star }); rowGrid.ColumnDefinitions().Append(cd0);
+                    auto cd1 = ColumnDefinition(); cd1.Width(GridLength{ 0, GridUnitType::Auto }); rowGrid.ColumnDefinitions().Append(cd1);
+                    rowGrid.ColumnSpacing(8);
+
+                    StackPanel labelPanel;
+                    TextBlock title;
+                    title.Text(dispName);
+                    title.FontWeight(Windows::UI::Text::FontWeights::SemiBold());
+                    title.FontSize(14);
+                    title.TextWrapping(TextWrapping::Wrap);
+                    labelPanel.Children().Append(title);
+                    TextBlock desc;
+                    desc.Text(dispDesc);
+                    desc.FontSize(12);
+                    desc.Opacity(0.78);
+                    desc.TextWrapping(TextWrapping::Wrap);
+                    labelPanel.Children().Append(desc);
+                    TextBlock metaLine;
+                    metaLine.Text(LF(L"Rules_RuleCountFormat", { std::to_wstring(it.value("ruleCount", it.value("rules", nlohmann::json::array()).size())) }) +
+                        (installed ? L"  |  " + LS(L"Rules_BuiltinAddedBadge") : L""));
+                    metaLine.FontSize(11);
+                    metaLine.Opacity(0.65);
+                    labelPanel.Children().Append(metaLine);
+
+                    CheckBox cb;
+                    cb.Content(labelPanel);
+                    cb.IsEnabled(!installed);
+                    cb.IsChecked(selected->count(id) && (*selected)[id]);
+                    cb.HorizontalAlignment(HorizontalAlignment::Stretch);
+                    cb.HorizontalContentAlignment(HorizontalAlignment::Stretch);
+                    cb.Foreground(BrushFrom(dark ? 240 : 26, dark ? 240 : 26, dark ? 240 : 26));
+                    cb.Margin(ThicknessHelper::FromLengths(0, 4, 0, 6));
+                    SetAutoId(cb, L"BuiltinAddCheck_" + id);
+                    bool defEnabled = it.value("defaultEnabled", true);
+                    cb.Click([selected, id, defEnabled, cb, enableCb, dlg](IInspectable const&, RoutedEventArgs const&) mutable {
+                        bool on = cb.IsChecked().GetBoolean();
+                        (*selected)[id] = on;
+                        if (on) enableCb.IsChecked(defEnabled);
+                        bool anyOn = false;
+                        for (const auto& kv : *selected) if (kv.second) { anyOn = true; break; }
+                        dlg.IsPrimaryButtonEnabled(anyOn);
+                    });
+                    Grid::SetColumn(cb, 0);
+                    rowGrid.Children().Append(cb);
+
+                    Button previewBtn;
+                    previewBtn.Content(box_value(LF(L"Rules_RuleCountFormat", { std::to_wstring(it.value("rules", nlohmann::json::array()).size()) })));
+                    previewBtn.Padding(ThicknessHelper::FromLengths(8, 3, 8, 3));
+                    previewBtn.FontSize(12);
+                    previewBtn.VerticalAlignment(VerticalAlignment::Top);
+                    previewBtn.Margin(ThicknessHelper::FromLengths(0, 4, 0, 0));
+                    SetAutoId(previewBtn, L"BuiltinPreviewToggle_" + id);
+                    Grid::SetColumn(previewBtn, 1);
+                    rowGrid.Children().Append(previewBtn);
+
+                    Border cardBorder;
+                    cardBorder.BorderBrush(BrushFrom(dark ? 64 : 220, dark ? 64 : 220, dark ? 64 : 220));
+                    cardBorder.BorderThickness(ThicknessHelper::FromLengths(0, 0, 0, 1));
+                    StackPanel outer;
+                    outer.Children().Append(rowGrid);
+
+                    cardBorder.Child(outer);
+                    rowsPanel.Children().Append(cardBorder);
+
+                    previewBtn.Click([outer, it](IInspectable const&, RoutedEventArgs const&) mutable {
+                        bool hasExtra = outer.Children().Size() > 1;
+                        if (hasExtra) {
+                            outer.Children().RemoveAt(1);
+                            return;
+                        }
+                        StackPanel rulesPanel;
+                        rulesPanel.Margin(ThicknessHelper::FromLengths(24, 0, 4, 8));
+                        if (it.contains("rules") && it["rules"].is_array()) {
+                            for (const auto& r : it["rules"]) {
+                                TextBlock tb;
+                                std::wstring rname = r.contains("i18n") ? I18nField(r, "name") : L"";
+                                if (rname.empty()) rname = JStr(r, "name");
+                                tb.Text(rname.empty() ? JStr(r, "value") : (rname + L"  —  " + JStr(r, "value")));
+                                tb.FontSize(11);
+                                tb.FontFamily(Microsoft::UI::Xaml::Media::FontFamily(L"Consolas"));
+                                tb.TextWrapping(TextWrapping::Wrap);
+                                tb.Margin(ThicknessHelper::FromLengths(0, 2, 0, 2));
+                                rulesPanel.Children().Append(tb);
+                            }
+                        }
+                        outer.Children().Append(rulesPanel);
+                    });
+                }
+                if (shown == 0) {
+                    TextBlock emptyTb;
+                    emptyTb.Text(LS(L"Rules_NoBuiltinPackagesToAdd"));
+                    emptyTb.Margin(ThicknessHelper::FromLengths(4, 14, 4, 14));
+                    emptyTb.TextWrapping(TextWrapping::Wrap);
+                    emptyTb.Opacity(0.8);
+                    rowsPanel.Children().Append(emptyTb);
+                }
+            };
+
+            availRb.Checked([showAll, renderList](IInspectable const&, RoutedEventArgs const&) mutable { *showAll = false; (*renderList)(); });
+            allRb.Checked([showAll, renderList](IInspectable const&, RoutedEventArgs const&) mutable { *showAll = true; (*renderList)(); });
+            searchBox.TextChanged([renderList](IInspectable const&, TextChangedEventArgs const&) mutable { (*renderList)(); });
+
+            (*renderList)();
+            dlg.Content(root);
+            lifetime->activeDialog_ = dlg;
+            auto result = co_await dlg.ShowAsync();
+            lifetime->activeDialog_ = nullptr;
+            if (result != ContentDialogResult::Primary) co_return;
+
+            nlohmann::json ids = nlohmann::json::array();
+            for (const auto& kv : *selected) if (kv.second) ids.push_back(::AgentRedactor::Utils::WideToUtf8(kv.first));
+            if (ids.empty()) co_return;
+            std::wstring firstAdded = ::AgentRedactor::Utils::Utf8ToWide(ids[0].get<std::string>());
+            nlohmann::json body = MakeBody({
+                {"packageIds", ids},
+                {"profileId", ::AgentRedactor::Utils::WideToUtf8(lifetime->profileId_)},
+                {"enableOnProfile", enableCb.IsChecked().GetBoolean()}
+            });
+            nlohmann::json out;
+            int status = 0;
+            if (lifetime->ApiSend(L"POST", L"/builtin-packages/install", body, out, status)) {
+                lifetime->selectedPackageId_ = firstAdded;
+                lifetime->LoadPackages(true);
+                lifetime->ShowStatus(LS(L"Rules_BuiltinPackagesAddedStatus"));
+            } else {
+                lifetime->ShowRuleErrorDialogAsync(LS(L"Dialog_Error_Title"), JStr(out, "message"));
+            }
+        } catch (...) {
+            lifetime->activeDialog_ = nullptr;
+        }
     }
 
     void RulesPage::LoadAllowlist()

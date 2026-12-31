@@ -759,9 +759,6 @@
   <data name="Rules_CustomBadge" xml:space="preserve">
     <value>Custom</value>
   </data>
-  <data name="Rules_CustomizedBadge" xml:space="preserve">
-    <value>Modified</value>
-  </data>
   <data name="Rules_UsedByFormat" xml:space="preserve">
     <value>Used by {0} profiles</value>
   </data>
@@ -848,12 +845,6 @@
   </data>
   <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
     <value>Duplicate as custom package</value>
-  </data>
-  <data name="Rules_ResetPackageConfirmTitle" xml:space="preserve">
-    <value>Reset package to default?</value>
-  </data>
-  <data name="Rules_ResetPackageConfirmMessage" xml:space="preserve">
-    <value>This restores the original rules of this package, discards your rule edits and rules added here, and resets its rule toggles. Whether the package is enabled for each profile is kept.</value>
   </data>
   <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
     <value>Delete rule package?</value>
@@ -948,30 +939,6 @@
   <data name="Test_AllowlistedHeader" xml:space="preserve">
     <value>Kept by allowlist</value>
   </data>
-  <data name="Rules_BuiltinPackCloudName" xml:space="preserve">
-    <value>Cloud &amp; AI API Keys</value>
-  </data>
-  <data name="Rules_BuiltinPackCloudDesc" xml:space="preserve">
-    <value>High-signal API key prefixes from cloud, AI, and developer platforms.</value>
-  </data>
-  <data name="Rules_BuiltinPackKeysName" xml:space="preserve">
-    <value>Private Keys &amp; Credentials</value>
-  </data>
-  <data name="Rules_BuiltinPackKeysDesc" xml:space="preserve">
-    <value>PEM private keys, bearer tokens, JWTs, and labeled secret assignments.</value>
-  </data>
-  <data name="Rules_BuiltinPackFinName" xml:space="preserve">
-    <value>Financial Cards &amp; IBAN</value>
-  </data>
-  <data name="Rules_BuiltinPackFinDesc" xml:space="preserve">
-    <value>Payment card numbers verified by Luhn checksum and IBAN account numbers verified by mod-97.</value>
-  </data>
-  <data name="Rules_BuiltinPackGovName" xml:space="preserve">
-    <value>Government IDs</value>
-  </data>
-  <data name="Rules_BuiltinPackGovDesc" xml:space="preserve">
-    <value>National ID formats from multiple countries (opt-in). Each country rule can be toggled individually.</value>
-  </data>
   <data name="Common_Discard" xml:space="preserve">
     <value>Discard</value>
   </data>
@@ -983,5 +950,35 @@
   </data>
   <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
     <value>You have unsaved changes to the proxy or prompt settings. Save them before switching profile?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Add built-in packages</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Custom rules</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Available to add</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>All built-in packages are already added.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Enable for profile: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Built-in packages added.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>This removes the built-in package from all profiles. You can add it back anytime with Add built-in packages.</value>
   </data>
 </root>

@@ -22,8 +22,10 @@ public slots:
     // tag: BCP-47 code from settings; empty = system locale. Unknown tags or
     // missing .qm files fall back to English source strings (tr() defaults).
     void applyLanguage(const QString& tag);
+    QString currentTag() const;
 
 private:
     QApplication& app_;
     QTranslator translator_; // kept alive while installed
+    QString currentTag_ = QStringLiteral("en");
 };

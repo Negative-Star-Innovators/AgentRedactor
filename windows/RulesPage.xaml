@@ -31,6 +31,8 @@
                 Spacing="8" VerticalAlignment="Center">
                 <Button x:Name="NewPackageBtn" Content="New package" Padding="12,5"
                     AutomationProperties.AutomationId="NewPackageBtn"/>
+                <Button x:Name="AddBuiltinPackagesBtn" Content="Add built-in packages" Padding="12,5"
+                    AutomationProperties.AutomationId="AddBuiltinPackagesBtn"/>
                 <Button x:Name="ImportPackageBtn" Content="Import..." Padding="12,5"
                     AutomationProperties.AutomationId="ImportPackageBtn"/>
                 <Button x:Name="ExportPackageBtn" Content="Export..." Padding="12,5"
@@ -72,8 +74,6 @@
                         <TextBlock x:Name="DetailPkgMetaText" FontSize="12" Opacity="0.7" TextWrapping="Wrap"/>
                         <TextBox x:Name="DetailPkgDescBox" PlaceholderText="Description" IsReadOnly="True"
                             TextWrapping="Wrap" AutomationProperties.AutomationId="PackageDescriptionBox"/>
-                        <Button x:Name="DetailResetPkgBtn" Content="Reset to default" HorizontalAlignment="Left" Padding="10,4"
-                            AutomationProperties.AutomationId="ResetPackageBtn"/>
                     </StackPanel>
                 </Border>
 

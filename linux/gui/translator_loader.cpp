@@ -28,6 +28,8 @@ void TranslatorLoader::applyLanguage(const QString& tag) {
         effective = isSupported(base) ? base : QStringLiteral("en");
     }
 
+    currentTag_ = effective;
+
     if (effective != QLatin1String("en")) {
         // Translation catalogs are embedded under :/i18n, named with Qt
         // locale suffixes (zh_CN, sr_Latn) rather than BCP-47 dashes.
@@ -40,4 +42,8 @@ void TranslatorLoader::applyLanguage(const QString& tag) {
 
     const bool rtl = AgentRedactor::IsLanguageRtl(effective.toStdWString());
     app_.setLayoutDirection(rtl ? Qt::RightToLeft : Qt::LeftToRight);
+}
+
+QString TranslatorLoader::currentTag() const {
+    return currentTag_;
 }

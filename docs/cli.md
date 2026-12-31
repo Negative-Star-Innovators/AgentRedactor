@@ -65,36 +65,50 @@ you pass with `--profile` or the single selected profile). Rule text,
 pattern, label (`name`), and flags belong to the package definition and are
 shared by every profile using that package.
 
-Built-in packages (shipped with the app, cannot be deleted; can be disabled,
-edited, or reset):
+Official (built-in) packages are bundled with the app and **read-only**:
+their names, descriptions, and rule values/names/flags/validators cannot be
+edited, added to, removed from, or renamed. Their rules can still be toggled
+per profile, whole packages can be enabled/disabled per profile, and official
+packages can be **deleted from your library** and later **restored locally**
+(no network needed). App updates refresh official rules from the app binary
+and never re-create official packages you deleted.
 
-- `Cloud & AI API Keys` and `Private Keys & Credentials` and `Financial Cards & IBAN`:
-  enabled by default on **new** profiles and fresh installs.
-- `Government IDs`: multi-country national IDs, disabled by default (opt-in).
+The four bundled official packages (all four are added to the library on a
+fresh install):
+
+- `Cloud, AI & Developer Keys` (17 API-key/token rules) and
+  `Private Keys, Credentials & Connections` (8 rules) and
+  `Financial Cards & IBAN` (4 rules): enabled by default on **new** profiles
+  and fresh installs (note `password-token-assignment` inside the Private Keys
+  pack is itself disabled by default and can be enabled per profile).
+- `Government & National IDs` (8 national-ID rules): disabled by default on
+  profiles — turn on the package and the specific country rules you need.
 
 `Custom rules` is a custom package: blank and enabled on new installs. When
 upgrading from an older version, existing regexes and keywords move into
 `Custom rules` (deduplicated into single rows), and each upgraded profile
 keeps its previous enabled/disabled rules — rules from another profile start
-off for this profile and can be enabled individually.
+off for this profile and can be enabled individually. Custom packages are
+fully editable, exportable/importable, and never modified by app updates.
 
 ```text
 agentredactor packages list [--profile P]
 agentredactor packages show <package> [--profile P]
 agentredactor packages create <name> [--description D] [--profile P] [--no-enable]
-agentredactor packages rename <package> <newName>
-agentredactor packages delete <package>                 # custom packages only
+agentredactor packages rename <package> <newName>          # custom only
+agentredactor packages delete <package>                    # custom or official
 agentredactor packages enable | disable <package> [--profile P]
-agentredactor packages reset <package>                  # restore built-in package defaults
-agentredactor packages export <package> <file.arpkg.json> [--force] [--no-customizations]
+agentredactor packages builtin                             # official catalog (added/available)
+agentredactor packages restore <package> [--profile P] [--no-enable]
+agentredactor packages export <package> <file.arpkg.json> [--force]
 agentredactor packages import <file.arpkg.json> [--profile P] [--no-enable]
                       [--on-conflict rename|replace|skip]
 
 agentredactor rules list <package> [--profile P]
-agentredactor rules add <package> <regex|keyword> <value>
+agentredactor rules add <package> <regex|keyword> <value>   # custom packages only
                     [--name N] [--ignore-case] [--case-sensitive] [--whole-word]
-                    [--group N] [--validator luhn|iban] [--disabled]
-agentredactor rules remove <package> <ruleId|name|value>
+                    [--group N] [--validator NAME] [--disabled]
+agentredactor rules remove <package> <ruleId|name|value>    # custom only
 agentredactor rules enable | disable <package> <ruleId|name|value> [--profile P]
 
 agentredactor pii-types list [--profile P]
@@ -105,13 +119,27 @@ agentredactor pii-types enable | disable <type> [--profile P]
   name. Custom package names are unique across the library.
 - `<ruleId|name|value>` selector: rule `id`, else unique `name` in the package,
   else unique `value`. Ambiguous names print the matching rule IDs to use.
-- **Rule `enable`/`disable`:** with `--profile P` changes only that profile's
-  state for the rule; without `--profile` changes the package default and
-  clears per-profile overrides for that rule.
-- **`rules remove`:** truly removes the rule from a custom package. On a
-  built-in package it hides the built-in rule until `packages reset`
-  restores defaults. Use `packages delete` (custom packages only) to delete
-  a whole package.
+- **Rule `enable`/`disable`:** always sets the rule's enabled state for the
+  selected profile (`--profile P`, or the only profile). It works on both
+  official and custom packages and does not change official rule defaults.
+- **Deleting and restoring official packages:** `packages delete <pkg>` removes
+  an official package from your library and from every profile's
+  `enabled_package_ids`; it stays deleted across restarts and app updates.
+  `packages builtin` lists all four bundled official packages and whether each
+  is `added` or `available` (bundled in the app but deleted from your library).
+  `packages restore <pkg>` adds a deleted official package back to the library
+  without enabling it on any profile; adding `--profile P` also enables it on
+  that profile (unless `--no-enable` is passed). GUI has the matching
+  **Add built-in packages** button with preview and an *Enable for current
+  profile* option.
+- **Editing read-only official content:** attempts to rename an official
+  package, edit its description, or add/edit/delete rules inside one fail with
+  `official package is read-only — duplicate as custom package to edit`. Use
+  **Duplicate as custom package** (`packages create` / GUI Duplicate button)
+  to make a fully editable copy, or export and edit/import it. Importing an
+  exported official `.arpkg.json` creates a new editable **custom** package
+  (with a fresh UUID and plain root labels), never modifies the official pack,
+  and `--on-conflict replace` is rejected for official IDs.
 - **Case in regexes:** new regexes are case-sensitive by default. Start a regex
   with `(?i)` — or pass `--ignore-case` to `rules add` — to make it
   case-insensitive (e.g. `'(?i)sk-[a-z0-9]{20,}'`). Only a leading `(?i)` is
@@ -120,21 +148,29 @@ agentredactor pii-types enable | disable <type> [--profile P]
   unless `--ignore-case`) and optional `--whole-word`.
 - **Capture groups and validators (advanced):** `--group N` redacts only the
   Nth `( )` capture group (`0` = whole match, default) so surrounding labels
-  like `api_key=` stay visible. `--validator luhn` or `--validator iban` adds
-  a checksum check on regex matches (used by the built-in Financial Cards &
-  IBAN pack). Both round-trip losslessly in `.arpkg.json` files. Regexes that
-  can match an empty string are rejected.
+  like `api_key=` stay visible. `--validator NAME` adds a checksum check on
+  regex matches (`--group 1` recommended). Valid names: `luhn` (payment
+  cards), `iban` (IBAN mod-97), `br-cpf` (Brazil CPF), `fr-nir` (France
+  NIR/INSEE), `it-codice-fiscale` (Italy Codice Fiscale), `kr-rrn` (South
+  Korea RRN), `cn-resident-id` (China resident ID), and `de-svnr` (Germany
+  SVNR, per §2(6) VKVV). Validators apply only to `regex` rules and are not
+  editable in GUI forms. Both `--group` and `--validator` round-trip in
+  `.arpkg.json` files. Regexes that can match an empty string are rejected.
 - **Duplicates:** exact duplicate rules within one package (same type, value,
   and flags) are rejected on add/import. Different packages may contain the
   same rule — the engine deduplicates matches so a value is redacted once.
 - **Package export/import format:** `.arpkg.json` is plain JSON with
   `format: "agent-redactor-ruleset"`, `format_version: 1`, package metadata,
-  and `rules`. Import is atomic (nothing imported if validation fails).
-  Imported packages become editable custom packages (never overwrite
-  built-ins). On ID conflict `rename` (default) imports a new copy with a new
-  ID and deduplicated name, `replace` replaces an existing custom package
-  with that ID, and `skip` does nothing. `export` refuses to overwrite an
-  existing file unless `--force` is passed.
+  and `rules`. Official packages use an `i18n` map of locale labels
+  (`{"name": ..., "description": ..., "default": true}` on the fallback
+  `en` entry; non-default entries omit `default` or have no `default` flag,
+  and root `name`/`description` are omitted). Simple custom packages omit
+  `i18n` and use root `name`/`description`. Import is atomic (nothing imported
+  if validation fails) and always creates an editable **custom** package.
+  On custom-ID conflict `rename` (default) imports a new copy with a new ID
+  and deduplicated name, `replace` replaces an existing custom package with
+  that ID, and `skip` does nothing. `export` refuses to overwrite an existing
+  file unless `--force` is passed.
 
 ```text
 agentredactor allowlist list [--profile P]
