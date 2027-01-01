@@ -39,6 +39,10 @@
       <translation>Bayanan martaba</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Yadda ake amfani da Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Kunna</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Ƙofar amincewa dole ne ya kasance tsakanin 0.0 da 1.0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Yadda ake amfani da Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Harshe</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Fara a kan Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Share duk rajistan ayyukan</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Fara a kan Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Bayanin martaba: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Cikakken bayanin fakiti</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Bayanin fakiti</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>An ajiye</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Bincika fakiti</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Bincika fakiti ko dokoki</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Jerin fakiti</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Fakitin da aka kashe</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Cikakken bayanin fakiti</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Kunna fakiti</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Matsa sama</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Matsa ƙasa</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Dokokin fakiti</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Cikakkiyar kalma</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Dokokin fakiti</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Share fakiti</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>An kunna don wannan bayanin martabar</translation>
+      <source>Description (optional)</source>
+      <translation>Bayani (na zaɓi)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Manna rubutun samfuri a nan don ganin samfurin ɓoyewa da daidaiton jerin izini...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Rubutun shigar da gwaji</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Rubutun fitar da gwaji</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Gwada dokoki</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Rubutun shigar da gwaji</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Rubutun fitar da gwaji</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Ana gwada bayanin martaba: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Bayanin martaba %1 ke amfani da shi | %2 | dokoki %3</translation>
+      <source>Enable package</source>
+      <translation>Kunna fakiti</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Na musamman</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Ana ƙarawa zuwa: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Bayanin martaba %1 ke amfani da shi</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Matsa sama</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Matsa ƙasa</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>An kunna (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Fakitin da aka kashe</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>Dokoki %1</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Ƙara zuwa fakiti: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Kunna tsari</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Suna (na zaɓi)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Share</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>An ajiye</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Sabuwar doka yi watsi da girman haruffa</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Sunan fakiti</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Bayanin fakiti</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Bayani</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kwafi)</translation>
+      <translation>(kwafi)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Wannan shigarwar tana iya hana ɓoyewa ga asirai da yawa ko manyan sassan umarni. Ka tabbata kana son ƙara ta?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>An ɓoye (%1) kuma a jerin izini (%2)</translation>
+      <source>Redacted</source>
+      <translation>An ɓoye</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>An riƙe ta jerin izini</translation>
     </message>
   </context>
   <context>

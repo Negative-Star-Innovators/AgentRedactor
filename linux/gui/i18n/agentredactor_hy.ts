@@ -39,6 +39,10 @@
       <translation>Պրոֆիլներ</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Ինչպես օգտագործել Agent Redactor-ը</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Միացված է</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Վստահության շեմը պետք է լինի 0,0-1,0 միջակայքում:</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Ինչպես օգտագործել Agent Redactor-ը</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Լեզու</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Սկսեք Boot-ից</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Ջնջել բոլոր մատյանները</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Սկսեք Boot-ից</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Պրոֆիլ՝ %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Փաթեթի մանրամասներ</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Փաթեթի նկարագրություն</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Պահպանված է</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Որոնել փաթեթներ</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Որոնել փաթեթներ կամ կանոններ</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Փաթեթների ցանկ</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Անջատված փաթեթներ</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Փաթեթի մանրամասներ</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Միացնել փաթեթը</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Տեղափոխել վեր</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Տեղափոխել վար</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Փաթեթի կանոններ</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Ամբողջ բառ</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Փաթեթի կանոններ</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Ջնջել փաթեթը</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Միացված է այս պրոֆիլի համար</translation>
+      <source>Description (optional)</source>
+      <translation>Նկարագրություն (ըստ ցանկության)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Տեղադրեք օրինակելի տեքստ այստեղ՝ թաքցումներն ու թույլատրված ցանկի համընկնումները նախադիտելու համար...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Փորձարկման մուտքային տեքստ</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Փորձարկման ելքային տեքստ</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Փորձարկել կանոնները</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Փորձարկման մուտքային տեքստ</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Փորձարկման ելքային տեքստ</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Փորձարկվում է պրոֆիլը՝ %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Օգտագործվում է %1 պրոֆիլի կողմից | %2 | %3 կանոն</translation>
+      <source>Enable package</source>
+      <translation>Միացնել փաթեթը</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Հատուկ</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Ավելացվում է՝ %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Օգտագործվում է %1 պրոֆիլի կողմից</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Տեղափոխել վեր</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Տեղափոխել վար</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Միացված (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Անջատված փաթեթներ</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 կանոն</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Ավելացնել փաթեթում՝ %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Միացնել նախշը</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Անուն (ըստ ցանկության)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Ջնջել</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Պահպանված է</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Նոր կանոն անտեսել ռեգիստրը</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Փաթեթի անունը</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Փաթեթի նկարագրություն</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Նկարագրություն</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (պատճեն)</translation>
+      <translation>(պատճեն)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Այս գրառումը կարող է կանխել բազմաթիվ գաղտնիքների կամ հուշումների մեծ մասերի թաքցումը: Վստա՞հ եք, որ ուզում եք ավելացնել այն:</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Թաքցված (%1) և թույլատրված ցանկում (%2)</translation>
+      <source>Redacted</source>
+      <translation>Թաքցված</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Պահպանված թույլատրված ցանկով</translation>
     </message>
   </context>
   <context>

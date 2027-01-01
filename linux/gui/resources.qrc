@@ -3,6 +3,7 @@
         <file alias="app.png">assets/app.png</file>
     </qresource>
     <qresource prefix="/icons">
+        <file alias="checkmark.svg">assets/checkmark.svg</file>
         <!-- Hicolor set downscaled from the 2160px master; installed to
              ~/.local/share/icons/hicolor at runtime by desktop_integration. -->
         <file alias="agentredactor-16.png">assets/icons/agentredactor-16.png</file>

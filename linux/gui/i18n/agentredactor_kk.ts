@@ -39,6 +39,10 @@
       <translation>Профильдер</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor қалай пайдалануға болады</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Қосулы</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Сенімділік шегі 0,0 және 1,0 арасында болуы керек.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor қалай пайдалануға болады</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Тіл</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Жүктеуде бастаңыз</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Барлық журналдарды жойыңыз</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Жүктеуде бастаңыз</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Профиль: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Пакет мәліметтері</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Пакет сипаттамасы</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Сақталды</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Пакеттерді іздеу</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Пакеттерді немесе ережелерді іздеу</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Пакеттер тізімі</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Өшірілген пакеттер</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Пакет мәліметтері</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Пакетті қосу</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Жоғары жылжыту</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Төмен жылжыту</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Пакет ережелері</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Тұтас сөз</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Пакет ережелері</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Пакетті жою</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Осы профиль үшін қосылған</translation>
+      <source>Description (optional)</source>
+      <translation>Сипаттама (міндетті емес)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Жасырулар мен рұқсат тізімі сәйкестіктерін алдын ала қарау үшін осында үлгі мәтінді қойыңыз...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Тексеру кіріс мәтіні</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Тексеру шығыс мәтіні</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Ережелерді тексеру</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Тексеру кіріс мәтіні</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Тексеру шығыс мәтіні</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Профильді тексеру: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>%1 профиль пайдаланады | %2 | %3 ереже</translation>
+      <source>Enable package</source>
+      <translation>Пакетті қосу</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Арнаулы</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Қосылатын жері: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>%1 профиль пайдаланады</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Жоғары жылжыту</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Төмен жылжыту</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Қосылған (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Өшірілген пакеттер</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 ереже</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Пакетке қосу: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Үлгіні қосу</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Атауы (міндетті емес)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Жою</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Сақталды</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Жаңа ереже регистрді елемеу</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Пакет атауы</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Пакет сипаттамасы</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Сипаттама</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (көшірме)</translation>
+      <translation>(көшірме)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Бұл жазба көптеген құпия деректерді немесе сұраулардың үлкен бөліктерін жасыруды тоқтатуы мүмкін. Оны қосқыңыз келетініне сенімдісіз бе?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Жасырылған (%1) және рұқсат тізімінде (%2)</translation>
+      <source>Redacted</source>
+      <translation>Жасырылған</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Рұқсат тізімімен сақталған</translation>
     </message>
   </context>
   <context>

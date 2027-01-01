@@ -39,6 +39,10 @@
       <translation>Profili</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kā izmantot Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Ieslēgts</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Pārliecības slieksnim jābūt no 0,0 līdz 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kā izmantot Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Valoda</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Sāciet ar sāknēšanu</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Dzēst visus žurnālus</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Sāciet ar sāknēšanu</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profils: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Pakotnes informācija</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Pakotnes apraksts</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Saglabāts</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Meklēt pakotnes</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Meklēt pakotnes vai noteikumus</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Pakotņu saraksts</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Atspējotās pakotnes</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Pakotnes informācija</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Iespējot pakotni</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Pārvietot uz augšu</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Pārvietot uz leju</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Pakotnes noteikumi</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Vesels vārds</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pakotnes noteikumi</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Dzēst pakotni</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Iespējots šim profilam</translation>
+      <source>Description (optional)</source>
+      <translation>Apraksts (neobligāti)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Ielīmējiet šeit paraugtekstu, lai priekšskatītu aizklāšanu un atļauto saraksta atbilstības...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testa ievades teksts</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testa izvades teksts</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Testēt noteikumus</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Testa ievades teksts</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Testa izvades teksts</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Profila testēšana: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Izmanto %1 profils(-i) | %2 | %3 noteikums(-i)</translation>
+      <source>Enable package</source>
+      <translation>Iespējot pakotni</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Pielāgots</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Pievieno pakotnei: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Izmanto %1 profili</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Pārvietot uz augšu</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Pārvietot uz leju</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Iespējotas (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Atspējotās pakotnes</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 noteikumi</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Pievienot pakotnei: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Iespējot modeli</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nosaukums (neobligāti)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Dzēst</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Saglabāts</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Jauns noteikums ignorēt reģistru</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Pakotnes nosaukums</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Pakotnes apraksts</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Apraksts</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopija)</translation>
+      <translation>(kopija)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Šis ieraksts varētu apturēt aizklāšanu daudziem noslēpumiem vai lielām uzvedņu daļām. Vai tiešām vēlaties to pievienot?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Aizklāti (%1) un atļauto sarakstā (%2)</translation>
+      <source>Redacted</source>
+      <translation>Aizklāts</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Saglabāts ar atļauto sarakstu</translation>
     </message>
   </context>
   <context>

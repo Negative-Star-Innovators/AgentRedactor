@@ -1,3 +1,4 @@
+#include <QAbstractAnimation>
 #include "agent_toggle_switch.h"
 
 #include <QPainter>
@@ -59,6 +60,8 @@ void AgentToggleSwitch::animTo(bool on) {
 
 void AgentToggleSwitch::paintEvent(QPaintEvent* event) {
     Q_UNUSED(event);
+    if (anim_->state() != QAbstractAnimation::Running)
+        knob_ = isChecked() ? 1.0 : 0.0;
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
 

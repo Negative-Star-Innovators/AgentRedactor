@@ -39,6 +39,10 @@
       <translation>प्रोफ़ाइल</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor का उपयोग कैसे करें</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>पर</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>विश्वास सीमा 0.0 और 1.0 के बीच होनी चाहिए।</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor का उपयोग कैसे करें</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>भाषा</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>बूट पर प्रारंभ करें</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>सभी लॉग हटाएँ</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>बूट पर प्रारंभ करें</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>प्रोफ़ाइल: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>पैकेज विवरण</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>पैकेज विवरण</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>सहेजा गया</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>पैकेज खोजें</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>पैकेज या नियम खोजें</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>पैकेज सूची</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>अक्षम पैकेज</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>पैकेज विवरण</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>पैकेज सक्षम करें</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>ऊपर ले जाएं</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>नीचे ले जाएं</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>पैकेज नियम</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>पूरा शब्द</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>पैकेज नियम</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>पैकेज हटाएं</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>इस प्रोफ़ाइल के लिए सक्षम</translation>
+      <source>Description (optional)</source>
+      <translation>विवरण (वैकल्पिक)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>छिपाव और अनुमति सूची मिलानों का पूर्वावलोकन देखने के लिए यहाँ नमूना टेक्स्ट पेस्ट करें...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>परीक्षण इनपुट टेक्स्ट</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>परीक्षण आउटपुट टेक्स्ट</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>नियमों का परीक्षण करें</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>परीक्षण इनपुट टेक्स्ट</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>परीक्षण आउटपुट टेक्स्ट</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>प्रोफ़ाइल का परीक्षण: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>%1 प्रोफ़ाइल द्वारा उपयोगित | %2 | %3 नियम</translation>
+      <source>Enable package</source>
+      <translation>पैकेज सक्षम करें</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>कस्टम</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>इसमें जोड़ा जा रहा है: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>%1 प्रोफ़ाइल द्वारा उपयोग किया गया</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>ऊपर ले जाएं</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>नीचे ले जाएं</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>सक्षम (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>अक्षम पैकेज</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 नियम</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>पैकेज में जोड़ें: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>पैटर्न सक्षम करें</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>नाम (वैकल्पिक)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>मिटाना</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>सहेजा गया</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>नया नियम अक्षर-आकार अनदेखा करें</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>पैकेज का नाम</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>पैकेज विवरण</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>विवरण</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (प्रति)</translation>
+      <translation>(प्रति)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>यह प्रविष्टि कई गोपनीय जानकारी या प्रॉम्प्ट के बड़े हिस्सों को छिपाने से रोक सकती है। क्या आप वाकई इसे जोड़ना चाहते हैं?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>छिपाया गया (%1) और अनुमति सूची में (%2)</translation>
+      <source>Redacted</source>
+      <translation>छिपाया गया</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>अनुमति सूची द्वारा रखा गया</translation>
     </message>
   </context>
   <context>

@@ -39,6 +39,10 @@
       <translation>Profiluri</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Cum să utilizați Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Pe</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Pragul de încredere trebuie să fie între 0,0 și 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Cum să utilizați Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Limbă</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Începeți la Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Șterge toate jurnalele</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Începeți la Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Detalii pachet</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Descriere pachet</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Salvat</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Caută pachete</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Caută pachete sau reguli</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Listă de pachete</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Pachete dezactivate</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Detalii pachet</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Activează pachetul</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Mută în sus</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Mută în jos</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Regulile pachetului</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Cuvânt întreg</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Regulile pachetului</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Șterge pachetul</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Activat pentru acest profil</translation>
+      <source>Description (optional)</source>
+      <translation>Descriere (opțional)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Lipește aici text exemplu pentru a previzualiza mascările și potrivirile din lista de permisiuni...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Text de intrare pentru test</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Text de ieșire pentru test</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Testează regulile</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Text de intrare pentru test</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Text de ieșire pentru test</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Se testează profilul: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Utilizat de %1 profil(uri) | %2 | %3 regulă/reguli</translation>
+      <source>Enable package</source>
+      <translation>Activează pachetul</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Personalizat</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Se adaugă la: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Utilizat de %1 profiluri</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Mută în sus</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Mută în jos</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Activate (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Pachete dezactivate</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 reguli</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Adaugă la pachet: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Activați modelul</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nume (opțional)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Şterge</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Salvat</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Regulă nouă ignoră majusculele/minusculele</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Numele pachetului</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Descriere pachet</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Descriere</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (copie)</translation>
+      <translation>(copie)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Această intrare ar putea suprima mascarea pentru multe secrete sau părți mari din prompturi. Sigur dorești să o adaugi?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Mascate (%1) și în lista de permisiuni (%2)</translation>
+      <source>Redacted</source>
+      <translation>Mascat</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Păstrat prin lista de permisiuni</translation>
     </message>
   </context>
   <context>

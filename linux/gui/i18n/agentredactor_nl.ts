@@ -39,6 +39,10 @@
       <translation>Profielen</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Hoe u Agent Redactor gebruikt</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Op</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Drempelwaarde voor betrouwbaarheid moet tussen 0,0 en 1,0 liggen.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Hoe u Agent Redactor gebruikt</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Taal</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Begin bij opstarten</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Alle logboeken verwijderen</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Begin bij opstarten</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profiel: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Pakketdetails</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Pakketbeschrijving</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Opgeslagen</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Pakketten zoeken</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Pakketten of regels zoeken</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Pakketlijst</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Uitgeschakelde pakketten</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Pakketdetails</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Pakket inschakelen</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Omhoog</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Omlaag</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Pakketregels</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Heel woord</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pakketregels</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Pakket verwijderen</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Ingeschakeld voor dit profiel</translation>
+      <source>Description (optional)</source>
+      <translation>Beschrijving (optioneel)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Plak hier voorbeeldtekst om maskeringen en overeenkomsten met de toelatingslijst te bekijken...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Test-invoertekst</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Test-uitvoertekst</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Regels testen</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Test-invoertekst</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Test-uitvoertekst</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Profiel testen: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Gebruikt door %1 profiel(en) | %2 | %3 regel(s)</translation>
+      <source>Enable package</source>
+      <translation>Pakket inschakelen</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Aangepast</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Toevoegen aan: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Gebruikt door %1 profielen</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Omhoog</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Omlaag</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Ingeschakeld (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Uitgeschakelde pakketten</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 regels</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Toevoegen aan pakket: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Patroon inschakelen</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Naam (optioneel)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Verwijderen</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Opgeslagen</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Nieuwe regel hoofdletters negeren</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Pakketnaam</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Pakketbeschrijving</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Beschrijving</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopie)</translation>
+      <translation>(kopie)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Deze vermelding kan maskering voor veel geheimen of grote delen van prompts onderdrukken. Weet u zeker dat u deze wilt toevoegen?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Gemaskeerd (%1) en op toelatingslijst (%2)</translation>
+      <source>Redacted</source>
+      <translation>Gemaskeerd</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Behouden door toelatingslijst</translation>
     </message>
   </context>
   <context>

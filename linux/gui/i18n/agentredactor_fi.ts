@@ -39,6 +39,10 @@
       <translation>Profiilit</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kuinka käyttää Agent Redactoria</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Päällä</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Luottamusrajan on oltava välillä 0,0–1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kuinka käyttää Agent Redactoria</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Kieli</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Aloita Bootista</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Poista kaikki lokit</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Aloita Bootista</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profiili: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Paketin tiedot</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paketin kuvaus</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Tallennettu</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Hae paketteja</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Hae paketteja tai sääntöjä</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Pakettiluettelo</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Poistetut paketit</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Paketin tiedot</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Ota paketti käyttöön</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Siirrä ylös</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Siirrä alas</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Paketin säännöt</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Koko sana</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paketin säännöt</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Poista paketti</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Käytössä tässä profiilissa</translation>
+      <source>Description (optional)</source>
+      <translation>Kuvaus (valinnainen)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Liitä esimerkkiteksti tähän esikatsellaksesi peittoja ja sallittujen luettelon osumia...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testisyöte</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testituloste</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Testaa sääntöjä</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Testisyöte</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Testituloste</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Testataan profiilia: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Käytössä %1 profiilissa | %2 | %3 sääntö(ä)</translation>
+      <source>Enable package</source>
+      <translation>Ota paketti käyttöön</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Mukautettu</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Lisätään pakettiin: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Käytössä %1 profiilissa</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Siirrä ylös</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Siirrä alas</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Käytössä (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Poistetut paketit</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 sääntöä</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Lisää pakettiin: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Ota kuvio käyttöön</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nimi (valinnainen)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Poistaa</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Tallennettu</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Uusi sääntö ohita kirjainkoko</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Paketin nimi</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Paketin kuvaus</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Kuvaus</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopio)</translation>
+      <translation>(kopio)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Tämä merkintä voi estää monien salaisuuksien tai kehotteiden suurten osien peittämisen. Haluatko varmasti lisätä sen?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Peitetty (%1) ja sallittujen luettelossa (%2)</translation>
+      <source>Redacted</source>
+      <translation>Peitetty</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Säilytetty sallittujen luettelolla</translation>
     </message>
   </context>
   <context>

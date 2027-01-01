@@ -39,6 +39,10 @@
       <translation>Profiller</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Wéi Dir Agent Redactor benotzt</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Op</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Konfidenzschwelle muss tëschent 0,0 an 1,0 leien.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Wéi Dir Agent Redactor benotzt</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Sprooch</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Start op Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>All Logfichieren läschen</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Start op Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Paketdetailer</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paketbeschreiwung</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Gespäichert</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Paketer sichen</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Paketer oder Reegelen duerchsichen</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Paketlëscht</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Desaktivéiert Paketer</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Paketdetailer</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Paket aktivéieren</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>No uewen</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>No ënnen</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Paketreegelen</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Ganzt Wuert</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paketreegelen</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Paket läschen</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Fir dëse Profil aktivéiert</translation>
+      <source>Description (optional)</source>
+      <translation>Beschreiwung (optional)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Beispilltext hei apechen, fir Schwärzungen an Treffer vun der Erlaabneslëscht ze gesinn...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Test-Agangstext</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Test-Ausgangstext</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Reegelen testen</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Test-Agangstext</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Test-Ausgangstext</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Profil testen: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Benotzt vu(n) %1 Profil(er) | %2 | %3 Reegel(en)</translation>
+      <source>Enable package</source>
+      <translation>Paket aktivéieren</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Personaliséiert</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Bäisetze bei: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Benotzt vu(n) %1 Profiler</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>No uewen</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>No ënnen</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Aktivéiert (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Desaktivéiert Paketer</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 Reegelen</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Bäi de Paket setzen: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Muster aktivéieren</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Numm (optional)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Läschen</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Gespäichert</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Nei Reegel Grouss-/Klengschreiwung ignoréieren</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Paketnumm</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Paketbeschreiwung</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Beschreiwung</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (Kopie)</translation>
+      <translation>(Kopie)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Dës Entrée kéint d'Schwärzung vu ville Geheimnisser oder groussen Deeler vu Prompts ënnerdrécken. Sidd Dir sécher, datt Dir se bäisetze wëllt?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Geschwärzt (%1) an op der Erlaabneslëscht (%2)</translation>
+      <source>Redacted</source>
+      <translation>Geschwärzt</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Duerch Erlaabneslëscht bäibehalen</translation>
     </message>
   </context>
   <context>

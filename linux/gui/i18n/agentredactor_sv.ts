@@ -39,6 +39,10 @@
       <translation>Profiler</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Så här använder du Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>På</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Konfidensgränsen måste vara mellan 0,0 och 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Så här använder du Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Språk</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Börja på Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Ta bort alla loggar</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Börja på Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Paketinformation</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paketbeskrivning</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Sparat</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Sök paket</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Sök paket eller regler</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Paketlista</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Inaktiverade paket</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Paketinformation</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Aktivera paket</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Flytta upp</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Flytta ned</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Paketregler</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Helt ord</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paketregler</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Ta bort paket</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Aktiverat för denna profil</translation>
+      <source>Description (optional)</source>
+      <translation>Beskrivning (valfritt)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Klistra in exempeltext här för att förhandsgranska maskeringar och träffar i tillåtelselistan...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testindatatext</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testutdatatext</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Testa regler</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Testindatatext</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Testutdatatext</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Testar profil: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Används av %1 profil(er) | %2 | %3 regel/regler</translation>
+      <source>Enable package</source>
+      <translation>Aktivera paket</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Anpassad</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Lägger till i: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Används av %1 profiler</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Flytta upp</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Flytta ned</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Aktiverade (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Inaktiverade paket</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 regler</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Lägg till i paket: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Aktivera mönster</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Namn (valfritt)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Radera</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Sparat</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Ny regel ignorera skiftläge</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Paketnamn</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Paketbeskrivning</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Beskrivning</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopia)</translation>
+      <translation>(kopia)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Den här posten kan förhindra maskering av många hemligheter eller stora delar av prompter. Är du säker på att du vill lägga till den?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Maskerat (%1) och på tillåtelselista (%2)</translation>
+      <source>Redacted</source>
+      <translation>Maskerat</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Behållet av tillåtelselista</translation>
     </message>
   </context>
   <context>

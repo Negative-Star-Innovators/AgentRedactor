@@ -39,6 +39,10 @@
       <translation>設定檔</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>如何使用 Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>在</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>信賴度閾值必須介於 0.0 與 1.0 之間。</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>如何使用 Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>語言</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>開機啟動</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>刪除所有記錄</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>開機啟動</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>設定檔：%1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>套件詳細資料</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>套件說明</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>已儲存</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>搜尋套件</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>搜尋套件或規則</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>套件清單</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>已停用的套件</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>套件詳細資料</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>啟用套件</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>上移</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>下移</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>套件規則</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -556,7 +540,7 @@
     </message>
     <message>
       <source>Regex</source>
-      <translation>Regex</translation>
+      <translation>正規表示式</translation>
     </message>
     <message>
       <source>New rule value</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>全字拼寫須相符</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>套件規則</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>刪除套件</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>已為此設定檔啟用</translation>
+      <source>Description (optional)</source>
+      <translation>說明（選填）</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>在此貼上範例文字以預覽遮罩結果與允許清單比對...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>測試輸入文字</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>測試輸出文字</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>測試規則</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>測試輸入文字</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>測試輸出文字</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>正在測試設定檔：%1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>由 %1 個設定檔使用 | %2 | %3 條規則</translation>
+      <source>Enable package</source>
+      <translation>啟用套件</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>自訂</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>新增至：%1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>由 %1 個設定檔使用</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>上移</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>下移</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>已啟用 (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>已停用的套件</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 條規則</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>新增至套件：%1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>啟用模式</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>名稱（選填）</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>刪除</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>已儲存</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>新規則忽略大小寫</translation>
     </message>
@@ -773,10 +785,6 @@
     <message>
       <source>Package name</source>
       <translation>套件名稱</translation>
-    </message>
-    <message>
-      <source>Package description</source>
-      <translation>套件說明</translation>
     </message>
     <message>
       <source>Description</source>
@@ -931,8 +939,12 @@
       <translation>此項目可能會抑制許多機密或大段提示詞的遮罩。確定要新增嗎？</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>已遮罩 (%1) 與允許清單 (%2)</translation>
+      <source>Redacted</source>
+      <translation>已遮罩</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>由允許清單保留</translation>
     </message>
   </context>
   <context>

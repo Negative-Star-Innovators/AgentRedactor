@@ -39,6 +39,10 @@
       <translation>Профілі</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Як використовувати Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Увімкнено</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Поріг впевненості має бути в діапазоні від 0,0 до 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Як використовувати Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Мова</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Почніть із завантаження</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Видалити всі журнали</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Почніть із завантаження</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Профіль: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Відомості про пакет</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Опис пакета</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Збережено</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Пошук пакетів</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Пошук пакетів або правил</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Список пакетів</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Вимкнені пакети</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Відомості про пакет</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Увімкнути пакет</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Перемістити вгору</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Перемістити вниз</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Правила пакета</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Ціле слово</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Правила пакета</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Видалити пакет</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Увімкнено для цього профілю</translation>
+      <source>Description (optional)</source>
+      <translation>Опис (необов'язково)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Вставте сюди зразок тексту для попереднього перегляду маскування та збігів зі списку дозволених...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Вхідний текст тесту</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Вихідний текст тесту</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Тестувати правила</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Вхідний текст тесту</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Вихідний текст тесту</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Тестування профілю: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Використовується %1 профілем(-ями) | %2 | %3 правил(о/а)</translation>
+      <source>Enable package</source>
+      <translation>Увімкнути пакет</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Користувацький</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Додавання до: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Використовується у %1 профілях</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Перемістити вгору</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Перемістити вниз</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Увімкнено (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Вимкнені пакети</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 правил</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Додати до пакета: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Увімкнути шаблон</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Назва (необов'язково)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Видалити</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Збережено</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Нове правило ігнорувати регістр</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Назва пакета</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Опис пакета</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Опис</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (копія)</translation>
+      <translation>(копія)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Цей запис може придушити маскування багатьох секретів або великих частин запитів. Ви впевнені, що хочете його додати?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Замасковано (%1) і в списку дозволених (%2)</translation>
+      <source>Redacted</source>
+      <translation>Замасковано</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Збережено списком дозволених</translation>
     </message>
   </context>
   <context>

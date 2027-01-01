@@ -39,6 +39,10 @@
       <translation>சுயவிவரங்கள்</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor ஐ எவ்வாறு பயன்படுத்துவது</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>அன்று</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>நம்பகத்தன்மை வரம்பு 0.0 மற்றும் 1.0 க்கு இடையில் இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor ஐ எவ்வாறு பயன்படுத்துவது</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>மொழி</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>துவக்கத்தில் தொடங்கவும்</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>அனைத்து பதிவுகளையும் நீக்கு</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>துவக்கத்தில் தொடங்கவும்</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>சுயவிவரம்: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>தொகுப்பு விவரங்கள்</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>தொகுப்பு விளக்கம்</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>சேமிக்கப்பட்டது</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>தொகுப்புகளைத் தேடு</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>தொகுப்புகள் அல்லது விதிகளைத் தேடு</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>தொகுப்புப் பட்டியல்</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>முடக்கப்பட்ட தொகுப்புகள்</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>தொகுப்பு விவரங்கள்</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>தொகுப்பை இயக்கு</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>மேலே நகர்த்து</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>கீழே நகர்த்து</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>தொகுப்பு விதிகள்</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>முழு சொல்</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>தொகுப்பு விதிகள்</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>தொகுப்பை நீக்கு</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>இந்தச் சுயவிவரத்திற்கு இயக்கப்பட்டது</translation>
+      <source>Description (optional)</source>
+      <translation>விளக்கம் (விருப்பம்)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>மறைப்புகளையும் அனுமதிப் பட்டியல் பொருத்தங்களையும் முன்னோட்டமிட மாதிரி உரையை இங்கே ஒட்டவும்...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>சோதனை உள்ளீட்டு உரை</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>சோதனை வெளியீட்டு உரை</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>விதிகளைச் சோதி</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>சோதனை உள்ளீட்டு உரை</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>சோதனை வெளியீட்டு உரை</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>சுயவிவரத்தைச் சோதிக்கிறது: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>%1 சுயவிவரங்களால் பயன்படுத்தப்படுகிறது | %2 | %3 விதிகள்</translation>
+      <source>Enable package</source>
+      <translation>தொகுப்பை இயக்கு</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>தனிப்பயன்</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>இதில் சேர்க்கிறது: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>%1 சுயவிவரங்களால் பயன்படுத்தப்படுகிறது</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>மேலே நகர்த்து</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>கீழே நகர்த்து</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>இயக்கப்பட்டவை (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>முடக்கப்பட்ட தொகுப்புகள்</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 விதிகள்</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>தொகுப்பில் சேர்: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>பேட்டர்னை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>பெயர் (விருப்பம்)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>நீக்கு</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>சேமிக்கப்பட்டது</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>புதிய விதி எழுத்து வடிவைப் புறக்கணி</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>தொகுப்புப் பெயர்</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>தொகுப்பு விளக்கம்</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>விளக்கம்</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (நகல்)</translation>
+      <translation>(நகல்)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>இந்த உள்ளீடு பல ரகசியங்கள் அல்லது ப்ராம்ப்டுகளின் பெரிய பகுதிகளை மறைப்பதைத் தடுக்கலாம். நிச்சயமாக இதைச் சேர்க்க விரும்புகிறீர்களா?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>மறைக்கப்பட்டவை (%1) மற்றும் அனுமதிப் பட்டியலில் உள்ளவை (%2)</translation>
+      <source>Redacted</source>
+      <translation>மறைக்கப்பட்டது</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>அனுமதிப் பட்டியலால் தக்கவைக்கப்பட்டது</translation>
     </message>
   </context>
   <context>

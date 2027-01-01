@@ -39,6 +39,10 @@
       <translation>Mga Profile</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Paano gamitin ang Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Naka-on</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Ang confidence threshold ay dapat nasa pagitan ng 0.0 at 1.0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Paano gamitin ang Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Wika</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Magsimula sa Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Burahin lahat ng logs</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Magsimula sa Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Propayl: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Mga detalye ng pakete</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paglalarawan ng pakete</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Na-save</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Maghanap ng mga pakete</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Maghanap ng mga pakete o panuntunan</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Listahan ng mga pakete</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Mga naka-disable na pakete</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Mga detalye ng pakete</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>I-enable ang pakete</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Ilipat pataas</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Ilipat pababa</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Mga panuntunan ng pakete</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Buong salita</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Mga panuntunan ng pakete</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Tanggalin ang pakete</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Naka-enable para sa profile na ito</translation>
+      <source>Description (optional)</source>
+      <translation>Paglalarawan (opsyonal)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Mag-paste ng halimbawang teksto dito upang i-preview ang mga pagtatago at tugma sa listahan ng pinapayagan...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Teksto ng input sa pagsubok</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Teksto ng output sa pagsubok</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Subukan ang mga panuntunan</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Teksto ng input sa pagsubok</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Teksto ng output sa pagsubok</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Sinusubukan ang profile: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Ginagamit ng %1 (mga) profile | %2 | %3 (mga) panuntunan</translation>
+      <source>Enable package</source>
+      <translation>I-enable ang pakete</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Pasadya</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Idinaragdag sa: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Ginagamit ng %1 na profile</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Ilipat pataas</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Ilipat pababa</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Naka-enable (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Mga naka-disable na pakete</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 na panuntunan</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Idagdag sa pakete: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Paganahin ang pattern</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Pangalan (opsyonal)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Tanggalin</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Na-save</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Bagong panuntunan balewalain ang laki ng titik</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Pangalan ng pakete</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Paglalarawan ng pakete</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Paglalarawan</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopya)</translation>
+      <translation>(kopya)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Maaaring pigilan ng entry na ito ang pagtatago para sa maraming lihim o malalaking bahagi ng mga prompt. Sigurado ka bang gusto mo itong idagdag?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Nakatago (%1) at nasa listahan ng pinapayagan (%2)</translation>
+      <source>Redacted</source>
+      <translation>Nakatago</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Pinanatili ng listahan ng pinapayagan</translation>
     </message>
   </context>
   <context>

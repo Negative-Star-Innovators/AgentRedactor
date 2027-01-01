@@ -39,6 +39,10 @@
       <translation>Профили</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Как использовать Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>На</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Порог уверенности должен быть в диапазоне от 0,0 до 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Как использовать Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Язык</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Начать при загрузке</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Удалить все журналы</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Начать при загрузке</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Профиль: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Сведения о пакете</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Описание пакета</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Сохранено</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Поиск пакетов</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Поиск пакетов или правил</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Список пакетов</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Отключённые пакеты</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Сведения о пакете</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Включить пакет</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Вверх</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Вниз</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Правила пакета</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Слово целиком</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Правила пакета</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Удалить пакет</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Включено для этого профиля</translation>
+      <source>Description (optional)</source>
+      <translation>Описание (необязательно)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Вставьте сюда пример текста для предпросмотра маскирования и совпадений списка разрешённых...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Входной текст для проверки</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Выходной текст проверки</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Проверка правил</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Входной текст для проверки</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Выходной текст проверки</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Проверка профиля: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Используется в %1 профтле(ях) | %2 | %3 правил(а)</translation>
+      <source>Enable package</source>
+      <translation>Включить пакет</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Пользовательский</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Добавление в: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Используется в %1 профилях</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Вверх</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Вниз</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Включённые (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Отключённые пакеты</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 правил</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Добавить в пакет: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Включить шаблон</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Название (необязательно)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Удалить</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Сохранено</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Новое правило игнорировать регистр</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Название пакета</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Описание пакета</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Описание</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (копия)</translation>
+      <translation>(копия)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Эта запись может подавить маскирование многих секретов или больших частей промптов. Вы уверены, что хотите её добавить?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Замаскировано (%1) и в списке разрешённых (%2)</translation>
+      <source>Redacted</source>
+      <translation>Замаскировано</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Сохранено списком разрешённых</translation>
     </message>
   </context>
   <context>

@@ -39,6 +39,10 @@
       <translation>Prófílar</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Hvernig á að nota Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Á</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Traustmörk verða að vera á milli 0,0 og 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Hvernig á að nota Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Tungumál</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Byrjaðu á Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Eyða öllum skrám</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Byrjaðu á Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Snið: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Upplýsingar um pakka</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Lýsing pakka</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Vistað</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Leita í pökkum</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Leita í pökkum eða reglum</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Pakkalisti</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Óvirkir pakkar</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Upplýsingar um pakka</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Virkja pakka</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Færa upp</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Færa niður</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Pakkareglur</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Heilt orð</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pakkareglur</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Eyða pakka</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Virkjað fyrir þetta snið</translation>
+      <source>Description (optional)</source>
+      <translation>Lýsing (valfrjáls)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Límdu sýnistexta hér til að forskoða hulun og samsvaranir á leyfislista...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Inntakstexti prófs</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Úttakstexti prófs</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Prófa reglur</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Inntakstexti prófs</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Úttakstexti prófs</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Prófa snið: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Notað af %1 sniði/sniðum | %2 | %3 regla/reglur</translation>
+      <source>Enable package</source>
+      <translation>Virkja pakka</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Sérsniðið</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Bætir við í: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Notað af %1 sniðum</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Færa upp</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Færa niður</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Virkjað (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Óvirkir pakkar</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 reglur</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Bæta í pakka: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Virkja mynstur</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Heiti (valfrjálst)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Eyða</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Vistað</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Ný regla hunsa há-/lágstafi</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Heiti pakka</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Lýsing pakka</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Lýsing</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (afrit)</translation>
+      <translation>(afrit)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Þessi færsla gæti komið í veg fyrir hulun margra leyndarmála eða stórra hluta kvaðninga. Ertu viss um að þú viljir bæta henni við?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Hulið (%1) og á leyfislista (%2)</translation>
+      <source>Redacted</source>
+      <translation>Hulið</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Haldið af leyfislista</translation>
     </message>
   </context>
   <context>

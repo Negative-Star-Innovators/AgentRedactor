@@ -39,6 +39,10 @@
       <translation>Profilok</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Hogyan használja az Agent Redactor-t</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>On</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>A bizalmi küszöbnek 0,0 és 1,0 között kell lennie.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Hogyan használja az Agent Redactor-t</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Nyelv</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Indítsa el a Boot-on</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Összes napló törlése</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Indítsa el a Boot-on</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Csomag részletei</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Csomag leírása</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Mentve</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Csomagok keresése</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Csomagok vagy szabályok keresése</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Csomaglista</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Letiltott csomagok</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Csomag részletei</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Csomag engedélyezése</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Mozgatás felfelé</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Mozgatás lefelé</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Csomagszabályok</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Teljes szó</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Csomagszabályok</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Csomag törlése</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Engedélyezve ehhez a profilhoz</translation>
+      <source>Description (optional)</source>
+      <translation>Leírás (nem kötelező)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Illesszen be ide mintaszöveget a kitakarások és az engedélyezési listás egyezések előnézetéhez...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Teszt bemeneti szöveg</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Teszt kimeneti szöveg</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Szabályok tesztelése</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Teszt bemeneti szöveg</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Teszt kimeneti szöveg</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Profil tesztelése: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>%1 profil használja | %2 | %3 szabály</translation>
+      <source>Enable package</source>
+      <translation>Csomag engedélyezése</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Egyéni</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Hozzáadás ehhez: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>%1 profil használja</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Mozgatás felfelé</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Mozgatás lefelé</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Engedélyezve (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Letiltott csomagok</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 szabály</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Hozzáadás a csomaghoz: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Minta engedélyezése</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Név (nem kötelező)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Töröl</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Mentve</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Új szabály kis- és nagybetű figyelmen kívül hagyása</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Csomag neve</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Csomag leírása</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Leírás</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (másolat)</translation>
+      <translation>(másolat)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Ez a bejegyzés számos titok vagy a promptok nagy részeinek kitakarását meggátolhatja. Biztosan hozzáadja?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Kitakarva (%1) és engedélyezési listán (%2)</translation>
+      <source>Redacted</source>
+      <translation>Kitakart</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Engedélyezési lista által megtartva</translation>
     </message>
   </context>
   <context>

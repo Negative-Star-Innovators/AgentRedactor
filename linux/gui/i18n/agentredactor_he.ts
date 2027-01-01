@@ -39,6 +39,10 @@
       <translation>פרופילים</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>איך להשתמש ב-Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>עַל</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>סף הביטחון חייב להיות בין 0.0 ל-1.0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>איך להשתמש ב-Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>שפה</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>התחל באתחול</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>מחק את כל היומנים</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>התחל באתחול</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>פרופיל: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>פרטי חבילה</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>תיאור החבילה</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>נשמר</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>חיפוש חבילות</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>חיפוש חבילות או כללים</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>רשימת חבילות</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>חבילות מושבתות</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>פרטי חבילה</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>הפעל חבילה</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>הזז למעלה</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>הזז למטה</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>כללי חבילה</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>מילה שלמה</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>כללי חבילה</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>מחיקת חבילה</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>מופעל עבור פרופיל זה</translation>
+      <source>Description (optional)</source>
+      <translation>תיאור (אופציונלי)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>הדבק כאן טקסט לדוגמה כדי להציג תצוגה מקדימה של הסתרות והתאמות ברשימת ההיתרים...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>טקסט קלט לבדיקה</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>טקסט פלט לבדיקה</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>בדיקת כללים</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>טקסט קלט לבדיקה</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>טקסט פלט לבדיקה</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>בודק פרופיל: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>בשימוש %1 פרופילים | %2 | %3 כללים</translation>
+      <source>Enable package</source>
+      <translation>הפעל חבילה</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>מותאם אישית</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>מוסיף אל: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>בשימוש על ידי %1 פרופילים</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>הזז למעלה</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>הזז למטה</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>מופעל (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>חבילות מושבתות</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 כללים</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>הוספה לחבילה: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>אפשר דפוס</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>שם (אופציונלי)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>לִמְחוֹק</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>נשמר</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>כלל חדש התעלם מרישיות</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>שם החבילה</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>תיאור החבילה</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>תיאור</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (עותק)</translation>
+      <translation>(עותק)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>רשומה זו עלולה למנוע הסתרה של סודות רבים או חלקים גדולים מהנחיות. האם אתה בטוח שברצונך להוסיף אותה?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>מוסתרים (%1) וברשימת ההיתרים (%2)</translation>
+      <source>Redacted</source>
+      <translation>מוסתר</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>נשמר על ידי רשימת ההיתרים</translation>
     </message>
   </context>
   <context>

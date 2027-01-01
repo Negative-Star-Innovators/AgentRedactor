@@ -39,6 +39,10 @@
       <translation>โปรไฟล์</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>วิธีใช้ Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>บน</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>เกณฑ์ความเชื่อมั่นต้องอยู่ระหว่าง 0.0 และ 1.0</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>วิธีใช้ Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>ภาษา</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>เริ่มที่บูท</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>ลบบันทึกทั้งหมด</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>เริ่มที่บูท</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>โปรไฟล์: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>รายละเอียดแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>คำอธิบายแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>บันทึกแล้ว</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>ค้นหาแพ็กเกจ</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>ค้นหาแพ็กเกจหรือกฎ</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>รายการแพ็กเกจ</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>แพ็กเกจที่ปิดใช้งาน</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>รายละเอียดแพ็กเกจ</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>เปิดใช้งานแพ็กเกจ</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>เลื่อนขึ้น</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>เลื่อนลง</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>กฎของแพ็กเกจ</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>ทั้งคำ</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>กฎของแพ็กเกจ</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>ลบแพ็กเกจ</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>เปิดใช้งานสำหรับโปรไฟล์นี้</translation>
+      <source>Description (optional)</source>
+      <translation>คำอธิบาย (ไม่บังคับ)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>วางข้อความตัวอย่างที่นี่เพื่อดูตัวอย่างการปกปิดและผลที่ตรงกับรายการที่อนุญาต...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>ข้อความอินพุตทดสอบ</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>ข้อความเอาต์พุตทดสอบ</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>ทดสอบกฎ</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>ข้อความอินพุตทดสอบ</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>ข้อความเอาต์พุตทดสอบ</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>กำลังทดสอบโปรไฟล์: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>ใช้โดย %1 โปรไฟล์ | %2 | %3 กฎ</translation>
+      <source>Enable package</source>
+      <translation>เปิดใช้งานแพ็กเกจ</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>กำหนดเอง</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>กำลังเพิ่มไปยัง: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>ใช้งานโดย %1 โปรไฟล์</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>เลื่อนขึ้น</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>เลื่อนลง</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>เปิดใช้งานแล้ว (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>แพ็กเกจที่ปิดใช้งาน</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 กฎ</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>เพิ่มไปยังแพ็กเกจ: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>เปิดใช้งานรูปแบบ</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>ชื่อ (ไม่บังคับ)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>ลบ</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>บันทึกแล้ว</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>กฎใหม่ไม่สนตัวพิมพ์เล็ก/ใหญ่</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>ชื่อแพ็กเกจ</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>คำอธิบายแพ็กเกจ</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>คำอธิบาย</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (สำเนา)</translation>
+      <translation>(สำเนา)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>รายการนี้อาจระงับการปกปิดความลับจำนวนมากหรือส่วนสำคัญของพรอมต์ แน่ใจหรือไม่ว่าต้องการเพิ่ม?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>ปกปิดแล้ว (%1) และในรายการที่อนุญาต (%2)</translation>
+      <source>Redacted</source>
+      <translation>ปกปิดแล้ว</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>คงไว้ตามรายการที่อนุญาต</translation>
     </message>
   </context>
   <context>

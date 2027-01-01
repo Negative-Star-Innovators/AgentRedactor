@@ -39,6 +39,10 @@
       <translation>Profiilid</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kuidas kasutada Agent Redactorit</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Sees</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Kindluse lävend peab olema vahemikus 0,0 kuni 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kuidas kasutada Agent Redactorit</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Keel</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Alustage alglaadimisest</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Kustuta kõik logid</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Alustage alglaadimisest</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profiil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Paketi üksikasjad</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paketi kirjeldus</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Salvestatud</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Otsi pakette</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Otsi pakette või reegleid</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Pakettide loend</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Keelatud paketid</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Paketi üksikasjad</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Luba pakett</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Liiguta üles</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Liiguta alla</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Paketi reeglid</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Terve sõna</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paketi reeglid</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Kustuta pakett</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Lubatud sellele profiilile</translation>
+      <source>Description (optional)</source>
+      <translation>Kirjeldus (valikuline)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Kleebi siia näidistekst peitmiste ja lubatud loendi vastete eelvaateks...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testi sisendtekst</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testi väljundtekst</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Testi reegleid</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Testi sisendtekst</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Testi väljundtekst</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Profiili testimine: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Kasutusel %1 profiilis | %2 | %3 reeglit</translation>
+      <source>Enable package</source>
+      <translation>Luba pakett</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Kohandatud</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Lisamine paketti: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Kasutusel %1 profiilis</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Liiguta üles</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Liiguta alla</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Lubatud (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Keelatud paketid</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 reeglit</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Lisa paketti: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Luba muster</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nimi (valikuline)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Kustuta</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Salvestatud</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Uus reegel eira tõstutundlikkust</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Paketi nimi</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Paketi kirjeldus</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Kirjeldus</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (koopia)</translation>
+      <translation>(koopia)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>See kirje võib takistada paljude saladuste või viipade suurte osade peitmist. Kas oled kindel, et soovid selle lisada?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Peidetud (%1) ja lubatud loendis (%2)</translation>
+      <source>Redacted</source>
+      <translation>Peidetud</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Lubatud loendiga säilitatud</translation>
     </message>
   </context>
   <context>

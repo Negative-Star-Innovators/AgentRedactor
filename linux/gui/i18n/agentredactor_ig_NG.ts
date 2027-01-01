@@ -39,6 +39,10 @@
       <translation>Profaịlụ</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Ka e si eji Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Gbanye</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Threshold nke nkwenye kwesịghị ịdị n'etiti 0.0 na 1.0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Ka e si eji Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Asụsụ</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Bido na buut</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Hichapụ logs niile</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Bido na buut</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profaịlụ: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Nkọwa ngwugwu</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Nkọwa ngwugwu</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Echekwara</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Chọọ ngwugwu</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Chọọ ngwugwu ma ọ bụ iwu</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Ndepụta ngwugwu</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Ngwugwu agbanyụrụ</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Nkọwa ngwugwu</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Gbanye ngwugwu</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Bugharịa elu</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Bugharịa ala</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Iwu ngwugwu</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Okwu zuru ezu</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Iwu ngwugwu</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Hichapụ ngwugwu</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Agbanyere maka profaịlụ a</translation>
+      <source>Description (optional)</source>
+      <translation>Nkọwa (nhọrọ)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Tapawa ederede nlele ebe a iji hụchaa nzochi na nkwekọ ndepụta ikike...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Ederede ntinye ule</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Ederede mmepụta ule</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Nwalee iwu</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Ederede ntinye ule</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Ederede mmepụta ule</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Na-anwale profaịlụ: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Profaịlụ %1 na-eji | %2 | iwu %3</translation>
+      <source>Enable package</source>
+      <translation>Gbanye ngwugwu</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Nke ahaziri</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Na-etinye na: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Profaịlụ %1 na-eji ya</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Bugharịa elu</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Bugharịa ala</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Agbanyere (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Ngwugwu agbanyụrụ</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>Iwu %1</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Tinye na ngwugwu: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Kwado ụkpụrụ</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Aha (nhọrọ)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Hichapụ</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Echekwara</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Iwu ọhụrụ leghara mkpụrụedemede ukwu/obere anya</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Aha ngwugwu</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Nkọwa ngwugwu</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Nkọwa</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (oyiri)</translation>
+      <translation>(oyiri)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Ntinye a nwere ike igbochi nzochi maka ọtụtụ ihe nzuzo ma ọ bụ nnukwu akụkụ nke ntụziaka. Ị ji n'aka na ịchọrọ itinye ya?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Ezochiri (%1) ma dị na ndepụta ikike (%2)</translation>
+      <source>Redacted</source>
+      <translation>Ezochiri</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Ndepụta ikike debere ya</translation>
     </message>
   </context>
   <context>

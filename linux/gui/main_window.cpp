@@ -307,8 +307,8 @@ QScrollArea* makeShellScrollPage(QWidget* inner, QWidget* parent) {
 QWidget* makePageHost(QVBoxLayout*& layoutOut, QWidget* parent) {
     auto* w = new QWidget(parent);
     layoutOut = new QVBoxLayout(w);
-    layoutOut->setContentsMargins(24, 16, 24, 24);
-    layoutOut->setSpacing(16);
+    layoutOut->setContentsMargins(22, 16, 22, 16);
+    layoutOut->setSpacing(14);
     return w;
 }
 } // namespace
@@ -345,6 +345,10 @@ void MainWindow::buildUi() {
     settingsBtn_->setObjectName(QStringLiteral("settingsButton"));
     reportProblemBtn_ = new QPushButton(topBar);
     reportProblemBtn_->setObjectName(QStringLiteral("reportProblemButton"));
+    for (auto* b : {topProxyBtn_, topRulesBtn_, topAiBtn_, topTestBtn_, topActivityBtn_, settingsBtn_}) {
+        b->setProperty("topTab", true);
+        b->setProperty("sel", false);
+    }
 
     // Plain (non-checkable) push buttons: Qt maps checkable QPushButton to AT-SPI
     // role "check box", which exposes Toggle instead of Press. Plain buttons give
@@ -368,11 +372,13 @@ void MainWindow::buildUi() {
     connect(settingsBtn_, &QPushButton::clicked, this, &MainWindow::onOpenSettings);
     connect(reportProblemBtn_, &QPushButton::clicked, this, &MainWindow::onReportProblem);
 
-    auto* splitter = new QSplitter(content);
-    mainSplitter_ = splitter;
+    auto* body = new QWidget(content);
+    auto* bodyLayout = new QHBoxLayout(body);
+    bodyLayout->setContentsMargins(0, 0, 0, 0);
+    bodyLayout->setSpacing(0);
 
-    // Compact left profile rail (always visible below top bar).
-    auto* sidebar = new QWidget(splitter);
+    // Compact left profile rail (fixed 195 px like Windows HomePage.xaml).
+    auto* sidebar = new QWidget(body);
     sidebarPanel_ = sidebar;
     sidebar->setObjectName(QStringLiteral("sidebar"));
     auto* sidebarLayout = new QVBoxLayout(sidebar);
@@ -392,16 +398,13 @@ void MainWindow::buildUi() {
     sideBtns->addWidget(addProfileBtn_);
     sideBtns->addWidget(removeProfileBtn_);
     sidebarLayout->addLayout(sideBtns);
-    sidebar->setMinimumWidth(170);
-    sidebar->setMaximumWidth(205);
-    splitter->addWidget(sidebar);
+    sidebar->setFixedWidth(195);
+    bodyLayout->addWidget(sidebar, 0);
 
-    mainTabsStack_ = new QStackedWidget(splitter);
+    mainTabsStack_ = new QStackedWidget(body);
     mainTabsStack_->setObjectName(QStringLiteral("mainTabsStack"));
-    splitter->addWidget(mainTabsStack_);
-    splitter->setStretchFactor(0, 0);
-    splitter->setStretchFactor(1, 1);
-    contentLayout->addWidget(splitter, 1);
+    bodyLayout->addWidget(mainTabsStack_, 1);
+    contentLayout->addWidget(body, 1);
     centralStack_->addWidget(content);
 
     auto markProxyDirty = [this] { if (!loading_) dirty_ = true; };
@@ -483,14 +486,24 @@ void MainWindow::buildUi() {
     QVBoxLayout* quickCardLayout = nullptr;
     auto* quickStartCard = makeCard(QString(), quickCardLayout, proxyHost);
     quickStartCard->setObjectName(QStringLiteral("quickStartCard"));
+    quickStartCard->setProperty("card", true);
+    quickStartCard->setAccessibleName(tr("How to use Agent Redactor"));
+    auto* quickHeadRow = new QHBoxLayout;
+    quickHeadRow->setSpacing(8);
+    quickHeadRow->setContentsMargins(0, 0, 0, 0);
     quickStartToggleBtn_ = new QPushButton(quickStartCard);
     quickStartToggleBtn_->setObjectName(QStringLiteral("quickStartToggleBtn"));
-    quickStartToggleBtn_->setFlat(true);
-    quickStartToggleBtn_->setStyleSheet(QStringLiteral("text-align: left; font-weight: bold;"));
+    quickStartToggleBtn_->setProperty("compact", true);
+    quickStartToggleBtn_->setFixedWidth(32);
+    quickStartToggleBtn_->setAccessibleName(tr("How to use Agent Redactor"));
     connect(quickStartToggleBtn_, &QPushButton::clicked, this, [this] {
         updateQuickStartUi(!quickStartExpanded_, true);
     });
-    quickCardLayout->addWidget(quickStartToggleBtn_);
+    quickStartTitleLabel_ = new QLabel(quickStartCard);
+    quickStartTitleLabel_->setProperty("cardTitle", true);
+    quickHeadRow->addWidget(quickStartToggleBtn_);
+    quickHeadRow->addWidget(quickStartTitleLabel_, 1);
+    quickCardLayout->addLayout(quickHeadRow);
     quickStartBody_ = new QWidget(quickStartCard);
     auto* quickBodyLayout = new QVBoxLayout(quickStartBody_);
     quickBodyLayout->setContentsMargins(0, 4, 0, 0);
@@ -694,7 +707,7 @@ void MainWindow::buildUi() {
     settingsScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     auto* settingsHost = new QWidget(settingsScroll);
     auto* settingsCardsLayout = new QVBoxLayout(settingsHost);
-    settingsCardsLayout->setContentsMargins(24, 16, 24, 24);
+    settingsCardsLayout->setContentsMargins(22, 16, 22, 16);
     settingsCardsLayout->setSpacing(16);
 
     QVBoxLayout* languageLayout;
@@ -714,9 +727,13 @@ void MainWindow::buildUi() {
     QVBoxLayout* bootLayout;
     auto* bootCard = makeCard(QString(), bootLayout, settingsHost);
     bootCard->setObjectName(QStringLiteral("startOnBootCard"));
-    startOnBootCheck_ = new QCheckBox(bootCard);
-    connect(startOnBootCheck_, &QCheckBox::toggled, this, &MainWindow::onStartOnBootToggled);
-    bootLayout->addWidget(startOnBootCheck_);
+    startOnBootCheck_ = new AgentToggleSwitch(bootCard);
+    startOnBootCheck_->setObjectName(QStringLiteral("startOnBootToggle"));
+    connect(startOnBootCheck_, &QCheckBox::toggled, this, [this](bool on) {
+        startOnBootCheck_->setText(on ? tr("On") : tr("Off"));
+        onStartOnBootToggled(on);
+    });
+    bootLayout->addWidget(startOnBootCheck_, 0, Qt::AlignLeft);
     settingsCardsLayout->addWidget(bootCard);
 
     QVBoxLayout* passwordLayout;
@@ -790,9 +807,11 @@ void MainWindow::selectMainTab(int index) {
     const std::array<QPushButton*, 6> tabs = {topProxyBtn_, topRulesBtn_, topAiBtn_, topTestBtn_, topActivityBtn_, settingsBtn_};
     for (size_t i = 0; i < tabs.size(); ++i) {
         const bool sel = static_cast<int>(i) == index;
-        tabs[i]->setStyleSheet(sel
-            ? QStringLiteral("QPushButton { background-color: palette(highlight); color: palette(highlighted-text); border-radius: 4px; padding: 6px 12px; font-weight: bold; }")
-            : QStringLiteral("QPushButton { border-radius: 4px; padding: 6px 12px; }"));
+        if (tabs[i]->property("sel").toBool() != sel) {
+            tabs[i]->setProperty("sel", sel);
+            tabs[i]->style()->unpolish(tabs[i]);
+            tabs[i]->style()->polish(tabs[i]);
+        }
     }
     if (index == 1 && !isRulesRowEditing()) {
         loadPackagesOverview(true);
@@ -834,7 +853,7 @@ void MainWindow::retranslateUi() {
         if (auto* g = findChild<QGroupBox*>(QString::fromLatin1(name))) g->setTitle(title);
     };
     setWindowTitle(tr("Agent Redactor"));
-    setCardTitle("quickStartCard", tr("How to use Agent Redactor"));
+    if (auto* qc = findChild<QGroupBox*>(QStringLiteral("quickStartCard"))) { qc->setTitle(QString()); qc->setAccessibleName(tr("How to use Agent Redactor")); }
     setCardTitle("profileCard", tr("API Proxy"));
     setCardTitle("detectionCard", tr("AI Powered Detection Model"));
     setCardTitle("passwordCard", tr("Password"));
@@ -842,6 +861,7 @@ void MainWindow::retranslateUi() {
     setCardTitle("matchesCard", tr("Session Redactions"));
     setCardTitle("logsCard", tr("Logs"));
     setCardTitle("languageCard", tr("Language"));
+    setCardTitle("startOnBootCard", tr("Start on Boot"));
     setCardTitle("updatesCard", tr("Updates"));
     setCardTitle("promptCard", tr("Prompt"));
 
@@ -904,7 +924,8 @@ void MainWindow::retranslateUi() {
     findChild<QPushButton*>(QStringLiteral("openLogBtn"))->setText(tr("Open log file"));
     findChild<QPushButton*>(QStringLiteral("openFolderBtn"))->setText(tr("Open folder"));
     findChild<QPushButton*>(QStringLiteral("clearLogsBtn"))->setText(tr("Delete all logs"));
-    startOnBootCheck_->setText(tr("Start on Boot"));
+    startOnBootCheck_->setText(startOnBootCheck_->isChecked() ? tr("On") : tr("Off"));
+    startOnBootCheck_->setAccessibleName(tr("Start on Boot"));
     languageCombo_->setAccessibleName(tr("Language"));
     languageCombo_->setItemText(0, tr("System default"));
     updatesVersionLabel_->setText(tr("Version %1").arg(QStringLiteral(AR_VERSION_STRING)));
@@ -1016,6 +1037,7 @@ void MainWindow::onSettingsChanged() {
     {
         QSignalBlocker b(startOnBootCheck_);
         startOnBootCheck_->setChecked(startOnBoot);
+        startOnBootCheck_->setText(startOnBoot ? tr("On") : tr("Off"));
     }
     tray_->setStartOnBoot(startOnBoot);
 
@@ -1729,6 +1751,7 @@ void MainWindow::onStartOnBootToggled(bool checked) {
     } else {
         QSignalBlocker b(startOnBootCheck_);
         startOnBootCheck_->setChecked(!checked);
+        startOnBootCheck_->setText(!checked ? tr("On") : tr("Off"));
     }
 }
 

@@ -1,9 +1,20 @@
 #include "main_window.h"
+#include "agent_radio_button.h"
 #include "translator_loader.h"
 
 #include <QAbstractButton>
 #include <QApplication>
 #include <QCheckBox>
+#include <QClipboard>
+#include <QIcon>
+#include <QFrame>
+#include <QMouseEvent>
+#include <QTextDocument>
+#include <QTextBlock>
+#include <QTextLayout>
+#include <QResizeEvent>
+#include <cmath>
+#include <QStyle>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QInputDialog>
@@ -13,6 +24,7 @@
 #include <QFileDialog>
 #include <QFile>
 #include <QFormLayout>
+#include <QFontDatabase>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -32,6 +44,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <cctype>
 #include <functional>
 #include <set>
 
@@ -46,6 +59,73 @@ QString qUtf8(const std::string& s) { return QString::fromUtf8(s.c_str(), static
 std::string u8(const QString& s) { return s.toUtf8().toStdString(); }
 
 std::wstring wpath(const std::string& s) { return Utils::Utf8ToWide(s); }
+
+QFont rowFont() {
+    QFont f = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    f.setPixelSize(13);
+    return f;
+}
+
+class PackageRowFrame : public QFrame {
+public:
+    std::function<void()> onActivate;
+    explicit PackageRowFrame(QWidget* parent = nullptr) : QFrame(parent) {
+        setAttribute(Qt::WA_StyledBackground, true);
+        setCursor(Qt::PointingHandCursor);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    }
+
+protected:
+    void mouseReleaseEvent(QMouseEvent* event) override {
+        if (event->button() == Qt::LeftButton && onActivate) onActivate();
+        QFrame::mouseReleaseEvent(event);
+    }
+};
+
+class RuleValueEdit : public QPlainTextEdit {
+public:
+    std::function<void()> onFocusOut;
+    bool fitting_ = false;
+
+    explicit RuleValueEdit(QWidget* parent = nullptr) : QPlainTextEdit(parent) {
+        setFont(rowFont());
+        setLineWrapMode(QPlainTextEdit::WidgetWidth);
+        setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        setTabChangesFocus(true);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        connect(document(), &QTextDocument::contentsChanged, this, [this] { fitHeight(); });
+    }
+
+    void fitHeight() {
+        if (fitting_) return;
+        fitting_ = true;
+        if (viewport() && viewport()->width() > 0)
+            document()->setTextWidth(viewport()->width());
+        int docH = 0;
+        for (QTextBlock b = document()->begin(); b.isValid(); b = b.next())
+            docH = qMax(docH, static_cast<int>(std::ceil(
+                document()->documentLayout()->blockBoundingRect(b).bottom())));
+        // QSS padding 4px top/bottom (8) + 1px border (2) + ~4px slack (4) = 14px.
+        const int needed = docH + 14;
+        const int target = qBound(32, needed, 320);
+        if (height() != target) setFixedHeight(target);
+        const auto policy = needed > 320 ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff;
+        if (verticalScrollBarPolicy() != policy) setVerticalScrollBarPolicy(policy);
+        fitting_ = false;
+    }
+
+protected:
+    void resizeEvent(QResizeEvent* event) override {
+        QPlainTextEdit::resizeEvent(event);
+        fitHeight();
+    }
+
+    void focusOutEvent(QFocusEvent* event) override {
+        QPlainTextEdit::focusOutEvent(event);
+        if (onFocusOut) onFocusOut();
+    }
+};
 
 QString i18nFieldText(const json& obj, const char* field, QString tag) {
     tag.replace(QLatin1Char('_'), QLatin1Char('-'));
@@ -173,17 +253,22 @@ QString MainWindow::ruleDisplayName(const json& r) const {
 void MainWindow::buildRulesPage() {
     rulesPage_ = new QWidget(this);
     auto* pageLayout = new QVBoxLayout(rulesPage_);
-    pageLayout->setContentsMargins(12, 12, 12, 12);
+    pageLayout->setContentsMargins(22, 16, 22, 16);
     pageLayout->setSpacing(10);
 
-    // Top row: Packages / Allowlist sub-tabs + New/Import/Export on Packages bar.
+    // Top bar of Rules area: Packages/Allowlist sub-tabs on the left, scope on the right.
     auto* subBar = new QHBoxLayout;
+    subBar->setSpacing(8);
     rulesPackagesSubBtn_ = new QPushButton(tr("Packages"), rulesPage_);
     rulesPackagesSubBtn_->setObjectName(QStringLiteral("rulesPackagesSubTab"));
     rulesPackagesSubBtn_->setCheckable(false);
     rulesAllowlistSubBtn_ = new QPushButton(tr("Allowlist"), rulesPage_);
     rulesAllowlistSubBtn_->setObjectName(QStringLiteral("rulesAllowlistSubTab"));
     rulesAllowlistSubBtn_->setCheckable(false);
+    for (auto* b : {rulesPackagesSubBtn_, rulesAllowlistSubBtn_}) {
+        b->setProperty("topTab", true);
+        b->setProperty("sel", false);
+    }
     connect(rulesPackagesSubBtn_, &QPushButton::clicked, this, [this] { showRulesSubTab(0); });
     connect(rulesAllowlistSubBtn_, &QPushButton::clicked, this, [this] { showRulesSubTab(1); });
     subBar->addWidget(rulesPackagesSubBtn_);
@@ -197,9 +282,13 @@ void MainWindow::buildRulesPage() {
     importPackageBtn_->setObjectName(QStringLiteral("importPackageBtn"));
     exportPackageBtn_ = new QPushButton(rulesPage_);
     exportPackageBtn_->setObjectName(QStringLiteral("exportPackageBtn"));
+    for (auto* b : {newPackageBtn_, addBuiltinBtn_, importPackageBtn_, exportPackageBtn_}) {
+        b->setProperty("compact", true);
+    }
     rulesScopeLabel_ = new QLabel(rulesPage_);
     rulesScopeLabel_->setObjectName(QStringLiteral("rulesScopeLabel"));
     rulesScopeLabel_->setProperty("hint", true);
+    rulesScopeLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     subBar->addWidget(rulesScopeLabel_);
     auto* subBarHost = new QWidget(rulesPage_);
     subBarHost->setAccessibleName(QStringLiteral("rulesSubTabBar"));
@@ -211,43 +300,114 @@ void MainWindow::buildRulesPage() {
     connect(importPackageBtn_, &QPushButton::clicked, this, &MainWindow::onImportPackage);
     connect(exportPackageBtn_, &QPushButton::clicked, this, &MainWindow::onExportPackage);
     connect(profileList_, &QListWidget::currentRowChanged, this, [this](int) {
-        if (!rulesScopeLabel_) return;
-        QString alias = (profileList_ && profileList_->currentItem()) ? profileList_->currentItem()->text() : QString();
-        rulesScopeLabel_->setText(tr("Profile: %1").arg(alias));
+        if (rulesScopeLabel_) {
+            QString alias = (profileList_ && profileList_->currentItem()) ? profileList_->currentItem()->text() : QString();
+            rulesScopeLabel_->setText(tr("Profile: %1").arg(alias));
+        }
+        updateTestModeUi();
     });
 
     rulesSubStack_ = new QStackedWidget(rulesPage_);
     rulesSubStack_->setObjectName(QStringLiteral("rulesSubStack"));
 
-    // ---- Packages sub-page ----
+    // ---- Packages sub-page (Windows PackagesPanel layout) ----
     auto* pkgPage = new QWidget(rulesSubStack_);
     auto* pkgOuter = new QVBoxLayout(pkgPage);
     pkgOuter->setContentsMargins(0, 0, 0, 0);
+    pkgOuter->setSpacing(0);
 
-    auto* pkgSplit = new QHBoxLayout;
-    auto* leftBox = new QGroupBox(tr("Packages"), pkgPage);
+    // Package header banner spanning both columns below.
+    auto* detailCard = new QGroupBox(QString(), pkgPage);
+    detailCard->setProperty("card", true);
+    detailCard->setObjectName(QStringLiteral("packageDetailsCard"));
+    detailCard->setAccessibleName(tr("Package details"));
+    auto* detailLayout = new QVBoxLayout(detailCard);
+    detailLayout->setContentsMargins(0, 0, 0, 0);
+    detailLayout->setSpacing(6);
+
+    auto* detailTopRow = new QHBoxLayout;
+    detailTopRow->setSpacing(6);
+    pkgTitleLabel_ = new QLabel(detailCard);
+    pkgTitleLabel_->setProperty("cardTitle", true);
+    pkgTitleLabel_->setWordWrap(true);
+    detailTopRow->addWidget(pkgTitleLabel_, 1);
+
+    renamePackageBtn_ = new QPushButton(detailCard);
+    renamePackageBtn_->setObjectName(QStringLiteral("renamePackageBtn"));
+    duplicatePackageBtn_ = new QPushButton(detailCard);
+    duplicatePackageBtn_->setObjectName(QStringLiteral("duplicatePackageBtn"));
+    deletePackageBtn_ = new QPushButton(detailCard);
+    deletePackageBtn_->setObjectName(QStringLiteral("deletePackageBtn"));
+    for (auto* b : {renamePackageBtn_, duplicatePackageBtn_, deletePackageBtn_}) {
+        b->setProperty("compact", true);
+        detailTopRow->addWidget(b, 0, Qt::AlignVCenter);
+    }
+    detailLayout->addLayout(detailTopRow);
+
+    pkgMetaLabel_ = new QLabel(detailCard);
+    pkgMetaLabel_->setProperty("hint", true);
+    pkgMetaLabel_->setWordWrap(true);
+    detailLayout->addWidget(pkgMetaLabel_);
+
+    pkgDescBox_ = new QLineEdit(detailCard);
+    pkgDescBox_->setObjectName(QStringLiteral("packageDescriptionBox"));
+    pkgDescBox_->setAccessibleName(tr("Package description"));
+    detailLayout->addWidget(pkgDescBox_);
+    pkgOuter->addWidget(detailCard);
+
+    connect(pkgDescBox_, &QLineEdit::editingFinished, this, [this] {
+        if (rulesLoading_ || packageDetailMeta_.value("builtin", false) || selectedPackageId_.empty()) return;
+        const QString cur = pkgDescBox_->text();
+        const QString orig = packageDescriptionText(packageDetailMeta_);
+        if (cur == orig) return;
+        json out;
+        if (ruleApiPut(L"/packages/" + wpath(selectedPackageId_), json{{"description", u8(cur)}}, out, false)) {
+            packageDetailMeta_["description"] = u8(cur);
+            for (auto& m : packagesOverview_) {
+                if (m.value("id", std::string()) == selectedPackageId_) m["description"] = u8(cur);
+            }
+            rulesStatusLabel_->setText(tr("Saved"));
+        } else {
+            pkgDescBox_->setText(orig);
+            QMessageBox::warning(this, tr("Error"), qUtf8(out.value("message", std::string())));
+        }
+    });
+
+    auto* bodyRow = new QHBoxLayout;
+    bodyRow->setSpacing(12);
+    bodyRow->setContentsMargins(0, 10, 0, 0);
+
+    // Left package list card (280 px, Windows PkgListCardBorder).
+    auto* leftBox = new QGroupBox(QString(), pkgPage);
+    leftBox->setProperty("card", true);
     leftBox->setObjectName(QStringLiteral("packageListCard"));
-    leftBox->setMinimumWidth(230);
-    leftBox->setMaximumWidth(280);
+    leftBox->setAccessibleName(tr("Packages"));
+    leftBox->setFixedWidth(280);
     auto* leftLayout = new QVBoxLayout(leftBox);
+    leftLayout->setContentsMargins(0, 0, 0, 0);
+    leftLayout->setSpacing(6);
+
     packageSearchBox_ = new QLineEdit(leftBox);
     packageSearchBox_->setObjectName(QStringLiteral("packageSearchBox"));
     packageSearchBox_->setAccessibleName(tr("Search packages"));
     packageSearchBox_->setPlaceholderText(tr("Search packages or rules"));
     leftLayout->addWidget(packageSearchBox_);
-    packageList_ = new QListWidget(leftBox);
-    packageList_->setObjectName(QStringLiteral("packageList"));
-    packageList_->setWordWrap(true);
-    packageList_->setTextElideMode(Qt::ElideNone);
-    packageList_->setAccessibleName(tr("Package list"));
-    leftLayout->addWidget(packageList_);
-    disabledGroupBtn_ = new QPushButton(leftBox);
-    disabledGroupBtn_->setObjectName(QStringLiteral("disabledPackagesGroupBtn"));
-    disabledGroupBtn_->setAccessibleName(tr("Disabled packages"));
-    leftLayout->addWidget(disabledGroupBtn_);
+
+    auto* listScroll = new QScrollArea(leftBox);
+    listScroll->setObjectName(QStringLiteral("packageListScroll"));
+    listScroll->setWidgetResizable(true);
+    listScroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+    listScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    packageListRowsWidget_ = new QWidget(listScroll);
+    packageListLayout_ = new QVBoxLayout(packageListRowsWidget_);
+    packageListLayout_->setContentsMargins(0, 0, 0, 0);
+    packageListLayout_->setSpacing(4);
+    listScroll->setWidget(packageListRowsWidget_);
+    leftLayout->addWidget(listScroll, 1);
+
     auto* pkgActionGrid = new QGridLayout;
     pkgActionGrid->setContentsMargins(0, 4, 0, 0);
-    pkgActionGrid->setHorizontalSpacing(4);
+    pkgActionGrid->setHorizontalSpacing(8);
     pkgActionGrid->setVerticalSpacing(4);
     for (auto* b : { newPackageBtn_, addBuiltinBtn_, importPackageBtn_, exportPackageBtn_ }) {
         b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
@@ -257,103 +417,76 @@ void MainWindow::buildRulesPage() {
     pkgActionGrid->addWidget(importPackageBtn_, 1, 0);
     pkgActionGrid->addWidget(exportPackageBtn_, 1, 1);
     leftLayout->addLayout(pkgActionGrid);
-    pkgSplit->addWidget(leftBox);
+    bodyRow->addWidget(leftBox, 0);
 
-    auto* rightDetail = new QVBoxLayout;
-    auto* detailCard = new QGroupBox(tr("Package details"), pkgPage);
-    detailCard->setObjectName(QStringLiteral("packageDetailsCard"));
-    auto* detailLayout = new QVBoxLayout(detailCard);
-    pkgTitleLabel_ = new QLabel(detailCard);
-    QFont tf = pkgTitleLabel_->font();
-    tf.setBold(true);
-    tf.setPointSize(tf.pointSize() + 2);
-    pkgTitleLabel_->setFont(tf);
-    pkgTitleLabel_->setWordWrap(true);
-    detailLayout->addWidget(pkgTitleLabel_);
-
-    pkgMetaLabel_ = new QLabel(detailCard);
-    pkgMetaLabel_->setProperty("hint", true);
-    pkgMetaLabel_->setWordWrap(true);
-    detailLayout->addWidget(pkgMetaLabel_);
-
-    detailLayout->addWidget(pkgEnableCheck_ = new QCheckBox(detailCard));
-    pkgEnableCheck_->setObjectName(QStringLiteral("pkgEnableCheck"));
-    pkgEnableCheck_->setAccessibleName(tr("Enable package"));
-
-    pkgDescLabel_ = new QLabel(detailCard);
-    pkgDescLabel_->setWordWrap(true);
-    pkgDescLabel_->setProperty("hint", true);
-    detailLayout->addWidget(pkgDescLabel_);
-
-    auto* pkgBtnsRow1 = new QHBoxLayout;
-    renamePackageBtn_ = new QPushButton(detailCard);
-    renamePackageBtn_->setObjectName(QStringLiteral("renamePackageBtn"));
-    duplicatePackageBtn_ = new QPushButton(detailCard);
-    duplicatePackageBtn_->setObjectName(QStringLiteral("duplicatePackageBtn"));
-    deletePackageBtn_ = new QPushButton(detailCard);
-    deletePackageBtn_->setObjectName(QStringLiteral("deletePackageBtn"));
-    pkgBtnsRow1->addWidget(renamePackageBtn_);
-    pkgBtnsRow1->addWidget(duplicatePackageBtn_);
-    pkgBtnsRow1->addWidget(deletePackageBtn_);
-    pkgUpBtn_ = new QPushButton(tr("Move up"), detailCard);
-    pkgDownBtn_ = new QPushButton(tr("Move down"), detailCard);
-    pkgUpBtn_->setObjectName(QStringLiteral("pkgMoveUpBtn"));
-    pkgDownBtn_->setObjectName(QStringLiteral("pkgMoveDownBtn"));
-    pkgBtnsRow1->addWidget(pkgUpBtn_);
-    pkgBtnsRow1->addWidget(pkgDownBtn_);
-    pkgBtnsRow1->addStretch();
-    detailLayout->addLayout(pkgBtnsRow1);
-
-    auto* rulesCard = new QGroupBox(tr("Package rules"), pkgPage);
-    rulesCard->setObjectName(QStringLiteral("packageRulesCard"));
-    auto* rulesCardLayout = new QVBoxLayout(rulesCard);
-    auto* rulesScroll = new QScrollArea(rulesCard);
+    // Right column: one scroll area over section header, add toggle/card, and flat rule rows.
+    auto* rulesScroll = new QScrollArea(pkgPage);
+    rulesScroll->setObjectName(QStringLiteral("rulesColumnScroll"));
     rulesScroll->setWidgetResizable(true);
     rulesScroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
     rulesScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     rulesScroll->setMinimumHeight(180);
-    ruleRowsWidget_ = new QWidget(rulesScroll);
-    ruleRowsLayout_ = new QVBoxLayout(ruleRowsWidget_);
-    ruleRowsLayout_->setContentsMargins(0, 0, 0, 0);
-    ruleRowsLayout_->setSpacing(0);
-    rulesScroll->setWidget(ruleRowsWidget_);
-    rulesCardLayout->addWidget(rulesScroll);
 
-    // Collapsible Add rule bar above the rule list (own title so AT-SPI helpers can scope Add cleanly).
-    addRuleToggleBtn_ = new QPushButton(tr("Add rule"), pkgPage);
+    auto* rightContent = new QWidget(rulesScroll);
+    auto* rightContentLayout = new QVBoxLayout(rightContent);
+    rightContentLayout->setContentsMargins(2, 0, 2, 0);
+    rightContentLayout->setSpacing(8);
+
+    auto* sectionHeaderRow = new QHBoxLayout;
+    sectionHeaderRow->setSpacing(10);
+    rulesCountTitleLabel_ = new QLabel(rightContent);
+    rulesCountTitleLabel_->setProperty("sectionTitle", true);
+    sectionHeaderRow->addWidget(rulesCountTitleLabel_, 1);
+    rulesStatusLabel_ = new QLabel(rightContent);
+    rulesStatusLabel_->setProperty("hint", true);
+    rulesStatusLabel_->setWordWrap(true);
+    rulesStatusLabel_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    sectionHeaderRow->addWidget(rulesStatusLabel_, 1);
+    rightContentLayout->addLayout(sectionHeaderRow);
+
+    addRuleToggleBtn_ = new QPushButton(rightContent);
     addRuleToggleBtn_->setObjectName(QStringLiteral("addRuleToggleBtn"));
+    addRuleToggleBtn_->setProperty("addToggle", true);
     addRuleToggleBtn_->setAccessibleName(tr("Add rule"));
-    addRuleToggleBtn_->setFlat(true);
-    rightDetail->addWidget(addRuleToggleBtn_);
+    rightContentLayout->addWidget(addRuleToggleBtn_);
 
-    addCard_ = new QGroupBox(tr("Add rule"), pkgPage);
+    addCard_ = new QGroupBox(tr("Add rule"), rightContent);
     addCard_->setObjectName(QStringLiteral("addRuleCard"));
     auto* addCardLayout = new QVBoxLayout(addCard_);
+    addCardLayout->setContentsMargins(0, 0, 0, 0);
+    addCardLayout->setSpacing(8);
+
+    addToLabel_ = new QLabel(addCard_);
+    addToLabel_->setProperty("hint", true);
+    addCardLayout->addWidget(addToLabel_);
+
     auto* typeRow = new QHBoxLayout;
-    addRuleTypeKeyword_ = new QRadioButton(tr("Keyword"), addCard_);
+    typeRow->setSpacing(16);
+    addRuleTypeKeyword_ = new AgentRadioButton(tr("Keyword"), addCard_);
     addRuleTypeKeyword_->setObjectName(QStringLiteral("addRuleTypeKeyword"));
     addRuleTypeKeyword_->setChecked(true);
-    addRuleTypeRegex_ = new QRadioButton(tr("Regex"), addCard_);
+    addRuleTypeRegex_ = new AgentRadioButton(tr("Regex"), addCard_);
     addRuleTypeRegex_->setObjectName(QStringLiteral("addRuleTypeRegex"));
     typeRow->addWidget(addRuleTypeKeyword_);
     typeRow->addWidget(addRuleTypeRegex_);
-    addToLabel_ = new QLabel(addCard_);
-    addToLabel_->setProperty("hint", true);
-    typeRow->addWidget(addToLabel_, 1);
+    typeRow->addStretch();
     addCardLayout->addLayout(typeRow);
 
     auto* valRow = new QHBoxLayout;
+    valRow->setSpacing(8);
     newRuleValueBox_ = new QLineEdit(addCard_);
     newRuleValueBox_->setAccessibleName(tr("New rule value"));
     newRuleValueBox_->setObjectName(QStringLiteral("newRuleValueBox"));
     newRuleNameBox_ = new QLineEdit(addCard_);
     newRuleNameBox_->setAccessibleName(tr("Rule name (optional)"));
     newRuleNameBox_->setObjectName(QStringLiteral("newRuleNameBox"));
-    valRow->addWidget(newRuleValueBox_, 2);
-    valRow->addWidget(newRuleNameBox_, 1);
+    newRuleNameBox_->setFixedWidth(170);
+    valRow->addWidget(newRuleValueBox_, 1);
+    valRow->addWidget(newRuleNameBox_, 0);
     addCardLayout->addLayout(valRow);
 
     auto* optRow = new QHBoxLayout;
+    optRow->setSpacing(16);
     newRuleCaseCheck_ = new QCheckBox(tr("Case sensitive"), addCard_);
     newRuleCaseCheck_->setObjectName(QStringLiteral("newRuleCaseCheck"));
     newRuleWholeWordCheck_ = new QCheckBox(tr("Whole word"), addCard_);
@@ -367,15 +500,25 @@ void MainWindow::buildRulesPage() {
     optRow->addWidget(addRuleBtn_);
     addCardLayout->addLayout(optRow);
     addCard_->setVisible(false);
-    rightDetail->addWidget(addCard_);
-    rightDetail->addWidget(rulesCard, 1);
+    rightContentLayout->addWidget(addCard_);
 
-    rulesStatusLabel_ = new QLabel(pkgPage);
-    rulesStatusLabel_->setWordWrap(true);
-    rightDetail->addWidget(rulesStatusLabel_);
-    pkgSplit->addLayout(rightDetail, 1);
-    pkgOuter->addWidget(detailCard);
-    pkgOuter->addLayout(pkgSplit, 1);
+    auto* rulesCard = new QGroupBox(QString(), rightContent);
+    rulesCard->setProperty("plainContainer", true);
+    rulesCard->setObjectName(QStringLiteral("packageRulesCard"));
+    rulesCard->setAccessibleName(tr("Package rules"));
+    auto* rulesCardLayout = new QVBoxLayout(rulesCard);
+    rulesCardLayout->setContentsMargins(0, 0, 0, 0);
+    ruleRowsWidget_ = new QWidget(rulesCard);
+    ruleRowsLayout_ = new QVBoxLayout(ruleRowsWidget_);
+    ruleRowsLayout_->setContentsMargins(0, 0, 0, 0);
+    ruleRowsLayout_->setSpacing(0);
+    rulesCardLayout->addWidget(ruleRowsWidget_);
+    rightContentLayout->addWidget(rulesCard, 1);
+
+    rulesScroll->setWidget(rightContent);
+    bodyRow->addWidget(rulesScroll, 1);
+
+    pkgOuter->addLayout(bodyRow, 1);
     rulesSubStack_->addWidget(pkgPage);
 
     // ---- Allowlist sub-page ----
@@ -397,9 +540,9 @@ void MainWindow::buildRulesPage() {
     allowAddCard->setObjectName(QStringLiteral("allowAddCard"));
     auto* allowAddLayout = new QVBoxLayout(allowAddCard);
     auto* allowTypeRow = new QHBoxLayout;
-    allowTypeKeyword_ = new QRadioButton(tr("Keyword"), allowAddCard);
+    allowTypeKeyword_ = new AgentRadioButton(tr("Keyword"), allowAddCard);
     allowTypeKeyword_->setChecked(true);
-    allowTypeRegex_ = new QRadioButton(tr("Regex"), allowAddCard);
+    allowTypeRegex_ = new AgentRadioButton(tr("Regex"), allowAddCard);
     allowTypeRow->addWidget(allowTypeKeyword_);
     allowTypeRow->addWidget(allowTypeRegex_);
     allowTypeRow->addStretch();
@@ -446,22 +589,14 @@ void MainWindow::buildRulesPage() {
 
     pageLayout->addWidget(rulesSubStack_, 1);
 
-    // Wiring.
-
-
-    connect(packageSearchBox_, &QLineEdit::textChanged, this, [this] { renderPackageList(); });
-    connect(packageList_, &QListWidget::currentItemChanged, this, [this](QListWidgetItem* cur, QListWidgetItem*) {
-        if (rulesLoading_ || !cur) return;
-        std::string id = cur->data(Qt::UserRole).toString().toStdString();
-        if (!id.empty() && id != selectedPackageId_) loadPackageDetail(id);
+    connect(packageSearchBox_, &QLineEdit::textChanged, this, [this] {
+        if (rulesLoading_) return;
+        renderPackageList();
+        if (!selectedPackageId_.empty()) renderRuleRows();
     });
-    connect(disabledGroupBtn_, &QPushButton::clicked, this, &MainWindow::onToggleDisabledPackagesGroup);
-    connect(pkgEnableCheck_, &QCheckBox::toggled, this, &MainWindow::onTogglePackageForProfile);
     connect(renamePackageBtn_, &QPushButton::clicked, this, &MainWindow::onRenamePackage);
     connect(duplicatePackageBtn_, &QPushButton::clicked, this, &MainWindow::onDuplicatePackage);
     connect(deletePackageBtn_, &QPushButton::clicked, this, &MainWindow::onDeletePackage);
-    connect(pkgUpBtn_, &QPushButton::clicked, this, [this] { onMoveSelectedPackage(-1); });
-    connect(pkgDownBtn_, &QPushButton::clicked, this, [this] { onMoveSelectedPackage(1); });
     connect(addRuleTypeKeyword_, &QRadioButton::toggled, this, [this](bool on) { if (on) updateAddRuleFormForType(); });
     connect(addRuleTypeRegex_, &QRadioButton::toggled, this, [this](bool on) { if (on) updateAddRuleFormForType(); });
     connect(addRuleBtn_, &QPushButton::clicked, this, &MainWindow::onAddRuleFromForm);
@@ -501,56 +636,52 @@ void MainWindow::retranslateRulesUi() {
     exportPackageBtn_->setText(tr("Export"));
     exportPackageBtn_->setToolTip(tr("Export..."));
     exportPackageBtn_->setAccessibleName(tr("Export..."));
-    disabledGroupBtn_->setText(QStringLiteral("%1 %2 (%3)")
-        .arg(disabledPackagesExpanded_ ? QString::fromUtf8("▼") : collapsedDisclosure(layoutDirection()).trimmed())
-        .arg(tr("Disabled packages"))
-        .arg([&] {
-            int n = 0;
-            for (const auto& m : packagesOverview_) if (!m.value("enabledForProfile", false)) ++n;
-            return n;
-        }()));
     renamePackageBtn_->setText(tr("Rename"));
     duplicatePackageBtn_->setText(tr("Duplicate as custom"));
     deletePackageBtn_->setText(tr("Delete package"));
-    pkgUpBtn_->setText(tr("Move up"));
-    pkgDownBtn_->setText(tr("Move down"));
     addRuleTypeKeyword_->setText(tr("Keyword"));
     addRuleTypeRegex_->setText(tr("Regex"));
     newRuleWholeWordCheck_->setText(tr("Whole word"));
     addRuleBtn_->setText(tr("Add"));
-    pkgEnableCheck_->setText(tr("Enabled for this profile"));
+    pkgDescBox_->setPlaceholderText(tr("Description (optional)"));
+    pkgDescBox_->setAccessibleName(tr("Package description"));
     allowMasterCheck_->setText(tr("Enable allowlist for this profile"));
     allowTypeKeyword_->setText(tr("Keyword"));
     allowTypeRegex_->setText(tr("Regex"));
     allowNewWholeCheck_->setText(tr("Whole word"));
     allowNewCaseCheck_->setText(tr("Case sensitive"));
     allowAddBtn_->setText(tr("Add"));
+    if (packageSearchBox_) {
+        packageSearchBox_->setPlaceholderText(tr("Search packages or rules"));
+        packageSearchBox_->setAccessibleName(tr("Search packages"));
+    }
     if (testRunBtn_) {
         testRunBtn_->setText(tr("Run test"));
         testRunBtn_->setAccessibleName(tr("Run test"));
     }
+    if (testCopyBtn_) {
+        testCopyBtn_->setText(tr("Copy"));
+        testCopyBtn_->setAccessibleName(tr("Copy"));
+    }
     if (testClearBtn_) testClearBtn_->setText(tr("Clear"));
-    if (testInputEdit_)
+    if (testInputEdit_) {
         testInputEdit_->setPlaceholderText(tr("Paste sample text here to preview redactions and allowlist matches..."));
+        testInputEdit_->setAccessibleName(tr("Test input text"));
+        testOutputEdit_->setAccessibleName(tr("Test output text"));
+    }
     if (testModeRulesBtn_) testModeRulesBtn_->setText(tr("Rules only"));
     if (testModeModelBtn_) testModeModelBtn_->setText(tr("Model only"));
     if (testModeAllBtn_) testModeAllBtn_->setText(tr("Rules + Model"));
     if (addRuleToggleBtn_) {
         addRuleToggleBtn_->setAccessibleName(tr("Add rule"));
-        addRuleToggleBtn_->setStyleSheet(QStringLiteral("text-align: %1; font-weight: bold;")
-            .arg(layoutDirection() == Qt::RightToLeft ? QStringLiteral("right") : QStringLiteral("left")));
         addRuleToggleBtn_->setText((addRuleExpanded_ ? QString::fromUtf8("▼  ") : collapsedDisclosure(layoutDirection())) + tr("Add rule"));
     }
-    auto setBoxTitle = [this](const char* obj, const QString& title) {
-        if (auto* g = findChild<QGroupBox*>(QString::fromLatin1(obj))) g->setTitle(title);
-    };
-    setBoxTitle("packageListCard", tr("Packages"));
-    setBoxTitle("packageRulesCard", tr("Package rules"));
-    setBoxTitle("addRuleCard", tr("Add rule"));
-    setBoxTitle("allowAddCard", tr("Add to allowlist"));
-    setBoxTitle("allowListCard", tr("Allowlist entries"));
-    setBoxTitle("testRulesCard", tr("Test rules"));
-    if (auto* d = findChild<QGroupBox*>(QStringLiteral("packageDetailsCard"))) d->setTitle(tr("Package details"));
+    if (auto* g = findChild<QGroupBox*>(QStringLiteral("addRuleCard"))) g->setTitle(tr("Add rule"));
+    if (auto* d = findChild<QGroupBox*>(QStringLiteral("packageDetailsCard"))) d->setAccessibleName(tr("Package details"));
+    if (auto* p = findChild<QGroupBox*>(QStringLiteral("packageRulesCard"))) p->setAccessibleName(tr("Package rules"));
+    if (auto* l = findChild<QGroupBox*>(QStringLiteral("packageListCard"))) l->setAccessibleName(tr("Packages"));
+    if (auto* g = findChild<QGroupBox*>(QStringLiteral("allowAddCard"))) g->setTitle(tr("Add to allowlist"));
+    if (auto* g = findChild<QGroupBox*>(QStringLiteral("allowListCard"))) g->setTitle(tr("Allowlist entries"));
     updateAddRuleFormForType();
     updateAllowAddFormForType();
     updateTestModeUi();
@@ -560,10 +691,10 @@ void MainWindow::updateQuickStartUi(bool expanded, bool persist) {
     quickStartExpanded_ = expanded;
     if (quickStartBody_) quickStartBody_->setVisible(expanded);
     if (quickStartToggleBtn_) {
-        quickStartToggleBtn_->setStyleSheet(QStringLiteral("text-align: %1; font-weight: bold;")
-            .arg(layoutDirection() == Qt::RightToLeft ? QStringLiteral("right") : QStringLiteral("left")));
-        quickStartToggleBtn_->setText((expanded ? QString::fromUtf8("▼  ") : collapsedDisclosure(layoutDirection())) + tr("How to use Agent Redactor"));
+        quickStartToggleBtn_->setText(expanded ? QString::fromUtf8("▼") : collapsedDisclosure(layoutDirection()).trimmed());
+        quickStartToggleBtn_->setAccessibleName(tr("How to use Agent Redactor"));
     }
+    if (quickStartTitleLabel_) quickStartTitleLabel_->setText(tr("How to use Agent Redactor"));
     if (persist && !uiSettingsGuard_) {
         json out;
         appState_->client().PutJson(L"/settings/ui", json{{"quickstart_expanded", expanded}}, out);
@@ -574,10 +705,12 @@ void MainWindow::showRulesSubTab(int index) {
     rulesSubTab_ = index;
     if (!rulesSubStack_) return;
     rulesSubStack_->setCurrentIndex(index);
-    rulesPackagesSubBtn_->setStyleSheet(index == 0
-        ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }") : QString());
-    rulesAllowlistSubBtn_->setStyleSheet(index == 1
-        ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }") : QString());
+    for (auto* b : {rulesPackagesSubBtn_, rulesAllowlistSubBtn_}) {
+        const bool sel = (b == rulesPackagesSubBtn_) ? (index == 0) : (index == 1);
+        b->setProperty("sel", sel);
+        b->style()->unpolish(b);
+        b->style()->polish(b);
+    }
     if (index == 0 && !isRulesRowEditing()) loadPackagesOverview(true);
     if (index == 1) loadAllowlist();
 }
@@ -585,58 +718,86 @@ void MainWindow::showRulesSubTab(int index) {
 QWidget* MainWindow::buildTestPage() {
     auto* testPage = new QWidget(mainTabsStack_);
     auto* outer = new QVBoxLayout(testPage);
-    outer->setContentsMargins(16, 14, 16, 14);
-    outer->setSpacing(10);
+    outer->setContentsMargins(22, 16, 22, 16);
+    outer->setSpacing(0);
+
+    // Windows PanelTest: one card containing mode buttons, input, buttons, output, summary.
+    auto* testBox = new QGroupBox(QString(), testPage);
+    testBox->setProperty("card", true);
+    testBox->setObjectName(QStringLiteral("testRulesCard"));
+    testBox->setAccessibleName(tr("Test rules"));
+    auto* testBodyLayout = new QVBoxLayout(testBox);
+    testBodyLayout->setContentsMargins(0, 0, 0, 0);
+    testBodyLayout->setSpacing(0);
 
     auto* modeRow = new QHBoxLayout;
-    testModeRulesBtn_ = new QPushButton(tr("Rules only"), testPage);
+    modeRow->setSpacing(8);
+    modeRow->setContentsMargins(0, 0, 0, 4);
+    testModeRulesBtn_ = new QPushButton(tr("Rules only"), testBox);
     testModeRulesBtn_->setObjectName(QStringLiteral("testModeRulesBtn"));
-    testModeModelBtn_ = new QPushButton(tr("Model only"), testPage);
+    testModeModelBtn_ = new QPushButton(tr("Model only"), testBox);
     testModeModelBtn_->setObjectName(QStringLiteral("testModeModelBtn"));
-    testModeAllBtn_ = new QPushButton(tr("Rules + Model"), testPage);
+    testModeAllBtn_ = new QPushButton(tr("Rules + Model"), testBox);
     testModeAllBtn_->setObjectName(QStringLiteral("testModeAllBtn"));
-    modeRow->addWidget(testModeRulesBtn_);
-    modeRow->addWidget(testModeModelBtn_);
-    modeRow->addWidget(testModeAllBtn_);
-    modeRow->addStretch(1);
-    testScopeLabel_ = new QLabel(testPage);
+    for (auto* b : {testModeRulesBtn_, testModeModelBtn_, testModeAllBtn_}) {
+        b->setProperty("topTab", true);
+        b->setProperty("sel", false);
+        modeRow->addWidget(b, 0);
+    }
+    testScopeLabel_ = new QLabel(testBox);
     testScopeLabel_->setObjectName(QStringLiteral("testScopeLabel"));
-    modeRow->addWidget(testScopeLabel_);
-    outer->addLayout(modeRow);
+    testScopeLabel_->setProperty("hint", true);
+    modeRow->addSpacing(8);
+    modeRow->addWidget(testScopeLabel_, 1);
+    testBodyLayout->addLayout(modeRow);
 
-    auto* testBox = new QGroupBox(tr("Test rules"), testPage);
-    testBox->setObjectName(QStringLiteral("testRulesCard"));
-    auto* testBodyLayout = new QVBoxLayout(testBox);
     testInputEdit_ = new QPlainTextEdit(testBox);
     testInputEdit_->setObjectName(QStringLiteral("testInputBox"));
     testInputEdit_->setAccessibleName(tr("Test input text"));
-    testInputEdit_->setMinimumHeight(100);
-    testInputEdit_->setMaximumHeight(220);
-    QFont testMono = testInputEdit_->font();
-    testMono.setFamily(QStringLiteral("monospace"));
+    testInputEdit_->setMinimumHeight(80);
+    testInputEdit_->setMaximumHeight(170);
+    testInputEdit_->setLineWrapMode(QPlainTextEdit::WidgetWidth);
+    QFont testMono = rowFont();
     testInputEdit_->setFont(testMono);
-    testBodyLayout->addWidget(testInputEdit_);
+    testBodyLayout->addWidget(testInputEdit_, 0);
+
     auto* testBtnRow = new QHBoxLayout;
-    testBtnRow->addStretch(1);
+    testBtnRow->setSpacing(12);
+    testBtnRow->setContentsMargins(0, 6, 0, 6);
     testRunBtn_ = new QPushButton(tr("Run test"), testBox);
     testRunBtn_->setObjectName(QStringLiteral("testRunBtn"));
     testRunBtn_->setProperty("accent", true);
-    testBtnRow->addWidget(testRunBtn_);
+    testCopyBtn_ = new QPushButton(tr("Copy"), testBox);
+    testCopyBtn_->setObjectName(QStringLiteral("testCopyBtn"));
     testClearBtn_ = new QPushButton(tr("Clear"), testBox);
     testClearBtn_->setObjectName(QStringLiteral("testClearBtn"));
-    testBtnRow->addWidget(testClearBtn_);
+    testBtnRow->addWidget(testRunBtn_, 0);
+    testBtnRow->addWidget(testCopyBtn_, 0);
+    testBtnRow->addWidget(testClearBtn_, 0);
+    testBtnRow->addStretch(1);
     testBodyLayout->addLayout(testBtnRow);
+
     testOutputEdit_ = new QPlainTextEdit(testBox);
     testOutputEdit_->setReadOnly(true);
     testOutputEdit_->setObjectName(QStringLiteral("testOutputBox"));
     testOutputEdit_->setAccessibleName(tr("Test output text"));
-    testOutputEdit_->setMinimumHeight(120);
+    testOutputEdit_->setMinimumHeight(100);
+    testOutputEdit_->setLineWrapMode(QPlainTextEdit::WidgetWidth);
     testOutputEdit_->setFont(testMono);
     testBodyLayout->addWidget(testOutputEdit_, 1);
-    testSummaryLabel_ = new QLabel(testBox);
+
+    auto* summaryScroll = new QScrollArea(testBox);
+    summaryScroll->setObjectName(QStringLiteral("testSummaryScroll"));
+    summaryScroll->setWidgetResizable(true);
+    summaryScroll->setMaximumHeight(170);
+    summaryScroll->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    summaryScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    testSummaryLabel_ = new QLabel(summaryScroll);
     testSummaryLabel_->setWordWrap(true);
     testSummaryLabel_->setObjectName(QStringLiteral("testSummaryLabel"));
-    testBodyLayout->addWidget(testSummaryLabel_);
+    summaryScroll->setWidget(testSummaryLabel_);
+    testBodyLayout->addWidget(summaryScroll, 0);
+
     outer->addWidget(testBox, 1);
 
     auto clearTestResults = [this] {
@@ -650,6 +811,10 @@ QWidget* MainWindow::buildTestPage() {
         if (testInputEdit_) testInputEdit_->clear();
         clearTestResults();
     });
+    connect(testCopyBtn_, &QPushButton::clicked, this, [this] {
+        if (QClipboard* cb = QGuiApplication::clipboard())
+            cb->setText(testOutputEdit_ ? testOutputEdit_->toPlainText() : QString());
+    });
     connect(testRunBtn_, &QPushButton::clicked, this, &MainWindow::onRunTestRules);
 
     retranslateRulesUi();
@@ -658,14 +823,15 @@ QWidget* MainWindow::buildTestPage() {
 
 void MainWindow::updateTestModeUi() {
     if (!testModeRulesBtn_) return;
-    auto style = [](QPushButton* b, bool sel) {
-        b->setStyleSheet(sel
-            ? QStringLiteral("QPushButton { font-weight: bold; background-color: palette(highlight); color: palette(highlighted-text); }")
-            : QString());
-    };
-    style(testModeRulesBtn_, testMode_ == 0);
-    style(testModeModelBtn_, testMode_ == 1);
-    style(testModeAllBtn_, testMode_ == 2);
+    for (auto* b : {testModeRulesBtn_, testModeModelBtn_, testModeAllBtn_}) {
+        int idx = (b == testModeRulesBtn_) ? 0 : (b == testModeModelBtn_ ? 1 : 2);
+        const bool sel = (testMode_ == idx);
+        if (b->property("sel").toBool() != sel) {
+            b->setProperty("sel", sel);
+            b->style()->unpolish(b);
+            b->style()->polish(b);
+        }
+    }
     if (testScopeLabel_) {
         QString alias = (profileList_ && profileList_->currentItem()) ? profileList_->currentItem()->text() : selectedProfileId();
         testScopeLabel_->setText(tr("Testing profile: %1").arg(alias));
@@ -675,14 +841,17 @@ void MainWindow::updateTestModeUi() {
 bool MainWindow::isRulesRowEditing() const {
     if (!rulesPage_) return false;
     QWidget* fw = QApplication::focusWidget();
-    auto* edit = qobject_cast<QLineEdit*>(fw);
-    return edit && !edit->isReadOnly() && rulesPage_->isAncestorOf(edit);
+    if (auto* edit = qobject_cast<QLineEdit*>(fw))
+        return !edit->isReadOnly() && rulesPage_->isAncestorOf(edit);
+    if (auto* edit = qobject_cast<QPlainTextEdit*>(fw))
+        return !edit->isReadOnly() && rulesPage_->isAncestorOf(edit);
+    return false;
 }
 
 void MainWindow::onToggleDisabledPackagesGroup() {
     disabledPackagesExpanded_ = !disabledPackagesExpanded_;
-    retranslateRulesUi();
     renderPackageList();
+    retranslateRulesUi();
     json out;
     appState_->client().PutJson(L"/settings/ui", json{{"disabled_packages_expanded", disabledPackagesExpanded_}}, out);
 }
@@ -707,36 +876,140 @@ void MainWindow::loadPackagesOverview(bool preserveSelection) {
         }
         if (!found && !packagesOverview_.empty()) selectedPackageId_ = packagesOverview_[0].value("id", std::string());
     }
+    if (selectedPackageId_ != prevId) addRuleExpanded_ = false;
     renderPackageList();
     if (!selectedPackageId_.empty()) loadPackageDetail(selectedPackageId_);
     retranslateRulesUi();
 }
 
 void MainWindow::renderPackageList() {
-    if (!packageList_) return;
+    if (!packageListLayout_ || !packageListRowsWidget_) return;
     const QString filter = packageSearchBox_ ? packageSearchBox_->text().trimmed().toLower() : QString();
     rulesLoading_ = true;
-    packageList_->clear();
-    int selectRow = -1;
-    std::vector<json> ordered;
+    clearLayoutWidgets(packageListLayout_);
+    disabledGroupBtn_ = nullptr;
+
+    int enabledCount = 0, disabledCount = 0;
     for (const auto& m : packagesOverview_) {
-        if (m.value("enabledForProfile", false)) ordered.push_back(m);
+        if (m.value("enabledForProfile", false)) ++enabledCount; else ++disabledCount;
     }
+
+    auto matchesFilter = [&](const json& m) {
+        if (filter.isEmpty()) return true;
+        return packageDisplayName(m).toLower().contains(filter) ||
+            packageDescriptionText(m).toLower().contains(filter);
+    };
+
+    auto makeRow = [&](const json& m) {
+        const std::string pkgId = m.value("id", std::string());
+        const QString name = packageDisplayName(m);
+        const bool isEnabled = m.value("enabledForProfile", false);
+        const bool isSelected = (pkgId == selectedPackageId_);
+        const bool builtin = m.value("builtin", false);
+
+        auto* rowWidget = new PackageRowFrame(packageListRowsWidget_);
+        rowWidget->setObjectName(QStringLiteral("PkgRow_") + qUtf8(pkgId));
+        rowWidget->setProperty("pkgRowCard", true);
+        rowWidget->setProperty("selected", isSelected);
+        rowWidget->setAccessibleName(name);
+        rowWidget->setToolTip(name);
+        auto* rowHBox = new QHBoxLayout(rowWidget);
+        rowHBox->setContentsMargins(6, 6, 4, 6);
+        rowHBox->setSpacing(6);
+
+        auto* enableCb = new QCheckBox(rowWidget);
+        enableCb->setChecked(isEnabled);
+        enableCb->setAccessibleName(tr("Enable package") + QStringLiteral(": ") + name);
+        enableCb->setToolTip(tr("Enable package") + QStringLiteral(": ") + name);
+        enableCb->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+        enableCb->setCursor(Qt::ArrowCursor);
+        connect(enableCb, &QCheckBox::toggled, this, [this, pkgId](bool on) {
+            if (rulesLoading_) return;
+            onTogglePackageForProfile(pkgId, on);
+        });
+        rowHBox->addWidget(enableCb, 0, Qt::AlignVCenter);
+
+        auto* textCol = new QWidget(rowWidget);
+        auto* textLayout = new QVBoxLayout(textCol);
+        textLayout->setContentsMargins(0, 0, 0, 0);
+        textLayout->setSpacing(2);
+
+        auto* titleLbl = new QLabel(name, textCol);
+        QFont nf = titleLbl->font();
+        nf.setWeight(QFont::DemiBold);
+        titleLbl->setFont(nf);
+        titleLbl->setWordWrap(true);
+        titleLbl->setAttribute(Qt::WA_TransparentForMouseEvents);
+        titleLbl->setFocusPolicy(Qt::NoFocus);
+        textLayout->addWidget(titleLbl);
+
+        const QString badges = builtin ? tr("Built-in") : tr("Custom");
+        auto* subLbl = new QLabel(tr("Used by %1 profiles").arg(m.value("enabledProfileCount", 0)) + QStringLiteral("  |  ") + badges, textCol);
+        subLbl->setProperty("pkgSub", true);
+        subLbl->setWordWrap(true);
+        subLbl->setAttribute(Qt::WA_TransparentForMouseEvents);
+        subLbl->setFocusPolicy(Qt::NoFocus);
+        textLayout->addWidget(subLbl);
+        rowHBox->addWidget(textCol, 1);
+
+        auto* arrows = new QVBoxLayout;
+        arrows->setSpacing(2);
+        arrows->setContentsMargins(0, 0, 0, 0);
+        auto* upBtn = new QPushButton(QString::fromUtf8("\u25B2"), rowWidget);
+        auto* downBtn = new QPushButton(QString::fromUtf8("\u25BC"), rowWidget);
+        for (auto* ab : {upBtn, downBtn}) {
+            ab->setProperty("pkgArrow", true);
+            ab->setFixedSize(24, 18);
+            ab->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+            ab->setCursor(Qt::ArrowCursor);
+        }
+        upBtn->setAccessibleName(tr("Move up"));
+        upBtn->setToolTip(tr("Move up"));
+        downBtn->setAccessibleName(tr("Move down"));
+        downBtn->setToolTip(tr("Move down"));
+        connect(upBtn, &QPushButton::clicked, this, [this, pkgId] { movePackage(pkgId, -1); });
+        connect(downBtn, &QPushButton::clicked, this, [this, pkgId] { movePackage(pkgId, 1); });
+        arrows->addWidget(upBtn, 0, Qt::AlignTop);
+        arrows->addWidget(downBtn, 0, Qt::AlignTop);
+        arrows->addStretch(1);
+        rowHBox->addLayout(arrows, 0);
+
+        rowWidget->onActivate = [this, pkgId](void) {
+            if (pkgId == selectedPackageId_ && packageDetailMeta_.value("id", std::string()) == pkgId) return;
+            addRuleExpanded_ = false;
+            selectedPackageId_ = pkgId;
+            loadPackageDetail(pkgId);
+        };
+        return rowWidget;
+    };
+
+    auto* headerLbl = new QLabel(tr("Enabled (%1)").arg(enabledCount), packageListRowsWidget_);
+    headerLbl->setProperty("colHeader", true);
+    packageListLayout_->addWidget(headerLbl);
+
+    for (const auto& m : packagesOverview_) {
+        if (!m.value("enabledForProfile", false) || !matchesFilter(m)) continue;
+        packageListLayout_->addWidget(makeRow(m));
+    }
+
+    disabledGroupBtn_ = new QPushButton(
+        (disabledPackagesExpanded_ ? QString::fromUtf8("▼  ") : collapsedDisclosure(layoutDirection()))
+            + tr("Disabled packages") + QStringLiteral(" (") + QString::number(disabledCount) + QStringLiteral(")"),
+        packageListRowsWidget_);
+    disabledGroupBtn_->setObjectName(QStringLiteral("disabledPackagesGroupBtn"));
+    disabledGroupBtn_->setProperty("groupHeader", true);
+    disabledGroupBtn_->setAccessibleName(tr("Disabled packages"));
+    disabledGroupBtn_->setFlat(true);
+    connect(disabledGroupBtn_, &QPushButton::clicked, this, &MainWindow::onToggleDisabledPackagesGroup);
+    packageListLayout_->addWidget(disabledGroupBtn_);
+
     if (disabledPackagesExpanded_) {
         for (const auto& m : packagesOverview_) {
-            if (!m.value("enabledForProfile", false)) ordered.push_back(m);
+            if (m.value("enabledForProfile", false) || !matchesFilter(m)) continue;
+            packageListLayout_->addWidget(makeRow(m));
         }
     }
-    for (const auto& m : ordered) {
-        const QString name = packageDisplayName(m);
-        if (!filter.isEmpty() && !name.toLower().contains(filter)) continue;
-        auto* item = new QListWidgetItem(name, packageList_);
-        item->setToolTip(name);
-        item->setData(Qt::UserRole, qUtf8(m.value("id", std::string())));
-        const std::string pid = m.value("id", std::string());
-        if (pid == selectedPackageId_) selectRow = packageList_->count() - 1;
-    }
-    if (selectRow >= 0) packageList_->setCurrentRow(selectRow);
+    packageListLayout_->addStretch(1);
     rulesLoading_ = false;
 }
 
@@ -749,15 +1022,9 @@ void MainWindow::loadPackageDetail(const std::string& pkgId) {
     packageDetailMeta_ = detail.value("package", json::object());
     packageDetailRules_ = detail.value("rules", json::array());
     const bool builtinDetail = packageDetailMeta_.value("builtin", false);
-    if (builtinDetail) addRuleExpanded_ = false;
-    else if (packageChanged) addRuleExpanded_ = packageDetailRules_.empty();
-    if (addRuleToggleBtn_) addRuleToggleBtn_->setVisible(!builtinDetail);
-    if (addCard_) addCard_->setVisible(!builtinDetail && addRuleExpanded_);
+    if (builtinDetail || packageChanged) addRuleExpanded_ = false;
     renderPackageList();
     renderRuleRows();
-    if (addRuleToggleBtn_) {
-        addRuleToggleBtn_->setText((addRuleExpanded_ ? QString::fromUtf8("▼  ") : collapsedDisclosure(layoutDirection())) + tr("Add rule"));
-    }
 }
 
 void MainWindow::renderRuleRows() {
@@ -767,38 +1034,58 @@ void MainWindow::renderRuleRows() {
     const std::string pkgId = selectedPackageId_;
 
     pkgTitleLabel_->setText(packageDisplayName(packageDetailMeta_));
-    pkgMetaLabel_->setText(tr("Used by %1 profile(s) | %2 | %3 rule(s)")
-        .arg(packageDetailMeta_.value("enabledProfileCount", 0))
-        .arg(builtin ? tr("Built-in") : tr("Custom"))
-        .arg(packageDetailMeta_.value("ruleCount", 0)));
+    pkgMetaLabel_->setText(
+        tr("Used by %1 profiles").arg(packageDetailMeta_.value("enabledProfileCount", 0))
+        + QStringLiteral("  |  ") + (builtin ? tr("Built-in") : tr("Custom"))
+        + QStringLiteral("  |  ")
+        + tr("%1 rules").arg(packageDetailMeta_.value("ruleCount", packageDetailRules_.size())));
     const QString descText = packageDescriptionText(packageDetailMeta_);
-    pkgDescLabel_->setText(descText);
-    pkgDescLabel_->setVisible(!descText.isEmpty());
-    addToLabel_->setText(tr("Adding to: %1").arg(packageDisplayName(packageDetailMeta_)));
+    {
+        QSignalBlocker b(pkgDescBox_);
+        pkgDescBox_->setText(descText);
+    }
+    pkgDescBox_->setReadOnly(builtin);
+    pkgDescBox_->setProperty("borderless", builtin);
+    pkgDescBox_->style()->unpolish(pkgDescBox_);
+    pkgDescBox_->style()->polish(pkgDescBox_);
+    addToLabel_->setText(tr("Add to package: %1").arg(packageDisplayName(packageDetailMeta_)));
     addToLabel_->setVisible(!builtin);
-    if (addRuleToggleBtn_) addRuleToggleBtn_->setVisible(!builtin);
+    if (addRuleToggleBtn_) {
+        addRuleToggleBtn_->setVisible(!builtin);
+        addRuleToggleBtn_->setText((addRuleExpanded_ ? QString::fromUtf8("▼  ") : collapsedDisclosure(layoutDirection())) + tr("Add rule"));
+    }
     if (addCard_) addCard_->setVisible(!builtin && addRuleExpanded_);
 
-    {
-        QSignalBlocker b(pkgEnableCheck_);
-        pkgEnableCheck_->setChecked(packageDetailMeta_.value("enabledForProfile", false));
-    }
-    renamePackageBtn_->setEnabled(!builtin);
-    deletePackageBtn_->setEnabled(true);
+    renamePackageBtn_->setVisible(!builtin);
+    duplicatePackageBtn_->setVisible(builtin);
+    deletePackageBtn_->setVisible(true);
+    if (rulesCountTitleLabel_)
+        rulesCountTitleLabel_->setText(tr("%1 rules").arg(packageDetailRules_.size()));
+
+    const QString searchQ = packageSearchBox_ ? packageSearchBox_->text().trimmed().toLower() : QString();
 
     for (const auto& r : packageDetailRules_) {
         const bool isKw = r.value("type", std::string()) == "keyword";
         const std::string rid = r.value("id", std::string());
         const std::string pkgCopy = pkgId;
         const std::string ridCopy = rid;
+        const std::string val = r.value("value", std::string());
+        const QString nm = builtin ? ruleDisplayName(r) : qUtf8(r.value("name", std::string()));
+
+        if (!searchQ.isEmpty()) {
+            const QString hay = (nm + QLatin1Char(' ') + qUtf8(r.value("name", std::string())) + QLatin1Char(' ') + qUtf8(val)).toLower();
+            if (!hay.contains(searchQ)) continue;
+        }
+
         const bool baseEnabled = r.value("enabledForProfile", r.value("enabled", true));
 
         auto* rowWidget = new QWidget(ruleRowsWidget_);
         rowWidget->setAttribute(Qt::WA_StyledBackground, true);
-        rowWidget->setStyleSheet(QStringLiteral("background-color: transparent; border-bottom: 1px solid rgba(128, 128, 128, 90);"));
+        rowWidget->setStyleSheet(QStringLiteral("background-color: transparent; border-bottom: 1px solid rgba(128, 128, 128, 70);"));
         auto* colLayout = new QVBoxLayout(rowWidget);
-        colLayout->setContentsMargins(2, 6, 2, 6);
-        colLayout->setSpacing(6);
+        colLayout->setContentsMargins(2, 2, 2, 6);
+        colLayout->setSpacing(4);
+
         auto* topRow = new QHBoxLayout;
         topRow->setSpacing(8);
 
@@ -806,46 +1093,53 @@ void MainWindow::renderRuleRows() {
         enabled->setProperty("roleTag", QStringLiteral("enabled"));
         enabled->setChecked(baseEnabled);
         enabled->setAccessibleName(isKw ? tr("Enable keyword") : tr("Enable pattern"));
-        topRow->addWidget(enabled);
+        topRow->addWidget(enabled, 0, Qt::AlignVCenter);
+
+        auto* typeLabel = new QLabel(isKw ? tr("Keyword") : tr("Regex"), rowWidget);
+        typeLabel->setProperty("ruleType", true);
+        typeLabel->setProperty("roleTag", QStringLiteral("type"));
+        typeLabel->setMinimumWidth(54);
+        topRow->addWidget(typeLabel, 0, Qt::AlignVCenter);
 
         auto* nameBox = new QLineEdit(rowWidget);
-        nameBox->setText(builtin ? ruleDisplayName(r) : qUtf8(r.value("name", std::string())));
-        nameBox->setPlaceholderText(tr("Rule name (optional)"));
+        nameBox->setText(nm);
+        nameBox->setPlaceholderText(tr("Name (optional)"));
         nameBox->setAccessibleName(tr("Rule name"));
         nameBox->setProperty("roleTag", QStringLiteral("name"));
-        nameBox->setMinimumWidth(90);
+        nameBox->setMinimumWidth(80);
         nameBox->setReadOnly(builtin);
         topRow->addWidget(nameBox, 1);
 
-        auto* valueBox = new QLineEdit(rowWidget);
-        valueBox->setText(qUtf8(r.value("value", std::string())));
+        auto* valueBox = new RuleValueEdit(rowWidget);
+        valueBox->setPlainText(qUtf8(val));
         valueBox->setAccessibleName(isKw ? tr("Keyword text") : tr("Regex pattern"));
         valueBox->setProperty("roleTag", QStringLiteral("value"));
         valueBox->setReadOnly(builtin);
-        QFont f = valueBox->font();
-        f.setFamily(QStringLiteral("monospace"));
-        valueBox->setFont(f);
-        applyPatternBoxDirection(valueBox, !isKw);
+        if (!isKw) valueBox->setLayoutDirection(Qt::LeftToRight);
+        else valueBox->unsetLayoutDirection();
 
         if (!builtin) {
             if (isKw) {
                 auto* caseBtn = new QPushButton(r.value("case_sensitive", true) ? tr("Yes") : tr("No"), rowWidget);
                 caseBtn->setFixedWidth(64);
-                topRow->addWidget(caseBtn);
+                caseBtn->setToolTip(tr("Case sensitive"));
+                topRow->addWidget(caseBtn, 0, Qt::AlignVCenter);
                 connect(caseBtn, &QPushButton::clicked, this, [this, caseBtn, pkgCopy, ridCopy](void) {
                     bool next = caseBtn->text() != tr("Yes");
                     json out;
                     if (ruleApiPut(L"/packages/" + wpath(pkgCopy) + L"/rules/" + wpath(ridCopy),
                             json{{"case_sensitive", next}}, out)) {
                         caseBtn->setText(next ? tr("Yes") : tr("No"));
+                        for (auto& pr : packageDetailRules_) {
+                            if (pr.value("id", std::string()) == ridCopy) pr["case_sensitive"] = next;
+                        }
                     }
                 });
-            }
-            if (isKw) {
+
                 auto* ww = new QCheckBox(tr("Whole word"), rowWidget);
                 ww->setChecked(r.value("whole_word", false));
                 ww->setAccessibleName(tr("Keyword whole word"));
-                topRow->addWidget(ww);
+                topRow->addWidget(ww, 0, Qt::AlignVCenter);
                 connect(ww, &QCheckBox::toggled, this, [this, pkgCopy, ridCopy](bool on) {
                     if (rulesLoading_) return;
                     json out;
@@ -853,30 +1147,61 @@ void MainWindow::renderRuleRows() {
                 });
             } else {
                 auto* ic = new QCheckBox(tr("Ignore case"), rowWidget);
-                std::string v = r.value("value", std::string());
-                ic->setChecked(v.rfind("(?i)", 0) == 0);
+                std::string trimmed = val;
+                while (!trimmed.empty() && std::isspace(static_cast<unsigned char>(trimmed.front()))) trimmed.erase(trimmed.begin());
+                ic->setChecked(trimmed.rfind("(?i)", 0) == 0);
                 ic->setAccessibleName(tr("Regex ignore case"));
-                topRow->addWidget(ic);
+                topRow->addWidget(ic, 0, Qt::AlignVCenter);
                 connect(ic, &QCheckBox::toggled, this, [this, ic, valueBox, pkgCopy, ridCopy](bool on) {
                     if (rulesLoading_) return;
-                    std::string cur = valueBox->text().toStdString();
-                    std::string bare = cur.rfind("(?i)", 0) == 0 ? cur.substr(4) : cur;
-                    std::string nextPat = on ? std::string("(?i)") + bare : bare;
+                    QString cur = valueBox->toPlainText();
+                    int lead = 0;
+                    while (lead < cur.size() && cur.at(lead).isSpace()) ++lead;
+                    QString bare = (lead == 0 ? cur : cur.mid(lead));
+                    if (bare.startsWith(QStringLiteral("(?i)"))) bare = bare.mid(4);
+                    QString nextPat = on ? (QStringLiteral("(?i)") + bare) : bare;
                     json out;
                     if (ruleApiPut(L"/packages/" + wpath(pkgCopy) + L"/rules/" + wpath(ridCopy),
-                            json{{"value", nextPat}}, out, false)) {
+                            json{{"value", u8(nextPat)}}, out, false)) {
+                        for (auto& pr : packageDetailRules_) {
+                            if (pr.value("id", std::string()) == ridCopy) pr["value"] = u8(nextPat);
+                        }
                         QSignalBlocker b(valueBox);
-                        valueBox->setText(qUtf8(nextPat));
+                        valueBox->setPlainText(nextPat);
+                        valueBox->fitHeight();
                     } else {
                         QSignalBlocker b(ic);
                         ic->setChecked(!on);
                     }
                 });
             }
+
+            auto* del = new QPushButton(rowWidget);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+            const QIcon trashIcon = style()->standardIcon(QStyle::SP_TrashIcon);
+#else
+            const QIcon trashIcon;
+#endif
+            if (!trashIcon.isNull()) del->setIcon(trashIcon);
+            else del->setText(QString::fromUtf8("\u2715"));
+            del->setToolTip(tr("Delete"));
+            del->setFixedSize(34, 28);
+            del->setAccessibleName(tr("Delete"));
+            topRow->addWidget(del, 0, Qt::AlignVCenter);
+            connect(del, &QPushButton::clicked, this, [this, pkgCopy, ridCopy]() {
+                json out;
+                if (ruleApiDelete(L"/packages/" + wpath(pkgCopy) + L"/rules/" + wpath(ridCopy), out)) {
+                    for (auto it = packageDetailRules_.begin(); it != packageDetailRules_.end(); ++it) {
+                        if (it->value("id", std::string()) == ridCopy) { packageDetailRules_.erase(it); break; }
+                    }
+                    renderRuleRows();
+                    renderPackageList();
+                }
+            });
         }
 
         colLayout->addLayout(topRow);
-        colLayout->addWidget(valueBox, 1);
+        colLayout->addWidget(valueBox, 0);
 
         connect(enabled, &QCheckBox::toggled, this, [this, enabled, pkgCopy, ridCopy](bool on) {
             if (rulesLoading_) return;
@@ -891,33 +1216,17 @@ void MainWindow::renderRuleRows() {
         });
 
         if (!builtin) {
-            auto* del = new QPushButton(QString::fromUtf8("✕"), rowWidget);
-            del->setProperty("danger", true);
-            del->setAccessibleName(tr("Delete"));
-            topRow->addWidget(del);
-            connect(del, &QPushButton::clicked, this, [this, pkgCopy, ridCopy]() {
-                json out;
-                if (ruleApiDelete(L"/packages/" + wpath(pkgCopy) + L"/rules/" + wpath(ridCopy), out)) {
-                    for (auto it = packageDetailRules_.begin(); it != packageDetailRules_.end(); ++it) {
-                        if (it->value("id", std::string()) == ridCopy) { packageDetailRules_.erase(it); break; }
-                    }
-                    renderRuleRows();
-                }
-            });
-
             auto* saveTimer = new QTimer(valueBox);
             saveTimer->setSingleShot(true);
             saveTimer->setInterval(800);
             auto persistValue = [this, valueBox, pkgCopy, ridCopy]() {
                 if (rulesLoading_) return;
-                QString txt = valueBox->text();
-                if (txt.trimmed().isEmpty()) return;
-                std::string bodyVal = txt.toStdString();
+                QString txt = valueBox->toPlainText().trimmed();
+                if (txt.isEmpty()) return;
+                std::string bodyVal = u8(txt);
                 for (auto& pr : packageDetailRules_) {
                     if (pr.value("id", std::string()) == ridCopy) {
-                        std::string oldV = pr.value("value", std::string());
-                        if (oldV.rfind("(?i)", 0) == 0 && bodyVal.rfind("(?i)", 0) != 0)
-                            bodyVal = "(?i)" + bodyVal;
+                        if (pr.value("value", std::string()) == bodyVal) return;
                         break;
                     }
                 }
@@ -927,13 +1236,18 @@ void MainWindow::renderRuleRows() {
                     for (auto& pr : packageDetailRules_) {
                         if (pr.value("id", std::string()) == ridCopy) pr["value"] = bodyVal;
                     }
+                    if (valueBox->toPlainText() != qUtf8(bodyVal)) {
+                        QSignalBlocker b(valueBox);
+                        valueBox->setPlainText(qUtf8(bodyVal));
+                        valueBox->fitHeight();
+                    }
                     rulesStatusLabel_->setText(tr("Saved"));
                 } else {
                     QMessageBox::warning(this, tr("Validation Error"), qUtf8(out.value("message", std::string())));
                 }
             };
-            connect(valueBox, &QLineEdit::editingFinished, this, persistValue);
-            connect(valueBox, &QLineEdit::textChanged, this, [saveTimer](const QString&) {
+            valueBox->onFocusOut = persistValue;
+            connect(valueBox, &QPlainTextEdit::textChanged, this, [saveTimer](void) {
                 saveTimer->start();
             });
             connect(saveTimer, &QTimer::timeout, this, persistValue);
@@ -945,8 +1259,12 @@ void MainWindow::renderRuleRows() {
                 if (rulesLoading_) return;
                 std::string nv = nameBox->text().trimmed().toStdString();
                 json out;
-                ruleApiPut(L"/packages/" + wpath(pkgCopy) + L"/rules/" + wpath(ridCopy),
-                    json{{"name", nv}}, out, false);
+                if (ruleApiPut(L"/packages/" + wpath(pkgCopy) + L"/rules/" + wpath(ridCopy),
+                        json{{"name", nv}}, out, false)) {
+                    for (auto& pr : packageDetailRules_) {
+                        if (pr.value("id", std::string()) == ridCopy) pr["name"] = nv;
+                    }
+                }
             };
             connect(nameBox, &QLineEdit::editingFinished, this, persistName);
             connect(nameBox, &QLineEdit::textChanged, this, [nameTimer](const QString&) {
@@ -978,57 +1296,39 @@ void MainWindow::updateAddRuleFormForType() {
     applyPatternBoxDirection(newRuleValueBox_, isRegex);
 }
 
-void MainWindow::onTogglePackageForProfile(bool enabled) {
-    if (rulesLoading_ || selectedPackageId_.empty()) return;
+void MainWindow::onTogglePackageForProfile(const std::string& pkgId, bool enabled) {
+    if (rulesLoading_ || pkgId.empty()) return;
     json out;
     bool ok = appState_->client().PutJson(
-        L"/profiles/" + rulesProfileWid() + L"/packages/" + wpath(selectedPackageId_),
+        L"/profiles/" + rulesProfileWid() + L"/packages/" + wpath(pkgId),
         json{{"enabled", enabled}}, out);
     if (!ok) {
-        QSignalBlocker b(pkgEnableCheck_);
-        pkgEnableCheck_->setChecked(!enabled);
         QMessageBox::warning(this, tr("Error"), qUtf8(out.value("message", std::string())));
-        return;
     }
-    for (auto& m : packagesOverview_) {
-        if (m.value("id", std::string()) == selectedPackageId_) m["enabledForProfile"] = enabled;
-    }
-    retranslateRulesUi();
+    loadPackagesOverview(true);
 }
 
-void MainWindow::onMoveSelectedPackage(int delta) {
-    if (selectedPackageId_.empty()) return;
+void MainWindow::movePackage(const std::string& pkgId, int delta) {
+    if (pkgId.empty()) return;
     json order = json::array();
-    std::vector<std::string> ids;
+    std::vector<std::string> ids, dids;
     for (const auto& m : packagesOverview_) {
-        if (m.value("enabledForProfile", false)) ids.push_back(m.value("id", std::string()));
+        std::string mid = m.value("id", std::string());
+        if (m.value("enabledForProfile", false)) ids.push_back(mid);
+        else dids.push_back(mid);
     }
-    auto it = std::find(ids.begin(), ids.end(), selectedPackageId_);
-    if (it == ids.end()) {
-        // Disabled packages move within disabled group.
-        std::vector<std::string> dids;
-        for (const auto& m : packagesOverview_) {
-            if (!m.value("enabledForProfile", false)) dids.push_back(m.value("id", std::string()));
-        }
-        auto dit = std::find(dids.begin(), dids.end(), selectedPackageId_);
-        if (dit == dids.end()) return;
-        size_t idx = static_cast<size_t>(dit - dids.begin());
-        long target = static_cast<long>(idx) + delta;
-        if (target < 0 || target >= static_cast<long>(dids.size())) return;
-        std::swap(dids[idx], dids[static_cast<size_t>(target)]);
-        for (const auto& s : ids) order.push_back(s);
-        for (const auto& s : dids) order.push_back(s);
-    } else {
-        size_t idx = static_cast<size_t>(it - ids.begin());
-        long target = static_cast<long>(idx) + delta;
-        if (target < 0 || target >= static_cast<long>(ids.size())) return;
-        std::swap(ids[idx], ids[static_cast<size_t>(target)]);
-        for (const auto& s : ids) order.push_back(s);
-        for (const auto& m : packagesOverview_) {
-            std::string mid = m.value("id", std::string());
-            if (std::find(ids.begin(), ids.end(), mid) == ids.end()) order.push_back(mid);
-        }
+    std::vector<std::string>* group = nullptr;
+    for (auto* g : {&ids, &dids}) {
+        for (size_t i = 0; i < g->size(); ++i) if ((*g)[i] == pkgId) group = g;
     }
+    if (!group) return;
+    size_t idx = 0;
+    for (size_t i = 0; i < group->size(); ++i) if ((*group)[i] == pkgId) idx = i;
+    long target = static_cast<long>(idx) + delta;
+    if (target < 0 || target >= static_cast<long>(group->size())) return;
+    std::swap((*group)[idx], (*group)[static_cast<size_t>(target)]);
+    for (const auto& s : ids) order.push_back(s);
+    for (const auto& s : dids) order.push_back(s);
     json out;
     if (ruleApiPost(L"/packages/reorder", json{{"order", order}}, out)) loadPackagesOverview(true);
 }
@@ -1551,15 +1851,22 @@ void MainWindow::onRunTestRules() {
     testOutputEdit_->setPlainText(qUtf8(out.value("redactedText", std::string())));
     json reds = out.value("redactions", json::array());
     json als = out.value("allowlisted", json::array());
-    QString summary = tr("Redacted (%1) and allowlisted (%2)").arg(reds.size()).arg(als.size()) + QStringLiteral("\n");
+        QString summary = tr("Redacted") + QStringLiteral(" (") + QString::number(reds.size()) + QStringLiteral("):\n");
     for (const auto& r : reds) {
-        summary += qUtf8(r.value("label", std::string())) + QStringLiteral("  <-  ")
+        summary += QStringLiteral("  ") + qUtf8(r.value("label", std::string())) + QStringLiteral("  <-  ")
             + qUtf8(r.value("matchedText", std::string()));
         const QString rn = qUtf8(r.value("ruleName", std::string()));
         const QString pt = qUtf8(r.value("piiType", std::string()));
         if (!rn.isEmpty()) summary += QStringLiteral("  (") + rn + QStringLiteral(")");
         else if (!pt.isEmpty()) summary += QStringLiteral("  (") + pt + QStringLiteral(")");
-        summary += QStringLiteral("\n");
+        summary += QLatin1Char('\n');
+    }
+    summary += QLatin1Char('\n') + tr("Kept by allowlist") + QStringLiteral(" (") + QString::number(als.size()) + QStringLiteral("):\n");
+    for (const auto& am : als) {
+        summary += QStringLiteral("  ") + qUtf8(am.value("text", std::string()));
+        const QString en = qUtf8(am.value("entryName", std::string()));
+        if (!en.isEmpty()) summary += QStringLiteral("  (") + en + QStringLiteral(")");
+        summary += QLatin1Char('\n');
     }
     testSummaryLabel_->setText(summary);
 }

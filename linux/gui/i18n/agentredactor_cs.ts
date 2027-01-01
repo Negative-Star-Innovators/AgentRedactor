@@ -39,6 +39,10 @@
       <translation>Profily</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Jak používat Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Na</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Prah spolehlivosti musí být mezi 0,0 a 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Jak používat Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Jazyk</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Začněte při spuštění</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Smazat všechny logy</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Začněte při spuštění</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Podrobnosti balíčku</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Popis balíčku</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Uloženo</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Hledat balíčky</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Hledat balíčky nebo pravidla</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Seznam balíčků</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Zakázané balíčky</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Podrobnosti balíčku</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Povolit balíček</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Posunout nahoru</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Posunout dolů</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Pravidla balíčku</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Celé slovo</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pravidla balíčku</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Smazat balíček</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Povoleno pro tento profil</translation>
+      <source>Description (optional)</source>
+      <translation>Popis (volitelné)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Vložte sem ukázkový text pro náhled maskování a shod se seznamem povolených...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testovací vstupní text</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testovací výstupní text</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Testovat pravidla</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Testovací vstupní text</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Testovací výstupní text</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Testování profilu: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Používá %1 profil(ů) | %2 | %3 pravidel</translation>
+      <source>Enable package</source>
+      <translation>Povolit balíček</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Vlastní</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Přidává se do: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Používáno %1 profily</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Posunout nahoru</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Posunout dolů</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Povoleno (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Zakázané balíčky</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 pravidel</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Přidat do balíčku: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Povolit vzor</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Název (volitelné)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Vymazat</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Uloženo</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Nové pravidlo ignorovat velikost písmen</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Název balíčku</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Popis balíčku</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Popis</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopie)</translation>
+      <translation>(kopie)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Tato položka by mohla potlačit maskování mnoha tajných údajů nebo velkých částí promptů. Opravdu ji chcete přidat?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Maskováno (%1) a na seznamu povolených (%2)</translation>
+      <source>Redacted</source>
+      <translation>Maskováno</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Ponecháno seznamem povolených</translation>
     </message>
   </context>
   <context>

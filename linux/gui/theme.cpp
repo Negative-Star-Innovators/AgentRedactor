@@ -1,22 +1,66 @@
+#include <utility>
 #include "theme.h"
 
 #include <QApplication>
+#include <QDateTime>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusVariant>
 #include <QEvent>
 #include <QGuiApplication>
 #include <QPalette>
 #include <QStyleHints>
 #include <QTimer>
+#include <QVariant>
 #include <QWidget>
 
 namespace {
 
+// GNOME/KDE write the user's dark preference to xdg-desktop-portal's
+// org.freedesktop.appearance interface. Qt's colorScheme() on the XCB/GTK3 path
+// instead derives from GTK settings.ini (gtk-application-prefer-dark-theme),
+// which stays false on a GNOME 'prefer-dark' desktop and yields a light window.
+// Portal value: 0 = no preference, 1 = prefer dark, 2 = prefer light.
+int portalColorScheme() {
+#if defined(Q_OS_LINUX)
+    static qint64 lastMs = 0;
+    static int cached = -1;
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    if (lastMs != 0 && now - lastMs < 2000) return cached;
+    lastMs = now;
+
+    QDBusMessage msg = QDBusMessage::createMethodCall(
+        QStringLiteral("org.freedesktop.portal.Desktop"),
+        QStringLiteral("/org/freedesktop/portal/desktop"),
+        QStringLiteral("org.freedesktop.portal.Settings"),
+        QStringLiteral("ReadOne"));
+    msg.setArguments({QStringLiteral("org.freedesktop.appearance"),
+                      QStringLiteral("color-scheme")});
+    QDBusMessage reply = QDBusConnection::sessionBus().call(msg, QDBus::Block, 200);
+    if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty()) {
+        cached = -1;
+        return cached;
+    }
+    QVariant v = reply.arguments().at(0);
+    if (v.canConvert<QDBusVariant>()) v = v.value<QDBusVariant>().variant();
+    if (!v.isValid() || v.userType() == QMetaType::Bool) {
+        cached = -1;
+        return cached;
+    }
+    const uint scheme = v.toUInt();
+    cached = (scheme <= 2) ? static_cast<int>(scheme) : -1;
+    return cached;
+#else
+    return -1;
+#endif
+}
+
 bool isDark() {
-    // The platform theme's explicit color scheme is the source of truth where
-    // the Qt build provides it (6.8+; CI and the shipped AppImage use distro
-    // Qt 6.4): on early-login autostart the settings portal can resolve
-    // seconds after the palette was constructed, so the palette alone can
-    // report light while the system is dark. Fall back to the palette only
-    // while the scheme is unknown.
+    const int portal = portalColorScheme();
+    if (portal == 1) return true;
+    if (portal == 2) return false;
+    // Qt 6.8+ platform color scheme where the portal did not answer, then
+    // palette fallback while the scheme is unknown.
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
     const auto scheme = QGuiApplication::styleHints()->colorScheme();
     if (scheme != Qt::ColorScheme::Unknown) return scheme == Qt::ColorScheme::Dark;
@@ -35,29 +79,55 @@ QString stylesheet(bool dark) {
     const QString statusOk = dark ? QStringLiteral("#64FF64") : QStringLiteral("#009600");
     const QString statusErr = QStringLiteral("#DC3545");
 
+    // Windows-matched surface/button/textbox colors (HomePage.cpp, RulesPage.cpp).
+    const QString btnBg = dark ? QStringLiteral("#303030") : QStringLiteral("#FFFFFF");
+    const QString btnBgHover = dark ? QStringLiteral("#3A3A3A") : QStringLiteral("#F2F2F2");
+    const QString btnBorder = dark ? QStringLiteral("#555555") : QStringLiteral("#C8C8C8");
+    const QString tabBg = dark ? QStringLiteral("#2A2A2A") : QStringLiteral("#FFFFFF");
+    const QString tabBorder = dark ? QStringLiteral("#464646") : QStringLiteral("#DCDCDC");
+    const QString selBg = dark ? QStringLiteral("#3C5F96") : QStringLiteral("#D2E4FF");
+    const QString selFg = dark ? QStringLiteral("#FFFFFF") : QStringLiteral("#1A1A1A");
+    const QString selBorder = dark ? QStringLiteral("#3C78D7") : QStringLiteral("#0067C0");
+    const QString textBg = dark ? QStringLiteral("#181818") : QStringLiteral("#FFFFFF");
+    const QString textFg = dark ? QStringLiteral("#F5F5F5") : QStringLiteral("#1A1A1A");
+    const QString textBorder = dark ? QStringLiteral("#5F5F5F") : QStringLiteral("#BEBEBE");
+    const QString focusBorder = dark ? QStringLiteral("#5096DC") : QStringLiteral("#0078D7");
+    const QString pkgRowBg = dark ? QStringLiteral("#2D2D2D") : QStringLiteral("#F8F8F8");
+    const QString pkgRowSelBg = dark ? QStringLiteral("#375587") : QStringLiteral("#DCE8FF");
+    const QString pkgRowBorder = dark ? QStringLiteral("#505050") : QStringLiteral("#D2D2D2");
+    const QString addToggleBg = dark ? QStringLiteral("#282828") : QStringLiteral("#FAFAFA");
+    const QString addToggleBorder = dark ? QStringLiteral("#464646") : QStringLiteral("#D7D7D7");
+    const QString subBg = dark ? QStringLiteral("#282828") : QStringLiteral("#FAFAFA");
+    const QString subBorder = dark ? QStringLiteral("#464646") : QStringLiteral("#D7D7D7");
+
     QString qss = QStringLiteral(R"QSS(
 QMainWindow, QDialog {
-    background: %1;
+    background: @PAGE@;
+}
+QWidget#topTabBar {
+    background: @PAGE@;
+    border-bottom: 1px solid @BORDER@;
 }
 QWidget#sidebar {
-    background: %4;
+    background: @SIDEBAR@;
 }
 QScrollArea {
+    border: none;
+    background: transparent;
+}
+QScrollArea#packageListScroll, QScrollArea#rulesColumnScroll, QScrollArea#testSummaryScroll {
     border: none;
     background: transparent;
 }
 QSplitter::handle {
     background: transparent;
 }
-QSplitter::handle:horizontal {
-    width: 1px;
-}
 QGroupBox {
-    background-color: %2;
-    border: 1px solid %3;
+    background-color: @CARD@;
+    border: 1px solid @BORDER@;
     border-radius: 8px;
-    padding: 20px;
-    padding-top: 34px;
+    padding: 16px;
+    padding-top: 32px;
 }
 QGroupBox::title {
     subcontrol-origin: padding;
@@ -66,89 +136,251 @@ QGroupBox::title {
     left: 12px;
     padding: 0 4px;
 }
-QLabel#profilesHeader {
-    font-size: 16px;
-    font-weight: 600;
+QGroupBox[card="true"] {
+    background-color: @CARD@;
+    border: 1px solid @BORDER@;
+    border-radius: 8px;
+    padding: 12px;
+}
+QGroupBox[card="true"]::title {
+    height: 0px;
+    padding: 0px;
+    margin: 0px;
+}
+QGroupBox#testRulesCard {
+    padding: 16px;
+}
+QGroupBox[plainContainer="true"] {
     background: transparent;
+    border: none;
+    padding: 0px;
+    margin: 0px;
+}
+QGroupBox[plainContainer="true"]::title {
+    height: 0px;
+    padding: 0px;
+}
+QLabel {
+    background: transparent;
+}
+QLabel#profilesHeader {
+    font-size: 15px;
+    font-weight: 600;
 }
 QLabel[hint="true"] {
-    color: %5;
+    color: @HINT@;
     font-size: 12px;
-    background: transparent;
+}
+QLabel[cardTitle="true"] {
+    font-size: 16px;
+    font-weight: 600;
+}
+QLabel[sectionTitle="true"] {
+    font-size: 14px;
+    font-weight: 600;
+}
+QLabel[pkgSub="true"] {
+    color: @HINT@;
+    font-size: 10px;
+}
+QLabel[ruleType="true"] {
+    color: @HINT@;
+    font-size: 12px;
 }
 QLabel[statusOk="true"] {
-    color: %6;
-    background: transparent;
+    color: @STATUSOK@;
 }
 QLabel[statusErr="true"] {
-    color: %7;
+    color: @STATUSERR@;
+}
+QLineEdit, QPlainTextEdit, QTextEdit, QComboBox {
+    background-color: @TEXTBG@;
+    color: @TEXTFG@;
+    border: 1px solid @TEXTBORDER@;
+    border-radius: 4px;
+    padding: 4px 8px;
+    selection-background-color: @ACCENT@;
+    selection-color: white;
+}
+QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QComboBox:focus {
+    border: 1px solid @FOCUS@;
+}
+QLineEdit[borderless="true"] {
     background: transparent;
+    border: none;
+    padding-left: 0px;
+}
+QListWidget {
+    border: none;
+    background-color: transparent;
+    color: @TEXTFG@;
+    outline: none;
+}
+QListWidget::item {
+    padding: 8px 10px;
+    border-radius: 4px;
+}
+QListWidget::item:selected {
+    background-color: @ACCENT@;
+    color: white;
+}
+QListWidget::item:hover:!selected {
+    background-color: rgba(128, 128, 128, 40);
+}
+QPushButton {
+    background-color: @BTNBG@;
+    color: @TEXTFG@;
+    border: 1px solid @BTNBORDER@;
+    border-radius: 4px;
+    padding: 5px 12px;
+}
+QPushButton:hover {
+    background-color: @BTNHOVER@;
+}
+QPushButton:disabled {
+    color: @HINT@;
+    background-color: @BTNBG@;
 }
 QPushButton[accent="true"] {
-    background-color: %8;
+    background-color: @ACCENT@;
     color: white;
-    border: none;
+    border: 1px solid @ACCENT@;
     border-radius: 4px;
-    padding: 6px 18px;
+    padding: 5px 18px;
 }
 QPushButton[accent="true"]:hover {
-    background-color: %9;
+    background-color: @ACCENTHOVER@;
 }
 QPushButton[danger="true"] {
-    color: %7;
+    color: @STATUSERR@;
     background: transparent;
     border: none;
 }
+QPushButton[topTab="true"] {
+    background-color: @TABBG@;
+    color: @TEXTFG@;
+    border: 1px solid @TABBORDER@;
+    border-radius: 4px;
+    padding: 6px 14px;
+}
+QPushButton[topTab="true"][sel="true"] {
+    background-color: @SELBG@;
+    color: @SELFILL@;
+    border: 1px solid @SELBORDER@;
+}
+QPushButton[compact="true"] {
+    padding: 3px 8px;
+    font-size: 12px;
+}
+QPushButton[addToggle="true"] {
+    background-color: @SUBBG@;
+    color: @TEXTFG@;
+    border: 1px solid @SUBBORDER@;
+    border-radius: 4px;
+    padding: 6px 10px;
+    text-align: left;
+}
+QPushButton[groupHeader="true"] {
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 2px;
+    text-align: left;
+}
+QFrame[pkgRowCard="true"] {
+    background-color: @PKGROWBG@;
+    border: 1px solid @PKGROWBORDER@;
+    border-radius: 6px;
+}
+QFrame[pkgRowCard="true"][selected="true"] {
+    background-color: @PKGROWSELBG@;
+}
+QFrame[pkgRowCard="true"] QLabel {
+    background: transparent;
+    border: none;
+}
+QFrame[pkgRowCard="true"] QPushButton {
+    border: 1px solid @PKGROWBORDER@;
+}
+QPushButton[pkgArrow="true"] {
+    background-color: @BTNBG@;
+    color: @TEXTFG@;
+    border: 1px solid @BTNBORDER@;
+    border-radius: 3px;
+    padding: 0px;
+    font-size: 9px;
+}
 QLabel[colHeader="true"] {
-    color: %5;
+    color: @HINT@;
     font-weight: 600;
     font-size: 12px;
-    background: transparent;
 }
-)QSS").arg(page, card, border, sidebar, hint, statusOk, statusErr, accent, accentHover);
-
-    // Checkbox styling. Dark mode is left entirely to Qt's native checkbox
-    // (unchanged). Light mode only: the default box/border on the app's white
-    // cards can be too faint to see, so give the indicator a clearly visible
-    // box (strong border + white interior) while keeping Qt's own checkmark
-    // glyph — no solid fill, so it still reads as a checkbox.
-    if (!dark) {
-        qss += QStringLiteral(R"QSS(
-QCheckBox::indicator {
-    width: 16px;
-    height: 16px;
-    border: 2px solid )") + QStringLiteral("#4A4A4A") + QStringLiteral(R"QSS(;
-    border-radius: 3px;
-    background: white;
+QMenu {
+    background-color: @CARD@;
+    color: @TEXTFG@;
+    border: 1px solid @BORDER@;
 }
-QCheckBox::indicator:hover {
-    border: 2px solid )") + accentHover + QStringLiteral(R"QSS(;
+QMenu::item:selected {
+    background-color: @ACCENT@;
+    color: white;
 }
 )QSS");
-    }
+
+    const std::pair<const char*, QString> tokens[] = {
+        {"@PAGE@", page}, {"@CARD@", card}, {"@BORDER@", border}, {"@SIDEBAR@", sidebar},
+        {"@HINT@", hint}, {"@STATUSOK@", statusOk}, {"@STATUSERR@", statusErr},
+        {"@ACCENT@", accent}, {"@ACCENTHOVER@", accentHover},
+        {"@BTNBG@", btnBg}, {"@BTNHOVER@", btnBgHover}, {"@BTNBORDER@", btnBorder},
+        {"@TABBG@", tabBg}, {"@TABBORDER@", tabBorder}, {"@SELBG@", selBg},
+        {"@SELFILL@", selFg}, {"@SELBORDER@", selBorder},
+        {"@TEXTBG@", textBg}, {"@TEXTFG@", textFg}, {"@TEXTBORDER@", textBorder}, {"@FOCUS@", focusBorder},
+        {"@PKGROWBG@", pkgRowBg}, {"@PKGROWSELBG@", pkgRowSelBg}, {"@PKGROWBORDER@", pkgRowBorder},
+        {"@SUBBG@", subBg}, {"@SUBBORDER@", addToggleBorder},
+    };
+    for (const auto& kv : tokens) qss.replace(QString::fromLatin1(kv.first), kv.second);
+
+    qss += QStringLiteral(R"QSS(
+QCheckBox {
+    spacing: 6px;
+    background: transparent;
+}
+QCheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid @CHECKBORDER@;
+    border-radius: 3px;
+    background-color: @TEXTBG@;
+}
+QCheckBox::indicator:checked {
+    image: url(:/icons/checkmark.svg);
+}
+QCheckBox::indicator:hover {
+    border: 1px solid @FOCUS@;
+}
+)QSS")
+        .replace(QStringLiteral("@CHECKBORDER@"), dark ? QStringLiteral("#8A8A8A") : QStringLiteral("#4A4A4A"))
+        .replace(QStringLiteral("@TEXTBG@"), textBg)
+        .replace(QStringLiteral("@FOCUS@"), focusBorder);
 
     return qss;
 }
 
-// Full application palette matching the stylesheet above. The platform theme
-// (gtk3) resolves the system preference asynchronously and can leave the
-// palette light while the scheme is already dark — styling from the scheme
-// while widgets render from the palette produced a hybrid window. Forcing
-// both together makes the window consistent regardless of what state the
-// platform theme happened to settle into.
+// Full application palette matching the stylesheet above. Forcing palette and
+// stylesheet together avoids hybrid light/dark windows when the platform theme
+// updates asynchronously after login.
 QPalette buildPalette(bool dark) {
     QPalette p;
     if (dark) {
-        const QColor window("#1A1A1A"), base("#2B2B2B"), alt("#1E1E1E"),
-            text("#E8E8E8"), disabled("#606060"), accent("#0067C0");
+        const QColor window("#1A1A1A"), base("#181818"), alt("#202020"),
+            text("#E8E8E8"), disabled("#606060"), accent("#0067C0"), button("#303030");
         p.setColor(QPalette::Window, window);
         p.setColor(QPalette::WindowText, text);
         p.setColor(QPalette::Base, base);
         p.setColor(QPalette::AlternateBase, alt);
-        p.setColor(QPalette::ToolTipBase, base);
+        p.setColor(QPalette::ToolTipBase, button);
         p.setColor(QPalette::ToolTipText, text);
         p.setColor(QPalette::Text, text);
-        p.setColor(QPalette::Button, base);
+        p.setColor(QPalette::Button, button);
         p.setColor(QPalette::ButtonText, text);
         p.setColor(QPalette::BrightText, Qt::white);
         p.setColor(QPalette::Link, QColor("#3B9BD8"));
@@ -168,7 +400,7 @@ QPalette buildPalette(bool dark) {
         p.setColor(QPalette::ToolTipBase, base);
         p.setColor(QPalette::ToolTipText, text);
         p.setColor(QPalette::Text, text);
-        p.setColor(QPalette::Button, window);
+        p.setColor(QPalette::Button, QColor("#FFFFFF"));
         p.setColor(QPalette::ButtonText, text);
         p.setColor(QPalette::BrightText, Qt::red);
         p.setColor(QPalette::Link, accent);
@@ -196,12 +428,6 @@ void apply(QApplication& app) {
         app.setStyleSheet(stylesheet(dark));
         return;
     }
-    // Same mode as already applied, but an external palette update (the
-    // platform theme settling seconds after login, a live system theme
-    // switch) may have clobbered our palette while the stylesheet stayed —
-    // that mismatch is exactly the hybrid window. Re-force the palette
-    // whenever it drifted. Setting an identical stylesheet is skipped since
-    // it would needlessly re-polish every widget.
     const QPalette expected = buildPalette(dark);
     if (app.palette() != expected) app.setPalette(expected);
 }
@@ -213,9 +439,6 @@ public:
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override {
         if (event->type() == QEvent::ApplicationPaletteChange) apply(app_);
-        // A top-level window opening is a natural re-check point: if the
-        // system theme settled while the app sat in the tray without any
-        // palette event, the window still appears with the right theme.
         if (event->type() == QEvent::Show && watched->isWidgetType() &&
             static_cast<QWidget*>(watched)->isWindow()) {
             apply(app_);
@@ -231,13 +454,6 @@ private:
 
 void Theme::Apply(QApplication& app) {
     apply(app);
-    // On X11/Wayland the system light/dark preference is resolved asynchronously
-    // (color-scheme portal), so the value read right after QApplication
-    // construction can still be Unknown/default even though the system is
-    // dark — and early-login autostart stretches this further, the portal may
-    // not answer for the first seconds of the session. Re-check on a short
-    // schedule and, on Qt 6.8+, whenever the scheme changes; apply() only
-    // re-styles when the resolved darkness actually changed.
     for (const int delayMs : {0, 500, 2000, 5000})
         QTimer::singleShot(delayMs, &app, [&app] { apply(app); });
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)

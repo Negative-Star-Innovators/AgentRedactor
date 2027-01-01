@@ -39,6 +39,10 @@
       <translation>Profili</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kif tuża Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Fuq</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Il-limitu tal-konfidenza irid ikun bejn 0.0 u 1.0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kif tuża Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Lingwa</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Ibda fuq Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Ħassar il-logs kollha</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Ibda fuq Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Dettalji tal-pakkett</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Deskrizzjoni tal-pakkett</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Issejvjat</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Fittex pakketti</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Fittex pakketti jew regoli</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Lista ta' pakketti</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Pakketti diżattivati</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Dettalji tal-pakkett</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Attiva l-pakkett</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Mexxi 'l fuq</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Mexxi 'l isfel</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Regoli tal-pakkett</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Kelma sħiħa</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Regoli tal-pakkett</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Ħassar il-pakkett</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Attivat għal dan il-profil</translation>
+      <source>Description (optional)</source>
+      <translation>Deskrizzjoni (fakultattiva)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Waħħal test ta' eżempju hawn biex tara previżjoni tal-ħabi u t-tqabbil tal-lista ta' permessi...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Test tad-dħul għat-test</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Test tal-ħruġ għat-test</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Ittestja r-regoli</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Test tad-dħul għat-test</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Test tal-ħruġ għat-test</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Qed jittestja l-profil: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Użat minn %1 profil(i) | %2 | %3 regola/regoli</translation>
+      <source>Enable package</source>
+      <translation>Attiva l-pakkett</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Personalizzat</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Qed iżid ma': %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Użat minn %1 profili</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Mexxi 'l fuq</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Mexxi 'l isfel</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Attivati (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Pakketti diżattivati</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 regoli</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Żid mal-pakkett: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Ippermetti l-mudell</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Isem (fakultattiv)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Ħassar</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Issejvjat</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Regola ġdida injora l-ittri kbar/żgħar</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Isem il-pakkett</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Deskrizzjoni tal-pakkett</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Deskrizzjoni</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopja)</translation>
+      <translation>(kopja)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Din l-entrata tista' twaqqaf il-ħabi ta' ħafna sigrieti jew partijiet kbar ta' prompts. Żgur li trid iżżidha?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Moħbija (%1) u fil-lista ta' permessi (%2)</translation>
+      <source>Redacted</source>
+      <translation>Moħbi</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Miżmum mil-lista ta' permessi</translation>
     </message>
   </context>
   <context>

@@ -39,6 +39,10 @@
       <translation>الملفات الشخصية</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>كيفية استخدام وكيل Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>على</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>يجب أن تتراوح عتبة الثقة بين 0.0 و1.0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>كيفية استخدام وكيل Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>لغة</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>البدء في التمهيد</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>حذف كافة السجلات</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>البدء في التمهيد</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>الملف الشخصي: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>تفاصيل الحزمة</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>وصف الحزمة</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>تم الحفظ</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>البحث في الحزم</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>ابحث في الحزم أو القواعد</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>قائمة الحزم</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>الحزم المعطّلة</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>تفاصيل الحزمة</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>تفعيل الحزمة</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>تحريك للأعلى</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>تحريك للأسفل</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>قواعد الحزمة</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -556,7 +540,7 @@
     </message>
     <message>
       <source>Regex</source>
-      <translation>Regex</translation>
+      <translation>تعبير نمطي</translation>
     </message>
     <message>
       <source>New rule value</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>كلمة كاملة</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>قواعد الحزمة</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>حذف الحزمة</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>مفعّلة لهذا الملف الشخصي</translation>
+      <source>Description (optional)</source>
+      <translation>الوصف (اختياري)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>الصق نصًا تجريبيًا هنا لمعاينة عمليات الحجب وتطابقات قائمة السماح...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>نص إدخال الاختبار</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>نص إخراج الاختبار</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>اختبار القواعد</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>نص إدخال الاختبار</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>نص إخراج الاختبار</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>اختبار الملف الشخصي: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>مستخدمة في %1 ملف(ات) شخصية | %2 | %3 قاعدة/قواعد</translation>
+      <source>Enable package</source>
+      <translation>تفعيل الحزمة</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>مخصّصة</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>الإضافة إلى: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>مستخدمة في %1 ملفات شخصية</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>تحريك للأعلى</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>تحريك للأسفل</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>مفعّلة (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>الحزم المعطّلة</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 قواعد</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>إضافة إلى الحزمة: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>تمكين النمط</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>الاسم (اختياري)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>يمسح</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>تم الحفظ</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>تجاهل حالة الأحرف للقاعدة الجديدة</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>اسم الحزمة</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>وصف الحزمة</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>الوصف</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (نسخة)</translation>
+      <translation>(نسخة)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>قد يمنع هذا الإدخال حجب العديد من الأسرار أو أجزاء كبيرة من الموجهات. هل أنت متأكد من أنك تريد إضافته؟</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>محجوب (%1) وفي قائمة السماح (%2)</translation>
+      <source>Redacted</source>
+      <translation>محجوب</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>تم الإبقاء عليه عبر قائمة السماح</translation>
     </message>
   </context>
   <context>

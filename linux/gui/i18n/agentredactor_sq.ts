@@ -39,6 +39,10 @@
       <translation>Profilet</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Si të përdorni Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Aktiv</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Pragu i besueshmërisë duhet të jetë midis 0,0 dhe 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Si të përdorni Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Gjuha</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Filloni në Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Fshi të gjitha regjistrat</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Filloni në Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profili: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Detajet e paketës</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Përshkrimi i paketës</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>U ruajt</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Kërko paketa</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Kërko paketa ose rregulla</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Lista e paketave</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Paketa të çaktivizuara</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Detajet e paketës</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Aktivizo paketën</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Lëviz lart</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Lëviz poshtë</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Rregullat e paketës</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Fjalë e plotë</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Rregullat e paketës</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Fshi paketën</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Aktivizuar për këtë profil</translation>
+      <source>Description (optional)</source>
+      <translation>Përshkrimi (opsional)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Ngjit tekst shembull këtu për të parapamë maskimet dhe përputhjet e listës së të lejuarave...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Teksti hyrës i testit</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Teksti dalës i testit</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Testo rregullat</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Teksti hyrës i testit</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Teksti dalës i testit</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Duke testuar profilin: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Përdoret nga %1 profil(e) | %2 | %3 rregull(a)</translation>
+      <source>Enable package</source>
+      <translation>Aktivizo paketën</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>E personalizuar</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Duke shtuar te: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Përdoret nga %1 profile</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Lëviz lart</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Lëviz poshtë</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Aktivizuar (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Paketa të çaktivizuara</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 rregulla</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Shto në paketën: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Aktivizo modelin</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Emri (opsional)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Fshije</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>U ruajt</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Rregull e re shpërfill shkronjat e mëdha/vogla</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Emri i paketës</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Përshkrimi i paketës</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Përshkrimi</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopje)</translation>
+      <translation>(kopje)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Kjo hyrje mund të pengojë maskimin për shumë sekrete ose pjesë të mëdha të kërkesave. Jeni i sigurt që dëshironi ta shtoni?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Maskuar (%1) dhe në listën e të lejuarave (%2)</translation>
+      <source>Redacted</source>
+      <translation>Maskuar</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Ruajtur nga lista e të lejuarave</translation>
     </message>
   </context>
   <context>

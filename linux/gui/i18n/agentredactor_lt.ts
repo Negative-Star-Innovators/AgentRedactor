@@ -39,6 +39,10 @@
       <translation>Profiliai</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kaip naudotis Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Įjungta</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Pasitikėjimo riba turi būti nuo 0,0 iki 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kaip naudotis Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Kalba</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Pradėkite nuo įkrovos</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Ištrinti visus žurnalus</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Pradėkite nuo įkrovos</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profilis: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Paketo informacija</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paketo aprašas</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Išsaugota</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Ieškoti paketų</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Ieškoti paketų arba taisyklių</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Paketų sąrašas</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Išjungti paketai</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Paketo informacija</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Įjungti paketą</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Perkelti aukštyn</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Perkelti žemyn</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Paketo taisyklės</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Visas žodis</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paketo taisyklės</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Ištrinti paketą</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Įjungta šiam profiliui</translation>
+      <source>Description (optional)</source>
+      <translation>Aprašas (nebūtina)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Įklijuokite čia pavyzdinį tekstą, kad peržiūrėtumėte slėpimus ir leidžiamų sąrašo atitikmenis...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testo įvesties tekstas</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testo išvesties tekstas</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Testuoti taisykles</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Testo įvesties tekstas</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Testo išvesties tekstas</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Testuojamas profilis: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Naudoja %1 profilis(-iai) | %2 | %3 taisyklė(-s)</translation>
+      <source>Enable package</source>
+      <translation>Įjungti paketą</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Pasirinktinė</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Pridedama į: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Naudoja %1 profiliai</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Perkelti aukštyn</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Perkelti žemyn</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Įjungta (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Išjungti paketai</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 taisyklės</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Pridėti į paketą: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Įgalinti šabloną</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Pavadinimas (nebūtina)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Ištrinti</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Išsaugota</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Nauja taisyklė nepaisyti registro</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Paketo pavadinimas</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Paketo aprašas</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Aprašas</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopija)</translation>
+      <translation>(kopija)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Šis įrašas gali nuslopinti daugelio paslapčių ar didelių užklausų dalių slėpimą. Ar tikrai norite jį pridėti?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Paslėpta (%1) ir leidžiamų sąraše (%2)</translation>
+      <source>Redacted</source>
+      <translation>Paslėpta</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Palikta pagal leidžiamų sąrašą</translation>
     </message>
   </context>
   <context>

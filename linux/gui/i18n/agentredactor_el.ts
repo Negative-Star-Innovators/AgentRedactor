@@ -39,6 +39,10 @@
       <translation>Προφίλ</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Πώς να χρησιμοποιήσετε το Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Επί</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Το κατώφλι εμπιστοσύνης πρέπει να είναι μεταξύ 0,0 και 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Πώς να χρησιμοποιήσετε το Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Γλώσσα</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Ξεκινήστε από την εκκίνηση</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Διαγραφή όλων των αρχείων καταγραφής</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Ξεκινήστε από την εκκίνηση</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Προφίλ: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Λεπτομέρειες πακέτου</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Περιγραφή πακέτου</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Αποθηκεύτηκε</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Αναζήτηση πακέτων</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Αναζήτηση πακέτων ή κανόνων</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Λίστα πακέτων</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Απενεργοποιημένα πακέτα</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Λεπτομέρειες πακέτου</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Ενεργοποίηση πακέτου</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Μετακίνηση πάνω</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Μετακίνηση κάτω</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Κανόνες πακέτου</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Ολόκληρη λέξη</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Κανόνες πακέτου</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Διαγραφή πακέτου</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Ενεργοποιημένο για αυτό το προφίλ</translation>
+      <source>Description (optional)</source>
+      <translation>Περιγραφή (προαιρετικό)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Επικολλήστε δείγμα κειμένου εδώ για προεπισκόπηση αποκρύψεων και αντιστοιχίσεων λίστας επιτρεπόμενων...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Κείμενο εισόδου δοκιμής</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Κείμενο εξόδου δοκιμής</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Δοκιμή κανόνων</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Κείμενο εισόδου δοκιμής</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Κείμενο εξόδου δοκιμής</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Δοκιμή προφίλ: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Χρησιμοποιείται από %1 προφίλ | %2 | %3 κανόνα/ες</translation>
+      <source>Enable package</source>
+      <translation>Ενεργοποίηση πακέτου</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Προσαρμοσμένο</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Προσθήκη στο: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Χρησιμοποιείται από %1 προφίλ</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Μετακίνηση πάνω</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Μετακίνηση κάτω</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Ενεργοποιημένα (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Απενεργοποιημένα πακέτα</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 κανόνες</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Προσθήκη στο πακέτο: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Ενεργοποίηση μοτίβου</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Όνομα (προαιρετικό)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Διαγράφω</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Αποθηκεύτηκε</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Νέος κανόνας αγνόηση πεζών/κεφαλαίων</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Όνομα πακέτου</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Περιγραφή πακέτου</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Περιγραφή</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (αντίγραφο)</translation>
+      <translation>(αντίγραφο)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Αυτή η καταχώριση θα μπορούσε να αποτρέψει την απόκρυψη πολλών μυστικών ή μεγάλων τμημάτων των προτροπών. Είστε βέβαιοι ότι θέλετε να την προσθέσετε;</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Σε απόκρυψη (%1) και στη λίστα επιτρεπόμενων (%2)</translation>
+      <source>Redacted</source>
+      <translation>Σε απόκρυψη</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Διατηρήθηκε από τη λίστα επιτρεπόμενων</translation>
     </message>
   </context>
   <context>

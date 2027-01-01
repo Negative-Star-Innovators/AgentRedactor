@@ -528,29 +528,45 @@ class AtspiGui:
                    lambda: self.find_all(name="New rule value"),
                    lambda nodes: len(nodes) > 0)
 
-    def _custom_item(self, plist: Any, name: str) -> Any:
-        for i in range(plist.get_child_count()):
-            it = plist.get_child_at_index(i)
-            if it is not None and it.get_name() == name:
-                return it
-        raise AssertionError(f"package {name!r} not found in package list")
+    def click_node_center(self, node: Any) -> None:
+        import ctypes
+        ext = node.get_extents(Atspi.CoordType.SCREEN)
+        cx, cy = ext.x + ext.width // 2, ext.y + ext.height // 2
+        x11 = ctypes.cdll.LoadLibrary("libX11.so.6")
+        xtst = ctypes.cdll.LoadLibrary("libXtst.so.6")
+        x11.XOpenDisplay.restype = ctypes.c_void_p
+        dpy = x11.XOpenDisplay(None)
+        assert dpy
+        xtst.XTestFakeMotionEvent.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_ulong]
+        xtst.XTestFakeButtonEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_int, ctypes.c_ulong]
+        x11.XFlush.argtypes = [ctypes.c_void_p]
+        xtst.XTestFakeMotionEvent(dpy, -1, cx, cy, 0)
+        x11.XFlush(dpy)
+        time.sleep(0.05)
+        xtst.XTestFakeButtonEvent(dpy, 1, 1, 0)
+        x11.XFlush(dpy)
+        time.sleep(0.05)
+        xtst.XTestFakeButtonEvent(dpy, 1, 0, 0)
+        x11.XFlush(dpy)
 
     def ensure_custom_rules_package(self) -> None:
         self.open_top_tab("Rules")
         self.ensure_packages_subtab()
-        plist = self.find("list", "Package list")
-        for i in range(plist.get_child_count()):
+        for _ in range(5):
             try:
-                it = plist.get_child_at_index(i)
-                if it is not None and it.get_name() == "Custom rules":
-                    if not it.get_state_set().contains(Atspi.StateType.SELECTED):
-                        self.press_refound(
-                            lambda: self._custom_item(self.find("list", "Package list"), "Custom rules")
-                        )
-                        time.sleep(0.4)
+                detail_card = self.find("panel", "Package details", timeout=10)
+                if self.find_all("label", "Custom rules", within=detail_card):
                     return
             except Exception:
-                continue
+                pass
+            try:
+                left_card = self.find("panel", "Packages", timeout=10)
+                nodes = self.find_all("label", "Custom rules", within=left_card)
+                assert nodes, "Custom rules row label not found in package list card"
+                self.click_node_center(nodes[0])
+            except (GLib.GError, AssertionError):
+                pass
+            time.sleep(0.4)
 
     def panel(self, title: str, timeout: float = 20.0) -> Any:
         """A card (group box) by title; auto-opens its owning top tab first."""

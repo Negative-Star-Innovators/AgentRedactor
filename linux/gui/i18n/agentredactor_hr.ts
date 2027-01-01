@@ -39,6 +39,10 @@
       <translation>Profili</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kako koristiti Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Na</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Prag pouzdanosti mora biti između 0,0 i 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kako koristiti Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Jezik</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Pokrenite na Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Izbriši sve dnevnike</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Pokrenite na Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Pojedinosti paketa</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Opis paketa</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Spremljeno</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Pretraži pakete</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Pretraži pakete ili pravila</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Popis paketa</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Onemogućeni paketi</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Pojedinosti paketa</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Omogući paket</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Pomakni gore</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Pomakni dolje</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Pravila paketa</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Cijela riječ</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pravila paketa</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Izbriši paket</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Omogućeno za ovaj profil</translation>
+      <source>Description (optional)</source>
+      <translation>Opis (neobavezno)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Zalijepite ovdje ogledni tekst za pretpregled prikrivanja i podudaranja popisa dopuštenih...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Ulazni tekst za testiranje</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Izlazni tekst testiranja</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Testiraj pravila</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Ulazni tekst za testiranje</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Izlazni tekst testiranja</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Testiranje profila: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Koristi %1 profil(a) | %2 | %3 pravilo/a</translation>
+      <source>Enable package</source>
+      <translation>Omogući paket</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Prilagođeno</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Dodavanje u: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Koristi %1 profila</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Pomakni gore</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Pomakni dolje</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Omogućeno (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Onemogućeni paketi</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 pravila</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Dodaj u paket: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Omogući uzorak</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Naziv (neobavezno)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Izbrisati</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Spremljeno</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Novo pravilo zanemari veličinu slova</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Naziv paketa</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Opis paketa</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Opis</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopija)</translation>
+      <translation>(kopija)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Ovaj bi unos mogao potisnuti prikrivanje mnogih tajni ili velikih dijelova upita. Jeste li sigurni da ga želite dodati?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Prikriveno (%1) i na popisu dopuštenih (%2)</translation>
+      <source>Redacted</source>
+      <translation>Prikriveno</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Zadržano popisom dopuštenih</translation>
     </message>
   </context>
   <context>

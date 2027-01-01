@@ -39,6 +39,10 @@
       <translation>Profil</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Cara menggunakan Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>hidup</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Ambang keyakinan mestilah antara 0.0 dan 1.0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Cara menggunakan Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Bahasa</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Mulakan pada Boot</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Padam semua log</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Mulakan pada Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Butiran pakej</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Perihalan pakej</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Disimpan</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Cari pakej</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Cari pakej atau peraturan</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Senarai pakej</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Pakej dinyahdayakan</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Butiran pakej</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Dayakan pakej</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Alih ke atas</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Alih ke bawah</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Peraturan pakej</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Seluruh perkataan</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Peraturan pakej</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Padam pakej</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Didayakan untuk profil ini</translation>
+      <source>Description (optional)</source>
+      <translation>Perihalan (pilihan)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Tampal teks sampel di sini untuk melihat pratonton penyamaran dan padanan senarai izin...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Teks input ujian</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Teks output ujian</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Uji peraturan</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Teks input ujian</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Teks output ujian</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Menguji profil: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Digunakan oleh %1 profil | %2 | %3 peraturan</translation>
+      <source>Enable package</source>
+      <translation>Dayakan pakej</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Tersuai</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Menambah ke: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Digunakan oleh %1 profil</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Alih ke atas</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Alih ke bawah</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Didayakan (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Pakej dinyahdayakan</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 peraturan</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Tambah ke pakej: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Dayakan corak</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nama (pilihan)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Padam</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Disimpan</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Peraturan baharu abaikan huruf besar/kecil</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Nama pakej</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Perihalan pakej</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Perihalan</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (salinan)</translation>
+      <translation>(salinan)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Entri ini boleh menyekat penyamaran untuk banyak rahsia atau bahagian besar gesaan. Adakah anda pasti mahu menambahkannya?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Disamarkan (%1) dan dalam senarai izin (%2)</translation>
+      <source>Redacted</source>
+      <translation>Disamarkan</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Dikekalkan oleh senarai izin</translation>
     </message>
   </context>
   <context>

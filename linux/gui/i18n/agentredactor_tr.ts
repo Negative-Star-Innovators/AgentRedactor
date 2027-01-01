@@ -39,6 +39,10 @@
       <translation>Profiller</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor Nasıl Kullanılır</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Açık</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Güven eşiği 0.0 ile 1.0 arasında olmalıdır.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor Nasıl Kullanılır</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Dil</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Önyüklemede Başlat</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Tüm günlükleri sil</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Önyüklemede Başlat</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Paket ayrıntıları</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paket açıklaması</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Kaydedildi</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Paket ara</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Paket veya kural ara</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Paket listesi</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Devre dışı paketler</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Paket ayrıntıları</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Paketi etkinleştir</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Yukarı taşı</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Aşağı taşı</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Paket kuralları</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Tam sözcük</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paket kuralları</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Paketi sil</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Bu profil için etkin</translation>
+      <source>Description (optional)</source>
+      <translation>Açıklama (isteğe bağlı)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Maskelemeleri ve izin listesi eşleşmelerini önizlemek için örnek metni buraya yapıştırın...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Test giriş metni</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Test çıkış metni</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Kuralları test et</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Test giriş metni</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Test çıkış metni</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Test edilen profil: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>%1 profil tarafından kullanılıyor | %2 | %3 kural</translation>
+      <source>Enable package</source>
+      <translation>Paketi etkinleştir</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Özel</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Şuraya ekleniyor: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>%1 profil tarafından kullanılıyor</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Yukarı taşı</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Aşağı taşı</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Etkin (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Devre dışı paketler</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 kural</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Pakete ekle: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Deseni etkinleştir</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Ad (isteğe bağlı)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Silmek</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Kaydedildi</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Yeni kural büyük/küçük harf yoksay</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Paket adı</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Paket açıklaması</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Açıklama</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopya)</translation>
+      <translation>(kopya)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Bu girdi birçok gizli bilginin veya istemlerin büyük bölümlerinin maskelenmesini engelleyebilir. Eklemek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Maskelenen (%1) ve izin listesinde (%2)</translation>
+      <source>Redacted</source>
+      <translation>Maskelendi</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>İzin listesiyle korundu</translation>
     </message>
   </context>
   <context>

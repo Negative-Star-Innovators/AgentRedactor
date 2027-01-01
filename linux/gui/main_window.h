@@ -136,8 +136,8 @@ private:
     void loadAllowlist();
     void renderAllowlistRows();
     void updateAllowAddFormForType();
-    void onTogglePackageForProfile(bool enabled);
-    void onMoveSelectedPackage(int delta);
+    void onTogglePackageForProfile(const std::string& pkgId, bool enabled);
+    void movePackage(const std::string& pkgId, int delta);
     void onNewPackage();
     void onRenamePackage();
     void onDuplicatePackage();
@@ -169,7 +169,6 @@ private:
     QWidget* settingsPage_ = nullptr;
     QLabel* settingsTitleLabel_ = nullptr;
     QWidget* sidebarPanel_ = nullptr;
-    QSplitter* mainSplitter_ = nullptr;
     int activeMainTab_ = 0;
     int lastContentTab_ = 0;
 
@@ -190,6 +189,7 @@ private:
     QLabel* quickStep2Label_ = nullptr;
     QLabel* quickStep3Label_ = nullptr;
     QPushButton* quickStartToggleBtn_ = nullptr;
+    QLabel* quickStartTitleLabel_ = nullptr;
     QWidget* quickStartBody_ = nullptr;
     bool quickStartExpanded_ = true;
     bool quickStartLoaded_ = false;
@@ -230,7 +230,7 @@ private:
     QCheckBox* showSensitiveCheck_ = nullptr;
     QLabel* logsDisclaimerLabel_ = nullptr;
 
-    QCheckBox* startOnBootCheck_ = nullptr;
+    AgentToggleSwitch* startOnBootCheck_ = nullptr;
     QComboBox* languageCombo_ = nullptr;
     QPushButton* checkUpdatesBtn_ = nullptr;
     QLabel* updatesVersionLabel_ = nullptr;
@@ -277,7 +277,8 @@ private:
     int rulesSubTab_ = 0;
 
     QLineEdit* packageSearchBox_ = nullptr;
-    QListWidget* packageList_ = nullptr;
+    QWidget* packageListRowsWidget_ = nullptr;
+    QVBoxLayout* packageListLayout_ = nullptr;
     QPushButton* disabledGroupBtn_ = nullptr;
     QPushButton* newPackageBtn_ = nullptr;
     QPushButton* addBuiltinBtn_ = nullptr;
@@ -287,10 +288,8 @@ private:
 
     QLabel* pkgTitleLabel_ = nullptr;
     QLabel* pkgMetaLabel_ = nullptr;
-    QLabel* pkgDescLabel_ = nullptr;
-    QCheckBox* pkgEnableCheck_ = nullptr;
-    QPushButton* pkgUpBtn_ = nullptr;
-    QPushButton* pkgDownBtn_ = nullptr;
+    QLineEdit* pkgDescBox_ = nullptr;
+    QLabel* rulesCountTitleLabel_ = nullptr;
     QPushButton* renamePackageBtn_ = nullptr;
     QPushButton* duplicatePackageBtn_ = nullptr;
     QPushButton* deletePackageBtn_ = nullptr;
@@ -325,6 +324,7 @@ private:
     QPlainTextEdit* testInputEdit_ = nullptr;
     QPushButton* testRunBtn_ = nullptr;
     QPushButton* testClearBtn_ = nullptr;
+    QPushButton* testCopyBtn_ = nullptr;
     QPlainTextEdit* testOutputEdit_ = nullptr;
     QLabel* testSummaryLabel_ = nullptr;
     QPushButton* testModeRulesBtn_ = nullptr;

@@ -39,6 +39,10 @@
       <translation>Hồ sơ</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Cách sử dụng Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>TRÊN</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Ngưỡng tin cậy phải nằm trong khoảng từ 0.0 đến 1.0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Cách sử dụng Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Ngôn ngữ</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Bắt đầu khi khởi động</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Xóa tất cả nhật ký</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Bắt đầu khi khởi động</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Hồ sơ: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Chi tiết gói</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Mô tả gói</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Đã lưu</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Tìm kiếm gói</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Tìm kiếm gói hoặc quy tắc</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Danh sách gói</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Các gói đã tắt</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Chi tiết gói</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Bật gói</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Di chuyển lên</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Di chuyển xuống</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Quy tắc của gói</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Toàn bộ từ</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Quy tắc của gói</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Xóa gói</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Đã bật cho hồ sơ này</translation>
+      <source>Description (optional)</source>
+      <translation>Mô tả (tùy chọn)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Dán văn bản mẫu vào đây để xem trước kết quả che và khớp danh sách cho phép...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Văn bản đầu vào kiểm tra</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Văn bản đầu ra kiểm tra</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Kiểm tra quy tắc</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Văn bản đầu vào kiểm tra</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Văn bản đầu ra kiểm tra</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Đang kiểm tra hồ sơ: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Được dùng bởi %1 hồ sơ | %2 | %3 quy tắc</translation>
+      <source>Enable package</source>
+      <translation>Bật gói</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Tùy chỉnh</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Đang thêm vào: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Được dùng bởi %1 hồ sơ</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Di chuyển lên</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Di chuyển xuống</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Đã bật (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Các gói đã tắt</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 quy tắc</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Thêm vào gói: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Bật mẫu</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Tên (tùy chọn)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Xóa bỏ</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Đã lưu</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Quy tắc mới không phân biệt hoa/thường</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Tên gói</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Mô tả gói</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Mô tả</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (bản sao)</translation>
+      <translation>(bản sao)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Mục này có thể bỏ qua việc che nhiều bí mật hoặc phần lớn lời nhắc. Bạn có chắc chắn muốn thêm không?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Đã che (%1) và trong danh sách cho phép (%2)</translation>
+      <source>Redacted</source>
+      <translation>Đã che</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Được giữ lại bởi danh sách cho phép</translation>
     </message>
   </context>
   <context>

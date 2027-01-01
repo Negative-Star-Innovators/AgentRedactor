@@ -39,6 +39,10 @@
       <translation>پروفائلز</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor کا استعمال کیسے کریں</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>پر</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>اعتماد کی حد 0.0 اور 1.0 کے درمیان ہونی چاہیے۔</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor کا استعمال کیسے کریں</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>زبان</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>بوٹ پر شروع کریں۔</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>تمام لاگز حذف کریں</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>بوٹ پر شروع کریں۔</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>پروفائل: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>پیکج کی تفصیلات</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>پیکج کی تفصیل</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>محفوظ ہو گیا</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>پیکجز تلاش کریں</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>پیکجز یا قواعد تلاش کریں</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>پیکج فہرست</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>غیر فعال پیکجز</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>پیکج کی تفصیلات</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>پیکج فعال کریں</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>اوپر لے جائیں</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>نیچے لے جائیں</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>پیکج کے قواعد</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>مکمل لفظ</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>پیکج کے قواعد</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>پیکج حذف کریں</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>اس پروفائل کے لیے فعال</translation>
+      <source>Description (optional)</source>
+      <translation>تفصیل (اختیاری)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>مخفی کاری اور اجازتی فہرست کی مطابقتوں کا پیش نظارہ دیکھنے کے لیے نمونہ متن یہاں چسپاں کریں...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>جانچ کا ان پٹ متن</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>جانچ کا آؤٹ پٹ متن</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>قواعد کی جانچ کریں</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>جانچ کا ان پٹ متن</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>جانچ کا آؤٹ پٹ متن</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>پروفائل کی جانچ: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>%1 پروفائل(ز) میں زیرِ استعمال | %2 | %3 قاعدہ/قواعد</translation>
+      <source>Enable package</source>
+      <translation>پیکج فعال کریں</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>حسبِ منشا</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>اس میں شامل کیا جا رہا ہے: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>%1 پروفائلز میں زیرِ استعمال</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>اوپر لے جائیں</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>نیچے لے جائیں</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>فعال (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>غیر فعال پیکجز</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 قواعد</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>پیکج میں شامل کریں: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>پیٹرن کو فعال کریں۔</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>نام (اختیاری)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>حذف کریں۔</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>محفوظ ہو گیا</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>نیا قاعدہ حروف کی جسامت نظرانداز کریں</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>پیکج کا نام</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>پیکج کی تفصیل</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>تفصیل</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (نقل)</translation>
+      <translation>(نقل)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>یہ اندراج کئی رازوں یا پرامپٹس کے بڑے حصوں کی مخفی کاری کو روک سکتا ہے۔ کیا آپ واقعی اسے شامل کرنا چاہتے ہیں؟</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>مخفی کردہ (%1) اور اجازتی فہرست میں (%2)</translation>
+      <source>Redacted</source>
+      <translation>مخفی کردہ</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>اجازتی فہرست سے برقرار</translation>
     </message>
   </context>
   <context>

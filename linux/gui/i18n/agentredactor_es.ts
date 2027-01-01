@@ -39,6 +39,10 @@
       <translation>Perfiles</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Cómo usar Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>En</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>El umbral de confianza debe estar entre 0,0 y 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Cómo usar Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Idioma</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Comenzar al arrancar</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Eliminar todos los registros</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Comenzar al arrancar</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Perfil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Detalles del paquete</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Descripción del paquete</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Guardado</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Buscar paquetes</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Buscar paquetes o reglas</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Lista de paquetes</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Paquetes deshabilitados</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Detalles del paquete</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Habilitar paquete</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Subir</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Bajar</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Reglas del paquete</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Palabra completa</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Reglas del paquete</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Eliminar paquete</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Habilitado para este perfil</translation>
+      <source>Description (optional)</source>
+      <translation>Descripción (opcional)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Pega aquí un texto de ejemplo para previsualizar ocultaciones y coincidencias de la lista de permitidos...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Texto de entrada de prueba</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Texto de salida de prueba</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Probar reglas</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Texto de entrada de prueba</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Texto de salida de prueba</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Probando perfil: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Usado por %1 perfil(es) | %2 | %3 regla(s)</translation>
+      <source>Enable package</source>
+      <translation>Habilitar paquete</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Personalizado</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Agregando a: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Usado por %1 perfiles</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Subir</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Bajar</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Habilitados (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Paquetes deshabilitados</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 reglas</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Agregar al paquete: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Habilitar patrón</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nombre (opcional)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Borrar</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Guardado</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Nueva regla ignorar mayúsculas/minúsculas</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Nombre del paquete</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Descripción del paquete</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Descripción</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (copia)</translation>
+      <translation>(copia)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Esta entrada podría suprimir la ocultación de muchos secretos o grandes partes de los prompts. ¿Seguro que quieres agregarla?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Ocultados (%1) y en lista de permitidos (%2)</translation>
+      <source>Redacted</source>
+      <translation>Ocultado</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Conservado por la lista de permitidos</translation>
     </message>
   </context>
   <context>

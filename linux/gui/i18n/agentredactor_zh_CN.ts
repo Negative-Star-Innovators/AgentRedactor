@@ -39,6 +39,10 @@
       <translation>配置文件</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>如何使用 Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>在</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>置信度阈值必须介于 0.0 与 1.0 之间。</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>如何使用 Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>语言</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>开机启动</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>删除所有日志</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>开机启动</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>配置文件：%1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>规则包详情</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>规则包描述</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>已保存</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>搜索规则包</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>搜索规则包或规则</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>规则包列表</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>已禁用的规则包</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>规则包详情</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>启用规则包</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>上移</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>下移</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>规则包规则</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -556,7 +540,7 @@
     </message>
     <message>
       <source>Regex</source>
-      <translation>Regex</translation>
+      <translation>正则表达式</translation>
     </message>
     <message>
       <source>New rule value</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>全词匹配</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>规则包规则</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>删除规则包</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>已为此配置文件启用</translation>
+      <source>Description (optional)</source>
+      <translation>描述（可选）</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>在此粘贴示例文本以预览脱敏结果和允许列表匹配...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>测试输入文本</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>测试输出文本</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>测试规则</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>测试输入文本</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>测试输出文本</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>正在测试配置文件：%1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>由 %1 个配置文件使用 | %2 | %3 条规则</translation>
+      <source>Enable package</source>
+      <translation>启用规则包</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>自定义</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>添加到：%1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>由 %1 个配置文件使用</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>上移</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>下移</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>已启用 (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>已禁用的规则包</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 条规则</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>添加到规则包：%1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>启用模式</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>名称（可选）</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>删除</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>已保存</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>新规则忽略大小写</translation>
     </message>
@@ -773,10 +785,6 @@
     <message>
       <source>Package name</source>
       <translation>规则包名称</translation>
-    </message>
-    <message>
-      <source>Package description</source>
-      <translation>规则包描述</translation>
     </message>
     <message>
       <source>Description</source>
@@ -931,8 +939,12 @@
       <translation>此条目可能会阻止对许多敏感信息或提示词大段内容的脱敏。确定要添加吗？</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>已脱敏 (%1) 与允许列表 (%2)</translation>
+      <source>Redacted</source>
+      <translation>已脱敏</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>由允许列表保留</translation>
     </message>
   </context>
   <context>

@@ -39,6 +39,10 @@
       <translation>Profiler</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Slik bruker du Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>På</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>Konfidensgrensen må være mellom 0,0 og 1,0.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Slik bruker du Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>Språk</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>Start ved oppstart</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Slett alle logger</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Start ved oppstart</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>Profil: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>Pakkedetaljer</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Pakkebeskrivelse</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Lagret</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>Søk i pakker</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>Søk i pakker eller regler</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>Pakkeliste</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>Deaktiverte pakker</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>Pakkedetaljer</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>Aktiver pakke</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>Flytt opp</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>Flytt ned</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>Pakkeregler</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>Helt ord</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pakkeregler</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>Slett pakke</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>Aktivert for denne profilen</translation>
+      <source>Description (optional)</source>
+      <translation>Beskrivelse (valgfritt)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>Lim inn eksempeltekst her for å forhåndsvise sladding og treff i tillatelseslisten...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Test-inndatatekst</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Test-utdatatekst</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>Test regler</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>Test-inndatatekst</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>Test-utdatatekst</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>Tester profil: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>Brukes av %1 profil(er) | %2 | %3 regel/regler</translation>
+      <source>Enable package</source>
+      <translation>Aktiver pakke</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>Egendefinert</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>Legger til i: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>Brukes av %1 profiler</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Flytt opp</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Flytt ned</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Aktivert (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Deaktiverte pakker</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 regler</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Legg til i pakke: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>Aktiver mønster</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Navn (valgfritt)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>Slett</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>Lagret</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>Ny regel ignorer store/små bokstaver</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>Pakkenavn</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>Pakkebeskrivelse</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>Beskrivelse</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (kopi)</translation>
+      <translation>(kopi)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>Denne oppføringen kan hindre sladding av mange hemmeligheter eller store deler av ledetekster. Er du sikker på at du vil legge den til?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>Sladdet (%1) og på tillatelsesliste (%2)</translation>
+      <source>Redacted</source>
+      <translation>Sladdet</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Beholdt av tillatelsesliste</translation>
     </message>
   </context>
   <context>

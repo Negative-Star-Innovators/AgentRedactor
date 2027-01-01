@@ -39,6 +39,10 @@
       <translation>프로필</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor 사용 방법</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>~에</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>신뢰도 임계값은 0.0에서 1.0 사이여야 합니다.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor 사용 방법</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>언어</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>부팅 시 시작</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>모든 로그 삭제</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>부팅 시 시작</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>프로필: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>패키지 세부 정보</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>패키지 설명</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>저장됨</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>패키지 검색</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>패키지 또는 규칙 검색</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>패키지 목록</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>사용 안 함 패키지</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>패키지 세부 정보</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>패키지 사용</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>위로 이동</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>아래로 이동</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>패키지 규칙</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -556,7 +540,7 @@
     </message>
     <message>
       <source>Regex</source>
-      <translation>Regex</translation>
+      <translation>정규식</translation>
     </message>
     <message>
       <source>New rule value</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>전체 단어</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>패키지 규칙</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>패키지 삭제</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>이 프로필에 사용됨</translation>
+      <source>Description (optional)</source>
+      <translation>설명(선택 사항)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>마스킹 결과와 허용 목록 일치를 미리 보려면 여기에 샘플 텍스트를 붙여넣으세요...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>테스트 입력 텍스트</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>테스트 출력 텍스트</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>규칙 테스트</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>테스트 입력 텍스트</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>테스트 출력 텍스트</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>프로필 테스트 중: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>%1개 프로필에서 사용 | %2 | 규칙 %3개</translation>
+      <source>Enable package</source>
+      <translation>패키지 사용</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>사용자 지정</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>추가 대상: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>%1개 프로필에서 사용 중</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>위로 이동</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>아래로 이동</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>사용 중 (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>사용 안 함 패키지</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>규칙 %1개</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>패키지에 추가: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>패턴 활성화</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>이름(선택 사항)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>삭제</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>저장됨</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>새 규칙 대소문자 무시</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>패키지 이름</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>패키지 설명</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>설명</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (복사본)</translation>
+      <translation>(복사본)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>이 항목은 많은 비밀 정보나 프롬프트의 큰 부분에 대한 마스킹을 억제할 수 있습니다. 정말 추가할까요?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>마스킹됨 (%1) 및 허용 목록 (%2)</translation>
+      <source>Redacted</source>
+      <translation>마스킹됨</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>허용 목록으로 유지됨</translation>
     </message>
   </context>
   <context>

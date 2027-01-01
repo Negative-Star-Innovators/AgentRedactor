@@ -39,6 +39,10 @@
       <translation>プロファイル</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor の使い方</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>の上</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>信頼度しきい値は 0.0 から 1.0 の間である必要があります。</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor の使い方</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>言語</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>ブート時に開始</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>すべてのログを削除</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>ブート時に開始</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>プロファイル: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>パッケージの詳細</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>パッケージの説明</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>保存しました</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>パッケージを検索</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>パッケージまたはルールを検索</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>パッケージ一覧</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>無効なパッケージ</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>パッケージの詳細</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>パッケージを有効化</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>上へ移動</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>下へ移動</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>パッケージのルール</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -556,7 +540,7 @@
     </message>
     <message>
       <source>Regex</source>
-      <translation>Regex</translation>
+      <translation>正規表現</translation>
     </message>
     <message>
       <source>New rule value</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>単語全体</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>パッケージのルール</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>パッケージを削除</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>このプロファイルで有効</translation>
+      <source>Description (optional)</source>
+      <translation>説明（任意）</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>ここにサンプルテキストを貼り付けて、マスク結果と許可リストの一致をプレビュー...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>テスト入力テキスト</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>テスト出力テキスト</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>ルールをテスト</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>テスト入力テキスト</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>テスト出力テキスト</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>プロファイルをテスト中: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>%1 個のプロファイルで使用 | %2 | %3 個のルール</translation>
+      <source>Enable package</source>
+      <translation>パッケージを有効化</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>カスタム</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>追加先: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>%1 個のプロファイルで使用中</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>上へ移動</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>下へ移動</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>有効 (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>無効なパッケージ</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 個のルール</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>パッケージに追加: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>有効パターン</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>名前（任意）</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>消去</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>保存しました</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>新しいルールで大文字/小文字を区別しない</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>パッケージ名</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>パッケージの説明</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>説明</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (コピー)</translation>
+      <translation>(コピー)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>この項目は多くの機密情報やプロンプトの大部分のマスクを抑制する可能性があります。本当に追加しますか？</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>マスク済み (%1) および許可リスト (%2)</translation>
+      <source>Redacted</source>
+      <translation>マスク済み</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>許可リストにより保持</translation>
     </message>
   </context>
   <context>

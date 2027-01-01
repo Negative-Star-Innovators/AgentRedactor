@@ -39,6 +39,10 @@
       <translation>პროფილები</translation>
     </message>
     <message>
+      <source>How to use Agent Redactor</source>
+      <translation>როგორ გამოვიყენოთ Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>ჩართულია</translation>
     </message>
@@ -53,10 +57,6 @@
     <message>
       <source>Confidence threshold must be between 0.0 and 1.0.</source>
       <translation>სანდოობის ზღვარი უნდა იყოს 0,0-1,0 დიაპაზონში.</translation>
-    </message>
-    <message>
-      <source>How to use Agent Redactor</source>
-      <translation>როგორ გამოვიყენოთ Agent Redactor</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -85,6 +85,10 @@
     <message>
       <source>Language</source>
       <translation>ენა</translation>
+    </message>
+    <message>
+      <source>Start on Boot</source>
+      <translation>დაწყება ჩატვირთვით</translation>
     </message>
     <message>
       <source>Updates</source>
@@ -269,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>ყველა ჟურნალის წაშლა</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>დაწყება ჩატვირთვით</translation>
     </message>
     <message>
       <source>System default</source>
@@ -511,40 +511,24 @@
       <translation>პროფილი: %1</translation>
     </message>
     <message>
+      <source>Package details</source>
+      <translation>პაკეტის დეტალები</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>პაკეტის აღწერა</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>შენახულია</translation>
+    </message>
+    <message>
       <source>Search packages</source>
       <translation>პაკეტების ძებნა</translation>
     </message>
     <message>
       <source>Search packages or rules</source>
       <translation>პაკეტების ან წესების ძებნა</translation>
-    </message>
-    <message>
-      <source>Package list</source>
-      <translation>პაკეტების სია</translation>
-    </message>
-    <message>
-      <source>Disabled packages</source>
-      <translation>გამორთული პაკეტები</translation>
-    </message>
-    <message>
-      <source>Package details</source>
-      <translation>პაკეტის დეტალები</translation>
-    </message>
-    <message>
-      <source>Enable package</source>
-      <translation>პაკეტის ჩართვა</translation>
-    </message>
-    <message>
-      <source>Move up</source>
-      <translation>ზემოთ ატანა</translation>
-    </message>
-    <message>
-      <source>Move down</source>
-      <translation>ქვემოთ ჩატანა</translation>
-    </message>
-    <message>
-      <source>Package rules</source>
-      <translation>პაკეტის წესები</translation>
     </message>
     <message>
       <source>Add rule</source>
@@ -573,6 +557,10 @@
     <message>
       <source>Whole word</source>
       <translation>მთელი სიტყვა</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>პაკეტის წესები</translation>
     </message>
     <message>
       <source>Enable allowlist</source>
@@ -643,8 +631,8 @@
       <translation>პაკეტის წაშლა</translation>
     </message>
     <message>
-      <source>Enabled for this profile</source>
-      <translation>ჩართულია ამ პროფილისთვის</translation>
+      <source>Description (optional)</source>
+      <translation>აღწერა (არასავალდებულო)</translation>
     </message>
     <message>
       <source>Enable allowlist for this profile</source>
@@ -657,6 +645,14 @@
     <message>
       <source>Paste sample text here to preview redactions and allowlist matches...</source>
       <translation>ჩასვით საცდელი ტექსტი აქ დაფარვებისა და დაშვებულთა სიის დამთხვევების სანახავად...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>ტესტის შემავალი ტექსტი</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>ტესტის გამომავალი ტექსტი</translation>
     </message>
     <message>
       <source>Rules only</source>
@@ -675,28 +671,44 @@
       <translation>წესების ტესტირება</translation>
     </message>
     <message>
-      <source>Test input text</source>
-      <translation>ტესტის შემავალი ტექსტი</translation>
-    </message>
-    <message>
-      <source>Test output text</source>
-      <translation>ტესტის გამომავალი ტექსტი</translation>
-    </message>
-    <message>
       <source>Testing profile: %1</source>
       <translation>პროფილის ტესტირება: %1</translation>
     </message>
     <message>
-      <source>Used by %1 profile(s) | %2 | %3 rule(s)</source>
-      <translation>იყენებს %1 პროფილი | %2 | %3 წესი</translation>
+      <source>Enable package</source>
+      <translation>პაკეტის ჩართვა</translation>
     </message>
     <message>
       <source>Custom</source>
       <translation>მორგებული</translation>
     </message>
     <message>
-      <source>Adding to: %1</source>
-      <translation>ემატება: %1</translation>
+      <source>Used by %1 profiles</source>
+      <translation>იყენებს %1 პროფილი</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>ზემოთ ატანა</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>ქვემოთ ჩატანა</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>ჩართული (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>გამორთული პაკეტები</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 წესი</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>პაკეტში დამატება: %1</translation>
     </message>
     <message>
       <source>Enable keyword</source>
@@ -705,6 +717,10 @@
     <message>
       <source>Enable pattern</source>
       <translation>შაბლონის ჩართვა</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>სახელი (არასავალდებულო)</translation>
     </message>
     <message>
       <source>Rule name</source>
@@ -743,10 +759,6 @@
       <translation>წაშლა</translation>
     </message>
     <message>
-      <source>Saved</source>
-      <translation>შენახულია</translation>
-    </message>
-    <message>
       <source>New rule ignore case</source>
       <translation>ახალი წესი რეგისტრის უგულებელყოფა</translation>
     </message>
@@ -775,16 +787,12 @@
       <translation>პაკეტის სახელი</translation>
     </message>
     <message>
-      <source>Package description</source>
-      <translation>პაკეტის აღწერა</translation>
-    </message>
-    <message>
       <source>Description</source>
       <translation>აღწერა</translation>
     </message>
     <message>
       <source> (copy)</source>
-      <translation> (ასლი)</translation>
+      <translation>(ასლი)</translation>
     </message>
     <message>
       <source>Delete package?</source>
@@ -931,8 +939,12 @@
       <translation>ამ ჩანაწერმა შეიძლება შეაჩეროს მრავალი საიდუმლოს ან მოთხოვნების დიდი ნაწილის დაფარვა. დარწმუნებული ხართ, რომ გსურთ დამატება?</translation>
     </message>
     <message>
-      <source>Redacted (%1) and allowlisted (%2)</source>
-      <translation>დაფარული (%1) და დაშვებულთა სიაში (%2)</translation>
+      <source>Redacted</source>
+      <translation>დაფარული</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>დაშვებულთა სიით შენარჩუნებული</translation>
     </message>
   </context>
   <context>
