@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 /// Top-level Test tab: shared input/output workbench with a 3-mode selector
 /// (Rules only / Model only / Rules + Model). Switching modes keeps the input
@@ -15,47 +16,86 @@ struct TestView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 8) {
-                modeButton(0, label: LocString("Test_ModeRules"), identifier: "test.mode.rules")
-                modeButton(1, label: LocString("Test_ModeModel"), identifier: "test.mode.model")
-                modeButton(2, label: LocString("Test_ModeAll"), identifier: "test.mode.all")
-                Spacer(minLength: 8)
-                if let profile = appState.selectedProfile {
-                    Text(LocFormat("Rules_ScopeFormat", profile.alias))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-                }
-            }
-
-            Card("Test_PanelTitle") {
-                TextEditor(text: $testInput)
-                    .font(.system(.body, design: .monospaced))
-                    .frame(minHeight: 90, maxHeight: 180)
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.25)))
-                    .accessibilityIdentifier("rules.test.input")
-                HStack(spacing: 12) {
-                    Spacer()
-                    Button(LocString("HomePage_Statistics_ClearButton.Content")) {
-                        testInput = ""
-                        testOutput = ""
-                        testSummary = ""
+            Card(nil) {
+                HStack(spacing: 8) {
+                    modeButton(0, label: LocString("Test_ModeRules"), identifier: "test.mode.rules")
+                    modeButton(1, label: LocString("Test_ModeModel"), identifier: "test.mode.model")
+                    modeButton(2, label: LocString("Test_ModeAll"), identifier: "test.mode.all")
+                    Spacer(minLength: 8)
+                    if let profile = appState.selectedProfile {
+                        Text(LocFormat("Rules_ScopeFormat", profile.alias))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
                     }
-                    .accessibilityIdentifier("rules.test.clear")
+                }
+
+                ZStack(alignment: .topLeading) {
+                    TextEditor(text: $testInput)
+                        .font(.system(size: 13, design: .monospaced))
+                        .frame(minHeight: 80, maxHeight: 170)
+                        .scrollContentBackground(.hidden)
+                        .padding(2)
+                        .accessibilityIdentifier("rules.test.input")
+                    if testInput.isEmpty {
+                        Text(LocString("Test_InputPlaceholder"))
+                            .font(.system(size: 13, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                            .padding(8)
+                            .allowsHitTesting(false)
+                    }
+                }
+                .background(
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(Color(nsColor: .textBackgroundColor))
+                )
+                .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.25)))
+
+                HStack(spacing: 12) {
                     Button(LocString("Test_RunButton")) {
                         runTest()
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(testRunning)
                     .accessibilityIdentifier("rules.test.run")
+                    Button(LocString("HomePage_CopyButton.Content")) {
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(testOutput, forType: .string)
+                    }
+                    .accessibilityIdentifier("rules.test.copy")
+                    Button(LocString("HomePage_Statistics_ClearButton.Content")) {
+                        testInput = ""
+                        testOutput = ""
+                        testSummary = ""
+                    }
+                    .accessibilityIdentifier("rules.test.clear")
+                    Spacer()
                 }
-                TextEditor(text: .constant(testOutput))
-                    .font(.system(.body, design: .monospaced))
-                    .frame(minHeight: 120, maxHeight: 240)
-                    .accessibilityIdentifier("rules.test.output")
+
+                ZStack(alignment: .topLeading) {
+                    TextEditor(text: .constant(testOutput))
+                        .font(.system(size: 13, design: .monospaced))
+                        .frame(minHeight: 120, maxHeight: 260)
+                        .scrollContentBackground(.hidden)
+                        .padding(2)
+                        .accessibilityIdentifier("rules.test.output")
+                    if testOutput.isEmpty {
+                        Text(LocString("Test_OutputPlaceholder"))
+                            .font(.system(size: 13, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                            .padding(8)
+                            .allowsHitTesting(false)
+                    }
+                }
+                .background(
+                    RoundedRectangle(cornerRadius: 4)
+                        .fill(Color(nsColor: .textBackgroundColor))
+                )
+                .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.secondary.opacity(0.25)))
+
                 Text(testSummary)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 12))
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .textSelection(.enabled)
                     .accessibilityIdentifier("rules.test.summary")
             }
@@ -79,11 +119,11 @@ struct TestView: View {
             Text(label)
                 .fontWeight(selected ? .semibold : .regular)
                 .lineLimit(1)
-                .padding(.horizontal, 10)
+                .padding(.horizontal, 14)
                 .padding(.vertical, 5)
                 .background(
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(selected ? Color.accentColor.opacity(0.2) : Color.clear)
+                        .fill(selected ? Color.accentColor.opacity(0.2) : Color(nsColor: .controlBackgroundColor))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 6)

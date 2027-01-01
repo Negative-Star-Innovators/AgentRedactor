@@ -25,6 +25,7 @@ struct RulesView: View {
     @State private var allowNote = ""
     @State private var allowCase = false
     @State private var allowWhole = true
+    @State private var allowIgnoreCase = false
 
 
     @State private var errorAlert: ErrorAlert?
@@ -201,7 +202,7 @@ struct RulesView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("packages.disabled-group")
-                    if appState.disabledPackagesExpanded {
+                    if appState.disabledPackagesExpanded || !searchText.trimmingCharacters(in: .whitespaces).isEmpty {
                         ForEach(disabledMetas) { meta in
                             packageRowButton(meta)
                         }
@@ -262,94 +263,108 @@ struct RulesView: View {
 
     private func packageRowButton(_ meta: RulePackageMeta) -> some View {
         let selected = appState.selectedPackageID == meta.id
-        return Button {
-            Task { await appState.selectPackage(id: meta.id) }
-        } label: {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(meta.displayName)
-                    .font(.callout)
-                    .fontWeight(selected ? .semibold : .regular)
-                    .foregroundStyle(Color.primary)
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 4) {
-                    Text(meta.builtin ? LocString("Rules_BuiltinBadge") : LocString("Rules_CustomBadge"))
+        return HStack(alignment: .center, spacing: 4) {
+            Toggle(isOn: Binding(
+                get: { meta.enabledForProfile },
+                set: { on in Task { _ = await appState.setPackageEnabledForProfile(meta.id, enabled: on) } }
+            )) { EmptyView() }
+            .toggleStyle(.checkbox)
+            .labelsHidden()
+            .controlSize(.small)
+            .accessibilityLabel(Text(meta.displayName))
+            .accessibilityIdentifier("packages.enable.\(meta.id)")
+
+            Button {
+                Task { await appState.selectPackage(id: meta.id) }
+            } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(meta.displayName)
+                        .font(.callout)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Color.primary)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(LocFormat("Rules_UsedByFormat", String(meta.enabledProfileCount))
+                         + "  |  " + (meta.builtin ? LocString("Rules_BuiltinBadge") : LocString("Rules_CustomBadge")))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .padding(.horizontal, 6)
+                .padding(.vertical, 4)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(selected ? Color.accentColor.opacity(0.16) : Color.clear)
-            )
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("packages.row.\(meta.id)")
+            .accessibilityValue(selected ? "selected" : "not-selected")
+
+            VStack(spacing: 2) {
+                Button { Task { _ = await appState.movePackage(meta.id, delta: -1) } } label: {
+                    Image(systemName: "chevron.up").font(.system(size: 9, weight: .bold)).frame(width: 18, height: 14)
+                }
+                .buttonStyle(.borderless)
+                .help(LocString("Rules_MoveUp"))
+                .accessibilityLabel(Text(LocString("Rules_MoveUp")))
+                .accessibilityIdentifier("packages.row.\(meta.id).move-up")
+                Button { Task { _ = await appState.movePackage(meta.id, delta: 1) } } label: {
+                    Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).frame(width: 18, height: 14)
+                }
+                .buttonStyle(.borderless)
+                .help(LocString("Rules_MoveDown"))
+                .accessibilityLabel(Text(LocString("Rules_MoveDown")))
+                .accessibilityIdentifier("packages.row.\(meta.id).move-down")
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("packages.row.\(meta.id)")
-        .accessibilityValue(selected ? "selected" : "not-selected")
+        .padding(2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 6)
+                .fill(selected ? Color.accentColor.opacity(0.16) : Color.clear)
+        )
     }
 
     @ViewBuilder private var packageDetailHeader: some View {
         if let meta = appState.packageDetailMeta {
             Card(nil) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(meta.displayName)
-                            .font(.title3)
-                            .fontWeight(.semibold)
-                        Text(LocFormat("Rules_UsedByFormat", String(meta.enabledProfileCount))
-                            + "  |  " + (meta.builtin ? LocString("Rules_BuiltinBadge") : LocString("Rules_CustomBadge"))
-                            + "  |  " + LocFormat("Rules_RuleCountFormat", String(meta.ruleCount)))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Toggle(isOn: Binding(
-                        get: { appState.packageDetailMeta?.enabledForProfile ?? false },
-                        set: { on in
-                            Task { _ = await appState.setPackageEnabledForProfile(meta.id, enabled: on) }
+                HStack(alignment: .center, spacing: 8) {
+                    Text(meta.displayName)
+                        .font(.title3)
+                        .fontWeight(.semibold)
+                        .lineLimit(1)
+                        .accessibilityIdentifier("packages.detail.title")
+                    Spacer(minLength: 8)
+                    if !meta.builtin {
+                        Button(LocString("Rules_RenameLabel")) {
+                            openRenamePackageSheet(meta)
                         }
-                    )) {
-                        Text(LocString("Rules_EnabledForProfile"))
+                        .controlSize(.small)
+                        .accessibilityIdentifier("packages.rename")
                     }
-                    .toggleStyle(.checkbox)
-                    .accessibilityIdentifier("packages.enabled-for-profile")
+                    Button(LocString("Rules_DuplicateAsCustomLabel")) {
+                        duplicatePackage(meta)
+                    }
+                    .controlSize(.small)
+                    .accessibilityIdentifier("packages.duplicate")
+                    Button(LocString("Rules_DeletePackageLabel"), role: .destructive) {
+                        confirmDeletePkg = true
+                    }
+                    .controlSize(.small)
+                    .accessibilityIdentifier("packages.delete")
                 }
+                Text(LocFormat("Rules_UsedByFormat", String(meta.enabledProfileCount))
+                    + "  |  " + (meta.builtin ? LocString("Rules_BuiltinBadge") : LocString("Rules_CustomBadge"))
+                    + "  |  " + LocFormat("Rules_RuleCountFormat", String(meta.ruleCount)))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 if !meta.displayDescription.isEmpty {
                     Text(meta.displayDescription)
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                HStack(spacing: 8) {
-                    if !meta.builtin {
-                        Button(LocString("Rules_RenameLabel")) {
-                            openRenamePackageSheet(meta)
-                        }
-                        .accessibilityIdentifier("packages.rename")
-                    }
-                    Button(LocString("Rules_DuplicateAsCustomLabel")) {
-                        duplicatePackage(meta)
-                    }
-                    .accessibilityIdentifier("packages.duplicate")
-                    Button(LocString("Rules_DeletePackageLabel"), role: .destructive) {
-                        confirmDeletePkg = true
-                    }
-                    .accessibilityIdentifier("packages.delete")
-                    Spacer()
-                    Button(LocString("Rules_MoveUp")) {
-                        Task { _ = await appState.movePackage(meta.id, delta: -1) }
-                    }
-                    .accessibilityIdentifier("packages.move-up")
-                    Button(LocString("Rules_MoveDown")) {
-                        Task { _ = await appState.movePackage(meta.id, delta: 1) }
-                    }
-                    .accessibilityIdentifier("packages.move-down")
-                }
             }
+            .accessibilityIdentifier("packages.detail.card")
         } else {
             Card(nil) {
                 Text(LocString("Rules_PackagesTab"))
@@ -366,9 +381,10 @@ struct RulesView: View {
                     .font(.callout)
             } else {
                 VStack(alignment: .leading, spacing: 0) {
-                    ForEach(appState.packageDetailRules.indices, id: \.self) { idx in
-                        RuleRowView(pkgId: appState.selectedPackageID ?? "", rule: appState.packageDetailRules[idx])
-                        if idx < appState.packageDetailRules.count - 1 {
+                    ForEach(Array(appState.packageDetailRules.enumerated()), id: \.element.id) { pair in
+                        RuleRowView(pkgId: appState.selectedPackageID ?? "", rule: pair.element)
+                            .id("\(appState.selectedPackageID ?? "")/\(pair.element.id)")
+                        if pair.offset < appState.packageDetailRules.count - 1 {
                             Divider()
                         }
                     }
@@ -463,16 +479,34 @@ struct RulesView: View {
 
     // MARK: - Allowlist
 
+    private var allowlistTypeBinding: Binding<Bool> {
+        Binding(
+            get: { allowIsKeyword },
+            set: { newVal in
+                allowIsKeyword = newVal
+                allowCase = false
+                allowIgnoreCase = false
+            }
+        )
+    }
+
     private var allowlistView: some View {
-        VStack(spacing: 14) {
+        VStack(alignment: .leading, spacing: 14) {
             Card(nil) {
+                Text(LocString("Allowlist_Intro"))
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+                HintText(key: "Allowlist_OverlapHint")
+            }
+
+            HStack(spacing: 14) {
                 Toggle(isOn: Binding(
                     get: { appState.allowlist.enabled },
                     set: { on in Task { _ = await appState.setAllowlistEnabled(on) } }
                 )) {
                     LocText("Allowlist_EnableMasterLabel")
                 }
-                .toggleStyle(.switch)
+                .toggleStyle(.checkbox)
                 .accessibilityIdentifier("allowlist.enabled")
 
                 if !appState.allowlist.enabled {
@@ -480,21 +514,23 @@ struct RulesView: View {
                         .font(.callout)
                         .foregroundStyle(.red)
                 }
-                HintText(key: "Allowlist_Intro")
-                HintText(key: "Allowlist_OverlapHint")
+                Spacer()
             }
 
-            Card("Rules_AllowlistTab") {
+            Card(nil) {
                 HStack(spacing: 8) {
-                    typeChoiceButton(isKeywordChoice: true, currentKeyword: $allowIsKeyword, idKeyword: "allowlist.type.keyword", idRegex: "allowlist.type.regex")
-                    typeChoiceButton(isKeywordChoice: false, currentKeyword: $allowIsKeyword, idKeyword: "allowlist.type.keyword", idRegex: "allowlist.type.regex")
+                    typeChoiceButton(isKeywordChoice: true, currentKeyword: allowlistTypeBinding, idKeyword: "allowlist.type.keyword", idRegex: "allowlist.type.regex")
+                    typeChoiceButton(isKeywordChoice: false, currentKeyword: allowlistTypeBinding, idKeyword: "allowlist.type.keyword", idRegex: "allowlist.type.regex")
+                    Spacer()
+                }
+                HStack(spacing: 8) {
                     TextField(LocString("Allowlist_ValuePlaceholder"), text: $allowValue)
                         .textFieldStyle(.roundedBorder)
                         .accessibilityIdentifier("allowlist.new.value")
                         .environment(\.layoutDirection, allowIsKeyword ? layoutDirection : .leftToRight)
                     TextField(LocString("Allowlist_NotePlaceholder"), text: $allowNote)
                         .textFieldStyle(.roundedBorder)
-                        .frame(maxWidth: 180)
+                        .frame(width: 180)
                         .accessibilityIdentifier("allowlist.new.name")
                 }
                 HStack(spacing: 12) {
@@ -506,7 +542,7 @@ struct RulesView: View {
                             .toggleStyle(.checkbox)
                             .accessibilityIdentifier("allowlist.new.whole-word")
                     } else {
-                        Toggle(LocString("Rules_IgnoreCaseLabel"), isOn: $newIgnoreCase)
+                        Toggle(LocString("Rules_IgnoreCaseLabel"), isOn: $allowIgnoreCase)
                             .toggleStyle(.checkbox)
                             .accessibilityIdentifier("allowlist.new.ignore-case")
                     }
@@ -519,16 +555,12 @@ struct RulesView: View {
                 }
             }
 
-            Card("Allowlist_EntriesTitle") {
-                if appState.allowlist.entries.isEmpty {
-                    Text(LocString("Rules_UnnamedLabel"))
-                        .foregroundStyle(.secondary)
-                } else {
-                    ForEach(appState.allowlist.entries) { entry in
-                        AllowlistRowView(entry: entry)
-                    }
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(appState.allowlist.entries) { entry in
+                    AllowlistRowView(entry: entry)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -573,7 +605,7 @@ struct RulesView: View {
             body["whole_word"] = allowWhole
         } else {
             body["type"] = "regex"
-            body["value"] = newIgnoreCase && !raw.hasPrefix("(?i)") ? "(?i)" + raw : raw
+            body["value"] = allowIgnoreCase && !raw.hasPrefix("(?i)") ? "(?i)" + raw : raw
         }
         let note = allowNote.trimmingCharacters(in: .whitespacesAndNewlines)
         if !note.isEmpty { body["name"] = note }
@@ -759,6 +791,8 @@ private struct RuleRowView: View {
 
     @State private var valueText: String
     @State private var nameText: String
+    @State private var valueDirty = false
+    @State private var nameDirty = false
     @State private var errorAlert: ErrorAlert?
 
     private var isBuiltin: Bool { appState.packageDetailMeta?.builtin ?? false }
@@ -792,7 +826,10 @@ private struct RuleRowView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityIdentifier("rules.row.\(rule.id).name")
                 } else {
-                    TextField(LocString("Rules_NameOptionalPlaceholder"), text: $nameText)
+                    TextField(LocString("Rules_NameOptionalPlaceholder"), text: Binding(
+                        get: { nameText },
+                        set: { nameText = $0; nameDirty = true }
+                    ))
                         .textFieldStyle(.roundedBorder)
                         .frame(maxWidth: .infinity)
                         .accessibilityIdentifier("rules.row.\(rule.id).name")
@@ -840,7 +877,10 @@ private struct RuleRowView: View {
                     .accessibilityIdentifier("rules.row.\(rule.id).value")
                     .environment(\.layoutDirection, rule.isKeyword ? layoutDirection : .leftToRight)
             } else {
-                TextField(LocString("Rules_ValueColumn"), text: $valueText)
+                TextField(LocString("Rules_ValueColumn"), text: Binding(
+                    get: { valueText },
+                    set: { valueText = $0; valueDirty = true }
+                ))
                     .textFieldStyle(.roundedBorder)
                     .font(.system(.body, design: .monospaced))
                     .frame(maxWidth: .infinity)
@@ -850,34 +890,41 @@ private struct RuleRowView: View {
         }
         .padding(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
         .onChange(of: rule.value) { newVal in
-            if valueText != newVal { valueText = newVal }
+            if !valueDirty { valueText = newVal }
         }
-        .onChange(of: rule.name) { _ in
-            let next = isBuiltin ? rule.displayName : rule.name
-            if nameText != next { nameText = next }
+        .onChange(of: rule.name) { newVal in
+            if !nameDirty { nameText = newVal }
         }
         .task(id: valueText) {
-            guard !isBuiltin else { return }
-            let trimmed = valueText.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !isBuiltin, valueDirty else { return }
+            let target = valueText
+            let trimmed = target.trimmingCharacters(in: .whitespacesAndNewlines)
             let oldTrimmed = rule.value.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard trimmed != oldTrimmed, !trimmed.isEmpty else { return }
+            guard trimmed != oldTrimmed, !trimmed.isEmpty else { valueDirty = false; return }
             try? await Task.sleep(nanoseconds: 750_000_000)
-            guard !Task.isCancelled else { return }
-            var sendVal = valueText
+            guard !Task.isCancelled, valueDirty, valueText == target else { return }
+            var sendVal = target
             if !rule.isKeyword && rule.ignoreCase && !sendVal.hasPrefix("(?i)") {
                 sendVal = "(?i)" + sendVal
             }
             let res = await appState.updatePackageRule(pkgId: pkgId, ruleId: rule.id, patch: ["value": sendVal])
-            if case .failure(let error) = res {
+            switch res {
+            case .success:
+                if valueText == target { valueDirty = false }
+            case .failure(let error):
                 valueText = rule.value
+                valueDirty = false
                 errorAlert = ErrorAlert(titleKey: "Dialog_ValidationError_Title", message: error.surfacedMessage)
             }
         }
         .task(id: nameText) {
-            guard !isBuiltin, nameText != rule.name else { return }
+            guard !isBuiltin, nameDirty else { return }
+            let target = nameText
+            guard target != rule.name else { nameDirty = false; return }
             try? await Task.sleep(nanoseconds: 850_000_000)
-            guard !Task.isCancelled else { return }
-            _ = await appState.updatePackageRule(pkgId: pkgId, ruleId: rule.id, patch: ["name": nameText])
+            guard !Task.isCancelled, nameDirty, nameText == target else { return }
+            let res = await appState.updatePackageRule(pkgId: pkgId, ruleId: rule.id, patch: ["name": target])
+            if case .success = res, nameText == target { nameDirty = false }
         }
         .alert(item: $errorAlert) { alert in
             Alert(title: Text(LocString(alert.titleKey)), message: Text(alert.message),
@@ -901,14 +948,18 @@ private struct AllowlistRowView: View {
     let entry: AllowlistEntryModel
 
     @State private var valueText: String
+    @State private var nameText: String
+    @State private var valueDirty = false
+    @State private var nameDirty = false
 
     init(entry: AllowlistEntryModel) {
         self.entry = entry
         _valueText = State(initialValue: entry.value)
+        _nameText = State(initialValue: entry.name)
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Toggle(isOn: Binding(
                     get: { entry.enabled },
@@ -922,30 +973,20 @@ private struct AllowlistRowView: View {
                 Text(entry.isKeyword ? LocString("Rules_KeywordType") : LocString("Rules_RegexType"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .frame(width: 58, alignment: .leading)
+                    .frame(width: 54, alignment: .leading)
 
-                TextField(LocString("Rules_ValueColumn"), text: $valueText)
+                TextField(LocString("Allowlist_NotePlaceholder"), text: Binding(
+                    get: { nameText },
+                    set: { nameText = $0; nameDirty = true }
+                ))
                     .textFieldStyle(.roundedBorder)
-                    .accessibilityIdentifier("allowlist.row.\(entry.id).value")
-                    .environment(\.layoutDirection, entry.isKeyword ? layoutDirection : .leftToRight)
+                    .accessibilityIdentifier("allowlist.row.\(entry.id).name")
 
-                Spacer()
-
-                Button {
-                    Task { _ = await appState.deleteAllowlistEntry(entryId: entry.id) }
-                } label: {
-                    Image(systemName: "trash")
-                }
-                .accessibilityLabel(Text(LocString("Dialog_RemoveButton")))
-                .accessibilityIdentifier("allowlist.row.\(entry.id).delete")
-            }
-            HStack(spacing: 10) {
                 if entry.isKeyword {
-                    Toggle(LocString("Rules_CaseSensitiveLabel"), isOn: Binding(
-                        get: { entry.caseSensitive },
-                        set: { on in Task { _ = await appState.updateAllowlistEntry(entryId: entry.id, patch: ["case_sensitive": on]) } }
-                    ))
-                    .toggleStyle(.checkbox)
+                    Button(LocString(entry.caseSensitive ? "Common_Yes" : "Common_No")) {
+                        Task { _ = await appState.updateAllowlistEntry(entryId: entry.id, patch: ["case_sensitive": !entry.caseSensitive]) }
+                    }
+                    .help(LocString("Rules_CaseSensitiveLabel"))
                     .accessibilityIdentifier("allowlist.row.\(entry.id).case-sensitive")
                     Toggle(LocString("Rules_WholeWordLabel"), isOn: Binding(
                         get: { entry.wholeWord },
@@ -966,20 +1007,60 @@ private struct AllowlistRowView: View {
                     .toggleStyle(.checkbox)
                     .accessibilityIdentifier("allowlist.row.\(entry.id).ignore-case")
                 }
-                Spacer()
+
+                Button {
+                    Task { _ = await appState.deleteAllowlistEntry(entryId: entry.id) }
+                } label: {
+                    Image(systemName: "trash")
+                }
+                .accessibilityLabel(Text(LocString("Dialog_RemoveButton")))
+                .accessibilityIdentifier("allowlist.row.\(entry.id).delete")
             }
+
+            TextField(LocString("Rules_ValueColumn"), text: Binding(
+                get: { valueText },
+                set: { valueText = $0; valueDirty = true }
+            ))
+                .textFieldStyle(.roundedBorder)
+                .font(.system(size: 13, design: .monospaced))
+                .accessibilityIdentifier("allowlist.row.\(entry.id).value")
+                .environment(\.layoutDirection, entry.isKeyword ? layoutDirection : .leftToRight)
         }
-        .padding(8)
-        .background(RoundedRectangle(cornerRadius: 6).stroke(Color.secondary.opacity(0.2)))
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 6)
+                .fill(Color(nsColor: .controlBackgroundColor))
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.secondary.opacity(0.2)))
+        )
         .onChange(of: entry.value) { newVal in
-            if valueText != newVal { valueText = newVal }
+            if !valueDirty { valueText = newVal }
+        }
+        .onChange(of: entry.name) { newVal in
+            if !nameDirty { nameText = newVal }
         }
         .task(id: valueText) {
-            let trimmed = valueText.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard trimmed != entry.value.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else { return }
+            guard valueDirty else { return }
+            let target = valueText
+            let trimmed = target.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard trimmed != entry.value.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else { valueDirty = false; return }
             try? await Task.sleep(nanoseconds: 750_000_000)
-            guard !Task.isCancelled else { return }
-            _ = await appState.updateAllowlistEntry(entryId: entry.id, patch: ["value": trimmed])
+            guard !Task.isCancelled, valueDirty, valueText == target else { return }
+            var sendVal = trimmed
+            if !entry.isKeyword && entry.ignoreCase && !sendVal.hasPrefix("(?i)") {
+                sendVal = "(?i)" + sendVal
+            }
+            let res = await appState.updateAllowlistEntry(entryId: entry.id, patch: ["value": sendVal])
+            if case .success = res, valueText == target { valueDirty = false }
+        }
+        .task(id: nameText) {
+            guard nameDirty else { return }
+            let target = nameText
+            guard target != entry.name else { nameDirty = false; return }
+            try? await Task.sleep(nanoseconds: 850_000_000)
+            guard !Task.isCancelled, nameDirty, nameText == target else { return }
+            let res = await appState.updateAllowlistEntry(entryId: entry.id, patch: ["name": target])
+            if case .success = res, nameText == target { nameDirty = false }
         }
     }
 }

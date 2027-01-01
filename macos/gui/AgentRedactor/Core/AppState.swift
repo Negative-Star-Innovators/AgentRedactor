@@ -165,6 +165,7 @@ final class AppState: ObservableObject, @unchecked Sendable {
     @Published var allowlist = AllowlistModel(enabled: true, entries: [])
     @Published var quickStartExpanded = true
     @Published var disabledPackagesExpanded = false
+    private var autoExpandedDisabledPackagesOnce = false
     @Published var proxyDraftDirty = false
     @Published var promptDraftDirty = false
 
@@ -1079,6 +1080,12 @@ extension AppState {
         guard case .success(let resp) = result, let dict = try? arCheckResponse(resp) else { return }
         let metas = (dict["packages"] as? [Any] ?? []).compactMap(RulePackageMeta.fromJSON)
         packagesOverview = metas
+        if !autoExpandedDisabledPackagesOnce {
+            autoExpandedDisabledPackagesOnce = true
+            if !disabledPackagesExpanded && metas.contains(where: { !$0.enabledForProfile }) {
+                await setDisabledPackagesExpanded(true)
+            }
+        }
         var chosen = prevId
         if chosen == nil || !metas.contains(where: { $0.id == chosen }) {
             chosen = metas.contains(where: { $0.id == "user.custom.default" }) ? "user.custom.default" : metas.first?.id
@@ -1288,13 +1295,16 @@ extension AppState {
     @MainActor
     @discardableResult
     func updatePackageRule(pkgId: String, ruleId: String, patch: [String: Any]) async -> Result<Void, Error> {
+        var body = patch
+        if let pid = selectedProfileID { body["profileId"] = pid }
         let result = await runOnEngineQueueResult {
-            try arCheckResponse(self.client.putRaw("/packages/\(pkgId)/rules/\(ruleId)", body: patch))
+            try arCheckResponse(self.client.putRaw("/packages/\(pkgId)/rules/\(ruleId)", body: body))
         }
         if case .success(let out) = result,
-           let newValue = (out["rule"] as? [String: Any])?["value"] as? String,
+           let r = out["rule"] as? [String: Any],
            let idx = packageDetailRules.firstIndex(where: { $0.id == ruleId }) {
-            packageDetailRules[idx].value = newValue
+            if let newValue = r["value"] as? String { packageDetailRules[idx].value = newValue }
+            if let newName = r["name"] as? String { packageDetailRules[idx].name = newName }
         }
         return result.map { _ in () }
     }
@@ -1425,11 +1435,11 @@ extension AppState {
         case .success(let out):
             let reds = out["redactions"] as? [[String: Any]] ?? []
             let als = out["allowlisted"] as? [[String: Any]] ?? []
-            var lines: [String] = []
+            var lines: [String] = ["\(LocString("Test_RedactedHeader")) (\(reds.count)):"]
             for r in reds {
                 let lbl = r["label"] as? String ?? ""
                 let m = r["matchedText"] as? String ?? ""
-                var line = "\(lbl)  <-  \(m)"
+                var line = "  \(lbl)  <-  \(m)"
                 if let rn = r["ruleName"] as? String, !rn.isEmpty {
                     line += "  (\(rn))"
                 } else if let pt = r["piiType"] as? String, !pt.isEmpty {
@@ -1437,18 +1447,18 @@ extension AppState {
                 }
                 lines.append(line)
             }
-            if !als.isEmpty {
-                lines.append("")
-                for a in als {
-                    lines.append(LocString("Test_AllowlistedHeader") + ": " + (a["text"] as? String ?? ""))
-                }
+            lines.append("")
+            lines.append("\(LocString("Test_AllowlistedHeader")) (\(als.count)):")
+            for a in als {
+                var line = "  \(a["text"] as? String ?? "")"
+                if let en = a["entryName"] as? String, !en.isEmpty { line += "  (\(en))" }
+                lines.append(line)
             }
-            let header = "\(LocString("Test_RedactedHeader")) (\(reds.count)) / \(LocString("Test_AllowlistedHeader")) (\(als.count))"
             return .success(DryRunSummary(
                 redactedText: out["redactedText"] as? String ?? "",
                 redactionCount: reds.count,
                 allowlistedCount: als.count,
-                detailLines: [header] + lines))
+                detailLines: lines))
         case .failure(let error):
             return .failure(error)
         }

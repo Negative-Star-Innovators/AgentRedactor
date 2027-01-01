@@ -66,14 +66,14 @@ def test_tab_shell_package_toggle_allowlist_and_dry_run(app: MacAppProcess) -> N
     gui_driver.click(app.pid, "tab.rules")
     gui_driver.click(app.pid, f"packages.row.{cloud}")
     gui_driver.wait_until("cloud package detail shown",
-                          lambda: gui_driver.exists(app.pid, "packages.enabled-for-profile"),
+                          lambda: gui_driver.exists(app.pid, "packages.detail.title"),
                           lambda ok: ok)
 
-    # Enable cloud package for profile if needed, then disable it again via UI toggle.
+    # Enable cloud package for profile via the package row checkbox if needed.
     pid = selected_profile(app)["id"]
     enabled_before = selected_profile(app).get("enabled_package_ids", [])
     if cloud not in enabled_before:
-        gui_driver.click(app.pid, "packages.enabled-for-profile")
+        gui_driver.click(app.pid, f"packages.enable.{cloud}")
         gui_driver.wait_until(
             "cloud enabled via UI",
             lambda: app.api("GET", f"/profiles") [0].get("enabled_package_ids", []),
@@ -246,7 +246,7 @@ def test_rtl_language_switch_mirrors_shell_and_rules(app: MacAppProcess) -> None
         # Package list column and detail pane swapped sides.
         def master_detail_swapped() -> bool:
             search_x = gui_driver.get_rect(pid, "packages.search")[0]
-            detail_x = gui_driver.get_rect(pid, "packages.enabled-for-profile")[0]
+            detail_x = gui_driver.get_rect(pid, "packages.detail.title")[0]
             return search_x > detail_x
         gui_driver.wait_until("Package list on right of detail in RTL",
                               master_detail_swapped, lambda v: v, timeout=20)
