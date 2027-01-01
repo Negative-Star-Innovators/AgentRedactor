@@ -35,6 +35,14 @@
       <translation>განახლებების შემოწმება ვერ მოხერხდა. სცადეთ მოგვიანებით.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>პროფილები</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>როგორ გამოვიყენოთ Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>ჩართულია</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>გამორთულია</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>როგორ გამოვიყენოთ Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>დადასტურების შეცდომა</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>სანდოობის ზღვარი უნდა იყოს 0,0-1,0 დიაპაზონში.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>ხელოვნური ინტელექტით მართული გამოვლენის მოდელი</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex ნიმუშები</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>საკვანძო სიტყვები</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>ენა</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>დაწყება ჩატვირთვით</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>განახლებები</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>პრომპტი</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>პროქსი</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>წესები</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>AI ამოცნობა</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>ტესტი</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>აქტივობა</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>ნდობის ზღვარი:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>პროფილები</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>ჩართვისას ოდნავ ნელი პასუხები ელოდეთ. მოდელი ყველა შეტყობინებას ლოკალურად სკანირებს.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>ამ ნიმუშებს შესაბამისი ტექსტი წაიშლება API-ში გაგზავნამდე</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>შეტყობინებები, რომლებიც შეიცავს ამ სიტყვებს, წაშლისთვის მოინიშნება</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>მიმდინარე სეანსში აღმოჩენილი რეალური წაშლები.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>მაგ. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>მაგ. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>მაგ. პაროლი</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>პრომპტის შენახვა</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>გაუქმება</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>ნაგულისხმევზე დაბრუნება</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>გამოიყენეთ AI მოდელი PII გამოვლენისთვის</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>რეგისტრის გათვალისწინება</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>ყველა ჟურნალის წაშლა</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>დაწყება ჩატვირთვით</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>ნდობის ბარიერი</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>ახალი რეგექსის ნიმუში</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>ახალი საკვანძო სიტყვა</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>სესიის რედაქტირება</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>ძირითადი პაროლი</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>ჩართულია</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex ნიმუში</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>რეგისტრი</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>საკვანძო სიტყვა</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>ნაგულისხმევი</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>შაბლონის ჩართვა</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>რეგექსის ნიმუში</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>წაშლა</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>დადასტურების შეცდომა</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>არასწორი regex სინტაქსი.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>ჩართეთ საკვანძო სიტყვა</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>დიახ</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>არა</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>საკვანძო სიტყვის ტექსტი</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>პორტი უნდა იყოს 1024-65535 დიაპაზონში.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>გადამისამართების URL უნდა იწყებოდეს http:// ან https://-ით.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>სანდოობის ზღვარი უნდა იყოს 0,0-1,0 დიაპაზონში.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>უსაფრთხოების გაფრთხილება</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>თქვენ იყენებთ HTTP upstream URL-ს (დაშიფრული არ არის). თქვენი API გასაღები ქსელში უბრალო ტექსტის სახით გაიგზავნება.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>შეცდომა</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>პროფილის შენახვა ვერ მოხერხდა, რადგან Agent Redactor-ის ძრავა არ პასუხობს. დახურეთ და ხელახლა გახსენით Agent Redactor, შემდეგ კი კვლავ სცადეთ.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>პროფილი %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>შეცდომა</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>პორტი %1 უკვე გამოიყენება</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>ეს ჩანაწერი უკვე არსებობს.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>დატოვოთ აგენტი რედაქტორი? ძრავა აგრძელებს მუშაობას ფონზე.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>ძრავამ ცვლილება უარყო.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>მორგებული წესები</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(უსახელო)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>პაკეტები</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>დაშვებულთა სია</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>პროფილი: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>პაკეტის დეტალები</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>პაკეტის აღწერა</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>შენახულია</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>პაკეტების ძებნა</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>პაკეტების ან წესების ძებნა</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>წესის დამატება</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>საკვანძო სიტყვა</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>წესის ახალი მნიშვნელობა</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>წესის სახელი (არასავალდებულო)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>რეგისტრის გათვალისწინება</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>მთელი სიტყვა</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>პაკეტის წესები</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>დაშვებულთა სიის ჩართვა</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>დაშვებულთა სიაში დამატება</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>დაშვებულთა სიის ახალი მნიშვნელობა</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>დაშვებულთა სიის შენიშვნა (არასავალდებულო)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>დაშვებულთა სია რეგისტრზე მგრძნობიარე</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>დაშვებულთა სიის ჩანაწერები</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>ახალი</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>ახალი პაკეტი</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>ჩაშენებული</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>ჩაშენებული პაკეტების დამატება</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>იმპორტი</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>იმპორტი...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>ექსპორტი</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>ექსპორტი...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>სახელის შეცვლა</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>მორგებულად დუბლირება</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>პაკეტის წაშლა</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>აღწერა (არასავალდებულო)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>დაშვებულთა სიის ჩართვა ამ პროფილისთვის</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>ტესტის გაშვება</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>ჩასვით საცდელი ტექსტი აქ დაფარვებისა და დაშვებულთა სიის დამთხვევების სანახავად...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>ტესტის შემავალი ტექსტი</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>ტესტის გამომავალი ტექსტი</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>მხოლოდ წესები</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>მხოლოდ მოდელი</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>წესები + მოდელი</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>წესების ტესტირება</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>პროფილის ტესტირება: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>პაკეტის ჩართვა</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>მორგებული</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>იყენებს %1 პროფილი</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>ზემოთ ატანა</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>ქვემოთ ჩატანა</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>ჩართული (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>გამორთული პაკეტები</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 წესი</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>პაკეტში დამატება: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>ჩართეთ საკვანძო სიტყვა</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>შაბლონის ჩართვა</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>სახელი (არასავალდებულო)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>წესის სახელი</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>საკვანძო სიტყვის ტექსტი</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>რეგექსის ნიმუში</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>დიახ</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>არა</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>საკვანძო სიტყვა მთელი სიტყვა</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>რეგისტრის უგულებელყოფა</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex რეგისტრის უგულებელყოფა</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>წაშლა</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>ახალი წესი რეგისტრის უგულებელყოფა</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>ახალი საკვანძო სიტყვა რეგისტრზე მგრძნობიარე</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>მაგ. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>მაგ. პაროლი</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>პაკეტის სახელი:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>პაკეტის სახელის შეცვლა</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>პაკეტის სახელი</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>აღწერა</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(ასლი)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>წაიშალოს პაკეტი?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>წაიშალოს ეს ჩაშენებული პაკეტი ყველა პროფილიდან? მოგვიანებით შეგიძლიათ დააბრუნოთ ჩაშენებული პაკეტების დამატებით.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>წაიშალოს ეს მორგებული პაკეტი და მისი წესები ყველა პროფილიდან?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>დასამატებლად ხელმისაწვდომი</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>ყველა</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>ჩართვა მიმდინარე პროფილისთვის</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 წესი</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>დამატებული</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>წესების ჩვენება: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>ჩაშენებული პაკეტები დაემატა.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>პაკეტის ექსპორტი ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>პაკეტის ექსპორტი</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor-ის პაკეტი (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>პაკეტის ფაილის ჩაწერა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>პაკეტის იმპორტი</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>პაკეტის ფაილის წაკითხვა ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>არასწორი პაკეტი</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>არჩეული ფაილი არ შეიცავს სწორ JSON პაკეტის მონაცემებს.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>პაკეტის შემოწმება ვერ მოხერხდა.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>პაკეტი უკვე არსებობს</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>იგივე სახელის ან ID-ის პაკეტი უკვე არსებობს. დაიმპორტდეს ახალ პაკეტად?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>ახლად იმპორტი</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>მორგებული პაკეტის ჩანაცვლება</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>წესი დაემატა.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>დაშვებულთა სია გამორთულია: ჩანაწერები უგულებელყოფილია.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>დაშვებულთა სიის ჩანაწერის ჩართვა</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>დაშვებულთა სიის რეგისტრი</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>დაშვებულთა სიის საკვანძო სიტყვის მნიშვნელობა</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>დაშვებულთა სიის regex მნიშვნელობა</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>დაშვებულთა სიის შენიშვნა</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>შენიშვნა (არასავალდებულო)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>დაშვებულთა სიის მთელი სიტყვა</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>დაშვებულთა სიის regex რეგისტრის უგულებელყოფა</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>ტექსტი ან regex, რომელიც დაუფარავი დარჩება</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>დაშვებულთა სიის ჩანაწერი ძალიან ფართოა</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>ამ ჩანაწერმა შეიძლება შეაჩეროს მრავალი საიდუმლოს ან მოთხოვნების დიდი ნაწილის დაფარვა. დარწმუნებული ხართ, რომ გსურთ დამატება?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>დაფარული</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>დაშვებულთა სიით შენარჩუნებული</translation>
     </message>
   </context>
   <context>

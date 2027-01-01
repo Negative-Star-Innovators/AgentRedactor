@@ -596,7 +596,7 @@ HttpResponse EngineApp::HandleProxyRequest(int port, const std::string& method, 
     clientResp.headers[L"Content-Type"] = L"application/json";
     clientResp.body = "{\"error\": \"Proxy error\"}";
 
-    auto opt = settings_->GetProfileByPort(port);
+    auto opt = settings_->GetProxyProfileByPort(port);
     if (!opt) {
         clientResp.body = "{\"error\": \"Unknown proxy port\"}";
         return clientResp;
@@ -747,6 +747,7 @@ HttpResponse EngineApp::HandleProxyRequest(int port, const std::string& method, 
                     case 401: statusText = "Unauthorized"; break;
                     case 403: statusText = "Forbidden"; break;
                     case 404: statusText = "Not Found"; break;
+                    case 409: statusText = "Conflict"; break;
                     case 500: statusText = "Internal Server Error"; break;
                     case 502: statusText = "Bad Gateway"; break;
                     case 503: statusText = "Service Unavailable"; break;
@@ -827,6 +828,7 @@ HttpResponse EngineApp::HandleProxyRequest(int port, const std::string& method, 
                     case 401: statusText = "Unauthorized"; break;
                     case 403: statusText = "Forbidden"; break;
                     case 404: statusText = "Not Found"; break;
+                    case 409: statusText = "Conflict"; break;
                     case 500: statusText = "Internal Server Error"; break;
                     case 502: statusText = "Bad Gateway"; break;
                     case 503: statusText = "Service Unavailable"; break;
@@ -960,6 +962,180 @@ HttpResponse EngineApp::HandleProxyRequest(int port, const std::string& method, 
 // Control API
 // ---------------------------------------------------------------------------
 
+HttpResponse EngineApp::HandleRulePackagesApi(const std::string& method, const std::wstring& path,
+    const std::wstring& query, const std::string& body, bool& handled) {
+    handled = false;
+
+    auto starts = [](const std::wstring& s, const std::wstring& p) { return s.rfind(p, 0) == 0; };
+    auto ends = [](const std::wstring& s, const std::wstring& suffix) {
+        return s.size() >= suffix.size() && s.compare(s.size() - suffix.size(), suffix.size(), suffix) == 0;
+    };
+    auto queryVal = [&](const std::wstring& key) -> std::wstring {
+        size_t pos = 0;
+        while (pos < query.size()) {
+            size_t amp = query.find(L'&', pos);
+            if (amp == std::wstring::npos) amp = query.size();
+            std::wstring pair = query.substr(pos, amp - pos);
+            std::wstring prefix = key + L"=";
+            if (pair.compare(0, prefix.size(), prefix) == 0) return pair.substr(prefix.size());
+            pos = amp + 1;
+        }
+        return L"";
+    };
+
+    bool relevant = (path == L"/packages" || starts(path, L"/packages/") ||
+        starts(path, L"/builtin-packages/") ||
+        path == L"/settings/ui" || starts(path, L"/profiles/"));
+    if (!relevant) return HttpResponse{};
+
+    // Only handle the specific subpaths owned by this module.
+    std::wstring profileSubRest;
+    bool isProfileSub = false;
+    if (starts(path, L"/profiles/")) {
+        std::wstring tail = path.substr(10);
+        size_t sp = tail.find(L'/');
+        if (sp != std::wstring::npos) {
+            std::wstring subKey = tail.substr(sp);
+            bool match = starts(subKey, L"/packages/") || subKey == L"/allowlist" || starts(subKey, L"/allowlist/") ||
+                subKey == L"/allowlist-enabled" || subKey == L"/connection" || subKey == L"/clear-stats" || subKey == L"/ai" ||
+                subKey == L"/prompt" || subKey == L"/test-redaction";
+            if (match) {
+                isProfileSub = true;
+                profileSubRest = subKey;
+            }
+        }
+    }
+    bool isSettingsUi = (path == L"/settings/ui");
+    bool isPkgPath = (path == L"/packages" || starts(path, L"/packages/") || starts(path, L"/builtin-packages/"));
+    if (!isProfileSub && !isSettingsUi && !isPkgPath) return HttpResponse{};
+
+    handled = true;
+    if (settings_->IsMasterPasswordEnabled() && !settings_->IsUnlocked()) {
+        return JsonResponse(403, "{\"error\": \"locked\"}");
+    }
+
+    RuleJson j = RuleJson::object();
+    if (!body.empty()) {
+        try { j = RuleJson::parse(body); }
+        catch (...) { return JsonResponse(400, "{\"error\": \"invalid json\"}"); }
+        if (!j.is_object()) return JsonResponse(400, "{\"error\": \"json object body required\"}");
+    }
+
+    bool isMutating = (method != "GET");
+    bool skipRevisionBump = (path.size() >= 15 && ends(path, L"/test-redaction")) || (j.contains("dryRun") && j["dryRun"].is_boolean() && j["dryRun"].get<bool>());
+    auto respond = [&](const RuleResult& r) -> HttpResponse {
+        if (r.Ok() && isMutating && !isSettingsUi && !skipRevisionBump) ++profilesRevision_;
+        return JsonResponse(r.status, r.body.dump());
+    };
+
+    if (isSettingsUi) {
+        if (method != "PUT") { handled = false; return HttpResponse{}; }
+        return respond(settings_->UpdateUiSettings(j));
+    }
+
+    if (isPkgPath) {
+        if (path == L"/builtin-packages/catalog" && method == "GET") {
+            return respond(settings_->BuiltinCatalog(queryVal(L"profile")));
+        }
+        if (path == L"/builtin-packages/install" && method == "POST") {
+            return respond(settings_->InstallBuiltinPackages(j));
+        }
+        if (path == L"/packages") {
+            if (method == "GET") return respond(settings_->PackagesOverview(queryVal(L"profile")));
+            if (method == "POST") return respond(settings_->CreatePackage(j));
+            handled = false;
+            return HttpResponse{};
+        }
+        if (path == L"/packages/reorder" && method == "POST") return respond(settings_->ReorderPackages(j));
+        if (path == L"/packages/import" && method == "POST") return respond(settings_->ImportPackage(j));
+
+        std::wstring rest = path.substr(std::wstring(L"/packages/").size());
+        if (ends(rest, L"/rules/bulk-enabled") && (method == "POST" || method == "PUT")) {
+            std::wstring pkgId = rest.substr(0, rest.size() - std::wstring(L"/rules/bulk-enabled").size());
+            return respond(settings_->BulkSetPackageRulesEnabled(pkgId, j));
+        }
+        if (ends(rest, L"/rules")) {
+            std::wstring pkgId = rest.substr(0, rest.size() - std::wstring(L"/rules").size());
+            if (method == "POST") return respond(settings_->AddPackageRule(pkgId, j));
+            if (method == "GET") return respond(settings_->PackageDetail(pkgId, queryVal(L"profile")));
+        }
+        size_t rulesPos = rest.find(L"/rules/");
+        if (rulesPos != std::wstring::npos) {
+            std::wstring pkgId = rest.substr(0, rulesPos);
+            std::wstring tail = rest.substr(rulesPos + 7);
+            if (ends(tail, L"/enabled") && method == "POST") {
+                std::wstring ruleId = tail.substr(0, tail.size() - std::wstring(L"/enabled").size());
+                return respond(settings_->SetPackageRuleEnabled(pkgId, ruleId, j));
+            }
+            if (tail.find(L'/') == std::wstring::npos) {
+                if (method == "PUT") return respond(settings_->UpdatePackageRule(pkgId, tail, j));
+                if (method == "DELETE") return respond(settings_->DeletePackageRule(pkgId, tail));
+            }
+        }
+        if (ends(rest, L"/export") && method == "GET") {
+            std::wstring pkgId = rest.substr(0, rest.size() - std::wstring(L"/export").size());
+            return respond(settings_->ExportPackage(pkgId));
+        }
+        if (rest.find(L'/') == std::wstring::npos) {
+            if (method == "GET") return respond(settings_->PackageDetail(rest, queryVal(L"profile")));
+            if (method == "PUT") return respond(settings_->UpdatePackage(rest, j));
+            if (method == "DELETE") return respond(settings_->DeletePackage(rest));
+        }
+        handled = false;
+        return HttpResponse{};
+    }
+
+    // Profile-scoped subpaths: tail starts with '/'.
+    std::wstring pidWide = path.substr(10, path.size() - 10 - profileSubRest.size());
+    std::string pidUtf8 = Utils::WideToUtf8(pidWide);
+    if (starts(profileSubRest, L"/packages/") && method == "PUT") {
+        std::wstring pkgId = profileSubRest.substr(std::wstring(L"/packages/").size());
+        if (pkgId.find(L'/') != std::wstring::npos || !j.contains("enabled") || !j["enabled"].is_boolean()) {
+            return JsonResponse(400, "{\"error\": \"invalid package enabled body\"}");
+        }
+        return respond(settings_->SetPackageEnabledForProfile(pidWide, pkgId, j["enabled"].get<bool>()));
+    }
+    if (profileSubRest == L"/allowlist-enabled" && method == "PUT") {
+        if (!j.contains("enabled") || !j["enabled"].is_boolean()) return JsonResponse(400, "{\"error\": \"enabled boolean required\"}");
+        return respond(settings_->SetAllowlistEnabled(pidWide, j["enabled"].get<bool>()));
+    }
+    if (profileSubRest == L"/allowlist") {
+        if (method == "GET") return respond(settings_->GetAllowlist(pidWide));
+        if (method == "POST") return respond(settings_->AddAllowlistEntry(pidWide, j));
+    }
+    if (starts(profileSubRest, L"/allowlist/")) {
+        std::wstring entryId = profileSubRest.substr(std::wstring(L"/allowlist/").size());
+        if (entryId.find(L'/') == std::wstring::npos) {
+            if (method == "PUT") return respond(settings_->UpdateAllowlistEntry(pidWide, entryId, j));
+            if (method == "DELETE") return respond(settings_->DeleteAllowlistEntry(pidWide, entryId));
+        }
+    }
+    if (profileSubRest == L"/connection" && method == "PUT") {
+        bool portChanged = false;
+        RuleResult r = settings_->UpdateProfileConnection(pidWide, j, portChanged);
+        HttpResponse resp = respond(r);
+        if (r.Ok() && portChanged) RequestProxyRestart();
+        return resp;
+    }
+    if (profileSubRest == L"/clear-stats" && method == "POST") return respond(settings_->ClearProfileStats(pidWide));
+    if (profileSubRest == L"/ai" && method == "PUT") return respond(settings_->UpdateProfileAi(pidWide, j));
+    if (profileSubRest == L"/prompt" && method == "PUT") return respond(settings_->UpdateProfilePrompt(pidWide, j));
+    if (profileSubRest == L"/test-redaction" && method == "POST") {
+        if (!j.contains("text") || !j["text"].is_string()) return JsonResponse(400, "{\"error\": \"text string required\"}");
+        std::string textUtf8 = j["text"].get<std::string>();
+        if (textUtf8.size() > 64 * 1024) return JsonResponse(400, "{\"error\": \"text exceeds 64 KiB preview limit\"}");
+        bool includeAi = j.contains("includeAiModel") && j["includeAiModel"].is_boolean() ? j["includeAiModel"].get<bool>() : false;
+        bool includeRules = j.contains("includeRules") && j["includeRules"].is_boolean() ? j["includeRules"].get<bool>() : true;
+        auto prof = settings_->GetEffectiveProfileById(pidWide);
+        if (!prof) return JsonResponse(404, "{\"error\": \"unknown profile\"}");
+        (void)pidUtf8;
+        return JsonResponse(200, proxyEngine_->PreviewRedactText(*prof, Utils::Utf8ToWide(textUtf8), includeAi, includeRules).dump());
+    }
+
+    handled = false;
+    return HttpResponse{};
+}
+
 HttpResponse EngineApp::JsonResponse(int statusCode, const std::string& body) {
     HttpResponse resp;
     resp.statusCode = statusCode;
@@ -1008,6 +1184,10 @@ HttpResponse EngineApp::HandleControlRequest(const HttpRequest& request) {
             }).detach();
             return JsonResponse(200, "{\"ok\": true}");
         }
+
+        bool handledPackagesApi = false;
+        HttpResponse packagesResp = HandleRulePackagesApi(method, path, query, request.body, handledPackagesApi);
+        if (handledPackagesApi) return packagesResp;
 
         static const std::wstring settingsPrefix = L"/settings/";
         if (Utils::StartsWith(path, settingsPrefix) && method == "PUT") {
@@ -1082,6 +1262,7 @@ HttpResponse EngineApp::ApiGetStatus() {
 
 HttpResponse EngineApp::ApiGetSettings() {
     json j;
+    j["ui"] = settings_->GetUiSettings();
     j["startOnBoot"] = settings_->IsStartOnBoot();
     j["onnxProvider"] = Utils::WideToUtf8(settings_->GetOnnxProvider());
     j["loggingEnabled"] = settings_->IsLoggingEnabled();
@@ -1304,6 +1485,14 @@ HttpResponse EngineApp::ApiPutProfile(const std::wstring& id, const std::string&
         return JsonResponse(400, "{\"error\": \"prompt exceeds 64 KiB limit\"}");
     }
     profile.id = id;
+    profile.enabledPackageIds = stored.enabledPackageIds;
+    profile.ruleOverrides = stored.ruleOverrides;
+    profile.allowlist = stored.allowlist;
+    profile.allowlistEnabled = stored.allowlistEnabled;
+    profile.allowlistUnavailable = stored.allowlistUnavailable;
+    profile.rulePackagesMigrated = stored.rulePackagesMigrated;
+    profile.regexPatterns = stored.regexPatterns;
+    profile.keywords = stored.keywords;
     if (!j.contains("prompt_enabled")) profile.promptEnabled = stored.promptEnabled;
     if (!j.contains("prompt_custom")) profile.promptCustom = stored.promptCustom;
     // A masked apiKey means "unchanged": keep the stored key.
@@ -1317,19 +1506,11 @@ HttpResponse EngineApp::ApiPutProfile(const std::wstring& id, const std::string&
         profile.keywords = stored.keywords;
         profile.regexPatterns = stored.regexPatterns;
     }
-    // Prompt settings apply on the next request (profiles are looked up per
-    // request) and do not require restarting proxy listeners. Compare the
-    // remaining settings (ignoring live stats) to restart only when needed.
-    json beforeJson, afterJson;
-    stored.ToJson(beforeJson);
-    profile.ToJson(afterJson);
-    for (const char* k : {"stats", "prompt_enabled", "prompt_custom"}) {
-        beforeJson.erase(k);
-        afterJson.erase(k);
-    }
+    // Listeners only bind (port, enabled); upstream, alias, API key, AI and
+    // prompt settings are read per request and never bounce active streams.
     settings_->UpdateProfile(profile);
     ++profilesRevision_;
-    if (beforeJson != afterJson) {
+    if (stored.port != profile.port || stored.enabled != profile.enabled) {
         RequestProxyRestart();
     }
     return JsonResponse(200, "{\"ok\": true}");

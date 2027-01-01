@@ -76,6 +76,27 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/ci_run_timing.py
 
+  # Fast, unconditional precheck of bundled rule packages and embedded header.
+  # Runs even when ci_platform_changes.py does not flag linux (e.g. rules-only edits).
+  rule-package-precheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install nlohmann-json
+        run: sudo apt-get update && sudo apt-get install -y nlohmann-json3-dev
+      - name: Check embedded rules header is up to date
+        run: python3 scripts/embed_builtin_rules.py --check
+      - name: Build rule-validator
+        run: |
+          cmake -S core -B /tmp/rv-build -DAGENTREDACTOR_RULE_VALIDATOR_ONLY=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/rv-build --parallel
+      - name: Run rule selftest and bundled package checks
+        run: |
+          /tmp/rv-build/rule-validator --selftest
+          for stem in cloud-secrets private-keys-credentials financial-cards-iban government-ids; do
+            /tmp/rv-build/rule-validator check "rules/builtin/${stem}.arpkg.json" "rules/builtin/tests/${stem}.tests.json"
+          done
+
   build:
     needs: changes
     strategy:

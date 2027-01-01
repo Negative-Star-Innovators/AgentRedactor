@@ -35,6 +35,14 @@
       <translation>Kon nie vir opdaterings soek nie. Probeer later weer.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profiele</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Hoe om Agent Redactor te gebruik</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Aan</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Af</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Hoe om Agent Redactor te gebruik</translation>
+      <source>Validation Error</source>
+      <translation>Valideringsfout</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Vertrouensdrempel moet tussen 0.0 en 1.0 wees.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI-aangedrewe opsporingsmodel</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex-patrone</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Sleutelwoorde</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Taal</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Begin op Boot</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Opdaterings</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Opdrag (Prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Instaanbediener</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Reëls</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>KI-opsporing</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Toets</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Aktiwiteit</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Vertrouensdrempel:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profiele</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Verwag effens stadiger reaksietye wanneer geaktiveer. Die model skandeer elke boodskap plaaslik.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Teks wat met hierdie patrone ooreenstem, sal geredigeer word voordat dit na die API gestuur word</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Boodskappe wat hierdie woorde bevat, sal gemerk word vir redigering</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Werklike redigerings wat in die huidige sessie opgespoor is.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>bv. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>bv. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>bv. wagwoord</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Stoor opdrag</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Verwerp</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Stel terug na verstek</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Gebruik KI-model vir PII-opsporing</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Hooflettergevoelig</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Vee alle loglêers uit</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Begin op Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Vertrouensdrempel</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Nuwe regex-patroon</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Nuwe sleutelwoord</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Sessie redaksies</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Hoofwagwoord</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Geaktiveer</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex-patroon</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Hooflettergebruik</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Sleutelwoord</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Verstek</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Aktiveer patroon</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex patroon</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Vee uit</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Valideringsfout</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Ongeldige regex-sintaksis.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Aktiveer sleutelwoord</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ja</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Nee</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Sleutelwoord teks</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Poort moet tussen 1024 en 65535 wees.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Stuur-deur-na URL moet met http:// of https:// begin.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Vertrouensdrempel moet tussen 0.0 en 1.0 wees.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Sekuriteitswaarskuwing</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Jy gebruik 'n HTTP (ongekripteerde) opstroom-URL. Jou API-sleutel sal as plat teks oor die netwerk gestuur word.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Fout</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Die profiel kon nie gestoor word nie omdat die enjin van Agent Redactor nie reageer nie. Maak Agent Redactor toe en maak dit weer oop, en probeer dan weer.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profiel %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Fout</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Poort %1 is reeds in gebruik</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Hierdie inskrywing bestaan reeds.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Verlaat Agent Redactor? Die enjin bly in die agtergrond loop.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Die enjin het die verandering verwerp.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Pasgemaakte reëls</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(naamloos)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Pakkette</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Toelaatlys</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profiel: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Pakketbesonderhede</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Pakketbeskrywing</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Gestoor</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Soek pakkette</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Soek pakkette of reëls</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Voeg reël by</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Sleutelwoord</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Nuwe reëlwaarde</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Reëlnaam (opsioneel)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Hooflettergevoelig</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Hele woord</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pakketreëls</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Aktiveer toelaatlys</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Voeg by toelaatlys</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Nuwe toelaatlys-waarde</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Toelaatlys-nota (opsioneel)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Toelaatlys kassensitief</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Toelaatlys-inskrywings</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Nuut</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Nuwe pakket</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Ingebou</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Voeg ingeboude pakkette by</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Voer in</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Voer in...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Voer uit</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Voer uit...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Hernoem</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Dupliseer as pasgemaak</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Skrap pakket</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Beskrywing (opsioneel)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Aktiveer toelaatlys vir hierdie profiel</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Begin toets</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Plak voorbeeldteks hier om maskerings en toelaatlys-passings vooraf te bekyk...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Toetsinvoerteks</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Toetsuitvoerteks</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Slegs reëls</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Slegs model</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Reëls + Model</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Toets reëls</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Toets profiel: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Aktiveer pakket</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Pasgemaak</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Gebruik deur %1 profiele</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Skuif op</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Skuif af</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Geaktiveer (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Gedeaktiveerde pakkette</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 reëls</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Voeg by pakket: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Aktiveer sleutelwoord</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Aktiveer patroon</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Naam (opsioneel)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Reëlnaam</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Sleutelwoord teks</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex patroon</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ja</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Nee</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Sleutelwoord hele woord</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Ignoreer kas</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex ignoreer kas</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Vee uit</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Nuwe reël ignoreer kas</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Nuwe sleutelwoord kassensitief</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>bv. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>bv. wagwoord</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Pakketnaam:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Hernoem pakket</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Pakketnaam</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Beskrywing</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kopie)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Skrap pakket?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Verwyder hierdie ingeboude pakket uit alle profiele? Jy kan dit later weer byvoeg met Voeg ingeboude pakkette by.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Skrap hierdie pasgemaakte pakket en sy reëls uit alle profiele?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Beskikbaar om by te voeg</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Alles</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Aktiveer vir huidige profiel</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 reël(s)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Bygevoeg</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Wys reëls: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Ingeboude pakkette bygevoeg.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Kon nie pakket uitvoer nie.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Voer pakket uit</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor-pakket (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Kon nie pakketlêer skryf nie.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Voer pakket in</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Kon nie pakketlêer lees nie.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Ongeldige pakket</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Die gekose lêer is nie geldige JSON-pakketdata nie.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Pakketvalidering het misluk.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Pakket bestaan reeds</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>'n Pakket met dieselfde naam of ID bestaan reeds. Voer dit eerder as 'n nuwe pakket in?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Voer in as nuut</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Vervang pasgemaakte pakket</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Reël bygevoeg.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Toelaatlys is af: inskrywings word geïgnoreer.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Aktiveer toelaatlys-inskrywing</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Toelaatlys-kas</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Toelaatlys-sleutelwoordwaarde</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Toelaatlys-regexwaarde</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Toelaatlys-nota</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Nota (opsioneel)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Toelaatlys hele woord</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Toelaatlys regex ignoreer kas</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Teks of regex om ongemaskeer te hou</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Toelaatlys-inskrywing is baie breed</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Hierdie inskrywing kan maskering vir baie geheime of groot dele van porre onderdruk. Is jy seker jy wil dit byvoeg?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Gemaskeer</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Behou deur toelaatlys</translation>
     </message>
   </context>
   <context>

@@ -35,6 +35,14 @@
       <translation>Не можа да се провери за актуализации. Опитайте отново по-късно.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Профили</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Как да използвате Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>включено</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Изкл</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Как да използвате Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Грешка при валидиране</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Прагът на увереност трябва да бъде между 0,0 и 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Модел за откриване с изкуствен интелект</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex шаблони</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Ключови думи</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Език</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Стартирайте при зареждане</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Актуализации</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Промпт</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Прокси</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Правила</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>ИИ откриване</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Тест</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Активност</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Праг на доверие:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Профили</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Очаквайте леко по-бавни отговори, когато е активирано. Моделът сканира всяко съобщение локално.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Текстът, съвпадащ с тези шаблони, ще бъде редактиран, преди да бъде изпратен към API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Съобщенията, съдържащи тези думи, ще бъдат маркирани за редактиране</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Реални редакции, открити в текущата сесия.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>напр. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>напр. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>напр. парола</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Запазване на промпта</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Отхвърляне</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Възстановяване по подразбиране</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Използвайте AI модел за откриване на PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Чувствителност към регистъра</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Изтриване на всички логове</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Стартирайте при зареждане</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Праг на доверие</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Нов модел на регулярен израз</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Нова ключова дума</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Редакции на сесии</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Главна парола</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Активирано</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex шаблон</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Регистър</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Ключова дума</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>По подразбиране</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Активиране на модела</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Модел на регулярен израз</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Изтриване</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Грешка при валидиране</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Невалиден regex синтаксис.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Активиране на ключова дума</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Да</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Не</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Текст на ключовата дума</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Портът трябва да бъде между 1024 и 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL за препращане трябва да започва с http:// или https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Прагът на увереност трябва да бъде между 0,0 и 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Предупреждение за сигурност</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Използвате HTTP upstream URL (некриптиран). Вашият API ключ ще бъде изпратен като обикновен текст през мрежата.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Грешка</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Профилът не можа да бъде запазен, тъй като двигателят на Agent Redactor не отговаря. Затворете и отворете отново Agent Redactor, след което опитайте пак.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Профил %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Грешка</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Порт %1 вече се използва</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Вече има такъв елемент.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Излизане от Agent Redactor? Двигателят продължава да работи на заден план.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Ядрото отхвърли промяната.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Потребителски правила</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(без име)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Пакети</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Списък с разрешени</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Профил: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Подробности за пакета</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Описание на пакета</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Запазено</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Търсене на пакети</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Търсене на пакети или правила</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Добавяне на правило</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Ключова дума</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Нова стойност на правилото</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Име на правилото (по избор)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Чувствителност към регистъра</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Цяла дума</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Правила на пакета</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Включване на списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Добавяне към списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Нова стойност в списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Бележка за списъка с разрешени (по избор)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Регистър на списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Записи в списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Нов</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Нов пакет</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Вграден</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Добавяне на вградени пакети</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Импорт</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Импортиране...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Експорт</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Експортиране...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Преименуване</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Дублиране като потребителски</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Изтриване на пакета</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Описание (по избор)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Включване на списъка с разрешени за този профил</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Изпълни тест</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Поставете примерен текст тук за преглед на заличаванията и съвпаденията от списъка с разрешени...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Входен текст за тест</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Изходен текст от тест</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Само правила</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Само модел</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Правила + Модел</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Тестване на правила</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Тестване на профил: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Включване на пакета</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Потребителски</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Използва се от %1 профила</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Нагоре</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Надолу</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Включени (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Изключени пакети</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 правила</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Добавяне към пакет: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Активиране на ключова дума</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Активиране на модела</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Име (по избор)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Име на правилото</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Текст на ключовата дума</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Модел на регулярен израз</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Да</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Не</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Ключова дума цяла дума</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Без разлика в регистъра</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex без разлика в регистъра</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Изтриване</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Ново правило без разлика в регистъра</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Нова ключова дума с разлика в регистъра</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>напр. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>напр. парола</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Име на пакета:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Преименуване на пакета</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Име на пакета</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Описание</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(копие)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Изтриване на пакета?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Премахване на този вграден пакет от всички профили? Можете да го добавите обратно по-късно с Добавяне на вградени пакети.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Изтриване на този потребителски пакет и правилата му от всички профили?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Налични за добавяне</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Всички</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Включване за текущия профил</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 правило(а)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Добавен</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Показване на правила: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Вградените пакети са добавени.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Пакетът не можа да бъде експортиран.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Експортиране на пакет</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Пакет на Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Пакетният файл не можа да бъде записан.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Импортиране на пакет</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Пакетният файл не можа да бъде прочетен.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Невалиден пакет</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Избраният файл не съдържа валидни JSON данни за пакет.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Проверката на пакета беше неуспешна.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Пакетът вече съществува</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Вече съществува пакет със същото име или ИД. Да се импортира ли като нов пакет вместо това?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Импортиране като нов</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Замяна на потребителския пакет</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Правилото е добавено.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Списъкът с разрешени е изключен: записите се игнорират.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Включване на запис в списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Регистър на списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Стойност на ключова дума в списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Стойност на regex в списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Бележка за списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Бележка (по избор)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Цяла дума в списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex без разлика в регистъра в списъка с разрешени</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Текст или regex, който да не се заличава</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Записът в списъка с разрешени е много широк</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Този запис може да потисне заличаването за много тайни данни или големи части от подканите. Сигурни ли сте, че искате да го добавите?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Заличено</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Запазено от списъка с разрешени</translation>
     </message>
   </context>
   <context>

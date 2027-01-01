@@ -59,6 +59,7 @@ namespace winrt::AgentRedactor::implementation
 
     void SettingsPage::LocalizeStaticUI()
     {
+        ::AgentRedactor::ApplyCurrentFlowDirection(*this);
         BtnBack().Content(winrt::box_value(::AgentRedactor::LocString(L"SettingsPage_BackButton/Content")));
         Title().Text(::AgentRedactor::LocString(L"SettingsPage_Title/Text").c_str());
         LanguageLabel().Text(::AgentRedactor::LocString(L"TrayMenu_Language").c_str());
@@ -220,6 +221,7 @@ namespace winrt::AgentRedactor::implementation
         auto lifetime = get_strong();
         if (lifetime->activeDialog_) co_return;
         ContentDialog err;
+        ::AgentRedactor::ApplyCurrentFlowDirection(err);
         err.XamlRoot(lifetime->XamlRoot());
         ThemeContentDialog(err, lifetime->IsDarkMode());
         err.Title(box_value(::AgentRedactor::LocString(L"Dialog_EnableMasterPasswordFailed_Title")));
@@ -252,6 +254,7 @@ namespace winrt::AgentRedactor::implementation
             lifetime->passwordFlowActive_ = false;
             lifetime->RequirePasswordCheck().IsChecked(true);
             ContentDialog err;
+            ::AgentRedactor::ApplyCurrentFlowDirection(err);
             err.XamlRoot(lifetime->XamlRoot());
             ThemeContentDialog(err, lifetime->IsDarkMode());
             err.Title(box_value(::AgentRedactor::LocString(L"Dialog_HelloFailed_Title")));
@@ -270,6 +273,7 @@ namespace winrt::AgentRedactor::implementation
         if (outcome.ok) co_return;
 
         ContentDialog err;
+        ::AgentRedactor::ApplyCurrentFlowDirection(err);
         err.XamlRoot(lifetime->XamlRoot());
         ThemeContentDialog(err, lifetime->IsDarkMode());
         err.Title(box_value(::AgentRedactor::LocString(L"Dialog_HelloFailed_Title")));
@@ -311,6 +315,7 @@ namespace winrt::AgentRedactor::implementation
         try
         {
             ContentDialog dialog;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dialog);
             dialog.XamlRoot(lifetime->XamlRoot());
             ThemeContentDialog(dialog, lifetime->IsDarkMode());
             dialog.Title(box_value(::AgentRedactor::LocString(L"Dialog_EnableSensitiveInfo_Title")));
@@ -349,6 +354,7 @@ namespace winrt::AgentRedactor::implementation
         try
         {
             ContentDialog dialog;
+            ::AgentRedactor::ApplyCurrentFlowDirection(dialog);
             dialog.XamlRoot(lifetime->XamlRoot());
             ThemeContentDialog(dialog, lifetime->IsDarkMode());
             dialog.Title(box_value(::AgentRedactor::LocString(L"Dialog_DeleteAllLogs_Title")));

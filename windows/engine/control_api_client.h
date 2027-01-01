@@ -31,7 +31,7 @@ public:
     bool Get(const std::wstring& path, json& out) const;
     bool Post(const std::wstring& path, const json& body, json* out = nullptr) const;
     bool Put(const std::wstring& path, const json& body, json* out = nullptr) const;
-    bool Delete(const std::wstring& path) const;
+    bool Delete(const std::wstring& path, json* out = nullptr) const;
 
     // In-process Windows Hello consent (the CLI process is the ACTIVE
     // application when run from a terminal, so the dialog comes to the

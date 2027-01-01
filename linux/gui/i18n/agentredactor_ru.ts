@@ -35,6 +35,14 @@
       <translation>Не удалось проверить обновления. Повторите попытку позже.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Профили</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Как использовать Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>На</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Выключенный</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Как использовать Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Ошибка проверки</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Порог уверенности должен быть в диапазоне от 0,0 до 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Модель обнаружения на основе ИИ</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Шаблоны регулярных выражений</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Ключевые слова</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Язык</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Начать при загрузке</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Обновления</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Промпт</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Прокси</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Правила</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>ИИ-обнаружение</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Проверка</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Активность</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Порог уверенности:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Профили</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Ожидайте небольшого замедления ответов при включении. Модель сканирует каждое сообщение локально.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Текст, соответствующий этим шаблонам, будет отредактирован перед отправкой в API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Сообщения, содержащие эти слова, будут помечены для редактирования</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Фактические редактирования, обнаруженные в текущем сеансе.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>например https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>например sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>например пароль</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Сохранить промпт</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Отменить</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Сбросить по умолчанию</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Сохранять</translation>
+      <translation>Сохранить</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Использовать модель искусственного интеллекта для обнаружения личных данных</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Учитывать регистр</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Удалить все журналы</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Начать при загрузке</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Порог уверенности</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Новый шаблон регулярного выражения</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Новое ключевое слово</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Редактирование сеанса</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Мастер-пароль</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Включено</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Шаблон регулярного выражения</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Регистр</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Ключевое слово</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>По умолчанию</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Включить шаблон</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Шаблон регулярного выражения</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Удалить</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Ошибка проверки</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Неверный синтаксис регулярного выражения.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Включить ключевое слово</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Да</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Нет</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Текст ключевого слова</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Порт должен быть в диапазоне от 1024 до 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL для пересылки должен начинаться с http:// или https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Порог уверенности должен быть в диапазоне от 0,0 до 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Предупреждение безопасности</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Вы используете HTTP-URL вышестоящего сервера (не зашифрованный). Ваш ключ API будет отправлен в виде открытого текста по сети.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Ошибка</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Не удалось сохранить профиль, так как движок Agent Redactor не отвечает. Закройте и снова откройте Agent Redactor, затем повторите попытку.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Профиль %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Ошибка</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Порт %1 уже используется</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Такая запись уже существует.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Выйти из Agent Redactor? Двигатель продолжает работать в фоновом режиме.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Движок отклонил изменение.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Пользовательские правила</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(без названия)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Пакеты</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Список разрешённых</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Профиль: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Сведения о пакете</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Описание пакета</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Сохранено</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Поиск пакетов</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Поиск пакетов или правил</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Добавить правило</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Ключевое слово</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Новое значение правила</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Название правила (необязательно)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Учитывать регистр</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Слово целиком</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Правила пакета</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Включить список разрешённых</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Добавить в список разрешённых</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Новое значение списка разрешённых</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Примечание списка разрешённых (необязательно)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Список разрешённых с учётом регистра</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Записи списка разрешённых</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Создать</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Новый пакет</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Встроенный</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Добавить встроенные пакеты</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Импорт</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Импорт...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Экспорт</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Экспорт...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Переименовать</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Дублировать как пользовательский</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Удалить пакет</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Описание (необязательно)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Включить список разрешённых для этого профиля</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Запустить проверку</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Вставьте сюда пример текста для предпросмотра маскирования и совпадений списка разрешённых...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Входной текст для проверки</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Выходной текст проверки</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Только правила</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Только модель</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Правила + Модель</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Проверка правил</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Проверка профиля: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Включить пакет</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Пользовательский</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Используется в %1 профилях</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Вверх</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Вниз</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Включённые (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Отключённые пакеты</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 правил</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Добавить в пакет: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Включить ключевое слово</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Включить шаблон</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Название (необязательно)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Название правила</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Текст ключевого слова</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Шаблон регулярного выражения</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Да</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Нет</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Ключевое слово целиком</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Игнорировать регистр</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex игнорировать регистр</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Удалить</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Новое правило игнорировать регистр</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Новое ключевое слово с учётом регистра</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>например sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>например пароль</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Название пакета:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Переименовать пакет</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Название пакета</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Описание</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(копия)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Удалить пакет?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Удалить этот встроенный пакет из всех профилей? Вы сможете добавить его обратно позже через Добавить встроенные пакеты.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Удалить этот пользовательский пакет и его правила из всех профилей?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Доступные для добавления</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Все</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Включить для текущего профиля</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 правил(о/а)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Добавлено</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Показать правила: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Встроенные пакеты добавлены.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Не удалось экспортировать пакет.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Экспорт пакета</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Пакет Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Не удалось записать файл пакета.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Импорт пакета</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Не удалось прочитать файл пакета.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Недопустимый пакет</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Выбранный файл не содержит корректных данных пакета JSON.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Проверка пакета не удалась.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Пакет уже существует</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Пакет с таким же названием или ID уже существует. Импортировать вместо этого как новый пакет?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Импортировать как новый</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Заменить пользовательский пакет</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Правило добавлено.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Список разрешённых отключён: записи игнорируются.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Включить запись списка разрешённых</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Регистр списка разрешённых</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Значение ключевого слова списка разрешённых</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Значение regex списка разрешённых</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Примечание списка разрешённых</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Примечание (необязательно)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Слово целиком списка разрешённых</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex списка разрешённых игнорировать регистр</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Текст или regex, который не нужно маскировать</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Запись в списке разрешённых слишком широкая</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Эта запись может подавить маскирование многих секретов или больших частей промптов. Вы уверены, что хотите её добавить?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Замаскировано</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Сохранено списком разрешённых</translation>
     </message>
   </context>
   <context>

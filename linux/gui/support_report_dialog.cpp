@@ -53,9 +53,10 @@ SupportReportDialog::SupportReportDialog(AppState* appState, QWidget* parent)
     auto* links = new QHBoxLayout;
     links->setContentsMargins(0, 0, 0, 0);
     links->setSpacing(16);
+    const QString linkSide = layoutDirection() == Qt::RightToLeft ? QStringLiteral("right") : QStringLiteral("left");
     const QString linkStyle = QStringLiteral(
-        "QPushButton { border: none; background: transparent; padding: 0px; text-align: left; color: %1; text-decoration: underline; }")
-        .arg(palette().color(QPalette::Link).name());
+        "QPushButton { border: none; background: transparent; padding: 0px; text-align: %1; color: %2; text-decoration: underline; }")
+        .arg(linkSide, palette().color(QPalette::Link).name());
     auto* privacy = new QPushButton(tr("Privacy policy"), formContent);
     privacy->setFlat(true);
     privacy->setMinimumHeight(28);

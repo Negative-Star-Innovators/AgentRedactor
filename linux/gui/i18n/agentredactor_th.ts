@@ -35,6 +35,14 @@
       <translation>ไม่สามารถตรวจสอบการอัปเดตได้ ลองอีกครั้งในภายหลัง</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>โปรไฟล์</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>วิธีใช้ Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>บน</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>ปิด</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>วิธีใช้ Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>ข้อผิดพลาดในการตรวจสอบ</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>เกณฑ์ความเชื่อมั่นต้องอยู่ระหว่าง 0.0 และ 1.0</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>โมเดลตรวจจับที่ขับเคลื่อนด้วย AI</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>รูปแบบ Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>คำสำคัญ</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>ภาษา</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>เริ่มที่บูท</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>การอัปเดต</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>พรอมต์</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>พร็อกซี</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>กฎ</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>การตรวจจับด้วย AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>ทดสอบ</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>กิจกรรม</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>เกณฑ์ความเชื่อมั่น:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>โปรไฟล์</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>เมื่อเปิดใช้งาน อาจได้รับการตอบสนองช้าลงเล็กน้อย โมเดลจะสแกนข้อความทุกข้อความในเครื่อง</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>ข้อความที่ตรงกับรูปแบบเหล่านี้จะถูกลดความละเอียดก่อนส่งไปยัง API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>ข้อความที่มีคำเหล่านี้จะถูกทำเครื่องหมายเพื่อลดความละเอียด</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>การลดความละเอียดจริงที่ตรวจพบในเซสชันปัจจุบัน</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>เช่น https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>เช่น sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>เช่น password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>บันทึกพรอมต์</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>ละทิ้ง</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>รีเซ็ตเป็นค่าเริ่มต้น</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>ใช้โมเดล AI สำหรับการตรวจจับ PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>แยกแยะตัวพิมพ์เล็ก/ใหญ่</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>ลบบันทึกทั้งหมด</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>เริ่มที่บูท</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>เกณฑ์ความเชื่อมั่น</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>รูปแบบ regex ใหม่</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>คำหลักใหม่</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>การแก้ไขเซสชัน</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>รหัสผ่านหลัก</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>เปิดใช้งาน</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>รูปแบบ Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>ตัวพิมพ์</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>คำสำคัญ</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>ค่าเริ่มต้น</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>เปิดใช้งานรูปแบบ</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>รูปแบบ Regex</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>ลบ</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>ข้อผิดพลาดในการตรวจสอบ</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>รูปแบบ Regex ไม่ถูกต้อง</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>เปิดใช้งานคำหลัก</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>ใช่</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>ไม่</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>ข้อความคำหลัก</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>พอร์ตต้องอยู่ระหว่าง 1024 และ 65535</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL ส่งต่อไปยังต้องขึ้นต้นด้วย http:// หรือ https://</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>เกณฑ์ความเชื่อมั่นต้องอยู่ระหว่าง 0.0 และ 1.0</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>คำเตือนด้านความปลอดภัย</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>คุณกำลังใช้ URL อัปสตรีม HTTP (ไม่ได้เข้ารหัส) คีย์ API ของคุณจะถูกส่งเป็นข้อความธรรมดาผ่านเครือข่าย</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>ข้อผิดพลาด</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>ไม่สามารถบันทึกโปรไฟล์ได้เนื่องจากเอ็นจินของ Agent Redactor ไม่ตอบสนอง ปิดแล้วเปิด Agent Redactor ใหม่อีกครั้ง จากนั้นลองอีกครั้ง</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>โปรไฟล์ %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>ข้อผิดพลาด</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>พอร์ต %1 ถูกใช้งานแล้ว</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>มีรายการนี้อยู่แล้ว</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>ออกจาก Agent Redactor หรือไม่ เครื่องยนต์ยังคงทำงานอยู่เบื้องหลัง</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>เอนจินปฏิเสธการเปลี่ยนแปลง</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>กฎกำหนดเอง</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(ไม่มีชื่อ)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>แพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>รายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>โปรไฟล์: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>รายละเอียดแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>คำอธิบายแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>บันทึกแล้ว</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>ค้นหาแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>ค้นหาแพ็กเกจหรือกฎ</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>เพิ่มกฎ</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>คำสำคัญ</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>ค่ากฎใหม่</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>ชื่อกฎ (ไม่บังคับ)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>แยกแยะตัวพิมพ์เล็ก/ใหญ่</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>ทั้งคำ</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>กฎของแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>เปิดใช้งานรายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>เพิ่มในรายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>ค่ารายการที่อนุญาตใหม่</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>หมายเหตุรายการที่อนุญาต (ไม่บังคับ)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>รายการที่อนุญาตตรงตามตัวพิมพ์เล็ก/ใหญ่</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>รายการในรายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>ใหม่</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>แพ็กเกจใหม่</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>ในตัว</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>เพิ่มแพ็กเกจในตัว</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>นำเข้า</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>นำเข้า...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>ส่งออก</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>ส่งออก...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>เปลี่ยนชื่อ</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>ทำสำเนาเป็นกำหนดเอง</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>ลบแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>คำอธิบาย (ไม่บังคับ)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>เปิดใช้งานรายการที่อนุญาตสำหรับโปรไฟล์นี้</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>เริ่มทดสอบ</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>วางข้อความตัวอย่างที่นี่เพื่อดูตัวอย่างการปกปิดและผลที่ตรงกับรายการที่อนุญาต...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>ข้อความอินพุตทดสอบ</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>ข้อความเอาต์พุตทดสอบ</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>เฉพาะกฎ</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>เฉพาะโมเดล</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>กฎ + โมเดล</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>ทดสอบกฎ</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>กำลังทดสอบโปรไฟล์: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>เปิดใช้งานแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>กำหนดเอง</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>ใช้งานโดย %1 โปรไฟล์</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>เลื่อนขึ้น</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>เลื่อนลง</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>เปิดใช้งานแล้ว (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>แพ็กเกจที่ปิดใช้งาน</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 กฎ</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>เพิ่มไปยังแพ็กเกจ: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>เปิดใช้งานคำหลัก</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>เปิดใช้งานรูปแบบ</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>ชื่อ (ไม่บังคับ)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>ชื่อกฎ</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>ข้อความคำหลัก</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>รูปแบบ Regex</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>ใช่</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>ไม่</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>คำสำคัญทั้งคำ</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>ไม่สนตัวพิมพ์เล็ก/ใหญ่</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex ไม่สนตัวพิมพ์เล็ก/ใหญ่</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>ลบ</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>กฎใหม่ไม่สนตัวพิมพ์เล็ก/ใหญ่</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>คำสำคัญใหม่ตรงตามตัวพิมพ์เล็ก/ใหญ่</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>เช่น sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>เช่น password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>ชื่อแพ็กเกจ:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>เปลี่ยนชื่อแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>ชื่อแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>คำอธิบาย</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(สำเนา)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>ลบแพ็กเกจหรือไม่?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>ลบแพ็กเกจในตัวนี้ออกจากทุกโปรไฟล์หรือไม่? คุณสามารถเพิ่มกลับภายหลังได้ด้วย เพิ่มแพ็กเกจในตัว</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>ลบแพ็กเกจกำหนดเองนี้และกฎในแพ็กเกจออกจากทุกโปรไฟล์หรือไม่?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>พร้อมให้เพิ่ม</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>ทั้งหมด</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>เปิดใช้งานสำหรับโปรไฟล์ปัจจุบัน</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 กฎ</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>เพิ่มแล้ว</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>แสดงกฎ: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>เพิ่มแพ็กเกจในตัวแล้ว</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>ไม่สามารถส่งออกแพ็กเกจได้</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>ส่งออกแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>แพ็กเกจ Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>ไม่สามารถเขียนไฟล์แพ็กเกจได้</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>นำเข้าแพ็กเกจ</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>ไม่สามารถอ่านไฟล์แพ็กเกจได้</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>แพ็กเกจไม่ถูกต้อง</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>ไฟล์ที่เลือกไม่ใช่ข้อมูลแพ็กเกจ JSON ที่ถูกต้อง</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>การตรวจสอบแพ็กเกจล้มเหลว</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>มีแพ็กเกจนี้อยู่แล้ว</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>มีแพ็กเกจชื่อหรือ ID เดียวกันอยู่แล้ว ต้องการนำเข้าเป็นแพ็กเกจใหม่แทนหรือไม่?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>นำเข้าเป็นแพ็กเกจใหม่</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>แทนที่แพ็กเกจกำหนดเอง</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>เพิ่มกฎแล้ว</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>รายการที่อนุญาตปิดอยู่: รายการจะถูกเพิกเฉย</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>เปิดใช้งานรายการในรายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>ตัวพิมพ์เล็ก/ใหญ่ของรายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>ค่าคำสำคัญของรายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>ค่า regex ของรายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>หมายเหตุรายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>หมายเหตุ (ไม่บังคับ)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>ทั้งคำของรายการที่อนุญาต</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex รายการที่อนุญาตไม่สนตัวพิมพ์เล็ก/ใหญ่</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>ข้อความหรือ regex ที่ต้องการคงไว้โดยไม่ปกปิด</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>รายการในรายการที่อนุญาตมีความกว้างมาก</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>รายการนี้อาจระงับการปกปิดความลับจำนวนมากหรือส่วนสำคัญของพรอมต์ แน่ใจหรือไม่ว่าต้องการเพิ่ม?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>ปกปิดแล้ว</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>คงไว้ตามรายการที่อนุญาต</translation>
     </message>
   </context>
   <context>

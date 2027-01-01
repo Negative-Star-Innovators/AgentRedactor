@@ -111,8 +111,24 @@ def assert_profile(config_dir: Path, proxy_port: int) -> None:
     profile = profiles[0]
     assert profile["alias"] == "upgrade-from-live"
     assert profile["port"] == proxy_port
-    assert profile["keywords"] == KEYWORDS
-    assert profile["regex_patterns"] == REGEXES
+    assert profile["keywords"] == []
+    assert profile["regex_patterns"] == []
+    detail = api(config_dir, "GET", f"/packages/user.custom.default?profile={profile['id']}")
+    rules = detail.get("rules", [])
+    kw_rules = [r for r in rules if r.get("type") == "keyword"]
+    rx_rules = [r for r in rules if r.get("type") == "regex"]
+    assert len(kw_rules) == len(KEYWORDS), kw_rules
+    assert len(rx_rules) == len(REGEXES), rx_rules
+    for kw in KEYWORDS:
+        match = next((r for r in kw_rules if r.get("value") == kw["text"]
+                      and r.get("case_sensitive") == kw["case_sensitive"]), None)
+        assert match is not None, (kw, kw_rules)
+        assert match.get("enabledForProfile", match.get("enabled")) == kw["enabled"], (kw, match)
+    for rx in REGEXES:
+        expected_val = rx["pattern"] if rx["pattern"].startswith("(?i)") else "(?i)" + rx["pattern"]
+        match = next((r for r in rx_rules if r.get("value") == expected_val), None)
+        assert match is not None, (rx, rx_rules)
+        assert match.get("enabledForProfile", match.get("enabled")) == rx["enabled"], (rx, match)
     assert profile["stats"]["total_requests"] == 7
     assert profile["stats"]["total_regex_matches"] == 3
     assert profile["stats"]["total_keyword_matches"] == 4

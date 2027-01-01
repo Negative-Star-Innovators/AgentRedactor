@@ -96,19 +96,40 @@ void ProxyEngine::SavePersistedCountersLocked() {
 size_t ProxyEngine::ComputeConfigHash(const ApiKeyProfile& profile) {
     size_t hash = 0;
     hash = Utils::HashCombine(hash, static_cast<size_t>(profile.useOpenAIModel));
-    hash = Utils::HashCombine(hash, static_cast<size_t>(profile.protocolMode));
     hash = Utils::HashCombine(hash, static_cast<size_t>(profile.piiConfidenceThreshold * 1000.0f));
     for (const auto& t : profile.enabledPIITypes) {
         hash = Utils::HashCombine(hash, Utils::HashWString(t));
     }
-    for (const auto& r : profile.regexPatterns) {
-        hash = Utils::HashCombine(hash, Utils::HashWString(r.pattern));
-        hash = Utils::HashCombine(hash, static_cast<size_t>(r.enabled));
+    if (profile.resolvedRulesSet) {
+        for (const auto& r : profile.resolvedRules) {
+            hash = Utils::HashCombine(hash, Utils::HashWString(r.type));
+            hash = Utils::HashCombine(hash, Utils::HashWString(r.value));
+            hash = Utils::HashCombine(hash, static_cast<size_t>(r.caseSensitive));
+            hash = Utils::HashCombine(hash, static_cast<size_t>(r.wholeWord));
+            hash = Utils::HashCombine(hash, static_cast<size_t>(r.group));
+            hash = Utils::HashCombine(hash, Utils::HashWString(r.validator));
+        }
+    } else {
+        for (const auto& r : profile.regexPatterns) {
+            hash = Utils::HashCombine(hash, Utils::HashWString(r.pattern));
+            hash = Utils::HashCombine(hash, static_cast<size_t>(r.enabled));
+            hash = Utils::HashCombine(hash, static_cast<size_t>(r.group));
+            hash = Utils::HashCombine(hash, Utils::HashWString(r.validator));
+        }
+        for (const auto& k : profile.keywords) {
+            hash = Utils::HashCombine(hash, Utils::HashWString(k.text));
+            hash = Utils::HashCombine(hash, static_cast<size_t>(k.caseSensitive));
+            hash = Utils::HashCombine(hash, static_cast<size_t>(k.enabled));
+            hash = Utils::HashCombine(hash, static_cast<size_t>(k.wholeWord));
+        }
     }
-    for (const auto& k : profile.keywords) {
-        hash = Utils::HashCombine(hash, Utils::HashWString(k.text));
-        hash = Utils::HashCombine(hash, static_cast<size_t>(k.caseSensitive));
-        hash = Utils::HashCombine(hash, static_cast<size_t>(k.enabled));
+    hash = Utils::HashCombine(hash, static_cast<size_t>(profile.allowlistEnabled));
+    for (const auto& a : profile.allowlist) {
+        hash = Utils::HashCombine(hash, Utils::HashWString(a.type));
+        hash = Utils::HashCombine(hash, Utils::HashWString(a.value));
+        hash = Utils::HashCombine(hash, static_cast<size_t>(a.enabled));
+        hash = Utils::HashCombine(hash, static_cast<size_t>(a.caseSensitive));
+        hash = Utils::HashCombine(hash, static_cast<size_t>(a.wholeWord));
     }
     return hash;
 }
@@ -337,92 +358,190 @@ size_t FindLeadingSystemMessage(const json& messages) {
 
 } // namespace
 
-std::wstring ProxyEngine::ApplyForwardPropagation(const std::wstring& text, SessionState& session,
-    std::map<std::wstring, std::wstring>& fragPii,
-    std::map<std::wstring, std::wstring>& fragRegex,
-    std::map<std::wstring, std::wstring>& fragKeyword) {
-    std::wstring result = text;
-    struct MappingInfo {
-        std::wstring original;
+namespace {
+
+std::vector<PackRule> EffectivePackRulesFor(const ApiKeyProfile& profile) {
+    if (profile.resolvedRulesSet) return profile.resolvedRules;
+    std::vector<PackRule> out;
+    for (const auto& r : profile.regexPatterns) {
+        if (!r.enabled) continue;
+        PackRule pr;
+        pr.type = L"regex";
+        std::wstring p = RuleTrim(r.pattern);
+        pr.value = p.compare(0, 4, L"(?i)") == 0 ? p : L"(?i)" + p;
+        pr.group = r.group;
+        pr.validator = r.validator;
+        out.push_back(pr);
+    }
+    for (const auto& k : profile.keywords) {
+        if (!k.enabled) continue;
+        PackRule pk;
+        pk.type = L"keyword";
+        pk.value = k.text;
+        pk.caseSensitive = k.caseSensitive;
+        pk.wholeWord = k.wholeWord;
+        out.push_back(pk);
+    }
+    return out;
+}
+
+} // namespace
+
+std::vector<CandidateSpan> ProxyEngine::BuildAiCandidates(const std::wstring& text, const ApiKeyProfile& profile,
+    bool includeAi, long long& piiModelUs) {
+    std::vector<CandidateSpan> out;
+    piiModelUs = 0;
+    if (!includeAi || !profile.useOpenAIModel || !detector_ || !detector_->IsInitialized() || profile.enabledPIITypes.empty()) {
+        return out;
+    }
+    auto t0 = std::chrono::high_resolution_clock::now();
+    detector_->SetConfidenceThreshold(profile.piiConfidenceThreshold);
+    auto entities = detector_->DetectPII(text, profile.enabledPIITypes, 0);
+    auto t1 = std::chrono::high_resolution_clock::now();
+    piiModelUs = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
+    for (const auto& e : entities) {
+        if (e.end <= e.start || e.end > text.size()) continue;
+        CandidateSpan cs;
+        cs.start = e.start; cs.end = e.end; cs.kind = 0;
+        cs.detail = e.type;
+        out.push_back(std::move(cs));
+    }
+    return out;
+}
+
+std::wstring ProxyEngine::AssembleFromSelection(const std::wstring& text, const SpanSelection& selection,
+    SessionState& session, std::map<std::wstring, std::wstring>& fragPii,
+    std::map<std::wstring, std::wstring>& fragRegex, std::map<std::wstring, std::wstring>& fragKeyword) {
+
+    std::wstring result;
+    result.reserve(text.size());
+    size_t cursor = 0;
+    for (const auto& s : selection.selected) {
+        if (s.start < cursor || s.end > text.size() || s.end <= s.start) continue;
+        std::wstring original = text.substr(s.start, s.end - s.start);
         std::wstring label;
-        int type; // 0=pii, 1=regex, 2=keyword
-    };
-    std::vector<MappingInfo> mappings;
-    for (const auto& [original, label] : session.piiLabelMap) {
-        mappings.push_back({original, label, 0});
-    }
-    for (const auto& [original, label] : session.regexLabelMap) {
-        mappings.push_back({original, label, 1});
-    }
-    for (const auto& [original, label] : session.keywordLabelMap) {
-        mappings.push_back({original, label, 2});
-    }
-    std::sort(mappings.begin(), mappings.end(), [](const MappingInfo& a, const MappingInfo& b) {
-        return a.original.length() > b.original.length();
-    });
-    for (const auto& mi : mappings) {
-        size_t pos = 0;
-        bool found = false;
-        while ((pos = result.find(mi.original, pos)) != std::wstring::npos) {
-            result.replace(pos, mi.original.size(), mi.label);
-            pos += mi.label.size();
-            found = true;
+        if (!s.presetLabel.empty()) {
+            label = s.presetLabel;
+        } else if (s.kind == 0) {
+            auto it = session.piiLabelMap.find(original);
+            if (it != session.piiLabelMap.end()) label = it->second;
+            else {
+                label = L"<<REDACTED_PII_" + std::to_wstring(session.piiCounter++) + L">>";
+                session.piiLabelMap[original] = label;
+            }
+        } else if (s.kind == 1) {
+            auto it = session.regexLabelMap.find(original);
+            if (it != session.regexLabelMap.end()) label = it->second;
+            else {
+                label = L"<<REDACTED_REGEX_" + std::to_wstring(session.regexCounter++) + L">>";
+                session.regexLabelMap[original] = label;
+            }
+        } else {
+            std::wstring canonical = s.detail.empty() ? original : s.detail;
+            auto it = session.keywordLabelMap.find(canonical);
+            if (it != session.keywordLabelMap.end()) label = it->second;
+            else {
+                label = L"<<REDACTED_KEYWORD_" + std::to_wstring(session.keywordCounter++) + L">>";
+                session.keywordLabelMap[canonical] = label;
+            }
         }
-        if (found) {
-            if (mi.type == 0) fragPii[mi.label] = mi.original;
-            else if (mi.type == 1) fragRegex[mi.label] = mi.original;
-            else fragKeyword[mi.label] = mi.original;
-        }
+        if (s.kind == 0 && !s.detail.empty()) session.piiTypeMap[original] = s.detail;
+        if (s.kind == 0) fragPii[label] = original;
+        else if (s.kind == 1) fragRegex[label] = original;
+        else fragKeyword[label] = s.detail.empty() ? original : s.detail;
+
+        result.append(text, cursor, s.start - cursor);
+        result += label;
+        cursor = s.end;
     }
+    result.append(text, cursor, std::wstring::npos);
     return result;
 }
 
-std::wstring ProxyEngine::RedactWithPIIModel(const std::wstring& text,
-    const std::vector<std::wstring>& enabledTypes,
-    SessionState& session,
-    std::map<std::wstring, std::wstring>& fragmentMap) {
+std::wstring ProxyEngine::RedactFragmentUnified(const std::wstring& text, const ApiKeyProfile& profile,
+    SessionState& session, std::map<std::wstring, std::wstring>& fragPii,
+    std::map<std::wstring, std::wstring>& fragRegex, std::map<std::wstring, std::wstring>& fragKeyword,
+    long long& piiModelUs, long long& rulesUs) {
 
-    if (!detector_ || !detector_->IsInitialized() || enabledTypes.empty()) {
-        return text;
-    }
+    if (!session.compiledRules) session.compiledRules = CompiledRuleSet::Build(EffectivePackRulesFor(profile));
+    auto aiCands = BuildAiCandidates(text, profile, true, piiModelUs);
 
-    auto entities = detector_->DetectPII(text, enabledTypes, 0);
-    if (entities.empty()) return text;
-
-    if (logManager_->IsShowSensitive()) {
-        std::wstring entityDebug = L"[RedactWithPIIModel] Detected " + std::to_wstring(entities.size()) + L" entities:\n";
-        for (const auto& entity : entities) {
-            entityDebug += L"  type=" + entity.type + L" start=" + std::to_wstring(entity.start)
-                + L" end=" + std::to_wstring(entity.end) + L" text=[" + entity.text + L"]"
-                + L" confidence=" + std::to_wstring(entity.confidence) + L"\n";
+    std::vector<CandidateSpan> forwardCands;
+    auto collectForward = [&](const std::map<std::wstring, std::wstring>& m, int kind) {
+        for (const auto& [original, lbl] : m) {
+            if (original.empty()) continue;
+            size_t pos = 0;
+            while ((pos = text.find(original, pos)) != std::wstring::npos) {
+                CandidateSpan cs;
+                cs.start = pos; cs.end = pos + original.size(); cs.kind = kind;
+                cs.presetLabel = lbl;
+                forwardCands.push_back(std::move(cs));
+                pos += original.size();
+            }
         }
-        LOG_SENSITIVE(entityDebug);
-    }
+    };
+    collectForward(session.piiLabelMap, 0);
+    collectForward(session.regexLabelMap, 1);
+    collectForward(session.keywordLabelMap, 2);
 
-    auto replacementStart = std::chrono::high_resolution_clock::now();
-    std::sort(entities.begin(), entities.end(),
-        [](const PIIEntity& a, const PIIEntity& b) { return a.start > b.start; });
+    auto t0 = std::chrono::high_resolution_clock::now();
+    SpanSelection sel = FindRedactionSpans(text, *session.compiledRules, profile.allowlist,
+        profile.allowlistEnabled, aiCands, forwardCands);
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rulesUs = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
+    return AssembleFromSelection(text, sel, session, fragPii, fragRegex, fragKeyword);
+}
 
-    std::wstring result = text;
-    for (const auto& entity : entities) {
+nlohmann::json ProxyEngine::PreviewRedactText(const ApiKeyProfile& profile, const std::wstring& text, bool includeAiModel, bool includeRules) {
+    nlohmann::json out = {{"redactedText", ""}, {"redactions", nlohmann::json::array()}, {"allowlisted", nlohmann::json::array()}};
+    std::vector<PackRule> rules = includeRules ? EffectivePackRulesFor(profile) : std::vector<PackRule>{};
+    auto compiled = CompiledRuleSet::Build(rules);
+    long long piiUs = 0;
+    ApiKeyProfile aiProfile = profile;
+    aiProfile.useOpenAIModel = includeAiModel;
+    auto aiCands = BuildAiCandidates(text, aiProfile, includeAiModel, piiUs);
+
+    std::vector<CandidateSpan> forwardCands;
+    SpanSelection sel = FindRedactionSpans(text, *compiled, profile.allowlist, profile.allowlistEnabled, aiCands, forwardCands);
+
+    SessionState localSession;
+    std::map<std::wstring, std::wstring> fragPii, fragRegex, fragKeyword;
+    std::wstring redacted = AssembleFromSelection(text, sel, localSession, fragPii, fragRegex, fragKeyword);
+    out["redactedText"] = Utils::WideToUtf8(redacted);
+
+    for (const auto& s : sel.selected) {
+        std::wstring original = text.substr(s.start, s.end - s.start);
         std::wstring label;
-        auto it = session.piiLabelMap.find(entity.text);
-        if (it != session.piiLabelMap.end()) {
-            label = it->second;
+        if (s.kind == 0) {
+            for (const auto& [k, v] : localSession.piiLabelMap) if (k == original) { label = v; break; }
+        } else if (s.kind == 1) {
+            for (const auto& [k, v] : localSession.regexLabelMap) if (k == original) { label = v; break; }
         } else {
-            label = L"<<REDACTED_PII_" + std::to_wstring(session.piiCounter++) + L">>";
-            session.piiLabelMap[entity.text] = label;
-            session.piiTypeMap[entity.text] = entity.type;
+            std::wstring canonical = s.detail.empty() ? original : s.detail;
+            auto kit = localSession.keywordLabelMap.find(canonical);
+            if (kit != localSession.keywordLabelMap.end()) label = kit->second;
         }
-        fragmentMap[label] = entity.text;
-        if (entity.start < result.size() && entity.end <= result.size()) {
-            result.replace(entity.start, entity.end - entity.start, label);
-        }
+        nlohmann::json item = {
+            {"label", Utils::WideToUtf8(label)},
+            {"matchedText", Utils::WideToUtf8(original)},
+            {"source", s.kind == 0 ? "ai" : (s.kind == 1 ? "regex" : "keyword")},
+            {"ruleId", Utils::WideToUtf8(s.ruleId)},
+            {"packageId", Utils::WideToUtf8(s.packageId)},
+            {"ruleName", Utils::WideToUtf8(s.ruleName)}
+        };
+        if (s.kind == 0) item["piiType"] = Utils::WideToUtf8(s.detail);
+        out["redactions"].push_back(item);
     }
-    auto replacementUs = std::chrono::duration_cast<std::chrono::microseconds>(
-        std::chrono::high_resolution_clock::now() - replacementStart).count();
-    LOGF(L"[RedactWithPIIModel] REPLACE entities=%zu elapsed_us=%lld", entities.size(), replacementUs);
-    return result;
+    for (const auto& am : sel.allowMatches) {
+        nlohmann::json item = {
+            {"text", Utils::WideToUtf8(am.text)},
+            {"entryId", Utils::WideToUtf8(am.entryId)},
+            {"entryName", Utils::WideToUtf8(am.entryName)},
+            {"suppressedCount", am.suppressedCount}
+        };
+        out["allowlisted"].push_back(item);
+    }
+    return out;
 }
 
 std::wstring ProxyEngine::UnredactAll(const std::wstring& text, const RedactionState& state) {
@@ -1032,6 +1151,7 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
         session.piiTypeMap.clear();
         session.regexLabelMap.clear();
         session.keywordLabelMap.clear();
+        session.compiledRules.reset();
     }
     // Floor the counters at the persisted values: even on config change (or a
     // fresh session after restart) label numbers must never go backwards, or
@@ -1097,48 +1217,15 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
         }
 
         std::map<std::wstring, std::wstring> fragPii, fragRegex, fragKeyword;
-        long long piiModelUs = 0, regexUs = 0, keywordsUs = 0, forwardPropUs = 0;
-
+        long long piiModelUs = 0, rulesUs = 0;
+        result = RedactFragmentUnified(text, profile, session, fragPii, fragRegex, fragKeyword, piiModelUs, rulesUs);
+        for (const auto& pair : fragPii) state.piiMap[pair.first] = pair.second;
+        for (const auto& pair : fragRegex) state.regexMap[pair.first] = pair.second;
+        for (const auto& pair : fragKeyword) state.keywordMap[pair.first] = pair.second;
         if (profile.useOpenAIModel && detector_ && detector_->IsInitialized() && !profile.enabledPIITypes.empty()) {
-            detector_->SetConfidenceThreshold(profile.piiConfidenceThreshold);
-            auto t0 = std::chrono::high_resolution_clock::now();
-            result = RedactWithPIIModel(result, profile.enabledPIITypes, session, fragPii);
-            auto t1 = std::chrono::high_resolution_clock::now();
-            piiModelUs = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
-            for (const auto& pair : fragPii) state.piiMap[pair.first] = pair.second;
-            logPipelineStage(L"AFTER_PII_MODEL (text seen by regex engine)", result);
+            logPipelineStage(L"AFTER_PII_MODEL (text seen by span rule engine)", result);
         }
-        if (!profile.regexPatterns.empty()) {
-            auto t0 = std::chrono::high_resolution_clock::now();
-            regexEngine_.SetPatterns(profile.regexPatterns);
-            auto [redacted, newLabels] = regexEngine_.Redact(result, session.regexLabelMap, session.regexCounter, fragRegex);
-            result = redacted;
-            auto t1 = std::chrono::high_resolution_clock::now();
-            regexUs = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
-            for (const auto& pair : fragRegex) state.regexMap[pair.first] = pair.second;
-            logPipelineStage(L"AFTER_REGEX (text seen by keyword engine)", result);
-        }
-        if (!profile.keywords.empty()) {
-            auto t0 = std::chrono::high_resolution_clock::now();
-            keywordEngine_.SetKeywords(profile.keywords);
-            auto [redacted, newLabels] = keywordEngine_.Redact(result, session.keywordLabelMap, session.keywordCounter, fragKeyword);
-            result = redacted;
-            auto t1 = std::chrono::high_resolution_clock::now();
-            keywordsUs = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
-            for (const auto& pair : fragKeyword) state.keywordMap[pair.first] = pair.second;
-            logPipelineStage(L"AFTER_KEYWORDS (before forward propagation)", result);
-        }
-
-        // Forward propagation: apply all previously known session mappings
-        auto tFwdStart = std::chrono::high_resolution_clock::now();
-        result = ApplyForwardPropagation(result, session, fragPii, fragRegex, fragKeyword);
-        auto tFwdEnd = std::chrono::high_resolution_clock::now();
-        forwardPropUs = std::chrono::duration_cast<std::chrono::microseconds>(tFwdEnd - tFwdStart).count();
         logPipelineStage(L"AFTER_FORWARD_PROPAGATION (final redacted text)", result);
-
-        if (profile.regexPatterns.empty() && profile.keywords.empty()) {
-            logPipelineStage(L"FINAL (text after AI/PII model - no regex/keywords configured)", result);
-        }
 
         // Store in fragment cache
         CachedFragment cached;
@@ -1149,7 +1236,7 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
         session.fragmentCache[textHash] = std::move(cached);
 
         auto totalUs = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::high_resolution_clock::now() - fragmentStart).count();
-        LOG(L"[RedactionPipeline] TIMING total=" + std::to_wstring(totalUs) + L"us cache_lookup=" + std::to_wstring(cacheLookupUs) + L"us pii_model=" + std::to_wstring(piiModelUs) + L"us regex=" + std::to_wstring(regexUs) + L"us keywords=" + std::to_wstring(keywordsUs) + L"us forward_prop=" + std::to_wstring(forwardPropUs) + L"us");
+        LOG(L"[RedactionPipeline] TIMING total=" + std::to_wstring(totalUs) + L"us cache_lookup=" + std::to_wstring(cacheLookupUs) + L"us pii_model=" + std::to_wstring(piiModelUs) + L"us span_rules=" + std::to_wstring(rulesUs) + L"us");
 
         return result;
     };
@@ -1213,52 +1300,15 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
             }
 
             std::map<std::wstring, std::wstring> fragPii, fragRegex, fragKeyword;
-            long long piiModelUs = 0, regexUs = 0, keywordsUs = 0, forwardPropUs = 0;
-
-            // OpenAI Model redaction
+            long long piiModelUs = 0, rulesUs = 0;
+            state.redactedText = RedactFragmentUnified(state.redactedText, profile, session, fragPii, fragRegex, fragKeyword, piiModelUs, rulesUs);
+            for (const auto& pair : fragPii) state.piiMap[pair.first] = pair.second;
+            for (const auto& pair : fragRegex) state.regexMap[pair.first] = pair.second;
+            for (const auto& pair : fragKeyword) state.keywordMap[pair.first] = pair.second;
             if (profile.useOpenAIModel && detector_ && detector_->IsInitialized() && !profile.enabledPIITypes.empty()) {
-                auto t0 = std::chrono::high_resolution_clock::now();
-                state.redactedText = RedactWithPIIModel(state.redactedText, profile.enabledPIITypes, session, fragPii);
-                auto t1 = std::chrono::high_resolution_clock::now();
-                piiModelUs = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
-                for (const auto& pair : fragPii) state.piiMap[pair.first] = pair.second;
-                logFallbackStage(L"AFTER_PII_MODEL (text seen by regex engine)", state.redactedText);
+                logFallbackStage(L"AFTER_PII_MODEL (text seen by span rule engine)", state.redactedText);
             }
-
-            // Regex redaction
-            if (!profile.regexPatterns.empty()) {
-                auto t0 = std::chrono::high_resolution_clock::now();
-                regexEngine_.SetPatterns(profile.regexPatterns);
-                auto [redacted, newLabels] = regexEngine_.Redact(state.redactedText, session.regexLabelMap, session.regexCounter, fragRegex);
-                state.redactedText = redacted;
-                auto t1 = std::chrono::high_resolution_clock::now();
-                regexUs = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
-                for (const auto& pair : fragRegex) state.regexMap[pair.first] = pair.second;
-                logFallbackStage(L"AFTER_REGEX (text seen by keyword engine)", state.redactedText);
-            }
-
-            // Keyword redaction
-            if (!profile.keywords.empty()) {
-                auto t0 = std::chrono::high_resolution_clock::now();
-                keywordEngine_.SetKeywords(profile.keywords);
-                auto [redacted, newLabels] = keywordEngine_.Redact(state.redactedText, session.keywordLabelMap, session.keywordCounter, fragKeyword);
-                state.redactedText = redacted;
-                auto t1 = std::chrono::high_resolution_clock::now();
-                keywordsUs = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
-                for (const auto& pair : fragKeyword) state.keywordMap[pair.first] = pair.second;
-                logFallbackStage(L"AFTER_KEYWORDS (before forward propagation)", state.redactedText);
-            }
-
-            // Forward propagation
-            auto tFwdStart = std::chrono::high_resolution_clock::now();
-            state.redactedText = ApplyForwardPropagation(state.redactedText, session, fragPii, fragRegex, fragKeyword);
-            auto tFwdEnd = std::chrono::high_resolution_clock::now();
-            forwardPropUs = std::chrono::duration_cast<std::chrono::microseconds>(tFwdEnd - tFwdStart).count();
             logFallbackStage(L"AFTER_FORWARD_PROPAGATION (final redacted text)", state.redactedText);
-
-            if (profile.regexPatterns.empty() && profile.keywords.empty()) {
-                logFallbackStage(L"FINAL (text after AI/PII model - no regex/keywords configured)", state.redactedText);
-            }
 
             // Store in fragment cache
             CachedFragment cached;
@@ -1269,7 +1319,7 @@ std::string ProxyEngine::ProcessRequest(const ApiKeyProfile& profile, const std:
             session.fragmentCache[bodyHash] = std::move(cached);
 
             auto totalUs = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::high_resolution_clock::now() - fragmentStart).count();
-            LOG(L"[RedactionPipeline] TIMING total=" + std::to_wstring(totalUs) + L"us cache_lookup=" + std::to_wstring(cacheLookupUs) + L"us pii_model=" + std::to_wstring(piiModelUs) + L"us regex=" + std::to_wstring(regexUs) + L"us keywords=" + std::to_wstring(keywordsUs) + L"us forward_prop=" + std::to_wstring(forwardPropUs) + L"us");
+            LOG(L"[RedactionPipeline] TIMING total=" + std::to_wstring(totalUs) + L"us cache_lookup=" + std::to_wstring(cacheLookupUs) + L"us pii_model=" + std::to_wstring(piiModelUs) + L"us span_rules=" + std::to_wstring(rulesUs) + L"us");
         }
     }
 

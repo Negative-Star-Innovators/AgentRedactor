@@ -761,4 +761,280 @@ Kanal: {5} | Paket: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Besedilo poziva ne sme biti prazno. Za obnovitev privzetega poziva uporabite Ponastavi na privzeto.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Poziva ni bilo mogoče shraniti. Pogon ni sprejel posodobitve.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profila ni bilo mogoče shraniti, ker se pogon Agent Redactor ne odziva. Zaprite in znova odprite Agent Redactor ter poskusite znova.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Posredniški strežnik</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Pravila</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>Zaznavanje UI</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Dejavnost</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Nastavitve veljajo za profil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Vgrajeno</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Po meri</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Uporablja {0} profilov</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} pravil</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Pravilo odstranjeno</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Paketi</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Seznam dovoljenih</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Omogočeno ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Onemogočeni paketi ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Nov paket</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Uvozi...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Izvozi...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Iskanje paketov ali pravil</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Dodaj v paket: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Vrsta</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Vzorec / ključna beseda</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Ime (izbirno)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(neimenovano)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Ključna beseda</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Cela beseda</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Prezri velikost črk</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Razlikuj velike in male črke</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Premakni gor</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Premakni dol</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Preimenuj</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Izbriši paket</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Podvoji kot paket po meri</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Izbrisati paket pravil?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>To izbriše paket in njegova pravila za vse profile, ki ga uporabljajo. Tega ni mogoče razveljaviti.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Nov paket pravil</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Preimenuj paket</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Ime paketa</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Opis (izbirno)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>To pravilo je nastavljeno posamično za ta profil.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Uvozi paket pravil</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Uvoziti paket »{0}« ({1} pravil)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Omogoči za profil: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Uvozi kot novo kopijo</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Zamenjaj obstoječi paket po meri ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Vgrajenega paketa ni mogoče zamenjati z uvozom. Lahko ga uvozite kot uredljivo kopijo po meri.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Paketa ni bilo mogoče uvoziti</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Neveljavna datoteka paketa</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Paket izvožen v {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Vrednosti na seznamu dovoljenih niso nikoli prikrite, tudi če se ujemajo s pravilom ali modelom UI. Seznam dovoljenih velja za posamezni profil.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Če je dovoljena vrednost del večjega ujemanja (na primer e-poštnega naslova), se ohrani celotno večje ujemanje.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Omogoči seznam dovoljenih za ta profil</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Seznam dovoljenih je trenutno izklopljen za ta profil.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Besedilo ali regex, ki naj ostane neprikrito</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Opomba (izbirno)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Širok vnos na seznam dovoljenih</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Ta vnos je zelo kratek ali se ujema s pogostimi kratkimi nizi in bi lahko preprečil prikrivanje številnih podatkov. Vseeno dodati?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Preizkusi pravila</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Prilepite vzorčno besedilo za preizkus pravil in seznama dovoljenih (nič se ne pošlje prek omrežja)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Vključi zaznave modela UI</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Zaženi preizkus</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Prikrit predogled</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Prikrito</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Ohranjeno s seznamom dovoljenih</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Zavrzi</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Shrani</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Neshranjene spremembe</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>V nastavitvah posredniškega strežnika ali poziva imate neshranjene spremembe. Jih shranite pred preklopom profila?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Dodaj vgrajene pakete</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Dodaj pravilo</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Pravila po meri</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Na voljo za dodajanje</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Vse</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Dodano</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Vsi vgrajeni paketi so že dodani.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Omogoči za profil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Vgrajeni paketi dodani.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>To odstrani vgrajeni paket iz vseh profilov. Kadar koli ga lahko znova dodate z Dodaj vgrajene pakete.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Uvozi</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Izvozi</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Preizkus</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Samo pravila</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Samo model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Pravila + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Shranjeno</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopija)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Omogočeno za ta profil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Vnosi seznama dovoljenih</value>
+  </data>
 </root>

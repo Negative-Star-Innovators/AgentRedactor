@@ -35,6 +35,14 @@
       <translation>無法檢查更新。請稍後重試。</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>設定檔</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>如何使用 Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>在</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>離開</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>如何使用 Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>驗證錯誤</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>信賴度閾值必須介於 0.0 與 1.0 之間。</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI 驅動偵測模型</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>規則運算式模式</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>關鍵字</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>語言</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>開機啟動</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>更新</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>提示詞</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>代理伺服器</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>規則</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>AI 偵測</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>測試</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>活動</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>信賴閾值：</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>設定檔</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>啟用後回應速度可能會稍慢。模型會在本機掃描每則訊息。</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>與這些模式相符的文字將在傳送至 API 之前去識別化</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>包含這些詞彙的訊息將被標記為去識別化</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>目前工作階段中偵測到的實際去識別化。</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>例如 https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>例如 sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>例如 password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>儲存提示詞</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>捨棄</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>重設為預設值</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>節省</translation>
+      <translation>儲存</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>使用AI模型進行PII檢測</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>區分大小寫</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>刪除所有記錄</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>開機啟動</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>置信閾值</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>新的正規表示式模式</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>新關鍵字</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>會話修訂</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>主密碼</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>已啟用</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>規則運算式模式</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>大小寫</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>關鍵字</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>預設</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>啟用模式</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>正規表示式模式</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>刪除</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>驗證錯誤</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>規則運算式語法無效。</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>啟用關鍵字</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>是</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>否</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>關鍵字文字</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>連接埠必須介於 1024 與 65535 之間。</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>轉送 URL 必須以 http:// 或 https:// 開頭。</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>信賴度閾值必須介於 0.0 與 1.0 之間。</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>安全性警告</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>您正在使用 HTTP（未加密）上游 URL。您的 API 金鑰將以明文形式透過網路傳送。</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>錯誤</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>無法儲存設定檔，因為 Agent Redactor 引擎沒有回應。請關閉並重新開啟 Agent Redactor，然後再試一次。</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>設定檔%1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>錯誤</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>連接埠 %1 已被使用</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>此條目已存在。</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>退出 Agent Redactor？引擎在後台持續運轉。</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>引擎拒絕了變更。</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>自訂規則</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>（未命名）</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>套件</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>允許清單</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>設定檔：%1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>套件詳細資料</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>套件說明</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>已儲存</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>搜尋套件</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>搜尋套件或規則</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>新增規則</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>關鍵字</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>正規表示式</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>新規則值</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>規則名稱（選填）</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>區分大小寫</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>全字拼寫須相符</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>套件規則</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>啟用允許清單</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>新增至允許清單</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>新允許清單值</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>允許清單備註（選填）</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>允許清單區分大小寫</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>允許清單項目</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>新增</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>新增套件</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>內建</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>新增內建套件</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>匯入</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>匯入...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>匯出</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>匯出...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>重新命名</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>複製為自訂</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>刪除套件</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>說明（選填）</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>為此設定檔啟用允許清單</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>執行測試</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>在此貼上範例文字以預覽遮罩結果與允許清單比對...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>測試輸入文字</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>測試輸出文字</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>僅規則</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>僅模型</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>規則 + 模型</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>測試規則</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>正在測試設定檔：%1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>啟用套件</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>自訂</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>由 %1 個設定檔使用</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>上移</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>下移</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>已啟用 (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>已停用的套件</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 條規則</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>新增至套件：%1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>啟用關鍵字</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>啟用模式</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>名稱（選填）</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>規則名稱</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>關鍵字文字</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>正規表示式模式</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>是</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>否</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>關鍵字全字拼寫須相符</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>忽略大小寫</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>正規表示式忽略大小寫</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>刪除</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>新規則忽略大小寫</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>新關鍵字區分大小寫</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>例如 sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>例如 password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>套件名稱：</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>重新命名套件</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>套件名稱</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>說明</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>（複本）</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>刪除套件？</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>從所有設定檔中移除此內建套件？您稍後可透過「新增內建套件」將其加回。</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>從所有設定檔中刪除此自訂套件及其規則？</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>可新增</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>全部</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>為目前設定檔啟用</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 條規則</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>已新增</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>顯示規則：%1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>已新增內建套件。</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>無法匯出套件。</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>匯出套件</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor 套件 (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>無法寫入套件檔案。</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>匯入套件</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>無法讀取套件檔案。</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>無效的套件</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>選取的檔案不是有效的 JSON 套件資料。</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>套件驗證失敗。</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>套件已存在</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>已存在相同名稱或 ID 的套件。要改為匯入成新套件嗎？</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>匯入為新套件</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>取代自訂套件</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>已新增規則。</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>允許清單已關閉：將忽略項目。</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>啟用允許清單項目</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>允許清單大小寫</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>允許清單關鍵字值</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>允許清單正規表示式值</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>允許清單備註</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>備註（選填）</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>允許清單全字拼寫須相符</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>允許清單正規表示式忽略大小寫</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>要保持不遮罩的文字或正規表示式</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>允許清單項目範圍過廣</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>此項目可能會抑制許多機密或大段提示詞的遮罩。確定要新增嗎？</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>已遮罩</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>由允許清單保留</translation>
     </message>
   </context>
   <context>

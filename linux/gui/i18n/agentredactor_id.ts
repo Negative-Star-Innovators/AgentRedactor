@@ -35,6 +35,14 @@
       <translation>Tidak dapat memeriksa pembaruan. Coba lagi nanti.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profil</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Cara menggunakan Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Pada</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Mati</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Cara menggunakan Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Kesalahan Validasi</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Ambang kepercayaan harus antara 0.0 dan 1.0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Model Deteksi Berbasis AI</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Pola Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Kata Kunci</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Bahasa</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Mulai saat Boot</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Pembaruan</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Prompt</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proksi</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Aturan</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Deteksi AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Uji</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Aktivitas</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Ambang batas keyakinan:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profil</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Harapkan respons yang sedikit lebih lambat saat diaktifkan. Model memindai setiap pesan secara lokal.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Teks yang cocok dengan pola ini akan disunting sebelum dikirim ke API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Pesan yang mengandung kata-kata ini akan ditandai untuk disunting</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Penyuntingan aktual yang terdeteksi dalam sesi saat ini.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>mis. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>mis. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>mis. password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Simpan prompt</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Buang</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Atur ulang ke default</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Menyimpan</translation>
+      <translation>Simpan</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Gunakan model AI untuk deteksi PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Sensitif huruf besar/kecil</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Hapus semua log</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Mulai saat Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Ambang batas kepercayaan</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Pola regex baru</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Kata kunci baru</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Redaksi sesi</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Kata sandi utama</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Aktif</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Pola Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Kapitalisasi</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Kata Kunci</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Default</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Aktifkan pola</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Pola ekspresi reguler</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Menghapus</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Kesalahan Validasi</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Sintaks regex tidak valid.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Aktifkan kata kunci</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ya</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Tidak</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Teks kata kunci</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Port harus antara 1024 dan 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL Teruskan Ke harus dimulai dengan http:// atau https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Ambang kepercayaan harus antara 0.0 dan 1.0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Peringatan Keamanan</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Anda menggunakan URL upstream HTTP (tidak terenkripsi). Kunci API Anda akan dikirim dalam teks biasa melalui jaringan.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Kesalahan</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Profil tidak dapat disimpan karena mesin Agent Redactor tidak merespons. Tutup lalu buka kembali Agent Redactor, kemudian coba lagi.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Kesalahan</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Port %1 sudah digunakan</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Entri ini sudah ada.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Keluar dari Agen Redaktur? Mesin terus berjalan di latar belakang.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Mesin menolak perubahan.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Aturan kustom</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(tanpa nama)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Paket</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Daftar izin</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Detail paket</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Deskripsi paket</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Disimpan</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Cari paket</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Cari paket atau aturan</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Tambah aturan</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Kata Kunci</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Nilai aturan baru</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Nama aturan (opsional)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Sensitif huruf besar/kecil</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Seluruh kata</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Aturan paket</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Aktifkan daftar izin</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Tambahkan ke daftar izin</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Nilai daftar izin baru</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Catatan daftar izin (opsional)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Daftar izin peka huruf besar/kecil</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Entri daftar izin</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Baru</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Paket baru</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Bawaan</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Tambah paket bawaan</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Impor</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Impor...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Ekspor</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Ekspor...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Ubah nama</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Duplikat sebagai kustom</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Hapus paket</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Deskripsi (opsional)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Aktifkan daftar izin untuk profil ini</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Jalankan uji</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Tempel teks contoh di sini untuk melihat pratinjau penyamaran dan kecocokan daftar izin...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Teks input uji</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Teks output uji</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Hanya aturan</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Hanya model</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Aturan + Model</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Uji aturan</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Menguji profil: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Aktifkan paket</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Kustom</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Digunakan oleh %1 profil</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Pindah ke atas</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Pindah ke bawah</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Diaktifkan (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Paket dinonaktifkan</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 aturan</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Tambahkan ke paket: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Aktifkan kata kunci</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Aktifkan pola</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nama (opsional)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Nama aturan</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Teks kata kunci</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Pola ekspresi reguler</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ya</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Tidak</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Kata kunci seluruh kata</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Abaikan huruf besar/kecil</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex abaikan huruf besar/kecil</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Menghapus</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Aturan baru abaikan huruf besar/kecil</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Kata kunci baru peka huruf besar/kecil</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>mis. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>mis. password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Nama paket:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Ubah nama paket</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Nama paket</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Deskripsi</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(salinan)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Hapus paket?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Hapus paket bawaan ini dari semua profil? Anda dapat menambahkannya kembali nanti dengan Tambah paket bawaan.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Hapus paket kustom ini beserta aturannya dari semua profil?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Tersedia untuk ditambahkan</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Semua</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Aktifkan untuk profil saat ini</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 aturan</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Ditambahkan</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Tampilkan aturan: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Paket bawaan ditambahkan.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Tidak dapat mengekspor paket.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Ekspor paket</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Paket Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Tidak dapat menulis file paket.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Impor paket</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Tidak dapat membaca file paket.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Paket tidak valid</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>File yang dipilih bukan data paket JSON yang valid.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Validasi paket gagal.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Paket sudah ada</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Paket dengan nama atau ID yang sama sudah ada. Impor sebagai paket baru?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Impor sebagai baru</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Ganti paket kustom</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Aturan ditambahkan.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Daftar izin nonaktif: entri diabaikan.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Aktifkan entri daftar izin</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Huruf besar/kecil daftar izin</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Nilai kata kunci daftar izin</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Nilai regex daftar izin</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Catatan daftar izin</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Catatan (opsional)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Seluruh kata daftar izin</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex daftar izin abaikan huruf besar/kecil</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Teks atau regex agar tidak disamarkan</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Entri daftar izin sangat luas</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Entri ini dapat menahan penyamaran untuk banyak rahasia atau bagian besar dari prompt. Yakin ingin menambahkannya?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Disamarkan</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Dipertahankan daftar izin</translation>
     </message>
   </context>
   <context>

@@ -35,6 +35,14 @@
       <translation>Neizdevās pārbaudīt atjauninājumus. Mēģiniet vēlāk vēlreiz.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profili</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kā izmantot Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Ieslēgts</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Izslēgts</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kā izmantot Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Validācijas kļūda</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Pārliecības slieksnim jābūt no 0,0 līdz 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Mākslīgā intelekta pamatots atklāšanas modelis</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex paraugi</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Atslēgvārdi</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Valoda</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Sāciet ar sāknēšanu</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Atjauninājumi</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Uzvedne</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Starpniekserveris</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Noteikumi</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>MI noteikšana</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Testēt</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Darbība</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Pārliecības slieksnis:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profili</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Gaidiet nedaudz lēnākas atbildes, kad iespējots. Modelis skenē katru ziņu lokāli.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Teksts, kas atbilst šiem paraugiem, tiks rediģēts pirms nosūtīšanas uz API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Ziņojumi, kas satur šos vārdus, tiks atzīmēti rediģēšanai</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Faktiskie rediģējumi, kas atklāti pašreizējā sesijā.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>piem. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>piem. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>piem. parole</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Saglabāt uzvedni</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Atmest</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Atiestatīt uz noklusējumu</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Izmantojiet AI modeli PII noteikšanai</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Reģistrjutīgs</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Dzēst visus žurnālus</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Sāciet ar sāknēšanu</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Pārliecības slieksnis</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Jauns regex modelis</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Jauns atslēgvārds</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Sesijas labojumi</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Galvenā parole</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Iespējots</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex paraugs</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Reģistrs</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Atslēgvārds</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Noklusējums</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Iespējot modeli</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex modelis</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Dzēst</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Validācijas kļūda</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Nederīga regex sintakse.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Iespējot atslēgvārdu</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Jā</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Nē</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Atslēgvārda teksts</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Portam jābūt no 1024 līdz 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Pārsūtīšanas URL jāsākas ar http:// vai https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Pārliecības slieksnim jābūt no 0,0 līdz 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Drošības brīdinājums</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Jūs izmantojat HTTP upstream URL (nešifrētu). Jūsu API atslēga tiks nosūtīta kā vienkāršs teksts pa tīklu.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Kļūda</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Neizdevās saglabāt profilu, jo Agent Redactor dzinējs nereaģē. Aizveriet un vēlreiz atveriet Agent Redactor, pēc tam mēģiniet vēlreiz.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profils %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Kļūda</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Ports %1 jau tiek izmantots</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Šis ieraksts jau eksistē.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Vai pamest Agent Redactor? Dzinējs turpina darboties fonā.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Dzinējs noraidīja izmaiņas.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Pielāgotie noteikumi</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(bez nosaukuma)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Pakotnes</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Atļauto saraksts</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profils: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Pakotnes informācija</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Pakotnes apraksts</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Saglabāts</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Meklēt pakotnes</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Meklēt pakotnes vai noteikumus</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Pievienot noteikumu</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Atslēgvārds</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Jauna noteikuma vērtība</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Noteikuma nosaukums (neobligāti)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Reģistrjutīgs</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Vesels vārds</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pakotnes noteikumi</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Iespējot atļauto sarakstu</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Pievienot atļauto sarakstam</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Jauna atļauto saraksta vērtība</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Atļauto saraksta piezīme (neobligāti)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Atļauto saraksts reģistrjutīgs</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Atļauto saraksta ieraksti</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Jauna</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Jauna pakotne</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Iebūvēts</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Pievienot iebūvētās pakotnes</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Importēt</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importēt...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Eksportēt</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Eksportēt...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Pārdēvēt</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Dublēt kā pielāgotu</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Dzēst pakotni</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Apraksts (neobligāti)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Iespējot atļauto sarakstu šim profilam</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Palaist testu</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Ielīmējiet šeit paraugtekstu, lai priekšskatītu aizklāšanu un atļauto saraksta atbilstības...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testa ievades teksts</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testa izvades teksts</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Tikai noteikumi</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Tikai modelis</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Noteikumi + Modelis</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Testēt noteikumus</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Profila testēšana: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Iespējot pakotni</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Pielāgots</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Izmanto %1 profili</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Pārvietot uz augšu</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Pārvietot uz leju</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Iespējotas (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Atspējotās pakotnes</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 noteikumi</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Pievienot pakotnei: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Iespējot atslēgvārdu</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Iespējot modeli</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nosaukums (neobligāti)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Noteikuma nosaukums</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Atslēgvārda teksts</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex modelis</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Jā</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Nē</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Atslēgvārds vesels vārds</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Ignorēt reģistru</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex ignorēt reģistru</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Dzēst</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Jauns noteikums ignorēt reģistru</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Jauns atslēgvārds reģistrjutīgs</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>piem. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>piem. parole</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Pakotnes nosaukums:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Pārdēvēt pakotni</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Pakotnes nosaukums</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Apraksts</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kopija)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Dzēst pakotni?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Noņemt šo iebūvēto pakotni no visiem profiliem? Vēlāk varat to pievienot atpakaļ ar Pievienot iebūvētās pakotnes.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Dzēst šo pielāgoto pakotni un tās noteikumus no visiem profiliem?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Pieejamas pievienošanai</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Visas</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Iespējot pašreizējam profilam</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 noteikums(-i)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Pievienota</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Rādīt noteikumus: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Iebūvētās pakotnes pievienotas.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Nevarēja eksportēt pakotni.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Eksportēt pakotni</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor pakotne (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Nevarēja ierakstīt pakotnes failu.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Importēt pakotni</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Nevarēja nolasīt pakotnes failu.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Nederīga pakotne</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Atlasītais fails nesatur derīgus JSON pakotnes datus.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Pakotnes validācija neizdevās.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Pakotne jau pastāv</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Pakotne ar tādu pašu nosaukumu vai ID jau pastāv. Vai tā vietā importēt kā jaunu pakotni?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importēt kā jaunu</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Aizstāt pielāgoto pakotni</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Noteikums pievienots.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Atļauto saraksts ir izslēgts: ieraksti tiek ignorēti.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Iespējot atļauto saraksta ierakstu</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Atļauto saraksta reģistrs</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Atļauto saraksta atslēgvārda vērtība</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Atļauto saraksta regex vērtība</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Atļauto saraksta piezīme</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Piezīme (neobligāti)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Atļauto saraksta vesels vārds</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Atļauto saraksta regex ignorēt reģistru</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Teksts vai regex, ko saglabāt neaizklātu</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Atļauto saraksta ieraksts ir ļoti plašs</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Šis ieraksts varētu apturēt aizklāšanu daudziem noslēpumiem vai lielām uzvedņu daļām. Vai tiešām vēlaties to pievienot?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Aizklāts</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Saglabāts ar atļauto sarakstu</translation>
     </message>
   </context>
   <context>

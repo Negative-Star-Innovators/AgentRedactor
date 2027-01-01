@@ -35,6 +35,14 @@
       <translation>Ba a iya duba sabuntawa ba. Sake gwadawa daga baya.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Bayanan martaba</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Yadda ake amfani da Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Kunna</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Kashe</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Yadda ake amfani da Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Kuskuren Tabbatarwa</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Ƙofar amincewa dole ne ya kasance tsakanin 0.0 da 1.0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Samfurin Gano Mai ƙarfi AI</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Tsarin Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Mahimman kalmomi</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Harshe</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Fara a kan Boot</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Sabuntawa</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Umarni (Prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Wakilin sadarwa</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Dokoki</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Gano na AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Gwaji</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Ayyuka</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Ƙofar amincewa:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Bayanan martaba</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Yi tsammanin martani a hankali lokacin da aka kunna. Samfurin yana duba kowane saƙo a cikin gida.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Za a sake gyara rubutun da ya dace da waɗannan alamu kafin aikawa zuwa API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Saƙonnin da ke ɗauke da waɗannan kalmomi za a yi alama don sake gyarawa</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>An gano ainihin gyare-gyare a cikin zaman na yanzu.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>misali https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>misali sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>misali kalmar sirri</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Ajiye umarni</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Yar</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Sake saita zuwa tsoho</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Yi amfani da samfurin AI don gano PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Harka m</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Share duk rajistan ayyukan</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Fara a kan Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Ƙofar amincewa</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Sabon tsarin regex</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Sabuwar kalmar maɓalli</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Gyaran zama</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Babban kalmar sirri</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>An kunna</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Tsarin Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Harka</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Mabuɗin kalma</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Default</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Kunna tsari</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Tsarin Regex</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Share</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Kuskuren Tabbatarwa</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Rubutun regex mara inganci.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Kunna kalma mai mahimmanci</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ee</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>A'a</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Rubutun mabuɗin</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Dole ne tashar jiragen ruwa ta kasance tsakanin 1024 da 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Gaba zuwa URL dole ne a fara da http:// ko https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Ƙofar amincewa dole ne ya kasance tsakanin 0.0 da 1.0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Gargadin Tsaro</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Kuna amfani da URL na sama (mara ɓoye) HTTP. Za'a aika maɓallin API ɗinku a bayyane akan hanyar sadarwar.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Kuskure</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Ba a iya ajiye bayanan martabar ba saboda injin Agent Redactor ba ya amsawa. Rufe ka sake buɗe Agent Redactor, sannan ka sake gwadawa."</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Bayanan martaba %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Kuskure</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>An riga an fara amfani da tashar jiragen ruwa %1</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Wannan shigarwa ta riga ta wanzu.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Bar Agent Redactor? Injin yana ci gaba da gudana a baya.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Injin ya ƙi amincewa da canjin.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Dokoki na musamman</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(ba a ambaci suna ba)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Fakiti</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Jerin izini</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Bayanin martaba: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Cikakken bayanin fakiti</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Bayanin fakiti</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>An ajiye</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Bincika fakiti</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Bincika fakiti ko dokoki</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Ƙara doka</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Mabuɗin kalma</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Sabuwar ƙimar doka</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Sunan doka (na zaɓi)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Harka m</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Cikakkiyar kalma</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Dokokin fakiti</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Kunna jerin izini</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Ƙara zuwa jerin izini</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Sabuwar ƙimar jerin izini</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Bayanin kula na jerin izini (na zaɓi)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Jerin izini mai kula da girman haruffa</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Shigarwar jerin izini</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Sabo</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Sabon fakiti</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Na asali</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Ƙara fakitin asali</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Shigo</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Shigo da...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Fitar</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Fitar da...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Sake suna</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Kwafa a matsayin na musamman</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Share fakiti</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Bayani (na zaɓi)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Kunna jerin izini don wannan bayanin martabar</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Gudanar da gwaji</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Manna rubutun samfuri a nan don ganin samfurin ɓoyewa da daidaiton jerin izini...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Rubutun shigar da gwaji</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Rubutun fitar da gwaji</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Dokoki kawai</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Samfuri kawai</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Dokoki + Samfuri</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Gwada dokoki</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Ana gwada bayanin martaba: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Kunna fakiti</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Na musamman</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Bayanin martaba %1 ke amfani da shi</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Matsa sama</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Matsa ƙasa</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>An kunna (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Fakitin da aka kashe</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>Dokoki %1</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Ƙara zuwa fakiti: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Kunna kalma mai mahimmanci</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Kunna tsari</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Suna (na zaɓi)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Sunan doka</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Rubutun mabuɗin</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Tsarin Regex</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ee</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>A'a</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Kalmar bincike cikakkiyar kalma</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Yi watsi da girman haruffa</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex yi watsi da girman haruffa</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Share</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Sabuwar doka yi watsi da girman haruffa</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Sabuwar kalmar bincike mai kula da girman haruffa</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>misali sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>misali kalmar sirri</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Sunan fakiti:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Sake sunan fakiti</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Sunan fakiti</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Bayani</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kwafi)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>A share fakiti?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>A cire wannan fakitin asali daga duk bayanan martaba? Za ka iya sake ƙara shi daga baya da Ƙara fakitin asali.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>A share wannan fakitin musamman da dokokinsa daga duk bayanan martaba?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Akwai don ƙarawa</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Duka</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Kunna don bayanin martaba na yanzu</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>dokoki %1</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>An ƙara</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Nuna dokoki: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>An ƙara fakitin asali.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Ba a iya fitar da fakitin ba.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Fitar da fakiti</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Fakitin Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Ba a iya rubuta fayil ɗin fakiti ba.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Shigo da fakiti</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Ba a iya karanta fayil ɗin fakiti ba.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Fakiti mara inganci</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Fayil ɗin da aka zaɓa ba bayanan fakitin JSON masu inganci ba ne.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Tabbatar da fakiti ya gaza.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Fakitin ya riga ya wanzu</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Fakiti mai suna ko ID iri ɗaya ya riga ya wanzu. A shigo da shi a matsayin sabon fakiti a maimakon haka?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Shigo da shi a matsayin sabo</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Sauya fakiti na musamman</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>An ƙara doka.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>An kashe jerin izini: ana yin watsi da shigarwar.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Kunna shigarwar jerin izini</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Girman haruffa na jerin izini</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Ƙimar kalmar bincike ta jerin izini</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Ƙimar regex ta jerin izini</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Bayanin kula na jerin izini</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Bayanin kula (na zaɓi)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Cikakkiyar kalma ta jerin izini</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex na jerin izini yi watsi da girman haruffa</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Rubutu ko regex da za a bari ba tare da ɓoyewa ba</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Shigarwar jerin izini tana da faɗi sosai</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Wannan shigarwar tana iya hana ɓoyewa ga asirai da yawa ko manyan sassan umarni. Ka tabbata kana son ƙara ta?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>An ɓoye</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>An riƙe ta jerin izini</translation>
     </message>
   </context>
   <context>

@@ -761,4 +761,280 @@ Kanaal: {5} | Pakket: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>De prompttekst mag niet leeg zijn. Gebruik Standaardwaarden herstellen om de standaardprompt terug te zetten.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Kan de prompt niet opslaan. De engine heeft de update niet geaccepteerd.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Het profiel kon niet worden opgeslagen omdat de engine van Agent Redactor niet reageert. Sluit Agent Redactor, open de app opnieuw en probeer het dan nogmaals.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proxy</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Regels</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>AI-detectie</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Activiteit</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Instellingen gelden voor profiel: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Ingebouwd</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Aangepast</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Gebruikt door {0} profielen</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} regels</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Regel verwijderd</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Pakketten</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Toelatingslijst</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Ingeschakeld ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Uitgeschakelde pakketten ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Nieuw pakket</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Importeren...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Exporteren...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Pakketten of regels zoeken</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Toevoegen aan pakket: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Patroon / trefwoord</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Opties</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Naam (optioneel)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(naamloos)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Trefwoord</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Heel woord</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Hoofdletters negeren</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Hoofdlettergevoelig</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Omhoog</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Omlaag</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Hernoemen</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Pakket verwijderen</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Dupliceren als aangepast pakket</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Regelpakket verwijderen?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Hiermee worden het pakket en de bijbehorende regels verwijderd voor alle profielen die het gebruiken. Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Nieuw regelpakket</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Pakket hernoemen</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Pakketnaam</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Beschrijving (optioneel)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Deze regel is afzonderlijk voor dit profiel ingesteld.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Regelpakket importeren</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Pakket "{0}" ({1} regels) importeren?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Inschakelen voor profiel: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Importeren als nieuwe kopie</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Bestaand aangepast pakket vervangen ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Een ingebouwd pakket kan niet door importeren worden vervangen. Het kan worden geïmporteerd als bewerkbare aangepaste kopie.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Pakket kon niet worden geïmporteerd</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Ongeldig pakketbestand</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Pakket geëxporteerd naar {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Waarden op de toelatingslijst worden nooit gemaskeerd, zelfs niet als een regel of het AI-model ermee overeenkomt. De toelatingslijst geldt per profiel.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Als een toegestane waarde deel uitmaakt van een grotere overeenkomst (bijvoorbeeld een e-mailadres), blijft die hele grotere overeenkomst behouden.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Toelatingslijst inschakelen voor dit profiel</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>De toelatingslijst is momenteel uitgeschakeld voor dit profiel.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Tekst of regex om ongemaskeerd te laten</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Notitie (optioneel)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Brede vermelding op toelatingslijst</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Deze vermelding is erg kort of komt overeen met veelvoorkomende korte tekenreeksen en kan voorkomen dat veel gegevens worden gemaskeerd. Toch toevoegen?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Regels testen</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Plak voorbeeldtekst om regels en toelatingslijst te testen (er wordt niets via het netwerk verzonden)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>AI-modeldetecties opnemen</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Test uitvoeren</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Gemaskeerd voorbeeld</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Gemaskeerd</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Behouden door toelatingslijst</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Negeren</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Niet-opgeslagen wijzigingen</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>U hebt niet-opgeslagen wijzigingen in de proxy- of promptinstellingen. Opslaan voordat u van profiel wisselt?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Ingebouwde pakketten toevoegen</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Regel toevoegen</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Aangepaste regels</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Beschikbaar om toe te voegen</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Toegevoegd</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Alle ingebouwde pakketten zijn al toegevoegd.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Inschakelen voor profiel: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Ingebouwde pakketten toegevoegd.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Hiermee wordt het ingebouwde pakket uit alle profielen verwijderd. U kunt het op elk moment weer toevoegen via Ingebouwde pakketten toevoegen.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profiel: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Nieuw</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testen</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Alleen regels</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Alleen model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Regels + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Opgeslagen</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopie)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Ingeschakeld voor dit profiel</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Vermeldingen op toelatingslijst</value>
+  </data>
 </root>

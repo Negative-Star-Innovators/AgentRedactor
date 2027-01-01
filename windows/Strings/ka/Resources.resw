@@ -761,4 +761,280 @@ OS: {2} {3} | არქიტექტურა: {4}
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>პრომპტის ტექსტი ცარიელი ვერ იქნება. ნაგულისხმევი პრომპტის აღსადგენად გამოიყენეთ „ნაგულისხმევზე დაბრუნება“.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>პრომპტის შენახვა ვერ მოხერხდა. ძრავამ განახლება არ მიიღო.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>პროფილის შენახვა ვერ მოხერხდა, რადგან Agent Redactor-ის ძრავა არ პასუხობს. დახურეთ და ხელახლა გახსენით Agent Redactor, შემდეგ კი კვლავ სცადეთ.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>პროქსი</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>წესები</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>AI ამოცნობა</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>აქტივობა</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>პარამეტრები ვრცელდება პროფილზე: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>ჩაშენებული</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>მორგებული</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>იყენებს {0} პროფილი</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} წესი</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>წესი წაიშალა</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>პაკეტები</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>დაშვებულთა სია</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>ჩართული ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>გამორთული პაკეტები ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>ახალი პაკეტი</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>იმპორტი...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>ექსპორტი...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>პაკეტების ან წესების ძებნა</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>პაკეტში დამატება: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>ტიპი</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>სახელი</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>შაბლონი / საკვანძო სიტყვა</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>პარამეტრები</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>სახელი (არასავალდებულო)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(უსახელო)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>საკვანძო სიტყვა</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>მთელი სიტყვა</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>რეგისტრის უგულებელყოფა</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>რეგისტრზე მგრძნობიარე</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>ზემოთ ატანა</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>ქვემოთ ჩატანა</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>სახელის შეცვლა</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>პაკეტის წაშლა</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>მორგებულ პაკეტად დუბლირება</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>წაიშალოს წესების პაკეტი?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>ეს წაშლის პაკეტს და მის წესებს ყველა პროფილში, რომელიც მას იყენებს. ამ მოქმედების გაუქმება შეუძლებელია.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>წესების ახალი პაკეტი</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>პაკეტის სახელის შეცვლა</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>პაკეტის სახელი</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>აღწერა (არასავალდებულო)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>ეს წესი ინდივიდუალურად არის დაყენებული ამ პროფილისთვის.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>წესების პაკეტის იმპორტი</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>დაიმპორტდეს პაკეტი "{0}" ({1} წესი)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>ჩართვა პროფილისთვის: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>ახალ ასლად იმპორტი</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>არსებული მორგებული პაკეტის ჩანაცვლება ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>ჩაშენებული პაკეტის ჩანაცვლება იმპორტით შეუძლებელია. მისი იმპორტი შესაძლებელია რედაქტირებადი მორგებული ასლის სახით.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>პაკეტის იმპორტი ვერ მოხერხდა</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>პაკეტის არასწორი ფაილი</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>პაკეტი ექსპორტირებულია: {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>დაშვებულთა სიის მნიშვნელობები არასდროს იფარება, მაშინაც კი, როცა წესი ან AI მოდელი ემთხვევა მათ. დაშვებულთა სია თითოეული პროფილისთვის ცალკეა.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>თუ დაშვებული მნიშვნელობა უფრო დიდი დამთხვევის ნაწილია (მაგალითად, ელფოსტის მისამართის), მთლიანი დიდი დამთხვევა შენარჩუნდება.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>დაშვებულთა სიის ჩართვა ამ პროფილისთვის</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>დაშვებულთა სია ამჟამად გამორთულია ამ პროფილისთვის.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>ტექსტი ან regex, რომელიც დაუფარავი დარჩება</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>შენიშვნა (არასავალდებულო)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>დაშვებულთა სიის ფართო ჩანაწერი</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>ეს ჩანაწერი ძალიან მოკლეა ან ემთხვევა გავრცელებულ მოკლე სტრიქონებს და შეიძლება ბევრი მონაცემის დაფარვა შეაჩეროს. მაინც დაემატოს?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>წესების ტესტირება</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>ჩასვით საცდელი ტექსტი წესებისა და დაშვებულთა სიის შესამოწმებლად (ქსელში არაფერი იგზავნება)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>AI მოდელის ამოცნობების ჩართვა</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>ტესტის გაშვება</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>დაფარული წინასწარი ნახვა</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>დაფარული</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>დაშვებულთა სიით შენარჩუნებული</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>გაუქმება</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>შენახვა</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>შეუნახავი ცვლილებები</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>თქვენ გაქვთ შეუნახავი ცვლილებები პროქსის ან მოთხოვნის პარამეტრებში. შეინახოთ პროფილის შეცვლამდე?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>ჩაშენებული პაკეტების დამატება</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>წესის დამატება</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>მორგებული წესები</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>დასამატებლად ხელმისაწვდომი</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>ყველა</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>დამატებული</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>ყველა ჩაშენებული პაკეტი უკვე დამატებულია.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>ჩართვა პროფილისთვის: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>ჩაშენებული პაკეტები დაემატა.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>ეს წაშლის ჩაშენებულ პაკეტს ყველა პროფილიდან. მისი დაბრუნება ნებისმიერ დროს შეგიძლიათ ღილაკით ჩაშენებული პაკეტების დამატება.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>პროფილი: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>ახალი</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>იმპორტი</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>ექსპორტი</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>ტესტი</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>მხოლოდ წესები</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>მხოლოდ მოდელი</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>წესები + მოდელი</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>შენახულია</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (ასლი)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>ჩართულია ამ პროფილისთვის</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>დაშვებულთა სიის ჩანაწერები</value>
+  </data>
 </root>

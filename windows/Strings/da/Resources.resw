@@ -761,4 +761,280 @@ Kanal: {5} | Pakke: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Promptteksten må ikke være tom. Brug Nulstil til standard for at gendanne standardprompten.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Prompten kunne ikke gemmes. Motoren accepterede ikke opdateringen.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profilen kunne ikke gemmes, fordi motoren i Agent Redactor ikke svarer. Luk og genåbn Agent Redactor, og prøv derefter igen.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proxy</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Regler</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>AI-registrering</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Aktivitet</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Indstillinger gælder for profil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Indbygget</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Brugerdefineret</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Bruges af {0} profiler</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} regler</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Regel fjernet</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Pakker</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Tilladelsesliste</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Aktiveret ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Deaktiverede pakker ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Ny pakke</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Importér...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Eksportér...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Søg i pakker eller regler</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Tilføj til pakke: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Mønster / nøgleord</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Navn (valgfrit)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(unavngivet)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Nøgleord</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Helt ord</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Ignorer store/små bogstaver</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Forskel på store/små bogstaver</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Flyt op</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Flyt ned</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Omdøb</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Slet pakke</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Duplikér som brugerdefineret pakke</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Slet regelpakke?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Dette sletter pakken og dens regler for alle profiler, der bruger den. Dette kan ikke fortrydes.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Ny regelpakke</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Omdøb pakke</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Pakkenavn</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Beskrivelse (valgfri)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Denne regel er angivet individuelt for denne profil.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Importér regelpakke</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Importér pakken "{0}" ({1} regler)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Aktivér for profil: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Importér som en ny kopi</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Erstat eksisterende brugerdefineret pakke ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>En indbygget pakke kan ikke erstattes ved import. Den kan importeres som en redigerbar brugerdefineret kopi.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Pakken kunne ikke importeres</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Ugyldig pakkefil</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Eksporterede pakke til {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Værdier på tilladelseslisten maskeres aldrig, selv når en regel eller AI-modellen matcher dem. Tilladelseslisten gælder pr. profil.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Hvis en tilladt værdi er en del af et større match (f.eks. en e-mailadresse), bevares hele det større match.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Aktivér tilladelsesliste for denne profil</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Tilladelseslisten er i øjeblikket slået fra for denne profil.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Tekst eller regex, der skal holdes umaskeret</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Note (valgfri)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Bred post på tilladelseslisten</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Denne post er meget kort eller matcher almindelige korte strenge og kan forhindre, at mange ting bliver maskeret. Tilføj den alligevel?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Test regler</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Indsæt eksempeltekst for at teste regler og tilladelsesliste (intet sendes over netværket)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Medtag AI-modelregistreringer</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Kør test</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Maskeret forhåndsvisning</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Maskeret</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Bevaret af tilladelsesliste</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Kassér</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Gem</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Ikke-gemte ændringer</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Du har ikke-gemte ændringer i proxy- eller promptindstillingerne. Gem dem, før du skifter profil?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Tilføj indbyggede pakker</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Tilføj regel</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Brugerdefinerede regler</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Tilgængelig at tilføje</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Tilføjet</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Alle indbyggede pakker er allerede tilføjet.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Aktivér for profil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Indbyggede pakker tilføjet.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Dette fjerner den indbyggede pakke fra alle profiler. Du kan tilføje den igen når som helst med Tilføj indbyggede pakker.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Ny</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Importér</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Eksportér</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Kun regler</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Kun model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Regler + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Gemt</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopi)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Aktiveret for denne profil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Poster på tilladelsesliste</value>
+  </data>
 </root>

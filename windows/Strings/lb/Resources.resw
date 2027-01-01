@@ -761,4 +761,280 @@ Kanal: {5} | Pak: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>De Prompt-Text däerf net eidel sinn. Benotzt „Op Standard zrécksetzen“, fir de Standard-Prompt erëmhierzestellen.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>De Prompt konnt net gespäichert ginn. D'Engine huet d'Aktualiséierung net ugeholl.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>De Profil konnt net gespäichert ginn, well d'Engine vun Agent Redactor net reagéiert. Maacht Agent Redactor zou an erëm op, a probéiert et dann nach eng Kéier.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proxy</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Reegelen</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>KI-Erkennung</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Aktivitéit</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>D'Astellunge gëlle fir de Profil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Integréiert</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Personaliséiert</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Benotzt vu(n) {0} Profiler</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} Reegelen</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Reegel geläscht</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Paketer</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Erlaabneslëscht</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Aktivéiert ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Desaktivéiert Paketer ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Neie Paket</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Importéieren...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Exportéieren...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Paketer oder Reegelen duerchsichen</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Bäi de Paket setzen: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Numm</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Muster / Schlësselwuert</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Optiounen</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Numm (optional)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(ouni Numm)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Schlësselwuert</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Ganzt Wuert</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Grouss-/Klengschreiwung ignoréieren</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Grouss-/Klengschreiwung beuechten</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>No uewen</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>No ënnen</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Ëmbenennen</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Paket läschen</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Als personaliséierte Paket duplizéieren</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Reegelpaket läschen?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Dëst läscht de Paket a seng Reegelen fir all Profiler, déi en benotzen. Dëst kann net réckgängeg gemaach ginn.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Neie Reegelpaket</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Paket ëmbenennen</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Paketnumm</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Beschreiwung (optional)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Dës Reegel ass individuell fir dëse Profil agestallt.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Reegelpaket importéieren</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Paket "{0}" ({1} Reegelen) importéieren?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Fir Profil aktivéieren: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Als nei Kopie importéieren</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Existéierende personaliséierte Paket ersetzen ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>En integréierte Paket kann net duerch Import ersat ginn. E kann als beaarbechtbar personaliséiert Kopie importéiert ginn.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>De Paket konnt net importéiert ginn</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Ongëlteg Paketdatei</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Paket exportéiert op {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Wäerter op der Erlaabneslëscht ginn ni geschwärzt, och wann eng Reegel oder de KI-Modell se erkennt. D'Erlaabneslëscht gëllt pro Profil.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Wann en erlaabte Wäert Deel vun engem méi groussen Treffer ass (zum Beispill enger E-Mail-Adress), gëtt dee ganze méi groussen Treffer bäibehalen.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Erlaabneslëscht fir dëse Profil aktivéieren</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>D'Erlaabneslëscht ass fir dëse Profil de Moment ausgeschalt.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Text oder Regex fir ongeschwärzt ze halen</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Notiz (optional)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Breet Entrée op der Erlaabneslëscht</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Dës Entrée ass ganz kuerz oder passt op heefeg kuerz Zeecheketten a kéint verhënneren, datt vill Saache geschwärzt ginn. Trotzdeem bäisetzen?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Reegelen testen</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Beispilltext apechen, fir Reegelen an Erlaabneslëscht ze testen (et gëtt näischt iwwer d'Netz geschéckt)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>KI-Modellerkennungen abannen</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Test starten</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Geschwärzte Virschau</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Geschwärzt</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Duerch Erlaabneslëscht bäibehalen</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Verwerfen</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Späicheren</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Net gespäichert Ännerungen</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Dir hutt net gespäichert Ännerungen un de Proxy- oder Prompt-Astellungen. Virum Profilwiessel späicheren?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Integréiert Paketer bäisetzen</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Reegel bäisetzen</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Personaliséiert Reegelen</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Disponibel fir bäizesetzen</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Bäigesat</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>All integréiert Paketer si scho bäigesat.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Fir Profil aktivéieren: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Integréiert Paketer bäigesat.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Dëst läscht den integréierte Paket aus alle Profiler. Dir kënnt en zu all Moment erëm bäisetzen iwwer Integréiert Paketer bäisetzen.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Nei</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testen</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Nëmme Reegelen</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Nëmme Modell</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Reegelen + Modell</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Gespäichert</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (Kopie)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Fir dëse Profil aktivéiert</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Entréeën op der Erlaabneslëscht</value>
+  </data>
 </root>

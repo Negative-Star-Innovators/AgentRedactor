@@ -761,4 +761,280 @@
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>لا يمكن أن يكون نص الموجه فارغًا. استخدم "إعادة تعيين إلى الافتراضي" لاستعادة الموجه الافتراضي.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>تعذر حفظ الموجه. لم يقبل المحرك التحديث.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>تعذر حفظ الملف الشخصي لأن محرك Agent Redactor لا يستجيب. أغلق Agent Redactor وأعد فتحه، ثم حاول مرة أخرى.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>الوكيل</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>القواعد</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>اكتشاف الذكاء الاصطناعي</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>النشاط</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>تُطبّق الإعدادات على الملف الشخصي: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>مدمجة</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>مخصّصة</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>مستخدمة في {0} ملفات شخصية</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} قواعد</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>تمت إزالة القاعدة</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>الحزم</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>قائمة السماح</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>مفعّلة ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>الحزم المعطّلة ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>حزمة جديدة</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>استيراد...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>تصدير...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>ابحث في الحزم أو القواعد</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>إضافة إلى الحزمة: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>النمط / الكلمة المفتاحية</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>الخيارات</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>الاسم (اختياري)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(بلا اسم)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>تعبير نمطي</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>كلمة مفتاحية</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>كلمة كاملة</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>تجاهل حالة الأحرف</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>حساس لحالة الأحرف</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>تحريك للأعلى</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>تحريك للأسفل</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>إعادة تسمية</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>حذف الحزمة</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>تكرار كحزمة مخصّصة</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>حذف حزمة القواعد؟</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>سيؤدي هذا إلى حذف الحزمة وقواعدها لجميع الملفات الشخصية التي تستخدمها. لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>حزمة قواعد جديدة</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>إعادة تسمية الحزمة</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>اسم الحزمة</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>الوصف (اختياري)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>تم تعيين هذه القاعدة بشكل فردي لهذا الملف الشخصي.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>استيراد حزمة قواعد</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>استيراد الحزمة "{0}" ({1} قواعد)؟</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>تفعيل للملف الشخصي: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>استيراد كنسخة جديدة</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>استبدال الحزمة المخصّصة الحالية ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>لا يمكن استبدال الحزمة المدمجة عبر الاستيراد. يمكن استيرادها كنسخة مخصّصة قابلة للتحرير.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>تعذّر استيراد الحزمة</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>ملف حزمة غير صالح</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>تم تصدير الحزمة إلى {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>لا يتم حجب القيم المدرجة في قائمة السماح مطلقًا، حتى عند تطابق قاعدة أو نموذج الذكاء الاصطناعي معها. قائمة السماح خاصة بكل ملف شخصي.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>إذا كانت القيمة المدرجة في قائمة السماح جزءًا من تطابق أكبر (مثل عنوان بريد إلكتروني)، فسيتم الإبقاء على التطابق الأكبر بالكامل.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>تفعيل قائمة السماح لهذا الملف الشخصي</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>قائمة السماح متوقفة حاليًا لهذا الملف الشخصي.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>نص أو تعبير نمطي لإبقائه دون حجب</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>ملاحظة (اختياري)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>إدخال واسع النطاق في قائمة السماح</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>هذا الإدخال قصير جدًا أو يطابق سلاسل نصية قصيرة شائعة وقد يمنع حجب الكثير من البيانات. هل تريد إضافته على أي حال؟</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>اختبار القواعد</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>الصق نصًا تجريبيًا لاختبار القواعد وقائمة السماح (لا يتم إرسال شيء عبر الشبكة)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>تضمين اكتشافات نموذج الذكاء الاصطناعي</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>تشغيل الاختبار</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>معاينة الحجب</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>محجوب</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>تم الإبقاء عليه عبر قائمة السماح</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>تجاهل</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>تغييرات غير محفوظة</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>لديك تغييرات غير محفوظة في إعدادات الوكيل أو الموجه. هل تريد حفظها قبل تبديل الملف الشخصي؟</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>إضافة حزم مدمجة</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>إضافة قاعدة</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>قواعد مخصّصة</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>متاح للإضافة</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>مضافة</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>تمت إضافة جميع الحزم المدمجة بالفعل.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>تفعيل للملف الشخصي: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>تمت إضافة الحزم المدمجة.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>سيؤدي هذا إلى إزالة الحزمة المدمجة من جميع الملفات الشخصية. يمكنك إعادتها في أي وقت عبر إضافة حزم مدمجة.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>الملف الشخصي: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>استيراد</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>تصدير</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>اختبار</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>القواعد فقط</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>النموذج فقط</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>القواعد + النموذج</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>تم الحفظ</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (نسخة)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>مفعّلة لهذا الملف الشخصي</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>إدخالات قائمة السماح</value>
+  </data>
 </root>

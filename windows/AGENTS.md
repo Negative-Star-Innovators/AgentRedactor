@@ -12,7 +12,7 @@ Two executables are built from this folder (both land in `build\<Platform>\Relea
   case from the old name, and Windows filesystems are case-insensitive — the
   two outputs cannot share a directory otherwise.)
 - `agentredactor.exe` — the engine (`AgentRedactorEngine.vcxproj`, console subsystem,
-  dual-mode). Owns settings, PII detection, the proxy data plane, and a localhost
+  dual-mode). Owns settings (schema v5: rule packages + allowlist), PII detection, the proxy data plane, and a localhost
   control API (127.0.0.1 only, bearer token in `<configDir>/control.json`).
   Run the engine bare (`agentredactor.exe` with no args) or with `--console`
   for a foreground debug run; there is NO `engine run` / `engine stop` CLI
@@ -20,7 +20,7 @@ Two executables are built from this folder (both land in `build\<Platform>\Relea
   on quit; the engine also launches directly without a console when the GUI
   CreateProcesses it).
   The same binary is also the CLI: `agentredactor <subcommand>` (status,
-  get/set, profiles, regex, keywords, prompt, password) talks to
+  get/set, profiles, packages, rules, allowlist, prompt, password) talks to
   the running engine over the control API — see "CLI" below.
 
 Key sources:
@@ -47,7 +47,10 @@ Key sources:
 - `AgentRedactor.vcxproj` — Main MSBuild project (WinUI 3 / C++/WinRT).
 - `../core/src/` / `../core/include/` — OS-agnostic C++ core (proxy, PII detector, settings, redaction engines, etc.), compiled directly by both vcxprojs; `core/CMakeLists.txt` is scaffolding for future platform builds.
 - `src/` / `include/` — Windows-only sources (system tray, secure storage/DPAPI, update manager).
-- `HomePage.xaml` / `MainWindow.xaml` — WinUI 3 UI.
+- `HomePage.xaml` / `HomePage.cpp` / `HomePage.h` — persistent top-tab shell + Proxy, AI Detection, Activity panels.
+- `RulesPage.xaml` / `RulesPage.cpp` / `RulesPage.h` / `RulesPage.idl` — `RulesPage` `UserControl` embedded in `HomePage`'s Rules tab: Packages/Allowlist sub-tabs, package master-detail, rule rows (read-only on official packages), add forms (custom packages only), local `Add built-in packages` dialog (`AddBuiltinPackagesBtn`). Dry-run lives on `HomePage`'s top-level Test tab. Legacy `RegexPage.*` / `KeywordsPage.*` remain in the project file unused.
+- `SettingsPage.xaml` / `SettingsPage.cpp` — global Settings cards; shown inside `HomePage`'s `SettingsInnerFrame` (`BtnBack` collapsed).
+- `MainWindow.xaml` — window host + lock overlay (`frame_` hosts `HomePage`).
 - `SupportReportDialog.*` — C++-constructed report-a-problem dialog and build metadata; `SupportReportClient.*` posts the reviewed payload directly to the Cloudflare Worker (no engine dependency for submission).
 - `buildquick.ps1` — Fast local build (builds BOTH vcxprojs + copies models/resources).
 - `build.ps1` — Full release build (MSIX packaging; much slower). With `-SelfRelease` it builds the Velopack channel instead (no MSIX). Both channels generate and package `THIRD_PARTY_NOTICES.txt` from `scripts/package_third_party_notices.py`, using the exact ONNX Runtime NuGet notices and restored Microsoft package notices. Keep the ONNX overlay's license/notice copying intact.
@@ -87,12 +90,12 @@ agentredactor profiles list                   table incl. request/redaction stat
 agentredactor profiles add <alias> [--port N] [--upstream-url U] [--api-key K]
 agentredactor profiles delete <id>
 agentredactor pii-types list|enable|disable <type> [--profile P]
-agentredactor regex list [--profile P]
-agentredactor regex add <pattern> [--profile P]
-agentredactor regex remove <n|pattern> [--profile P]
-agentredactor keywords list [--profile P]
-agentredactor keywords add <text> [--ignore-case] [--profile P]
-agentredactor keywords remove <n|text> [--ignore-case] [--profile P]
+agentredactor packages list|show|create|rename|delete|enable|disable|builtin|restore|export|import ...
+agentredactor rules list <package> [--profile P]
+agentredactor rules add <package> <regex|keyword> <value> [--name N] [--ignore-case] [--group N] [--validator NAME] ... (custom packages only)
+agentredactor rules remove|enable|disable <package> <ruleId|name|value> ...
+agentredactor allowlist list|add|remove|enable|disable ...
+agentredactor regex ... | keywords ...        RETIRED non-mutating stubs (exit code 2)
 agentredactor prompt enable|disable [--profile P | --all]
 agentredactor prompt get [--profile P]
 agentredactor prompt set (<text> | --file <path>) [--profile P | --all]
@@ -142,21 +145,19 @@ another profile; `upstream-url` must be non-empty, start with `http://` or
 in `core/include/constants.h`, listed by `agentredactor languages` — a partial
 tag like `zh` is rejected instead of silently selecting nothing) and `set
 show-sensitive true` is rejected while logging is disabled (the engine
-enforces it, mirroring the GUI checkbox); `regex add` validates the pattern
-(invalid regex is rejected) as well as rejecting an empty one. Every command
-takes a fixed number of positional arguments — extra words are rejected as
+enforces it, mirroring the GUI checkbox). `rules add` validates pattern syntax,
+zero-length-match probes, type-specific fields, and regex `group` locally
+before gating (exit 2 on invalid usage/pattern) as well as engine-side on POST.
+Every command takes a fixed number of positional arguments — extra words are rejected as
 `unexpected argument` (usage, exit 2) instead of being silently ignored; on
 Linux shells, unquoted brace expansion (`{,20}`) otherwise splits a pattern
-into two arguments, so the help text tells Linux users to quote patterns. `--ignore-case` selects an
-ignore-case entry on `keywords remove <text>`; without it the first
-case-sensitive match is removed, falling back to an ignore-case entry when no
-case-sensitive one exists (deterministic — list order never decides);
-`regex remove` matches text only. Duplicates are rejected on add
-everywhere (CLI and both GUIs, showing the shared `Validation_DuplicateEntry`
-/ "This entry already exists." string): a keyword is a duplicate when both
-text and case-sensitivity match (the same text with the other case-sensitivity
-is a distinct entry), and a regex is a duplicate when the normalized pattern
-matches (`{,N}` == `{0,N}`). The CLI deals only in **single PII types** (e.g.
+into two arguments, so the help text tells Linux users to quote patterns.
+Duplicate rule definitions inside the SAME package (same canonical pattern
+after `{,N}` normalization + case/word flags, or same keyword value + case/word
+flags) are rejected on add (`duplicate_rule`); duplicates across DIFFERENT
+packages are allowed and expected. Legacy `regex` and `keywords` subcommands
+are retired non-mutating stubs that print a migration hint to `rules`/`packages`
+and return exit code 2 without password gating. The CLI deals only in **single PII types** (e.g.
 `secret`, `private_email`) — there are no PII categories on the CLI, matching
 the GUI; a category name like `CONTACT` is rejected as an unknown type.
 
@@ -168,7 +169,7 @@ different profile later) and refuses to delete the last profile.
 
 Password model: with no master password everything is open. With Windows
 Hello enabled there is **no `unlock` command and no session-wide unlock
-step**: every gated command (get/set/profiles/regex/keywords/pii-types)
+step**: every gated command (get/set/profiles/packages/rules/allowlist/pii-types)
 demands a fresh Windows Hello consent on the spot. The consent runs
 **IN-PROCESS in the client** (the CLI via the transport's `consent` hook, the
 GUI via `RequestHelloUnlockAsync`): Windows attaches the dialog to the window
@@ -215,8 +216,12 @@ Windows Hello unlock (Windows only; Linux/CLI core stays password-only):
   unlocked session) — all under the padlock overlay. When
   protection is on, the window shows a **lock overlay** (opaque
   black scrim + lock icon + "Windows Hello required" + Try again button) and
-  the Windows Hello prompt runs immediately on every appearance: first start,
-  and close-to-tray → tray Open re-open. The engine is locked on window hide
+  the Windows Hello prompt runs immediately on every appearance when the
+  engine session is locked: first start, and close-to-tray → tray Open re-open.
+  `EnsureLockState` queries live `GET /status` (not the cached snapshot) and
+  never calls `LockSession()` when `/status` reports `unlocked: true` (so an
+  external unlock via API/CLI is not overwritten by a window show/retry timer).
+  The engine is locked on window hide
   and after **10 minutes without input** (any keyboard/mouse/touch activity
   resets the timer), at which point the overlay + prompt re-appear. A failed
   or cancelled prompt simply stays on the padlock overlay (no retry/exit
@@ -226,7 +231,7 @@ Windows Hello unlock (Windows only; Linux/CLI core stays password-only):
   pages); `HomePage` no longer runs any startup lock flow. The overlay is
   ALSO shown for the duration of the disable-protection consent
   (`AppState::SetSessionLockOverlay`), so the
-  regex/keywords/profile content is never visible behind the Windows Security
+  app content is never visible behind the Windows Security
   dialog — the window always shows the padlock while Hello is on screen. As a
   hard privacy guarantee, `ShowLockOverlay`/`HideLockOverlay` ALSO collapse
   the content `frame_` itself (Visibility Collapsed/Visible): even if the
@@ -413,11 +418,183 @@ Key pieces of the self-release channel:
 |------|-----------|
 | Startup / tray-only launch | `App.cpp`, `../core/include/constants.h` (`RegisterStartupTask`) |
 | Main window sizing | `MainWindow.cpp` |
-| Home page UI layout | `HomePage.xaml`, `HomePage.cpp` (per-profile cards incl. Prompt card at bottom; sidebar `SettingsButton` above `ReportProblemBtn` navigates to `SettingsPage`) |
-| Global Settings page | `SettingsPage.xaml`, `SettingsPage.cpp` (fresh page: Language, Start on Boot immediate via `RegisterStartupTask`/`UnregisterStartupTask`, Windows Hello password reusing the real `RequirePassword` Hello flow, full Logs card, Updates; Back via `SettingsBackButton`). Tray menu Language/Start-on-Boot remain. |
+| Top-tab shell + Proxy/AI/Activity tabs | `HomePage.xaml`, `HomePage.cpp` (persistent top bar `TopTab_Proxy`/`TopTab_Rules`/`TopTab_AIDetection`/`TopTab_Test`/`TopTab_Activity` left, `SettingsButton` + `ReportProblemButton` right; left `ProfileList` rail always visible below top bar; 6 kept-alive panels (`PanelProxy`, `PanelRules`, `PanelAI`, `PanelTest` at index 3, `PanelActivity` at index 4, `PanelSettings` at index 5)). Proxy tab order: collapsible QuickStart (persisted in global `ui.quickstart_expanded`), Proxy card, Prompt card; all tab cards stretch full pane width with uniform 22px horizontal padding (no MaxWidth centering), Settings shares same padding/left edge. AI Detection tab holds AI card; Activity tab holds Statistics + Session Redactions. Lock overlay in `MainWindow` collapses `frame_` (covers top bar + rail). |
+| Rules tab (Packages / Allowlist) | `RulesPage.xaml`, `RulesPage.cpp` (embedded `UserControl`; top row has only `PackagesSubTabBtn`/`AllowlistSubTabBtn` left and right-aligned single-line `ScopeText` (`Rules_ProfileScopeFormat` = `Profile: {0}`) on the right; package detail header banner (`PkgDetailHeaderCard`) spans full width above both columns, with 280px left package card and `*` rule list below, `PkgRow_<id>` Button rows with full-name wrap and `PkgEnable_<id>` toggles; package action buttons live in a pinned 2x2 `PackageActionFooter` at the bottom of the Packages card below `ScrollViewer`: row 1 `NewPackageBtn` + `AddBuiltinPackagesBtn` (short labels `New` / `Built-in` (`Rules_BuiltinBadge`) / `Import` / `Export` via `Rules_NewShortBtn`/`Rules_ImportShortBtn`/`Rules_ExportShortBtn`, with full tooltips and AutomationProperties Name, tooltip full `Rules_AddBuiltinPackagesBtn`), row 2 `ImportPackageBtn` + `ExportPackageBtn`, hiding with Packages sub-tab; `AddBuiltinPackagesBtn` opens local `ShowAddBuiltinPackagesDialogAsync` (`/builtin-packages/catalog` + `POST /builtin-packages/install`) whose PrimaryButtonText uses slash subkey `LS(L"HomePage_Regex_AddButton/Content")`; official packages show read-only rule name/value boxes, hide rule options/Add-rule bar, and still allow Delete + per-profile toggles; custom packages have collapsible `AddRuleToggleBtn`/`AddRuleCard` add-rule bar above rule rows; `Keyword*`/`Regex*`/`Rule*` UUID-keyed AutomationIds on flat divider-separated rows; `PackageDisplayName`/`RuleDisplayName` resolve `i18n` by current MRT tag -> base tag -> `default:true` entry -> root fallback, `user.custom.default` label localized via `Rules_CustomRulesName`; package disable does not emit status text). |
+| Test tab | `HomePage.xaml`, `HomePage.cpp` (top-level `TopTab_Test` between AI Detection and Activity; shared `TestInputBox`/`TestOutputBox` and 3-mode buttons `TestMode_Rules`/`TestMode_Model`/`TestMode_All` (`testMode_` 0 Rules only / 1 Model only / 2 Rules + Model, default 0) sending `includeRules`/`includeAiModel` to `POST /profiles/<id>/test-redaction`; `TestRunBtn`/`TestCopyBtn`/`TestClearBtn`/`TestSummaryText`; mode switch clears output+summary keeping input, profile switch clears results, Clear button wipes input+output+summary; scope label `TestScopeText` uses profile `currentProfileId_` (`Rules_ScopeFormat`)). Profile rail column width is 195px. |
+| Global Settings page | `SettingsPage.xaml`, `SettingsPage.cpp` (rendered inside `HomePage`'s `SettingsInnerFrame` on tab index 4; `BtnBack` collapsed because Settings is now a top-right tab. Contains Language, Start on Boot, Windows Hello password, Logs, Updates; `SettingsInnerFrame` navigated once). Tray menu Language/Start-on-Boot remain. |
 | Proxy engine | `../core/src/proxy_engine.cpp`, `../core/src/http_server.cpp` |
 | Settings persistence | `../core/src/settings_manager.cpp`, `../core/src/migrations/settings_migrator.cpp` |
 | Per-user config dir | `%APPDATA%\AgentRedactor` — `settings.json` plus per-user state files such as `redaction_state.json` (placeholder label counters, no PII). Report-a-problem logs come from `agent_redactor.log` records tagged `[standard]` (current session) and the newest archived `sessions/*.log` (previous session), taking the last 100 records; `WriteLogLine` indents continuation lines so record headers are unambiguous. Tag rules (`core/include/logging.h`): `LOG`/`LOGF` write `[standard]` when `logging_enabled` is on (default for normal/redacted lines — headers via `MaskHeadersForLog`, URL query values via `MaskUrlQueryValues`); `LOG_SENSITIVE`/`LOG_SENSITIVEF` write `[sensitive]` ONLY when both `logging_enabled` and Show sensitive are on (hard-gated in `Utils::LogSensitiveMessage`; never in reports — used for raw keys, raw client bodies, raw matched PII, stage texts before full redaction, and setting string values other than `appLanguage`/`onnxProvider`, alongside a standard twin); `LOG_LOCAL` and `LOG_LIFECYCLE` write `[local-only]` (excluded from reports — lifecycle lines and per-chunk/label-ID debug spam). Only the engine rotates `agent_redactor.log` into `sessions/` at startup (GUI calls `InitializeLogging(..., false)`). Delete-all-logs (`DELETE /logs` -> `ClearLogs` -> `Utils::ClearLogFiles`) deletes `agent_redactor.log` and `sessions/*.log`; report preview uses `GET /support/diagnostics`. Keep any new per-user state file in this dir so clean/uninstall flows and the GUI-test `%APPDATA%` backup cover it automatically. |
+
+
+## Rule packages, allowlist, and scoped profile endpoints (settings schema v5)
+
+- Engine owns truth; GUIs and CLI only render state and send mutations over the
+  loopback control API. GUIs never compute effective rule sets locally for the proxy.
+- Settings schema is **5** (`SETTINGS_SCHEMA_VERSION`). `Migrate3To4` and
+  `Migrate4To5` are marker steps in `settings_migrator.cpp`; actual rule extraction
+  and official-library seeding run post-decrypt in
+  `SettingsManager::PostDecryptMaintenanceLocked` so locked `_enc` fields are never
+  rewritten as plaintext. Seeding saves once via `SaveSettings` only when state
+  changed (so an untouched migrated/selftest profile stays byte-identical).
+- Storage and official vs custom model:
+  - Root `installed_official_package_ids` is the library membership list of
+    official package IDs AND the seed-once marker. `EnsureOfficialLibrarySeededLocked`
+    seeds it once from official packs with `default_installed: true` (all 4 ship
+    `default_installed: true` and `default_enabled: true` except Government IDs
+    which is `default_enabled: false`). Official packs are NEVER auto-resurrected
+    once deleted (`DeletePackage` removes from `installed_official_package_ids`,
+    all profiles' `enabled_package_ids`, `rule_overrides`, and `package_order`).
+  - Official (built-in) package definitions live in `rules/builtin/*.arpkg.json`
+    and are embedded into `core/include/builtin_rules_data.h` by
+    `python scripts/embed_builtin_rules.py` (verify with `--check`; also checked
+    by the `rule-package-precheck` job in `.github/workflows/build-linux.yml`).
+    App updates load official rules/translations straight from the binary.
+    **Official packages are read-only**: `UpdatePackage`, `AddPackageRule`,
+    `UpdatePackageRule`, `DeletePackageRule`, and base-rule `SetPackageRuleEnabled`
+    (without `profileId`) return `400 {"error":"official_readonly","message":"official package is read-only — duplicate as custom package to edit"}`.
+    Allowed on official: package enable per profile, rule enable per profile
+    (`rule_overrides` with `profileId`), export, delete from library, duplicate
+    as custom, and install/restore via `POST /builtin-packages/install`.
+  - File format (`.arpkg.json`): `format: "agent-redactor-ruleset"`, `format_version: 1`,
+    `id`, `version`, `regex_dialect: "ecmascript"`, `default_enabled` (package default
+    for NEW profiles), optional `default_installed` (library seed default, default
+    `true`), and `rules[]`. Labels are EITHER root `name` (+ optional `description`)
+    for plain custom packages OR an `i18n` object (mutually exclusive — root
+    `name`/`description` must be omitted when `i18n` is present). Each `i18n` locale
+    entry has non-empty `name` (<=100 pkg / <=120 rule chars), optional `description`
+    (<=2000 pkg / <=500 rule chars), and `"default": true` on EXACTLY ONE fallback
+    locale entry (English for built-ins; never duplicate `name`/`value` inside `i18n`).
+    Export writes `i18n` only for `i18n` packages; import always strips `i18n` into
+    plain root labels on the stored custom package.
+  - Rule fields: `id` (unique within package), `type` (`regex`|`keyword`), `value`,
+    optional `name`/`description` (or `i18n`), `enabled` (base default), keywords
+    `case_sensitive` and `whole_word`, regex optional `group` (capture index,
+    default 0) and `validator` — one of 8 fixed checksum names: `luhn`, `iban`,
+    `br-cpf`, `fr-nir`, `it-codice-fiscale`, `kr-rrn`, `cn-resident-id`, `de-svnr`
+    (implemented in `core/src/rule_core.cpp`; `luhn`/`iban`/`cpf` reject repeated-digit
+    or known invalid forms). `case_sensitive`/`whole_word`/`group`/`validator` are
+    NOT interchangeable between types. Keyword limits: <=1024 chars; regex <=4096;
+    regex must compile under ECMAScript (leading `(?i)` = ignore case; bare regex
+    is case-sensitive) and must not match zero-length strings on probes.
+  - Custom packages in root `custom_packages` (encrypted `_enc` envelope when
+    non-empty) are fully editable (rename/describe/add/edit/remove rules, reorder,
+    duplicate, export/import) and untouched by app updates. `user.custom.default`
+    (`Custom rules`) is created on fresh installs and after migration; deleting
+    it sets `custom_default_deleted: true` (explicit creation in `custom_packages`
+    vs implicit empty shell); `AddPackageRule` on missing `user.custom.default`
+    recreates it. Legacy per-profile `keywords`/`regex_patterns` migrate into
+    `user.custom.default` with per-profile `rule_overrides`, and each migrated
+    profile's `enabled_package_ids` keeps only `user.custom.default` (so upgraded
+    profiles redact EXACTLY what they redacted before). NEW profiles get
+    installed library packages with `defaultEnabled == true` (via
+    `DefaultEnabledIdsForSettings`) plus `user.custom.default`.
+  - Per-profile state in `profiles[]`:
+    - `enabled_package_ids` (array of package IDs enabled for that profile),
+      `rule_overrides` (`"<pkgId>/<ruleId>": bool` per-profile rule enable overrides),
+      `allowlist` (encrypted `_enc` array envelope when non-empty) and
+      `allowlist_enabled` (default true), `rule_packages_migrated` flag.
+    - `Profile` JSON still emits `keywords`/`regex_patterns` (empty `[]` post-migration)
+      for legacy decoder compatibility, but `PUT /profiles/<id>` ignores incoming
+      rule arrays and preserves package/allowlist fields. `SaveSettings` refuses to
+      write plaintext sensitive fields while password-locked and refreshes
+      `proxyRuntimeProfiles_` snapshot after decrypt guard; while locked,
+      `GetProxyProfileByPort` serves that snapshot so proxies keep redacting without
+      exposing encrypted secrets to the proxy data plane via disk re-reads.
+  - Package/rule `i18n` localization in GUIs: resolve current tag -> base tag
+    (e.g. `zh-CN` -> `zh`) -> entry with `default: true` -> root fallback.
+    Official packages/rules apply localized labels; custom packages always show
+    literal stored `name`/`description`. Official export uses `PackageToFileJson`
+    preserving `i18n` without root labels; import strips `i18n` and gives official
+    `com.agentredactor.*` IDs a fresh UUID (except `--on-conflict replace` on an
+    already-installed official ID which returns 409 `builtin_package_replace`).
+  - Translations handoff: `python scripts/i18n_export_templates.py --out <folder>`
+    writes 52 `<tag>.json` files (only untranslated `gui` + `linux_tr` strings plus
+    all package/rule English labels) plus `_en_reference.json` and `_README.txt`.
+    `python scripts/i18n_merge_translations.py --in <folder>` validates all inputs
+    (non-empty strings, `{0}`/`%1` placeholder parity, i18n field whitelist and
+    length limits) BEFORE writing anything, then merges `.resw`, `.ts` (via
+    `sync_ts.py` then `linux_tr` overrides), `.arpkg.json` `i18n` entries, regenerates
+    `builtin_rules_data.h`, and surgically updates macOS `strings-manifest.json` +
+    `Localizable.xcstrings`. Round-trip tests live in `tests/cli/test_i18n_handoff.py`.
+- Redaction matching (`core/src/rule_core.cpp`, `proxy_engine.cpp`):
+  - `CompiledRuleSet::Build` dedupes canonical rules and precompiles ECMAScript regexes
+    (`ECMAScript|optimize` + `icase` only for `(?i)` patterns). Cached per session on
+    `SessionState.compiledRules`, invalidated by `ComputeConfigHash` changes (resolved
+    rules, allowlist, AI fields — NOT prompt fields or connection fields).
+  - `FindRedactionSpans` selects non-overlapping spans by deterministic priority
+    (length desc, fresh/forward tier, kind PII/Regex/Keyword, start, rule order).
+    Allowlist match intervals form a union veto: any candidate span overlapping an
+    active allowlist match is suppressed (vetoing overlaps intentionally so partial
+    matches of an allowlisted token are not left half-redacted).
+  - Placeholders/labels unchanged: `<<REDACTED_PII_N>>`, `<<REDACTED_REGEX_N>>`,
+    `<<REDACTED_KEYWORD_N>>`. Session keyword label maps key by canonical rule value
+    and unredact restores canonical keyword text (case-insensitive keyword matches
+    restore original keyword casing, matching legacy `KeywordEngine`); regex and PII
+    labels map to matched surface text so unredact restores exact original characters.
+    `PreviewRedactText` (`POST /profiles/<id>/test-redaction`) runs in isolated local
+    session state (never mints session counters/labels) and returns `redactedText`,
+    `redactions[]` (label, matchedText, source, ruleId/packageId/ruleName/piiType) and
+    `allowlisted[]` (text, entryId, entryName, suppressedCount).
+- Control API (all package/allowlist/scoped mutations return HTTP 200 on success via
+  `RuleResult`, or their 4xx/409 code with `{"error","message",...}` JSON; all return
+  `403 {"error":"locked"}` while master-password locked):
+  - `GET /packages?profile=<id>` (`packages` + `packageOrder`; `enabledForProfile` on each),
+    `GET /packages/<id>?profile=<id>` (`{"package": meta, "rules": [...]}` with
+    `enabledForProfile`/`overriddenForProfile`),
+    `POST /packages` (create or `duplicateFromPackageId` — official duplicate source allowed),
+    `PUT`/`DELETE /packages/<id>` (`PUT` official -> 400 `official_readonly`; `DELETE` works on both),
+    `GET /builtin-packages/catalog[?profile=<id>]` (all 4 official packs + `installed` flag + `rules` preview),
+    `POST /builtin-packages/install` (`{"packageIds":[...],"profileId":...,"enableOnProfile":bool}`),
+    `POST /packages/reorder` (`{"order":[ids]}`),
+    `GET /packages/<id>/export` (top-level `.arpkg.json` document), `POST /packages/import`
+    (body `document` object or `documentText`, `onConflict` `rename`|`replace`|`skip`,
+    `dryRun` returns `conflict`/`ruleCount` etc. without mutating).
+  - Rules: `POST /packages/<pkg>/rules` (custom only), `GET /packages/<pkg>/rules?profile=...`,
+    `PUT`/`DELETE /packages/<pkg>/rules/<rid>` (custom only), `POST /packages/<pkg>/rules/<rid>/enabled`
+    (`{"enabled":bool,"profileId":...}` for official per-profile override; omitting `profileId`
+    sets custom base default and returns `official_readonly` on official packs),
+    `POST /packages/<pkg>/rules/bulk-enabled` (`{"profileId":...,"enabled":bool}`).
+  - Per-profile package/allowlist: `PUT /profiles/<id>/packages/<pkgId>` `{"enabled":bool}`,
+    `PUT /profiles/<id>/allowlist-enabled`, `GET`/`POST /profiles/<id>/allowlist`,
+    `PUT`/`DELETE /profiles/<id>/allowlist/<entryId>` (broad allowlist entries return
+    `broad_allow_entry` 400 unless `confirmBroad:true`).
+  - Scoped profile fields (atomic narrow saves — GUIs use these instead of full-profile
+    `PUT /profiles/<id>` for narrow edits): `PUT /profiles/<id>/connection` (`alias`,
+    `port`, `upstreamUrl`, `apiKey` — restarts listeners ONLY if `port` changed),
+    `PUT /profiles/<id>/ai` (`useOpenAIModel`, `piiConfidenceThreshold`, `enabledPIITypes`),
+    `PUT /profiles/<id>/prompt` (`promptEnabled`, `promptCustom`; `promptCustom:""` clears
+    custom prompt back to default), `POST /profiles/<id>/clear-stats`,
+    `PUT /settings/ui` (`quickstart_expanded`, `disabled_packages_expanded`; `/settings/ui`
+    changes do NOT bump `profilesRevision`). `GET /settings` includes `"ui"`.
+    All rule/package/allowlist mutations apply live to subsequent proxy requests
+    WITHOUT restarting proxy listeners (`profilesRevision_` bumps so GUIs poll-refresh).
+- GUI autosave/scoped-save contract (Windows):
+  - Package/rule/allowlist toggles and edits persist only their own scope immediately.
+    Add-rule form sends `(?i)` prefix for regex when Ignore case checked (default off);
+    keyword add form sends `case_sensitive` and `whole_word`. Row `LostFocus` value/name
+    edits validate server-side and revert + show validation dialog on rejection.
+  - Proxy card Save uses `/connection` only; Prompt enable saves `promptEnabled`
+    immediately on click, Save prompt uses `/prompt` with `promptCustom` (never forces
+    prompt enabled), Prompt Reset sends `promptCustom:""`. Drafts stay in memory
+    across tab switches (`HomePage` panels kept alive, dirty dot on Proxy tab), and
+    profile switch while dirty asks Save / Discard / Cancel (`ConfirmSwitchProfileAsync`).
+    App Quit / close-to-tray does not show a draft confirm dialog (unsaved in-memory
+    drafts are dropped on Quit, kept on tab switches and tray hide). AI toggle,
+    threshold (`LostFocus`/Enter), and PII checkboxes save only via `/ai`.
+- Windows GUI AutomationIds (`FlaUIHelper` auto-navigation maps them):
+  - Top bar: `TopTab_Proxy`, `TopTab_Rules`, `TopTab_AIDetection`, `TopTab_Activity`,
+    `SettingsButton`, `ReportProblemButton`. Rule rows keyed by rule UUID:
+    `KeywordCheckBox_<id>`/`RegexCheckBox_<id>`, `KeywordTextBox_<id>`/`RegexTextBox_<id>`,
+    `RuleName_<id>`, `KeywordCaseButton_<id>` (content `Yes`/`No`), `KeywordWholeWord_<id>`,
+    `RuleIgnoreCase_<id>`, `KeywordDeleteButton_<id>`/`RegexDeleteButton_<id>`
+    (official rows show only `KeywordCheckBox_<id>`/`RegexCheckBox_<id>` and read-only text boxes).
+    Rules toolbar/dialog: `AddBuiltinPackagesBtn` (`NewPackageBtn`, `ImportPackageBtn`,
+    `ExportPackageBtn`), dialog `BuiltinAddFilterAvailable`, `BuiltinAddFilterAll`,
+    `BuiltinAddSearchBox`, `BuiltinAddCheck_<pkgId>`, `BuiltinPreviewToggle_<pkgId>`,
+    `BuiltinAddEnableProfileCheck`.
+    Allowlist: `AllowlistMasterToggle`, `AllowlistNewValueBox`, `AllowlistAddBtn`,
+    `AllowEnabled_<id>` etc.
 
 ## Prompt notice injection & schema v3
 
@@ -439,7 +616,10 @@ unversioned layout). The current version is `SETTINGS_SCHEMA_VERSION` in
    `--selftest-migrate-settings` migration tests cover the new step.
 
 `SettingsManager` runs `SettingsMigrator::MigrateInPlace` right after every
-load and saves when anything changed. On a JSON parse failure the corrupt file
+load and saves when anything changed. Migrations that must transform encrypted
+fields (like v4 rule-package extraction) must run after decrypt via
+`PostDecryptMaintenanceLocked` instead of inside `MigrateNToN+1` — never touch `_enc`
+blobs from the plaintext migrator. On a JSON parse failure the corrupt file
 is first backed up to `<name>.corrupt-<timestamp>.bak` and only then reset.
 
 ## Build Requirements
@@ -451,6 +631,19 @@ is first backed up to `<name>.corrupt-<timestamp>.bak` and only then reset.
 - Rust/Cargo via rustup (pinned by `third_party/hf_tokenizer/rust-toolchain.toml`) for the default Hugging Face tokenizer build; no Rust runtime is needed on end-user machines
 
 ## End-to-End Tests
+
+GUI tests normally run on GitHub-hosted Windows runners (and can be run locally, which
+opens real windows and kills/replaces running Agent Redactor processes — the harness
+backs up and restores `%APPDATA%`/`%LOCALAPPDATA%` and kills existing
+`AgentRedactorUI.exe`/`agentredactor.exe`). Windows UIA only sees windows on the
+interactive input desktop, so separate Windows virtual desktops do NOT isolate GUI
+tests from a user's screen (use GitHub CI, a VM, or Windows Sandbox instead). Env
+overrides: `AGENTREDACTOR_GUI_EXE` (GUI exe path), `AGENTREDACTOR_FLAUI_HELPER`
+(helper exe path — run helper from a normal Medium-integrity folder, not a
+low-integrity-labelled build dir), and `AGENTREDACTOR_GUI_NO_FOREGROUND=1` (makes
+FlaUI `PrepareWindow`/`BringToForeground`/`MaximizeWindow` skip foreground
+activation/maximization). New feature E2E tests live in
+`tests/gui/test_gui_rule_packages_ui.py`.
 
 Testing is done through the GUI E2E suite in `tests/gui/`. It drives the **real** `AgentRedactorUI.exe` Windows UI with a FlaUI/C# helper and verifies proxy behaviour against an `aiohttp` mock LLM. The CLI suite in `tests/cli/` runs `agentredactor.exe` standalone against an isolated config dir (`AGENTREDACTOR_CONFIG_DIR`) and drives the CLI subcommands as subprocesses — fast, no GUI, no FlaUI helper needed (`pytest -v cli/`).
 
@@ -483,7 +676,8 @@ A small FlaUI/C# helper drives the real Windows UI from Python. The goal is to e
 - `tests/gui/conftest.py` — backs up the user's real `AgentRedactor` data, creates a clean test profile, and restores the original data after the test.
 - `tests/gui/test_gui_keyword_redaction.py` — focused keyword scenarios: case-insensitive/case-sensitive matching, deletion, toggling case sensitivity, modifying keyword text, statistics/session redactions, and log output.
 - `tests/gui/test_gui_regex_redaction.py` — focused regex scenarios: adding, deleting, modifying, enabling/disabling, statistics/session redactions, and log output.
-- `tests/gui/test_gui_pii_controls.py` — toggles PII types through the Home page grid and asserts person/email/disabled/toggle behaviour.
+- `tests/gui/test_gui_rule_packages_ui.py` — top-tab shell navigation incl. Settings without Back, built-in package toggle + local dry-run Test rules panel, allowlist add + dry-run suppression.
+- `tests/gui/test_gui_pii_controls.py` — toggles PII types through the AI Detection tab grid and asserts person/email/disabled/toggle behaviour.
 - `tests/gui/test_gui_statistics.py` — verifies request counts and per-session redaction labels are surfaced in the UI.
 - `tests/gui/test_gui_protocol_modes.py` — **removed/deprecated**: protocol-mode translation is no longer available.
 - `tests/gui/test_gui_profiles.py` — adds a second profile through the UI.
@@ -543,7 +737,7 @@ Each test:
 - The WinUI 3 project defines `DisableXamlGeneratedMain=true` and uses a custom `wWinMain` in `App.cpp`.
 - The old Win32 UI in `src/app.cpp` is **not** compiled by `AgentRedactor.vcxproj`; it is left in the repo for reference.
 - When changing XAML, MSBuild will regenerate the `.xaml.g.hpp` files automatically.
-- Localization uses `.resw` files under `Strings\`. `EnablePriGenTooling` and `EnableCoreMrtTooling` are disabled in the `.vcxproj` because the BuildTools edition does not include the AppxPackage MSBuild targets; `build.ps1` and `buildquick.ps1` generate the PRI files manually with `makepri.exe`.
+- Localization uses `.resw` files under `Strings\`. In MRT PRI files, dotted `.resw` names like `Foo.Content` become a subtree `Foo` with child `Content`; `LocString` (`ResourceLoader.GetString`) needs the SLASH path (`LS(L"Foo/Content")`, `LS(L"HomePage_Regex_Placeholder/PlaceholderText")`). Passing the dotted form (`Foo.Content`) resolves empty and hides `ContentDialog` primary buttons (or blanks labels/placeholders). Plain non-dotted keys (`Rules_*`) work directly. `EnablePriGenTooling` and `EnableCoreMrtTooling` are disabled in the `.vcxproj` because the BuildTools edition does not include the AppxPackage MSBuild targets; `build.ps1` and `buildquick.ps1` generate the PRI files manually with `makepri.exe`.
 - The build scripts configure `makepri.exe` with default qualifiers for all supported
   languages so every translation is included in the generated `resources.pri`.
 - At runtime the app applies the saved language by setting the MRT `ResourceContext` `Language` qualifier (`Windows.ApplicationModel.Resources.Core.ResourceManager.Current.DefaultContext().QualifierValues()["Language"]`); this is the supported mechanism for unpackaged desktop apps. `PrimaryLanguageOverride` is also attempted but may be ignored on unpackaged apps.
@@ -553,8 +747,8 @@ Each test:
   from this list, so adding a new language only requires a new `Strings/<tag>/Resources.resw`
   file, a matching `packaging/AgentRedactor.<tag>.wxl`, and an entry in `SUPPORTED_LANGUAGES`.
 - The tray Language submenu shows a checkmark next to the active language and automatically restarts the app when a different language is selected.
-- In-session language changes run through `AppState::SetLanguage` -> `MainWindow::ReloadLocalization` (posted at `DispatcherQueuePriority::Low` with a `try/catch` guard). `SettingsPage`'s `ComboLanguage.Items` are built once and must never be cleared/replaced during localization: native names are locale-invariant, `LocalizeStaticUI` only updates item 0's text and leaves `SelectedItem` untouched (`Items().Clear()` during dropdown close/selection commit throws a stowed `0xc000027b` / `0x8000ffff` inside `Microsoft.UI.Xaml.dll` after `ReloadLocalization` returns).
-- Right-to-left (RTL) layout is supported for Arabic (`ar-SA`), Hebrew (`he-IL`), and Urdu (`ur-PK`). The app sets `FlowDirection="RightToLeft"` on the main window frame and on each page when the current language is RTL.
+- In-session language changes run through `AppState::SetLanguage` -> `MainWindow::ReloadLocalization` (posted at `DispatcherQueuePriority::Low` with a `try/catch` guard). `LocString` resolves via `ResourceManager::Current().MainResourceMap.GetValue(key, freshResourceContext)` on a fresh `ResourceContext` with `Language` explicitly set to `GetCurrentLanguage()`, and `GetCurrentLanguage()` returns `PrimaryLanguageOverride()` first — do NOT revert to `ResourceLoader::GetForViewIndependentUse()` (its internal cached context lags `SetGlobalQualifierValue` and causes partially stale labels until tab switch) or to `DefaultContext` language tag alone (which also lags for `i18n` label lookup). `RulesPage::LocalizeStaticUI()` must call BOTH `RenderPackageList()` and `LoadPackageDetail()` so package detail headers and rule rows (`RenderRuleRows` labels/placeholders/options) re-localize immediately on in-session language switch — without the `LoadPackageDetail()` call only the left list and static labels updated, leaving detail labels in the previous language until tab switch. `SettingsPage`'s `ComboLanguage.Items` are built once and must never be cleared/replaced during localization: native names are locale-invariant, `LocalizeStaticUI` only updates item 0's text and leaves `SelectedItem` untouched (`Items().Clear()` during dropdown close/selection commit throws a stowed `0xc000027b` / `0x8000ffff` inside `Microsoft.UI.Xaml.dll` after `ReloadLocalization` returns).
+- Right-to-left (RTL) layout is supported for Arabic (`ar-SA`), Hebrew (`he-IL`), and Urdu (`ur-PK`). RTL is applied via `ApplyCurrentFlowDirection` (driven by `IsCurrentLanguageRtl()` / `GetCurrentLanguage()`), which sets `FlowDirection="RightToLeft"` on `MainWindow` `RootGrid()`, `frame_`, the active page, and `HomePage` shell containers. Every page's `LocalizeStaticUI()` (including embedded `RulesPage` and `SettingsPage` hosted inside `HomePage`) must call `ApplyCurrentFlowDirection(*this)` at its start: `RulesPage` and `SettingsPage` set a local `FlowDirection` in their constructors, so without refreshing it in `LocalizeStaticUI()` in-session LTR↔RTL switches leave embedded pages in the old direction while the outer shell flips. Use `Grid.ColumnSpacing`/`RowSpacing` rather than asymmetric left/right `Margin`s on multi-column cards (physical margins do not mirror — e.g. the package list card and `PackageActionFooter` 2×2 grid), apply `ApplyCurrentFlowDirection(dlg)` to every `ContentDialog` (and keep it on `RootGrid` so popups/tooltips inherit it), and pin LTR-only inputs (`RegexTextBox_*`, non-keyword `NewRuleValueBox`/`AllowNewValueBox`/`AllowValue_*` via `FlowDirection(LeftToRight)` + `TextAlignment(Left)`, and Proxy `PortBox`/URL stack/`UrlBox` in XAML) to LeftToRight so bidi reordering does not scramble regex syntax. Collapsed disclosure text arrows must use `\u25C0` (`◀`) instead of `\u25B6` (`▶`) when `IsCurrentLanguageRtl()` is true. `Tab_Test`/`Test_ModeRules`/`Test_ModeModel`/`Test_ModeAll`, `Common_Saved`, `Rules_CopySuffix`, and `Rules_PackageDescriptionLabel` are real `.resw` keys — do not hardcode English `Test`/`Rules only`/`Saved` strings.
 - To regenerate all `.resw` and `.wxl` files (including the existing German file), run:
   ```powershell
   python windows/generate_localizations.py

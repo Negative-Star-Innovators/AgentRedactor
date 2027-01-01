@@ -761,4 +761,280 @@ OS: {2} {3} | アーキテクチャ: {4}
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>プロンプトのテキストを空にすることはできません。既定のプロンプトを復元するには「既定値にリセット」を使用してください。</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>プロンプトを保存できませんでした。エンジンが更新を受け入れませんでした。</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Agent Redactor エンジンが応答しないため、プロファイルを保存できませんでした。Agent Redactor を閉じて再度開いてから、もう一度お試しください。</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>プロキシ</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>ルール</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>AI検出</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>アクティビティ</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>設定はプロファイルに適用されます: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>組み込み</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>カスタム</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>{0} 個のプロファイルで使用中</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} 個のルール</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>ルールを削除しました</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>パッケージ</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>許可リスト</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>有効 ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>無効なパッケージ ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>新しいパッケージ</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>インポート...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>エクスポート...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>パッケージまたはルールを検索</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>パッケージに追加: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>パターン / キーワード</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>名前（任意）</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>（名前なし）</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>正規表現</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>キーワード</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>単語全体</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>大文字/小文字を区別しない</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>大文字/小文字を区別する</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>上へ移動</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>下へ移動</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>名前を変更</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>パッケージを削除</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>カスタムパッケージとして複製</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>ルールパッケージを削除しますか？</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>これを使用しているすべてのプロファイルからパッケージとそのルールが削除されます。この操作は元に戻せません。</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>新しいルールパッケージ</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>パッケージ名の変更</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>パッケージ名</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>説明（任意）</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>このルールはこのプロファイル用に個別に設定されています。</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>ルールパッケージをインポート</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>パッケージ「{0}」（{1} 個のルール）をインポートしますか？</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>プロファイルで有効にする: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>新しいコピーとしてインポート</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>既存のカスタムパッケージを置換 ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>組み込みパッケージはインポートで置換できません。編集可能なカスタムコピーとしてインポートできます。</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>パッケージをインポートできませんでした</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>無効なパッケージファイル</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>パッケージを {0} にエクスポートしました</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>許可リストの値は、ルールやAIモデルに一致した場合でもマスクされません。許可リストはプロファイルごとに設定されます。</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>許可リストの値がより大きな一致（メールアドレスなど）の一部である場合、そのより大きな一致全体が保持されます。</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>このプロファイルで許可リストを有効にする</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>このプロファイルの許可リストは現在オフになっています。</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>マスクせずに保持するテキストまたは正規表現</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>メモ（任意）</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>範囲が広すぎる許可リスト項目</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>この項目は非常に短いか一般的な短い文字列に一致するため、多くの情報のマスクが停止される可能性があります。それでも追加しますか？</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>ルールをテスト</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>ルールと許可リストをテストするためのサンプルテキストを貼り付けてください（ネットワークには送信されません）</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>AIモデルの検出を含める</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>テストを実行</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>マスク後のプレビュー</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>マスク済み</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>許可リストにより保持</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>破棄</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>未保存の変更</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>プロキシまたはプロンプト設定に未保存の変更があります。プロファイルを切り替える前に保存しますか？</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>組み込みパッケージを追加</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>ルールを追加</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>カスタムルール</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>追加可能</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>追加済み</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>すべての組み込みパッケージは既に追加されています。</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>プロファイルで有効にする: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>組み込みパッケージを追加しました。</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>すべてのプロファイルから組み込みパッケージを削除します。「組み込みパッケージを追加」からいつでも再追加できます。</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>プロファイル: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>新規</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>ルールのみ</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>モデルのみ</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>ルール + モデル</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>保存しました</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (コピー)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>このプロファイルで有効</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>許可リスト項目</value>
+  </data>
 </root>

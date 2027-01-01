@@ -35,6 +35,14 @@
       <translation>تعذّر التحقق من التحديثات. حاول مرة أخرى لاحقًا.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>الملفات الشخصية</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>كيفية استخدام وكيل Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>على</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>عن</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>كيفية استخدام وكيل Redactor</translation>
+      <source>Validation Error</source>
+      <translation>خطأ في التحقق</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>يجب أن تتراوح عتبة الثقة بين 0.0 و1.0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>نموذج الكشف المدعوم بالذكاء الاصطناعي</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>أنماط ريكس</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>الكلمات الرئيسية</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>لغة</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>البدء في التمهيد</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>التحديثات</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>الموجه (Prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>الوكيل</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>القواعد</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>اكتشاف الذكاء الاصطناعي</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>اختبار</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>النشاط</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>عتبة الثقة:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>الملفات الشخصية</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>توقع استجابات أبطأ قليلاً عند التمكين. يقوم النموذج بمسح كل رسالة محليًا.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>سيتم تنقيح النص المطابق لهذه الأنماط قبل إرساله إلى واجهة برمجة التطبيقات</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>سيتم وضع علامة على الرسائل التي تحتوي على هذه الكلمات لتنقيحها</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>تم الكشف عن التنقيحات الفعلية في الجلسة الحالية.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>على سبيل المثال https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>على سبيل المثال س-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>على سبيل المثال كلمة المرور</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>حفظ الموجه</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>تجاهل</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>إعادة تعيين إلى الافتراضي</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>يحفظ</translation>
+      <translation>حفظ</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>استخدم نموذج الذكاء الاصطناعي لاكتشاف معلومات تحديد الهوية الشخصية (PII).</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>حساسية الموضوع</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>حذف كافة السجلات</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>البدء في التمهيد</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>عتبة الثقة</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>نمط ريكس جديد</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>كلمة رئيسية جديدة</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>تنقيح الجلسة</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>كلمة المرور الرئيسية</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>ممكّن</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>نمط ريكس</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>قضية</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>الكلمة الرئيسية</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>تقصير</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>تمكين النمط</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>نمط ريكس</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>يمسح</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>خطأ في التحقق</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>بناء جملة التعبير العادي غير صالح.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>تمكين الكلمة الرئيسية</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>نعم</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>لا</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>نص الكلمة الرئيسية</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>يجب أن يكون المنفذ بين 1024 و65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>يجب أن يبدأ عنوان URL لإعادة التوجيه بـ http:// أو https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>يجب أن تتراوح عتبة الثقة بين 0.0 و1.0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>تحذير أمني</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>أنت تستخدم عنوان URL الرئيسي لـ HTTP (غير مشفر). سيتم إرسال مفتاح API الخاص بك بنص عادي عبر الشبكة.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>خطأ</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>تعذر حفظ الملف الشخصي لأن محرك Agent Redactor لا يستجيب. أغلق Agent Redactor وأعد فتحه، ثم حاول مرة أخرى.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>ملف التعريف %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>خطأ</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>المنفذ %1 قيد الاستخدام بالفعل</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>هذه المدخلة موجودة مسبقًا.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>هل تريد إنهاء وكيل Redactor؟ يستمر المحرك في العمل في الخلفية.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>رفض المحرك التغيير.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>قواعد مخصّصة</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(غير مسمى)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>الحزم</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>قائمة السماح</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>الملف الشخصي: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>تفاصيل الحزمة</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>وصف الحزمة</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>تم الحفظ</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>البحث في الحزم</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>ابحث في الحزم أو القواعد</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>إضافة قاعدة</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>الكلمة الرئيسية</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>تعبير نمطي</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>قيمة القاعدة الجديدة</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>اسم القاعدة (اختياري)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>حساسية الموضوع</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>كلمة كاملة</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>قواعد الحزمة</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>تفعيل قائمة السماح</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>إضافة إلى قائمة السماح</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>قيمة قائمة السماح الجديدة</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>ملاحظة قائمة السماح (اختياري)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>قائمة السماح حساسة لحالة الأحرف</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>إدخالات قائمة السماح</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>جديد</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>حزمة جديدة</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>مدمجة</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>إضافة حزم مدمجة</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>استيراد</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>استيراد...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>تصدير</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>تصدير...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>إعادة تسمية</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>تكرار كمخصّصة</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>حذف الحزمة</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>الوصف (اختياري)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>تفعيل قائمة السماح لهذا الملف الشخصي</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>تشغيل الاختبار</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>الصق نصًا تجريبيًا هنا لمعاينة عمليات الحجب وتطابقات قائمة السماح...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>نص إدخال الاختبار</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>نص إخراج الاختبار</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>القواعد فقط</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>النموذج فقط</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>القواعد + النموذج</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>اختبار القواعد</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>اختبار الملف الشخصي: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>تفعيل الحزمة</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>مخصّصة</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>مستخدمة في %1 ملفات شخصية</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>تحريك للأعلى</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>تحريك للأسفل</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>مفعّلة (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>الحزم المعطّلة</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 قواعد</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>إضافة إلى الحزمة: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>تمكين الكلمة الرئيسية</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>تمكين النمط</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>الاسم (اختياري)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>اسم القاعدة</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>نص الكلمة الرئيسية</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>نمط ريكس</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>نعم</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>لا</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>كلمة مفتاحية كلمة كاملة</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>تجاهل حالة الأحرف</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>تجاهل حالة الأحرف للتعبير النمطي</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>يمسح</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>تجاهل حالة الأحرف للقاعدة الجديدة</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>الكلمة المفتاحية الجديدة حساسة لحالة الأحرف</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>على سبيل المثال س-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>على سبيل المثال كلمة المرور</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>اسم الحزمة:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>إعادة تسمية الحزمة</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>اسم الحزمة</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>الوصف</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(نسخة)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>حذف الحزمة؟</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>إزالة هذه الحزمة المدمجة من جميع الملفات الشخصية؟ يمكنك إعادتها لاحقًا عبر إضافة حزم مدمجة.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>حذف هذه الحزمة المخصّصة وقواعدها من جميع الملفات الشخصية؟</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>متاح للإضافة</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>الكل</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>تفعيل للملف الشخصي الحالي</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 قاعدة/قواعد</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>مضافة</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>إظهار القواعد: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>تمت إضافة الحزم المدمجة.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>تعذّر تصدير الحزمة.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>تصدير حزمة</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>حزمة Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>تعذّرت كتابة ملف الحزمة.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>استيراد حزمة</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>تعذّرت قراءة ملف الحزمة.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>حزمة غير صالحة</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>الملف المحدد لا يحتوي على بيانات حزمة JSON صالحة.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>فشل التحقق من صحة الحزمة.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>الحزمة موجودة بالفعل</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>توجد بالفعل حزمة بنفس الاسم أو المعرّف. هل تريد استيرادها كحزمة جديدة بدلًا من ذلك؟</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>استيراد كجديدة</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>استبدال الحزمة المخصّصة</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>تمت إضافة القاعدة.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>قائمة السماح متوقفة: يتم تجاهل الإدخالات.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>تفعيل إدخال قائمة السماح</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>حالة أحرف قائمة السماح</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>قيمة الكلمة المفتاحية في قائمة السماح</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>قيمة التعبير النمطي في قائمة السماح</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>ملاحظة قائمة السماح</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>ملاحظة (اختياري)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>كلمة كاملة في قائمة السماح</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>تجاهل حالة الأحرف للتعبير النمطي في قائمة السماح</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>نص أو تعبير نمطي لإبقائه دون حجب</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>إدخال قائمة السماح واسع النطاق جدًا</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>قد يمنع هذا الإدخال حجب العديد من الأسرار أو أجزاء كبيرة من الموجهات. هل أنت متأكد من أنك تريد إضافته؟</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>محجوب</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>تم الإبقاء عليه عبر قائمة السماح</translation>
     </message>
   </context>
   <context>

@@ -96,6 +96,7 @@ SupportReportDialog::SupportReportDialog() {
     ThemeTextBoxLikeHomePage(emailBox_, dark);
     ThemeTextBoxLikeHomePage(descriptionBox_, dark);
     dialog_.Title(box_value(LocString(L"SupportReport_Title/Text")));
+    ::AgentRedactor::ApplyCurrentFlowDirection(dialog_);
     dialog_.PrimaryButtonText(LocString(L"SupportReport_SendButton/Content"));
     dialog_.CloseButtonText(LocString(L"SupportReport_CancelButton/Content"));
     dialog_.DefaultButton(ContentDialogButton::Primary);

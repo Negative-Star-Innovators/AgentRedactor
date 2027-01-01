@@ -35,6 +35,14 @@
       <translation>Yeniləmələri yoxlamaq mümkün olmadı. Daha sonra yenidən cəhd edin.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profillər</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor necə istifadə olunur</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Aktiv</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Söndür</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor necə istifadə olunur</translation>
+      <source>Validation Error</source>
+      <translation>Doğrulama Xətası</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Etibar həddi 0,0 ilə 1,0 arasında olmalıdır.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI Güclü Aşkarlama Modeli</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex Nümunələri</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Açar sözlər</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Dil</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Boot-da başlayın</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Yeniləmələr</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Prompt</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proksi</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Qaydalar</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Sİ aşkarlaması</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Sınaq</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Fəaliyyət</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Etibar həddi:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profillər</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Aktivləşdirildikdə bir qədər yavaş cavablar gözləyin. Model hər mesajı yerli olaraq skan edir.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Bu nümunələrə uyğun gələn mətn API-yə göndərilməzdən əvvəl redaktə ediləcək</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Bu sözləri ehtiva edən mesajlar redaktə üçün işarələnəcək</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Cari sessiyada faktiki redaktələr aşkar edildi.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>məs. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>məs. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>məs. parol</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Promptu yadda saxla</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Ləğv et</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Standarta sıfırla</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Saxla</translation>
+      <translation>Yadda saxla</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>PII aşkarlanması üçün AI modelindən istifadə edin</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Hərflərə həssasdır</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Bütün qeydləri silin</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Boot-da başlayın</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Güvən həddi</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Yeni regex nümunəsi</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Yeni açar söz</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Sessiya redaksiyası</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Master parol</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Aktivdir</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex nümunəsi</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Case</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Açar söz</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Defolt</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Modeli aktivləşdirin</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex nümunəsi</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Sil</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Doğrulama Xətası</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Yanlış regex sintaksisi.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Açar sözü aktivləşdirin</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Bəli</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>yox</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Açar söz mətni</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Port 1024 və 65535 arasında olmalıdır.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL-yə Yönləndirin http:// və ya https:// ilə başlamalıdır.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Etibar həddi 0,0 ilə 1,0 arasında olmalıdır.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Təhlükəsizlik Xəbərdarlığı</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Siz HTTP (şifrələnməmiş) yuxarı URL-dən istifadə edirsiniz. API açarınız şəbəkə üzərindən açıq mətnlə göndəriləcək.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Xəta</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Agent Redactor mühərriki cavab vermədiyi üçün profil yadda saxlanıla bilmədi. Agent Redactor-u bağlayıb yenidən açın, sonra yenidən cəhd edin.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Xəta</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>%1 port artıq istifadə olunur</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Bu giriş artıq mövcuddur.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Agent Redaktordan çıxın? Mühərrik arxa planda işləməyə davam edir.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Mühərrik dəyişikliyi rədd etdi.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Fərdi qaydalar</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(adsız)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Paketlər</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>İcazə siyahısı</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Paket təfərrüatları</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paket təsviri</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Yadda saxlanıldı</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Paketləri axtar</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Paket və ya qaydaları axtar</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Qayda əlavə et</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Açar söz</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Yeni qayda dəyəri</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Qayda adı (ixtiyari)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Hərflərə həssasdır</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Bütöv söz</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paket qaydaları</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>İcazə siyahısını aktiv et</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>İcazə siyahısına əlavə et</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Yeni icazə siyahısı dəyəri</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>İcazə siyahısı qeydi (ixtiyari)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>İcazə siyahısı registrə həssas</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>İcazə siyahısı qeydləri</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Yeni</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Yeni paket</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Daxili</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Daxili paketlər əlavə et</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>İdxal</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>İdxal et...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>İxrac</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>İxrac et...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Adını dəyiş</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Fərdi kimi dublikat et</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Paketi sil</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Təsvir (ixtiyari)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Bu profil üçün icazə siyahısını aktiv et</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Sınağı başlat</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Maskalamaları və icazə siyahısı uyğunluqlarını önizləmək üçün nümunə mətni bura yapışdırın...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Sınaq giriş mətni</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Sınaq çıxış mətni</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Yalnız qaydalar</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Yalnız model</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Qaydalar + Model</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Qaydaları sına</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Sınanan profil: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Paketi aktiv et</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Fərdi</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>%1 profil tərəfindən istifadə olunur</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Yuxarı köçür</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Aşağı köçür</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Aktiv (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Deaktiv paketlər</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 qayda</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Paketə əlavə et: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Açar sözü aktivləşdirin</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Modeli aktivləşdirin</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Ad (ixtiyari)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Qayda adı</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Açar söz mətni</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex nümunəsi</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Bəli</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>yox</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Açar söz bütöv söz</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Registrə məhəl qoyma</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex registrə məhəl qoyma</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Sil</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Yeni qayda registrə məhəl qoyma</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Yeni açar söz registrə həssas</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>məs. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>məs. parol</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Paket adı:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Paketin adını dəyiş</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Paket adı</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Təsvir</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(nüsxə)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Paket silinsin?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Bu daxili paket bütün profillərdən silinsin? Onu sonra Daxili paketlər əlavə et ilə geri əlavə edə bilərsiniz.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Bu fərdi paket və onun qaydaları bütün profillərdən silinsin?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Əlavə etmək üçün mövcud</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Hamısı</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Cari profil üçün aktiv et</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 qayda</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Əlavə edildi</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Qaydaları göstər: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Daxili paketlər əlavə edildi.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Paketi ixrac etmək mümkün olmadı.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Paketi ixrac et</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor paketi (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Paket faylı yazıla bilmədi.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Paketi idxal et</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Paket faylı oxuna bilmədi.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Etibarsız paket</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Seçilmiş fayl etibarlı JSON paket məlumatı deyil.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Paketin yoxlanılması uğursuz oldu.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Paket artıq mövcuddur</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Eyni adlı və ya ID-li paket artıq mövcuddur. Bunun əvəzinə yeni paket kimi idxal edilsin?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Yeni kimi idxal et</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Fərdi paketi əvəz et</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Qayda əlavə edildi.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>İcazə siyahısı deaktivdir: qeydlərə məhəl qoyulmur.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>İcazə siyahısı qeydini aktiv et</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>İcazə siyahısı registri</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>İcazə siyahısı açar söz dəyəri</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>İcazə siyahısı regex dəyəri</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>İcazə siyahısı qeydi</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Qeyd (ixtiyari)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>İcazə siyahısı bütöv söz</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>İcazə siyahısı regex registrə məhəl qoyma</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Maskalanmadan saxlanılacaq mətn və ya regex</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>İcazə siyahısı qeydi çox genişdir</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Bu qeyd bir çox məxfi məlumat və ya sorğuların böyük hissələri üçün maskalamanı ləğv edə bilər. Əlavə etmək istədiyinizə əminsinizmi?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Maskalanmış</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>İcazə siyahısı ilə saxlanılmış</translation>
     </message>
   </context>
   <context>

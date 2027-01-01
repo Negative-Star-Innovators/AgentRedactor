@@ -35,6 +35,14 @@
       <translation>Nuk u kontrolluan dot përditësimet. Provoni sërish më vonë.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profilet</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Si të përdorni Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Aktiv</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Joaktiv</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Si të përdorni Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Gabim validimi</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Pragu i besueshmërisë duhet të jetë midis 0,0 dhe 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Model zbulimi i fuqizuar nga AI</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Modelet Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Fjalët kyçe</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Gjuha</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Filloni në Boot</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Përditësime</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Udhëzuesi (Prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proxy</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Rregullat</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Zbulimi me IA</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Testo</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Aktiviteti</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Pragu i besimit:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profilet</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Pritni përgjigje pak më të ngadalta kur aktivizohet. Modeli skanon çdo mesazh lokalisht.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Teksti që përputhet me këto modele do të redaktohet përpara se të dërgohet në API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Mesazhet që përmbajnë këto fjalë do të shënohen për redaktim</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Redaktimet aktuale të zbuluara në seancën aktuale.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>p.sh. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>p.sh. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>p.sh. fjalëkalim</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Ruaj udhëzuesin</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Hidh poshtë</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Rivendos te parazgjedhja</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Përdorni modelin e AI për zbulimin e PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Ndjeshëm ndaj madhësisë së shkronjave</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Fshi të gjitha regjistrat</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Filloni në Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Pragu i besimit</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Model i ri regex</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Fjalë kyçe e re</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Redaktimet e sesioneve</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Fjalëkalimi kryesor</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Aktivizuar</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Model Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Madhësia e shkronjave</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Fjalë kyçe</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Parazgjedhur</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Aktivizo modelin</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Model regex</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Fshije</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Gabim validimi</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Sintaksë regex e pavlefshme.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Aktivizo fjalën kyçe</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Po</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Jo</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Teksti i fjalës kyçe</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Porti duhet të jetë midis 1024 dhe 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL-ja e përcjelljes duhet të fillojë me http:// ose https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Pragu i besueshmërisë duhet të jetë midis 0,0 dhe 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Paralajmërim sigurie</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Po përdorni një URL upstream HTTP (të pakriptuar). Çelësi juaj API do të dërgohet si tekst i thjeshtë nëpër rrjet.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Gabim</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Profili nuk u ruajt dot sepse motori i Agent Redactor nuk po përgjigjet. Mbylleni dhe rihapeni Agent Redactor, pastaj provoni përsëri.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profili %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Gabim</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Porti %1 është tashmë në përdorim</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Ky element ekziston tashmë.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Të largohesh nga redaktori i agjentit? Motori vazhdon të funksionojë në sfond.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Motori e refuzoi ndryshimin.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Rregulla të personalizuara</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(pa emër)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Paketat</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Lista e të lejuarave</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profili: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Detajet e paketës</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Përshkrimi i paketës</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>U ruajt</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Kërko paketa</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Kërko paketa ose rregulla</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Shto rregull</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Fjalë kyçe</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Vlerë e re rregulle</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Emri i rregullës (opsional)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Ndjeshëm ndaj madhësisë së shkronjave</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Fjalë e plotë</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Rregullat e paketës</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Aktivizo listën e të lejuarave</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Shto në listën e të lejuarave</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Vlerë e re e listës së të lejuarave</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Shënim i listës së të lejuarave (opsional)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Lista e të lejuarave e ndjeshme ndaj shkronjave</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Hyrjet e listës së të lejuarave</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>E re</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Paketë e re</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>E integruar</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Shto paketa të integruara</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Importo</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importo...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Eksporto</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Eksporto...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Riemërto</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Dubliko si të personalizuar</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Fshi paketën</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Përshkrimi (opsional)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Aktivizo listën e të lejuarave për këtë profil</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Kryej testin</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Ngjit tekst shembull këtu për të parapamë maskimet dhe përputhjet e listës së të lejuarave...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Teksti hyrës i testit</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Teksti dalës i testit</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Vetëm rregullat</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Vetëm modeli</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Rregullat + Modeli</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Testo rregullat</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Duke testuar profilin: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Aktivizo paketën</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>E personalizuar</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Përdoret nga %1 profile</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Lëviz lart</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Lëviz poshtë</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Aktivizuar (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Paketa të çaktivizuara</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 rregulla</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Shto në paketën: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Aktivizo fjalën kyçe</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Aktivizo modelin</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Emri (opsional)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Emri i rregullës</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Teksti i fjalës kyçe</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Model regex</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Po</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Jo</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Fjalë kyçe fjalë e plotë</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Shpërfill shkronjat e mëdha/vogla</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex shpërfill shkronjat e mëdha/vogla</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Fshije</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Rregull e re shpërfill shkronjat e mëdha/vogla</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Fjalë kyçe e re e ndjeshme ndaj shkronjave</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>p.sh. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>p.sh. fjalëkalim</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Emri i paketës:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Riemërto paketën</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Emri i paketës</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Përshkrimi</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kopje)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Të fshihet paketa?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Të hiqet kjo paketë e integruar nga të gjitha profilet? Mund ta shtoni sërish më vonë me Shto paketa të integruara.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Të fshihet kjo paketë e personalizuar dhe rregullat e saj nga të gjitha profilet?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>E disponueshme për shtim</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Të gjitha</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Aktivizo për profilin aktual</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 rregull(a)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Shtuar</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Shfaq rregullat: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Paketat e integruara u shtuan.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Paketa nuk mundi të eksportohej.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Eksporto paketën</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Paketë Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Skedari i paketës nuk mundi të shkruhej.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Importo paketën</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Skedari i paketës nuk mundi të lexohej.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Paketë e pavlefshme</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Skedari i zgjedhur nuk përmban të dhëna të vlefshme pakete JSON.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Verifikimi i paketës dështoi.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Paketa ekziston tashmë</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Një paketë me të njëjtin emër ose ID ekziston tashmë. Ta importoni si paketë të re në vend të kësaj?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importo si të re</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Zëvendëso paketën e personalizuar</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Rregulla u shtua.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Lista e të lejuarave është fikur: hyrjet shpërfillen.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Aktivizo hyrjen e listës së të lejuarave</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Shkronjat e listës së të lejuarave</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Vlera e fjalës kyçe e listës së të lejuarave</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Vlera regex e listës së të lejuarave</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Shënimi i listës së të lejuarave</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Shënim (opsional)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Fjalë e plotë e listës së të lejuarave</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex i listës së të lejuarave shpërfill shkronjat</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Tekst ose regex për ta mbajtur të pamaskuar</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Hyrja e listës së të lejuarave është shumë e gjerë</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Kjo hyrje mund të pengojë maskimin për shumë sekrete ose pjesë të mëdha të kërkesave. Jeni i sigurt që dëshironi ta shtoni?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Maskuar</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Ruajtur nga lista e të lejuarave</translation>
     </message>
   </context>
   <context>

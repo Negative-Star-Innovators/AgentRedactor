@@ -1,3 +1,4 @@
+#include "rule_core.h"
 #include "pch.h"
 #include "App.h"
 #include "MainWindow.h"
@@ -269,6 +270,12 @@ int __stdcall wWinMain(HINSTANCE, HINSTANCE, PWSTR lpCmdLine, int)
             printf("SETTINGS_MIGRATION_FAIL unknown error\n");
             return 1;
         }
+    }
+
+    if (lpCmdLine && wcsstr(lpCmdLine, L"--selftest-rules") != nullptr) {
+        const bool ok = ::AgentRedactor::RunRuleSelfTest();
+        printf(ok ? "RULE_SELFTEST_OK\n" : "RULE_SELFTEST_FAIL\n");
+        return ok ? 0 : 1;
     }
 
     if (lpCmdLine && wcsstr(lpCmdLine, L"--selftest-locked-settings") != nullptr) {

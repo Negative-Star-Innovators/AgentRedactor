@@ -35,6 +35,14 @@
       <translation>Nem sikerült frissítéseket keresni. Próbálja újra később.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profilok</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Hogyan használja az Agent Redactor-t</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>On</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Le</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Hogyan használja az Agent Redactor-t</translation>
+      <source>Validation Error</source>
+      <translation>Érvényesítési hiba</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>A bizalmi küszöbnek 0,0 és 1,0 között kell lennie.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Mesterséges intelligenciával működő észlelési modell</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex minták</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Kulcsszavak</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Nyelv</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Indítsa el a Boot-on</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Frissítések</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Prompt</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proxy</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Szabályok</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>AI-észlelés</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Teszt</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Tevékenység</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Bizalmi küszöb:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profilok</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Bekapcsolás esetén kissé lassabb válaszokra számítson. A modell minden üzenetet helyben szkennel.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Az ezeknek a mintáknak megfelelő szöveget anonimizáljuk az API-nak való elküldés előtt</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Az ezeket a szavakat tartalmazó üzeneteket anonimizálásra jelöljük</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>A jelenlegi munkamenetben észlelt tényleges anonimizálások.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>pl. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>pl. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>pl. jelszó</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Prompt mentése</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Elvetés</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Alapértelmezés visszaállítása</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Megtakarítás</translation>
+      <translation>Mentés</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Használjon mesterséges intelligencia modellt a személyazonosításra alkalmas adatok észleléséhez</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Kis- és nagybetűérzékeny</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Összes napló törlése</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Indítsa el a Boot-on</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Bizalmi küszöb</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Új regex minta</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Új kulcsszó</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Munkamenet-szerkesztések</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Mester jelszó</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Engedélyezve</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex minta</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Kis- és nagybetű</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Kulcsszó</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Alapértelmezett</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Minta engedélyezése</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex minta</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Töröl</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Érvényesítési hiba</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Érvénytelen regex szintaxis.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Kulcsszó engedélyezése</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Igen</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Nem</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Kulcsszó szövege</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>A portnak 1024 és 65535 között kell lennie.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>A továbbítási URL-nek http:// vagy https://-sal kell kezdődnie.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>A bizalmi küszöbnek 0,0 és 1,0 között kell lennie.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Biztonsági figyelmeztetés</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>HTTP upstream URL-t használ (titkosítatlan). Az API kulcsa egyszerű szövegként kerül elküldésre a hálózaton.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Hiba</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>A profil mentése nem sikerült, mert az Agent Redactor motorja nem válaszol. Zárja be, majd nyissa meg újra az Agent Redactor alkalmazást, és próbálja meg ismét.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Hiba</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>A(z) %1 port már használatban van</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Ilyen bejegyzés már létezik.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Kilép az Agent Redactorból? A motor folyamatosan jár a háttérben.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>A motor elutasította a módosítást.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Egyéni szabályok</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(névtelen)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Csomagok</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Engedélyezési lista</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Csomag részletei</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Csomag leírása</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Mentve</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Csomagok keresése</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Csomagok vagy szabályok keresése</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Szabály hozzáadása</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Kulcsszó</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Új szabályérték</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Szabály neve (nem kötelező)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Kis- és nagybetűérzékeny</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Teljes szó</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Csomagszabályok</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Engedélyezési lista bekapcsolása</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Hozzáadás az engedélyezési listához</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Új engedélyezési lista érték</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Engedélyezési lista megjegyzés (nem kötelező)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Engedélyezési lista kis- és nagybetű-érzékeny</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Engedélyezési lista bejegyzései</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Új</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Új csomag</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Beépített</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Beépített csomagok hozzáadása</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Importálás</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importálás...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Exportálás</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Exportálás...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Átnevezés</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Másolás egyéniként</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Csomag törlése</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Leírás (nem kötelező)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Engedélyezési lista bekapcsolása ehhez a profilhoz</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Teszt futtatása</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Illesszen be ide mintaszöveget a kitakarások és az engedélyezési listás egyezések előnézetéhez...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Teszt bemeneti szöveg</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Teszt kimeneti szöveg</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Csak szabályok</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Csak modell</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Szabályok + Modell</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Szabályok tesztelése</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Profil tesztelése: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Csomag engedélyezése</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Egyéni</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>%1 profil használja</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Mozgatás felfelé</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Mozgatás lefelé</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Engedélyezve (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Letiltott csomagok</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 szabály</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Hozzáadás a csomaghoz: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Kulcsszó engedélyezése</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Minta engedélyezése</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Név (nem kötelező)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Szabály neve</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Kulcsszó szövege</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex minta</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Igen</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Nem</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Kulcsszó teljes szó</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Kis- és nagybetűk figyelmen kívül hagyása</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex kis- és nagybetű figyelmen kívül hagyása</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Töröl</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Új szabály kis- és nagybetű figyelmen kívül hagyása</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Új kulcsszó kis- és nagybetű-érzékeny</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>pl. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>pl. jelszó</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Csomag neve:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Csomag átnevezése</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Csomag neve</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Leírás</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(másolat)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Törli a csomagot?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Eltávolítja ezt a beépített csomagot minden profilból? Később visszaadhatja a Beépített csomagok hozzáadása funkcióval.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Törli ezt az egyéni csomagot és szabályait minden profilból?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Hozzáadható</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Összes</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Engedélyezés a jelenlegi profilhoz</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 szabály</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Hozzáadva</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Szabályok megjelenítése: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Beépített csomagok hozzáadva.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>A csomag exportálása sikertelen.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Csomag exportálása</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor csomag (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>A csomagfájl írása sikertelen.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Csomag importálása</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>A csomagfájl olvasása sikertelen.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Érvénytelen csomag</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>A kijelölt fájl nem érvényes JSON csomagadat.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>A csomag ellenőrzése sikertelen.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>A csomag már létezik</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Már létezik azonos nevű vagy azonosítójú csomag. Inkább új csomagként importálja?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importálás újként</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Egyéni csomag cseréje</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Szabály hozzáadva.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Az engedélyezési lista ki van kapcsolva: a bejegyzések figyelmen kívül maradnak.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Engedélyezési lista bejegyzésének engedélyezése</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Engedélyezési lista kis-/nagybetű</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Engedélyezési lista kulcsszóértéke</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Engedélyezési lista regex értéke</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Engedélyezési lista megjegyzése</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Megjegyzés (nem kötelező)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Engedélyezési lista teljes szó</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Engedélyezési lista regex kis-/nagybetű figyelmen kívül hagyása</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Szöveg vagy regex, amelyet kitakaratlanul kell hagyni</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Az engedélyezési lista bejegyzése nagyon tág</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Ez a bejegyzés számos titok vagy a promptok nagy részeinek kitakarását meggátolhatja. Biztosan hozzáadja?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Kitakart</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Engedélyezési lista által megtartva</translation>
     </message>
   </context>
   <context>

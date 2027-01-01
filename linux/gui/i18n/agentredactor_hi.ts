@@ -35,6 +35,14 @@
       <translation>अपडेट जांचे नहीं जा सके। बाद में पुनः प्रयास करें।</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>प्रोफ़ाइल</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor का उपयोग कैसे करें</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>पर</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>बंद</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor का उपयोग कैसे करें</translation>
+      <source>Validation Error</source>
+      <translation>मान्यता त्रुटि</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>विश्वास सीमा 0.0 और 1.0 के बीच होनी चाहिए।</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI-संचालित पहचान मॉडल</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex पैटर्न</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>कीवर्ड</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>भाषा</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>बूट पर प्रारंभ करें</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>अपडेट</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>प्रॉम्प्ट</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>प्रॉक्सी</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>नियम</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>AI पहचान</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>परीक्षण</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>गतिविधि</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>आत्मविश्वास की सीमा:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>प्रोफ़ाइल</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>सक्षम होने पर प्रतिक्रियाएँ थोड़ी धीमी हो सकती हैं। मॉडल प्रत्येक संदेश को स्थानीय रूप से स्कैन करता है।</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>इन पैटर्न से मेल खाने वाला टेक्स्ट API पर भेजने से पहले रिडैक्ट किया जाएगा</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>इन शब्दों को शामिल करने वाले संदेशों को रिडैक्शन के लिए चिह्नित किया जाएगा</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>वर्तमान सत्र में पाए गए वास्तविक रिडैक्शन।</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>उदा. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>उदा. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>उदा. password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>प्रॉम्प्ट सहेजें</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>छोड़ें</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>डिफ़ॉल्ट पर रीसेट करें</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>बचाना</translation>
+      <translation>सहेजें</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>पीआईआई का पता लगाने के लिए एआई मॉडल का उपयोग करें</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>केस संवेदनशील</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>सभी लॉग हटाएँ</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>बूट पर प्रारंभ करें</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>आत्मविश्वास की सीमा</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>नया रेगेक्स पैटर्न</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>नया कीवर्ड</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>सत्र कटौती</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>मास्टर पासवर्ड</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>सक्षम</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex पैटर्न</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>केस</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>कीवर्ड</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>डिफ़ॉल्ट</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>पैटर्न सक्षम करें</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>रेगेक्स पैटर्न</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>मिटाना</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>मान्यता त्रुटि</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>अमान्य regex सिंटैक्स।</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>कीवर्ड सक्षम करें</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>हाँ</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>नहीं</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>कीवर्ड टेक्स्ट</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>पोर्ट 1024 और 65535 के बीच होना चाहिए।</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Forward To URL को http:// या https:// से शुरू होना चाहिए।</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>विश्वास सीमा 0.0 और 1.0 के बीच होनी चाहिए।</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>सुरक्षा चेतावनी</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>आप एक HTTP (अएन्क्रिप्टेड) अपस्ट्रीम URL का उपयोग कर रहे हैं। आपकी API कुंजी नेटवर्क पर प्लेनटेक्स्ट में भेजी जाएगी।</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>त्रुटि</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>प्रोफ़ाइल सहेजी नहीं जा सकी क्योंकि Agent Redactor इंजन जवाब नहीं दे रहा है। Agent Redactor को बंद करके फिर से खोलें, और फिर से प्रयास करें।</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>प्रोफ़ाइल %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>त्रुटि</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>पोर्ट %1 पहले से ही उपयोग में है</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>यह प्रविष्टि पहले से मौजूद है।</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>एजेंट रेडैक्टर छोड़ें? इंजन पृष्ठभूमि में चलता रहता है.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>इंजन ने परिवर्तन को अस्वीकार कर दिया।</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>कस्टम नियम</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(नामहीन)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>पैकेज</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>अनुमति सूची</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>प्रोफ़ाइल: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>पैकेज विवरण</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>पैकेज विवरण</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>सहेजा गया</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>पैकेज खोजें</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>पैकेज या नियम खोजें</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>नियम जोड़ें</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>कीवर्ड</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>नया नियम मान</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>नियम का नाम (वैकल्पिक)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>केस संवेदनशील</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>पूरा शब्द</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>पैकेज नियम</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>अनुमति सूची सक्षम करें</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>अनुमति सूची में जोड़ें</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>नया अनुमति सूची मान</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>अनुमति सूची नोट (वैकल्पिक)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>अनुमति सूची अक्षर-आकार संवेदनशील</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>अनुमति सूची प्रविष्टियाँ</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>नया</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>नया पैकेज</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>अंतर्निहित</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>अंतर्निहित पैकेज जोड़ें</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>आयात</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>आयात करें...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>निर्यात</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>निर्यात करें...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>नाम बदलें</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>कस्टम के रूप में डुप्लिकेट करें</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>पैकेज हटाएं</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>विवरण (वैकल्पिक)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>इस प्रोफ़ाइल के लिए अनुमति सूची सक्षम करें</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>परीक्षण चलाएं</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>छिपाव और अनुमति सूची मिलानों का पूर्वावलोकन देखने के लिए यहाँ नमूना टेक्स्ट पेस्ट करें...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>परीक्षण इनपुट टेक्स्ट</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>परीक्षण आउटपुट टेक्स्ट</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>केवल नियम</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>केवल मॉडल</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>नियम + मॉडल</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>नियमों का परीक्षण करें</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>प्रोफ़ाइल का परीक्षण: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>पैकेज सक्षम करें</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>कस्टम</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>%1 प्रोफ़ाइल द्वारा उपयोग किया गया</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>ऊपर ले जाएं</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>नीचे ले जाएं</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>सक्षम (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>अक्षम पैकेज</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 नियम</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>पैकेज में जोड़ें: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>कीवर्ड सक्षम करें</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>पैटर्न सक्षम करें</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>नाम (वैकल्पिक)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>नियम का नाम</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>कीवर्ड टेक्स्ट</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>रेगेक्स पैटर्न</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>हाँ</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>नहीं</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>कीवर्ड पूरा शब्द</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>अक्षर-आकार अनदेखा करें</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex अक्षर-आकार अनदेखा करें</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>मिटाना</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>नया नियम अक्षर-आकार अनदेखा करें</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>नया कीवर्ड अक्षर-आकार संवेदनशील</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>उदा. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>उदा. password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>पैकेज का नाम:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>पैकेज का नाम बदलें</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>पैकेज का नाम</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>विवरण</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(प्रति)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>पैकेज हटाएं?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>सभी प्रोफ़ाइलों से यह अंतर्निहित पैकेज हटाएं? आप इसे बाद में अंतर्निहित पैकेज जोड़ें से वापस जोड़ सकते हैं।</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>सभी प्रोफ़ाइलों से यह कस्टम पैकेज और इसके नियम हटाएं?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>जोड़ने के लिए उपलब्ध</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>सभी</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>वर्तमान प्रोफ़ाइल के लिए सक्षम करें</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 नियम</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>जोड़ा गया</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>नियम दिखाएं: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>अंतर्निहित पैकेज जोड़े गए।</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>पैकेज निर्यात नहीं किया जा सका।</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>पैकेज निर्यात करें</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor पैकेज (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>पैकेज फ़ाइल लिखी नहीं जा सकी।</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>पैकेज आयात करें</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>पैकेज फ़ाइल पढ़ी नहीं जा सकी।</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>अमान्य पैकेज</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>चयनित फ़ाइल मान्य JSON पैकेज डेटा नहीं है।</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>पैकेज सत्यापन विफल रहा।</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>पैकेज पहले से मौजूद है</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>इसी नाम या ID का एक पैकेज पहले से मौजूद है। क्या इसे नए पैकेज के रूप में आयात करें?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>नए के रूप में आयात करें</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>कस्टम पैकेज बदलें</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>नियम जोड़ा गया।</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>अनुमति सूची बंद है: प्रविष्टियाँ अनदेखी की जाती हैं।</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>अनुमति सूची प्रविष्टि सक्षम करें</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>अनुमति सूची अक्षर-आकार</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>अनुमति सूची कीवर्ड मान</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>अनुमति सूची regex मान</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>अनुमति सूची नोट</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>नोट (वैकल्पिक)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>अनुमति सूची पूरा शब्द</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>अनुमति सूची regex अक्षर-आकार अनदेखा करें</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>बिना छिपाए रखने के लिए टेक्स्ट या regex</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>अनुमति सूची प्रविष्टि बहुत व्यापक है</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>यह प्रविष्टि कई गोपनीय जानकारी या प्रॉम्प्ट के बड़े हिस्सों को छिपाने से रोक सकती है। क्या आप वाकई इसे जोड़ना चाहते हैं?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>छिपाया गया</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>अनुमति सूची द्वारा रखा गया</translation>
     </message>
   </context>
   <context>

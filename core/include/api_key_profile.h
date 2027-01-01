@@ -3,7 +3,9 @@
 #include <string>
 #include <vector>
 #include <atomic>
+#include <map>
 #include <nlohmann/json.hpp>
+#include "rule_core.h"
 
 using json = nlohmann::json;
 
@@ -28,11 +30,14 @@ struct KeywordEntry {
     std::wstring text;
     bool caseSensitive = true;
     bool enabled = true;
+    bool wholeWord = false;
 };
 
 struct RegexEntry {
     std::wstring pattern;
     bool enabled = true;
+    int group = 0;
+    std::wstring validator;
 };
 
 struct ApiKeyProfile {
@@ -69,6 +74,17 @@ struct ApiKeyProfile {
     bool apiKeyUnavailable = false;
     bool keywordsUnavailable = false;
     bool regexPatternsUnavailable = false;
+    bool allowlistUnavailable = false;
+
+    std::vector<std::wstring> enabledPackageIds;
+    std::map<std::wstring, bool> ruleOverrides;
+    std::vector<AllowEntry> allowlist;
+    bool allowlistEnabled = true;
+    bool rulePackagesMigrated = false;
+
+    // Transient effective rule set populated by SettingsManager for the proxy data plane.
+    std::vector<PackRule> resolvedRules;
+    bool resolvedRulesSet = false;
 
     ApiKeyProfile();
     explicit ApiKeyProfile(const std::wstring& aliasName);

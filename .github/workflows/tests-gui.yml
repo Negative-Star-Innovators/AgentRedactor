@@ -228,7 +228,7 @@ jobs:
             # skip CI — the author must assign it to a shard.
             $shards = @(
               @('test_gui_support_report.py','test_gui_profiles.py','test_gui_master_password.py','test_gui_cli_live_sync.py','test_gui_counter_persistence.py','test_gui_tray_recovery.py','macos/test_gui_settings.py'),
-              @('test_gui_logging.py','test_gui_port_status.py','test_gui_api_key.py','test_gui_api_key_cli_sync.py','test_gui_statistics.py','macos/test_gui_smoke.py'),
+              @('test_gui_logging.py','test_gui_port_status.py','test_gui_api_key.py','test_gui_api_key_cli_sync.py','test_gui_statistics.py','test_gui_rule_packages_ui.py','macos/test_gui_smoke.py'),
               @('test_gui_pii_controls.py','test_gui_regex_redaction.py','test_gui_keyword_redaction.py','test_gui_clear_buttons.py','test_gui_responses_api.py','macos/test_gui_support_report_macos.py')
             )
             if ($shards.Count -ne $count) { throw "Shard assignment has $($shards.Count) groups but shard-count is $count" }

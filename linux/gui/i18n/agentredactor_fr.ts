@@ -35,6 +35,14 @@
       <translation>Impossible de rechercher des mises à jour. Réessayez plus tard.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profils</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Comment utiliser Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Sur</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Désactivé</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Comment utiliser Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Erreur de validation</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Le seuil de confiance doit être compris entre 0,0 et 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Modèle de détection alimenté par IA</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Modèles regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Mots-clés</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Langue</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Démarrer au démarrage</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Mises à jour</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Prompt</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proxy</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Règles</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Détection IA</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Tester</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Activité</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Seuil de confiance :</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profils</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Attendez-vous à des réponses légèrement plus lentes lorsqu'activé. Le modèle analyse chaque message localement.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Le texte correspondant à ces modèles sera masqué avant d'être envoyé à l'API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Les messages contenant ces mots seront marqués pour masquage</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Masquages réels détectés au cours de la session actuelle.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>p. ex. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>p. ex. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>p. ex. mot de passe</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Enregistrer le prompt</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Ignorer</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Réinitialiser par défaut</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Sauvegarder</translation>
+      <translation>Enregistrer</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Utiliser le modèle d'IA pour la détection des informations personnelles</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Respecter la casse</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Supprimer tous les journaux</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Démarrer au démarrage</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Seuil de confiance</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Nouveau modèle d'expression régulière</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Nouveau mot-clé</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Rédaction de sessions</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Mot de passe principal</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Activé</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Modèle regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Casse</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Mot-clé</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Par défaut</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Activer le modèle</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Modèle d'expression régulière</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Supprimer</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Erreur de validation</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Syntaxe regex non valide.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Activer le mot clé</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Oui</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Non</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Texte du mot clé</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Le port doit être compris entre 1024 et 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>L'URL de transmission doit commencer par http:// ou https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Le seuil de confiance doit être compris entre 0,0 et 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Avertissement de sécurité</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Vous utilisez une URL upstream HTTP (non chiffrée). Votre clé API sera envoyée en clair sur le réseau.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Erreur</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Impossible d'enregistrer le profil car le moteur d'Agent Redactor ne répond pas. Fermez et rouvrez Agent Redactor, puis réessayez.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Erreur</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Le port %1 est déjà utilisé</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Cette entrée existe déjà.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Quitter Agent Redactor ? Le moteur continue de tourner en arrière-plan.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Le moteur a rejeté la modification.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Règles personnalisées</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(sans nom)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Paquets</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil : %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Détails du paquet</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Description du paquet</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Enregistré</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Rechercher des paquets</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Rechercher des paquets ou des règles</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Ajouter une règle</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Mot-clé</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Nouvelle valeur de règle</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Nom de la règle (facultatif)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Respecter la casse</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Mot entier</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Règles du paquet</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Activer la liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Ajouter à la liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Nouvelle valeur de liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Note de liste d'autorisation (facultatif)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Liste d'autorisation sensible à la casse</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Entrées de la liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Nouveau</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Nouveau paquet</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Intégré</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Ajouter des paquets intégrés</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Importer</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importer...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Exporter</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Exporter...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Renommer</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Dupliquer en personnalisé</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Supprimer le paquet</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Description (facultatif)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Activer la liste d'autorisation pour ce profil</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Lancer le test</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Collez un exemple de texte ici pour prévisualiser les masquages et les correspondances de la liste d'autorisation...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Texte d'entrée du test</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Texte de sortie du test</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Règles uniquement</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Modèle uniquement</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Règles + Modèle</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Tester les règles</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Test du profil : %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Activer le paquet</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Personnalisé</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Utilisé par %1 profils</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Monter</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Descendre</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Activés (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Paquets désactivés</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 règles</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Ajouter au paquet : %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Activer le mot clé</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Activer le modèle</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nom (facultatif)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Nom de la règle</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Texte du mot clé</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Modèle d'expression régulière</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Oui</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Non</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Mot-clé mot entier</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Ignorer la casse</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex ignorer la casse</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Supprimer</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Nouvelle règle ignorer la casse</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Nouveau mot-clé sensible à la casse</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>p. ex. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>p. ex. mot de passe</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Nom du paquet :</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Renommer le paquet</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Nom du paquet</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Description</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(copie)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Supprimer le paquet ?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Supprimer ce paquet intégré de tous les profils ? Vous pourrez le rajouter plus tard avec Ajouter des paquets intégrés.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Supprimer ce paquet personnalisé et ses règles de tous les profils ?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Disponibles à ajouter</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Tous</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Activer pour le profil actuel</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 règle(s)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Ajouté</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Afficher les règles : %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Paquets intégrés ajoutés.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Impossible d'exporter le paquet.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Exporter le paquet</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Paquet Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Impossible d'écrire le fichier du paquet.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Importer le paquet</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Impossible de lire le fichier du paquet.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Paquet invalide</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Le fichier sélectionné ne contient pas de données de paquet JSON valides.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>La validation du paquet a échoué.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Le paquet existe déjà</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Un paquet portant le même nom ou ID existe déjà. L'importer plutôt comme un nouveau paquet ?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importer comme nouveau</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Remplacer le paquet personnalisé</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Règle ajoutée.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>La liste d'autorisation est désactivée : les entrées sont ignorées.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Activer l'entrée de la liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Casse de la liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Valeur de mot-clé de la liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Valeur regex de la liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Note de la liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Note (facultatif)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Mot entier de la liste d'autorisation</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex de la liste d'autorisation ignorer la casse</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Texte ou regex à conserver non masqué</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>L'entrée de la liste d'autorisation est très large</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Cette entrée pourrait empêcher le masquage de nombreux secrets ou de grandes parties des prompts. Voulez-vous vraiment l'ajouter ?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Masqué</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Conservé par la liste d'autorisation</translation>
     </message>
   </context>
   <context>

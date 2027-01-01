@@ -35,6 +35,14 @@
       <translation>Haikuweza kuangalia sasisho. Jaribu tena baadaye.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Wasifu</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Jinsi ya kutumia Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Washa</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Imezimwa</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Jinsi ya kutumia Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Hitilafu ya Uhalalishaji</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Kizingiti cha ujasiri lazima kiwe kati ya 0.0 na 1.0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Mfano wa Utambuzi unaotumia AI</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Mistarifa ya Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Maneno Muhimu</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Lugha</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Anza kwenye Boot</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Sasisho</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Maelekezo (Prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proksi</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Kanuni</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Ugunduzi wa AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Jaribu</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Shughuli</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Kiwango cha Kujiamini:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Wasifu</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Tarajia majibu kidogo ya polepole wakati ukiwashwa. Mfano unachunguza kila ujumbe kwa ndani.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Maandishi yanayolingana na mistarifa hii yatafutwa kabla ya kutumwa kwenye API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Ujumbe unaao maneno haya utawekwa alama kwa ajili ya kufutwa</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Kufutwa halisi kiliyogunduliwa katika kipindi cha sasa.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>mfano https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>mfano sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>mfano password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Hifadhi maelekezo</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Tupa</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Weka upya kwenye chaguo-msingi</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Tumia muundo wa AI kwa utambuzi wa PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Kutofautisha herufi kubwa/ndogo</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Futa kumbukumbu zote</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Anza kwenye Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Kizingiti cha kujiamini</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Muundo mpya wa regex</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Neno muhimu jipya</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Marekebisho ya kikao</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Nenosiri kuu</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Imewashwa</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Mistarifa ya Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Herufi kubwa/ndogo</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Neno Muhimu</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Chaguo-msingi</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Washa muundo</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Muundo wa regex</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Futa</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Hitilafu ya Uhalalishaji</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Mtiririko wa regex usiosahihi.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Washa nenomsingi</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ndiyo</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Hapana</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Maandishi ya neno kuu</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Bandari lazima iwe kati ya 1024 na 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL ya Sambaza Kwa lazima ianze na http:// au https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Kizingiti cha ujasiri lazima kiwe kati ya 0.0 na 1.0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Onyo la Usalama</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Unatumia URL ya upstream ya HTTP (isiyosimbwa). Ufunguo wako wa API utatumwa kama maandishi ghafi kupitia mtandao.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Hitilafu</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Wasifu haukuweza kuhifadhiwa kwa sababu injini ya Agent Redactor haijibu. Funga kisha ufungue tena Agent Redactor, halafu ujaribu tena.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Wasifu %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Hitilafu</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Bandari %1 tayari inatumika</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Kiingilio hiki tayari kipo.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Je, ungependa kuachana na Kirekebishaji cha Wakala? Injini inaendelea kufanya kazi kwa nyuma.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Injini ilikataa mabadiliko.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Kanuni maalum</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(bila jina)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Vifurushi</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Wasifu: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Maelezo ya kifurushi</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Maelezo ya kifurushi</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Imehifadhiwa</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Tafuta vifurushi</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Tafuta vifurushi au kanuni</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Ongeza kanuni</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Neno Muhimu</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Thamani mpya ya kanuni</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Jina la kanuni (hiari)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Kutofautisha herufi kubwa/ndogo</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Neno zima</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Kanuni za kifurushi</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Washa orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Ongeza kwenye orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Thamani mpya ya orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Dokezo la orodha ya ruhusa (hiari)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Orodha ya ruhusa inazingatia herufi kubwa/ndogo</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Maingizo ya orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Mpya</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Kifurushi kipya</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Iliyojengwa ndani</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Ongeza vifurushi vilivyojengwa ndani</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Leta</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Leta...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Hamisha</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Hamisha...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Badilisha jina</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Rudufu kama maalum</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Futa kifurushi</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Maelezo (hiari)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Washa orodha ya ruhusa kwa wasifu huu</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Endesha jaribio</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Bandika maandishi ya mfano hapa ili kuhakiki ufichaji na ulinganifu wa orodha ya ruhusa...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Maandishi ya kuingiza ya jaribio</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Maandishi ya kutoa ya jaribio</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Kanuni pekee</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Muundo pekee</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Kanuni + Muundo</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Jaribu kanuni</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Inajaribu wasifu: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Washa kifurushi</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Maalum</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Inatumiwa na wasifu %1</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Sogeza juu</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Sogeza chini</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Imewashwa (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Vifurushi vilivyozimwa</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>Kanuni %1</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Ongeza kwenye kifurushi: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Washa nenomsingi</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Washa muundo</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Jina (hiari)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Jina la kanuni</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Maandishi ya neno kuu</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Muundo wa regex</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ndiyo</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Hapana</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Neno kuu neno zima</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Puuza herufi kubwa/ndogo</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex puuza herufi kubwa/ndogo</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Futa</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Kanuni mpya puuza herufi kubwa/ndogo</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Neno kuu jipya zingatia herufi kubwa/ndogo</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>mfano sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>mfano password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Jina la kifurushi:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Badilisha jina la kifurushi</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Jina la kifurushi</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Maelezo</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(nakala)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Futa kifurushi?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Ondoa kifurushi hiki kilichojengwa ndani kutoka kwa wasifu wote? Unaweza kukiongeza tena baadaye kwa Ongeza vifurushi vilivyojengwa ndani.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Futa kifurushi hiki maalum na kanuni zake kutoka kwa wasifu wote?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Vinapatikana kuongeza</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Vyote</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Washa kwa wasifu wa sasa</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>kanuni %1</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Imeongezwa</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Onyesha kanuni: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Vifurushi vilivyojengwa ndani vimeongezwa.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Haikuweza kuhamisha kifurushi.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Hamisha kifurushi</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Kifurushi cha Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Haikuweza kuandika faili ya kifurushi.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Leta kifurushi</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Haikuweza kusoma faili ya kifurushi.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Kifurushi si sahihi</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Faili iliyochaguliwa haina data halali ya kifurushi cha JSON.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Uthibitishaji wa kifurushi umeshindwa.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Kifurushi tayari kipo</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Kifurushi chenye jina au ID sawa tayari kipo. Kilete kama kifurushi kipya badala yake?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Leta kama kipya</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Badilisha kifurushi maalum</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Kanuni imeongezwa.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Orodha ya ruhusa imezimwa: maingizo yanapuuzwa.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Washa ingizo la orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Herufi kubwa/ndogo za orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Thamani ya neno kuu la orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Thamani ya regex ya orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Dokezo la orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Dokezo (hiari)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Neno zima la orodha ya ruhusa</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex ya orodha ya ruhusa puuza herufi</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Maandishi au regex ya kuweka bila kufichwa</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Ingizo la orodha ya ruhusa ni pana sana</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Ingizo hili linaweza kuzuia ufichaji wa siri nyingi au sehemu kubwa za vidokezo. Una uhakika unataka kuliongeza?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Imefichwa</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Imehifadhiwa na orodha ya ruhusa</translation>
     </message>
   </context>
   <context>

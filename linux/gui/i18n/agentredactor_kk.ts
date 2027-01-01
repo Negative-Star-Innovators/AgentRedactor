@@ -35,6 +35,14 @@
       <translation>Жаңартуларды тексеру мүмкін болмады. Кейінірек қайталап көріңіз.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Профильдер</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor қалай пайдалануға болады</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Қосулы</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Өшірулі</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor қалай пайдалануға болады</translation>
+      <source>Validation Error</source>
+      <translation>Тексеру қатесі</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Сенімділік шегі 0,0 және 1,0 арасында болуы керек.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI қуат беретін анықтау үлгісі</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex үлгілері</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Негізгі сөздер</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Тіл</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Жүктеуде бастаңыз</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Жаңартулар</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Промпт</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Прокси</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Ережелер</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>ЖИ анықтауы</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Тексеру</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Белсенділік</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Сенімділік шегі:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Профильдер</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Қосылған кезде сәл баяу жауаптар күтіңіз. Модель әрбір хабарды жергілікті түрде сканерлейді.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Осы үлгілерге сәйкес мәтін API-ге жібермес бұрын өңделеді</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Осы сөздерден тұратын хабарлар редакциялау үшін белгіленеді</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Ағымдағы сеанста нақты түзетулер анықталды.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>мысалы https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>мысалы sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>мысалы құпия сөз</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Промптты сақтау</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Бас тарту</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Әдепкіге қалпына келтіру</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>PII анықтау үшін AI үлгісін пайдаланыңыз</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Регистрге сезімтал</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Барлық журналдарды жойыңыз</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Жүктеуде бастаңыз</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Сенімділік шегі</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Жаңа регекс үлгісі</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Жаңа кілт сөз</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Сеанс редакциялары</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Негізгі құпия сөз</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Қосылған</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex үлгісі</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Іс</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Негізгі сөз</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Әдепкі</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Үлгіні қосу</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex үлгісі</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Жою</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Тексеру қатесі</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Жарамсыз регекс синтаксисі.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Негізгі сөзді қосыңыз</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Иә</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Жоқ</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Негізгі сөз мәтіні</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Порт 1024 пен 65535 арасында болуы керек.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL мекенжайына бағыттау http:// немесе https:// арқылы басталуы керек.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Сенімділік шегі 0,0 және 1,0 арасында болуы керек.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Қауіпсіздік туралы ескерту</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Сіз HTTP (шифрланбаған) жоғары ағын URL мекенжайын пайдаланып жатырсыз. Сіздің API кілтіңіз желі арқылы ашық мәтінде жіберіледі.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Қате</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Agent Redactor қозғалтқышы жауап бермегендіктен профильді сақтау мүмкін болмады. Agent Redactor бағдарламасын жауып, қайта ашыңыз, содан кейін қайталап көріңіз.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Профиль %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Қате</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>%1 порты әлдеқашан қолданыста</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Бұл жазба әлдеқашан бар.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Agent Redactor-дан шығу керек пе? Қозғалтқыш фондық режимде жұмыс істей береді.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Қозғалтқыш өзгерісті қабылдамады.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Арнаулы ережелер</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(аты жоқ)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Пакеттер</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Рұқсат тізімі</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Профиль: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Пакет мәліметтері</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Пакет сипаттамасы</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Сақталды</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Пакеттерді іздеу</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Пакеттерді немесе ережелерді іздеу</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Ереже қосу</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Негізгі сөз</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Жаңа ереже мәні</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Ереже атауы (міндетті емес)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Регистрге сезімтал</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Тұтас сөз</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Пакет ережелері</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Рұқсат тізімін қосу</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Рұқсат тізіміне қосу</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Рұқсат тізімінің жаңа мәні</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Рұқсат тізімі ескертпесі (міндетті емес)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Рұқсат тізімі регистрге сезімтал</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Рұқсат тізімі жазбалары</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Жаңа</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Жаңа пакет</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Кіріктірілген</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Кіріктірілген пакеттерді қосу</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Импорт</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Импорттау...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Экспорт</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Экспорттау...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Атын өзгерту</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Арнаулы ретінде көшіру</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Пакетті жою</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Сипаттама (міндетті емес)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Осы профиль үшін рұқсат тізімін қосу</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Тексеруді іске қосу</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Жасырулар мен рұқсат тізімі сәйкестіктерін алдын ала қарау үшін осында үлгі мәтінді қойыңыз...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Тексеру кіріс мәтіні</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Тексеру шығыс мәтіні</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Тек ережелер</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Тек үлгі</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Ережелер + Үлгі</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Ережелерді тексеру</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Профильді тексеру: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Пакетті қосу</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Арнаулы</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>%1 профиль пайдаланады</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Жоғары жылжыту</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Төмен жылжыту</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Қосылған (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Өшірілген пакеттер</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 ереже</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Пакетке қосу: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Негізгі сөзді қосыңыз</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Үлгіні қосу</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Атауы (міндетті емес)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Ереже атауы</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Негізгі сөз мәтіні</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex үлгісі</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Иә</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Жоқ</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Кілтсөз тұтас сөз</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Регистрді елемеу</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex регистрді елемеу</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Жою</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Жаңа ереже регистрді елемеу</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Жаңа кілтсөз регистрге сезімтал</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>мысалы sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>мысалы құпия сөз</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Пакет атауы:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Пакет атын өзгерту</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Пакет атауы</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Сипаттама</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(көшірме)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Пакетті жою керек пе?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Бұл кіріктірілген пакетті барлық профильдерден жою керек пе? Кейінірек оны Кіріктірілген пакеттерді қосу арқылы қайта қосуға болады.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Бұл арнаулы пакетті және оның ережелерін барлық профильдерден жою керек пе?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Қосуға қолжетімді</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Барлығы</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Ағымдағы профиль үшін қосу</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 ереже</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Қосылған</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Ережелерді көрсету: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Кіріктірілген пакеттер қосылды.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Пакетті экспорттау мүмкін болмады.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Пакетті экспорттау</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor пакеті (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Пакет файлына жазу мүмкін болмады.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Пакетті импорттау</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Пакет файлын оқу мүмкін болмады.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Жарамсыз пакет</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Таңдалған файл жарамды JSON пакет деректері емес.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Пакетті тексеру сәтсіз аяқталды.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Пакет әлдеқашан бар</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Осындай атауы немесе ID-і бар пакет бұрыннан бар. Оның орнына жаңа пакет ретінде импорттау керек пе?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Жаңа ретінде импорттау</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Арнаулы пакетті ауыстыру</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Ереже қосылды.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Рұқсат тізімі өшірулі: жазбалар еленбейді.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Рұқсат тізімі жазбасын қосу</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Рұқсат тізімі регистрі</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Рұқсат тізімі кілтсөз мәні</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Рұқсат тізімі regex мәні</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Рұқсат тізімі ескертпесі</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Ескертпе (міндетті емес)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Рұқсат тізімі тұтас сөз</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Рұқсат тізімі regex регистрді елемеу</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Жасырылмай сақталатын мәтін немесе regex</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Рұқсат тізімі жазбасы тым кең</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Бұл жазба көптеген құпия деректерді немесе сұраулардың үлкен бөліктерін жасыруды тоқтатуы мүмкін. Оны қосқыңыз келетініне сенімдісіз бе?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Жасырылған</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Рұқсат тізімімен сақталған</translation>
     </message>
   </context>
   <context>

@@ -761,4 +761,280 @@ Canal: {5} | Pachet: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Textul promptului nu poate fi gol. Folosiți „Resetează la implicit” pentru a restaura promptul implicit.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Nu s-a putut salva promptul. Motorul nu a acceptat actualizarea.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profilul nu a putut fi salvat deoarece motorul Agent Redactor nu răspunde. Închideți și redeschideți Agent Redactor, apoi încercați din nou.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proxy</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Reguli</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>Detecție AI</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Activitate</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Setările se aplică profilului: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Integrat</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Personalizat</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Utilizat de {0} profiluri</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} reguli</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Regulă eliminată</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Pachete</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Listă de permisiuni</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Activate ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Pachete dezactivate ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Pachet nou</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Importă...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Exportă...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Caută pachete sau reguli</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Adaugă la pachet: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Model / cuvânt cheie</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Opțiuni</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Nume (opțional)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(fără nume)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Cuvânt cheie</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Cuvânt întreg</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Ignoră majusculele/minusculele</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Sensibil la majuscule/minuscule</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Mută în sus</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Mută în jos</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Redenumește</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Șterge pachetul</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Duplică drept pachet personalizat</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Ștergi pachetul de reguli?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Aceasta șterge pachetul și regulile sale pentru toate profilurile care îl utilizează. Acțiunea nu poate fi anulată.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Pachet nou de reguli</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Redenumește pachetul</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Numele pachetului</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Descriere (opțional)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Această regulă este setată individual pentru acest profil.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Importă pachet de reguli</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Imporți pachetul „{0}” ({1} reguli)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Activează pentru profilul: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Importă ca o copie nouă</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Înlocuiește pachetul personalizat existent ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Un pachet integrat nu poate fi înlocuit prin import. Poate fi importat ca o copie personalizată editabilă.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Pachetul nu a putut fi importat</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Fișier de pachet nevalid</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Pachet exportat în {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Valorile din lista de permisiuni nu sunt niciodată mascate, chiar și atunci când o regulă sau modelul AI le detectează. Lista de permisiuni este per profil.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Dacă o valoare permisă face parte dintr-o potrivire mai mare (de exemplu, o adresă de e-mail), întreaga potrivire mai mare este păstrată.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Activează lista de permisiuni pentru acest profil</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Lista de permisiuni este dezactivată momentan pentru acest profil.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Text sau regex de păstrat nemascat</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Notă (opțional)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Intrare prea largă în lista de permisiuni</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Această intrare este foarte scurtă sau se potrivește cu șiruri scurte comune și ar putea împiedica mascarea multor date. Adaugi oricum?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Testează regulile</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Lipește text exemplu pentru a testa regulile și lista de permisiuni (nimic nu este trimis prin rețea)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Include detecțiile modelului AI</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Rulează testul</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Previzualizare mascată</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Mascat</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Păstrat prin lista de permisiuni</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Renunță</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Modificări nesalvate</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Ai modificări nesalvate în setările de proxy sau prompt. Le salvezi înainte de a schimba profilul?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Adaugă pachete integrate</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Adaugă regulă</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Reguli personalizate</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Disponibile pentru adăugare</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Toate</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Adăugat</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Toate pachetele integrate sunt deja adăugate.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Activează pentru profilul: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Pachetele integrate au fost adăugate.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Aceasta elimină pachetul integrat din toate profilurile. Îl poți adăuga înapoi oricând cu Adaugă pachete integrate.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Nou</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Importă</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Exportă</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testează</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Doar reguli</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Doar model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Reguli + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Salvat</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (copie)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Activat pentru acest profil</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Intrări în lista de permisiuni</value>
+  </data>
 </root>

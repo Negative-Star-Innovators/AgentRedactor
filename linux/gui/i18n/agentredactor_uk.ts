@@ -35,6 +35,14 @@
       <translation>Не вдалося перевірити оновлення. Спробуйте пізніше.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Профілі</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Як використовувати Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Увімкнено</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Вимкнено</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Як використовувати Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Помилка перевірки</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Поріг впевненості має бути в діапазоні від 0,0 до 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Модель виявлення на основі ШІ</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Шаблони регулярних виразів</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Ключові слова</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Мова</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Почніть із завантаження</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Оновлення</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Промпт</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Проксі</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Правила</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>ШІ-виявлення</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Тест</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Активність</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Поріг впевненості:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Профілі</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Очікуйте дещо повільніших відповідей увімкненого режиму. Модель сканує кожне повідомлення локально.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Текст, що відповідає цим шаблонам, буде відредаговано перед відправкою до API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Повідомлення, що містять ці слова, будуть позначені для редагування</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Фактичні редагування, виявлені в поточному сеансі.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>напр. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>напр. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>напр. пароль</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Зберегти промпт</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Відхилити</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Скинути до стандартного</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>зберегти</translation>
+      <translation>Зберегти</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Використовуйте модель ШІ для виявлення ідентифікаційної інформації</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Враховувати регістр</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Видалити всі журнали</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Почніть із завантаження</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Поріг довіри</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Новий шаблон регулярного виразу</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Нове ключове слово</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Редакції сесії</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Головний пароль</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Увімкнено</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Шаблон регулярного виразу</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Регістр</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Ключове слово</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>За замовчуванням</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Увімкнути шаблон</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Шаблон регулярного виразу</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Видалити</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Помилка перевірки</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Неправильний синтаксис регулярного виразу.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Увімкнути ключове слово</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Так</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Ні</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Текст ключового слова</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Порт має бути в діапазоні від 1024 до 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL для пересилання має починатися з http:// або https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Поріг впевненості має бути в діапазоні від 0,0 до 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Попередження безпеки</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Ви використовуєте HTTP URL вищого рівня (незашифрований). Ваш ключ API буде надіслано відкритим текстом через мережу.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Помилка</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Не вдалося зберегти профіль, оскільки рушій Agent Redactor не відповідає. Закрийте та знову відкрийте Agent Redactor, а потім повторіть спробу.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Профіль %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Помилка</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Порт %1 уже використовується</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Цей елемент вже існує.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Вийти з Agent Redactor? Двигун продовжує працювати у фоновому режимі.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Рушій відхилив зміну.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Користувацькі правила</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(без назви)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Пакети</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Список дозволених</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Профіль: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Відомості про пакет</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Опис пакета</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Збережено</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Пошук пакетів</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Пошук пакетів або правил</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Додати правило</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Ключове слово</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Нове значення правила</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Назва правила (необов'язково)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Враховувати регістр</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Ціле слово</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Правила пакета</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Увімкнути список дозволених</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Додати до списку дозволених</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Нове значення списку дозволених</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Примітка списку дозволених (необов'язково)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Список дозволених з урахуванням регістру</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Записи списку дозволених</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Новий</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Новий пакет</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Вбудований</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Додати вбудовані пакети</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Імпорт</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Імпортувати...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Експорт</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Експортувати...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Перейменувати</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Дублювати як користувацький</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Видалити пакет</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Опис (необов'язково)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Увімкнути список дозволених для цього профілю</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Запустити тест</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Вставте сюди зразок тексту для попереднього перегляду маскування та збігів зі списку дозволених...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Вхідний текст тесту</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Вихідний текст тесту</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Лише правила</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Лише модель</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Правила + Модель</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Тестувати правила</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Тестування профілю: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Увімкнути пакет</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Користувацький</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Використовується у %1 профілях</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Перемістити вгору</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Перемістити вниз</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Увімкнено (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Вимкнені пакети</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 правил</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Додати до пакета: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Увімкнути ключове слово</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Увімкнути шаблон</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Назва (необов'язково)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Назва правила</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Текст ключового слова</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Шаблон регулярного виразу</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Так</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Ні</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Ключове слово ціле слово</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Ігнорувати регістр</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex ігнорувати регістр</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Видалити</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Нове правило ігнорувати регістр</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Нове ключове слово з урахуванням регістру</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>напр. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>напр. пароль</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Назва пакета:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Перейменувати пакет</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Назва пакета</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Опис</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(копія)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Видалити пакет?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Вилучити цей вбудований пакет з усіх профілів? Ви зможете додати його пізніше за допомогою Додати вбудовані пакети.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Видалити цей користувацький пакет і його правила з усіх профілів?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Доступні для додавання</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Усі</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Увімкнути для поточного профілю</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 правил(о/а)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Додано</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Показати правила: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Вбудовані пакети додано.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Не вдалося експортувати пакет.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Експортувати пакет</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Пакет Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Не вдалося записати файл пакета.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Імпортувати пакет</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Не вдалося прочитати файл пакета.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Недійсний пакет</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Вибраний файл не містить дійсних даних пакета JSON.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Помилка перевірки пакета.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Пакет уже існує</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Пакет із такою самою назвою або ID уже існує. Імпортувати замість цього як новий пакет?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Імпортувати як новий</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Замінити користувацький пакет</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Правило додано.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Список дозволених вимкнено: записи ігноруються.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Увімкнути запис списку дозволених</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Регістр списку дозволених</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Значення ключового слова списку дозволених</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Значення regex списку дозволених</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Примітка списку дозволених</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Примітка (необов'язково)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Ціле слово списку дозволених</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex списку дозволених ігнорувати регістр</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Текст або regex, який не потрібно маскувати</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Запис у списку дозволених надто широкий</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Цей запис може придушити маскування багатьох секретів або великих частин запитів. Ви впевнені, що хочете його додати?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Замасковано</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Збережено списком дозволених</translation>
     </message>
   </context>
   <context>

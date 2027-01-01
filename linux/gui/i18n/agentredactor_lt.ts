@@ -35,6 +35,14 @@
       <translation>Nepavyko patikrinti naujinimų. Bandykite dar kartą vėliau.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profiliai</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kaip naudotis Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Įjungta</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Išjungta</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kaip naudotis Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Patvirtinimo klaida</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Pasitikėjimo riba turi būti nuo 0,0 iki 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>DI varomas aptikimo modelis</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex šablonai</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Raktiniai žodžiai</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Kalba</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Pradėkite nuo įkrovos</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Naujinimai</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Raginimas</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Įgaliotasis serveris</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Taisyklės</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>DI aptikimas</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Testuoti</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Veikla</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Pasitikėjimo slenkstis:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profiliai</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Įjungus tikėkitės šiek tiek lėtesnių atsakymų. Modelis skenuoja kiekvieną žinutę lokaliai.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Tekstas, atitinkantis šiuos šablonus, bus redaguojamas prieš siunčiant į API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Žinutės, kuriose yra šie žodžiai, bus pažymėtos redagavimui</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Faktiniai redagavimai, aptikti dabartinėje sesijoje.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>pvz. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>pvz. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>pvz. slaptažodis</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Įrašyti raginimą</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Atmesti</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Atkurti numatytąjį</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Naudokite AI modelį AII aptikimui</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Skirti didžiąsias ir mažąsias raides</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Ištrinti visus žurnalus</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Pradėkite nuo įkrovos</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Pasitikėjimo slenkstis</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Naujas reguliaraus reiškinio modelis</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Naujas raktinis žodis</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Sesijos redagavimai</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Pagrindinis slaptažodis</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Įjungta</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex šablonas</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Didžiosios/mažosios raidės</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Raktinis žodis</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Numatytasis</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Įgalinti šabloną</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex modelis</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Ištrinti</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Patvirtinimo klaida</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Neteisinga regex sintaksė.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Įgalinti raktinį žodį</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Taip</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Ne</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Raktinio žodžio tekstas</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Prievadas turi būti nuo 1024 iki 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Persiuntimo URL turi prasidėti http:// arba https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Pasitikėjimo riba turi būti nuo 0,0 iki 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Saugos įspėjimas</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Naudojate HTTP upstream URL (nešifruotą). Jūsų API raktas bus išsiųstas atviru tekstu per tinklą.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Klaida</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Nepavyko įrašyti profilio, nes „Agent Redactor“ variklis neatsako. Uždarykite ir vėl atidarykite „Agent Redactor“, tada bandykite dar kartą.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profilis %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Klaida</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Prievadas %1 jau naudojamas</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Toks įrašas jau yra.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Išeiti iš „Agent Redactor“? Variklis toliau dirba fone.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Variklis atmetė pakeitimą.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Pasirinktinės taisyklės</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(be pavadinimo)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Paketai</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Leidžiamų sąrašas</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profilis: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Paketo informacija</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paketo aprašas</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Išsaugota</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Ieškoti paketų</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Ieškoti paketų arba taisyklių</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Pridėti taisyklę</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Raktinis žodis</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Naujos taisyklės reikšmė</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Taisyklės pavadinimas (nebūtina)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Skirti didžiąsias ir mažąsias raides</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Visas žodis</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paketo taisyklės</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Įjungti leidžiamų sąrašą</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Pridėti į leidžiamų sąrašą</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Nauja leidžiamų sąrašo reikšmė</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Leidžiamų sąrašo pastaba (nebūtina)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Leidžiamų sąrašas skiria raidžių registrą</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Leidžiamų sąrašo įrašai</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Naujas</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Naujas paketas</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Integruota</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Pridėti integruotus paketus</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Importuoti</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importuoti...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Eksportuoti</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Eksportuoti...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Pervadinti</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Dubliuoti kaip pasirinktinį</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Ištrinti paketą</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Aprašas (nebūtina)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Įjungti leidžiamų sąrašą šiam profiliui</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Vykdyti testą</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Įklijuokite čia pavyzdinį tekstą, kad peržiūrėtumėte slėpimus ir leidžiamų sąrašo atitikmenis...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testo įvesties tekstas</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testo išvesties tekstas</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Tik taisyklės</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Tik modelis</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Taisyklės + Modelis</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Testuoti taisykles</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Testuojamas profilis: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Įjungti paketą</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Pasirinktinė</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Naudoja %1 profiliai</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Perkelti aukštyn</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Perkelti žemyn</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Įjungta (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Išjungti paketai</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 taisyklės</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Pridėti į paketą: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Įgalinti raktinį žodį</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Įgalinti šabloną</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Pavadinimas (nebūtina)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Taisyklės pavadinimas</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Raktinio žodžio tekstas</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex modelis</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Taip</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Ne</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Raktažodis visas žodis</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Nepaisyti raidžių registro</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex nepaisyti registro</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Ištrinti</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Nauja taisyklė nepaisyti registro</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Naujas raktažodis skirti registrą</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>pvz. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>pvz. slaptažodis</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Paketo pavadinimas:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Pervadinti paketą</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Paketo pavadinimas</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Aprašas</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kopija)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Ištrinti paketą?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Pašalinti šį integruotą paketą iš visų profilių? Vėliau galėsite jį vėl pridėti naudodami Pridėti integruotus paketus.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Ištrinti šį pasirinktinį paketą ir jo taisykles iš visų profilių?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Galima pridėti</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Visi</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Įjungti dabartiniam profiliui</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 taisyklė(-s)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Pridėta</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Rodyti taisykles: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Integruoti paketai pridėti.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Nepavyko eksportuoti paketo.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Eksportuoti paketą</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor paketas (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Nepavyko įrašyti paketo failo.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Importuoti paketą</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Nepavyko perskaityti paketo failo.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Netinkamas paketas</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Pasirinktas failas nėra tinkami JSON paketo duomenys.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Paketo patvirtinimas nepavyko.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Paketas jau yra</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Paketas tokiu pačiu pavadinimu arba ID jau yra. Importuoti vietoj to kaip naują paketą?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importuoti kaip naują</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Pakeisti pasirinktinį paketą</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Taisyklė pridėta.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Leidžiamų sąrašas išjungtas: įrašų nepaisoma.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Įjungti leidžiamų sąrašo įrašą</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Leidžiamų sąrašo registras</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Leidžiamų sąrašo raktažodžio reikšmė</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Leidžiamų sąrašo regex reikšmė</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Leidžiamų sąrašo pastaba</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Pastaba (nebūtina)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Leidžiamų sąrašo visas žodis</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Leidžiamų sąrašo regex nepaisyti registro</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Tekstas arba regex, kurį palikti nepaslėptą</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Leidžiamų sąrašo įrašas labai platus</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Šis įrašas gali nuslopinti daugelio paslapčių ar didelių užklausų dalių slėpimą. Ar tikrai norite jį pridėti?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Paslėpta</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Palikta pagal leidžiamų sąrašą</translation>
     </message>
   </context>
   <context>

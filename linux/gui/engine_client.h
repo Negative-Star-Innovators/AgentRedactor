@@ -51,6 +51,11 @@ public:
         return client_.Delete(L"/profiles/" + profileId);
     }
 
+    bool GetJson(const std::wstring& path, json& out) { return client_.Get(path, out); }
+    bool PostJson(const std::wstring& path, const json& body, json& out) { return client_.Post(path, body, &out); }
+    bool PutJson(const std::wstring& path, const json& body, json& out) { return client_.Put(path, body, &out); }
+    bool DeleteJson(const std::wstring& path, json& out) { return client_.Delete(path, &out); }
+
     bool PutSetting(const std::wstring& key, const json& value) {
         return client_.Put(L"/settings/" + key, json{{"value", value}}, nullptr);
     }

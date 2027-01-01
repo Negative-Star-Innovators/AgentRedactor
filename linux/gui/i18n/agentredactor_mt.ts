@@ -35,6 +35,14 @@
       <translation>Ma setax jiġi ċċekkjat għal aġġornamenti. Erġa' pprova aktar tard.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profili</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kif tuża Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Fuq</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Mitfi</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kif tuża Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Żball ta' Validazzjoni</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Il-limitu tal-konfidenza irid ikun bejn 0.0 u 1.0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Mudell ta' Dettazzjoni bil-AI</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Mudelli Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Kelmiet Muftieħa</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Lingwa</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Ibda fuq Boot</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Aġġornamenti</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Prompt</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proxy</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Regoli</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Sejbien tal-IA</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Ittestja</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Attività</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Limitu ta' kunfidenza:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profili</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Stenna risposti ftit aktar bil-mod meta attivat. Il-mudell jiskanna kull messaġġ lokalment.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>It-test li jaqbel ma' dawn il-mudelli jiġi redatt qabel ma jintbagħat lill-API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Messaġġi li fihom din il-kliem jiġu mmarkati għar-redazzjoni</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Redazzjonijiet reali detettati fis-sessjoni attwali.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>eż. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>eż. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>eż. password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Issejvja l-prompt</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Armi</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Irrisettja għad-default</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Ħlief</translation>
+      <translation>Issejvja</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Uża mudell AI għall-iskoperta tal-PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Sensittiv għall-każ</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Ħassar il-logs kollha</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Ibda fuq Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Limitu ta' kunfidenza</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Mudell regex ġdid</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Keyword ġdida</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Redazzjonijiet tas-sessjoni</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Password prinċipali</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Attivat</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Mudell Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Każ</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Kelma Muftieħa</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Default</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Ippermetti l-mudell</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Mudell Regex</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Ħassar</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Żball ta' Validazzjoni</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Sintassi regex invalida.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Ippermetti keyword</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Iva</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Le</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Test tal-kelma prinċipali</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Il-port irid ikun bejn 1024 u 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>L-URL Forward To irid jibda b'http:// jew https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Il-limitu tal-konfidenza irid ikun bejn 0.0 u 1.0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Twissija ta' Sigurtà</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Qed tuża URL upstream HTTP (mhux inkriptat). Iċ-ċavetta API tiegħek se tintbagħat bħala test plain fuq in-netwerk.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Żball</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Il-profil ma setax jiġi ssejvjat għax il-magna ta' Agent Redactor mhix qed tirrispondi. Agħlaq u erġa' iftaħ Agent Redactor, imbagħad erġa' pprova.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Żball</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Il-port %1 diġà qed jintuża</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Dan l-element diġà jeżisti.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Nieqaf aġent Redactor? Il-magna tibqa' taħdem fl-isfond.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Il-magna rrifjutat il-bidla.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Regoli personalizzati</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(bla isem)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Pakketti</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Dettalji tal-pakkett</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Deskrizzjoni tal-pakkett</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Issejvjat</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Fittex pakketti</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Fittex pakketti jew regoli</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Żid regola</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Kelma Muftieħa</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Valur ġdid tar-regola</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Isem ir-regola (fakultattiv)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Sensittiv għall-każ</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Kelma sħiħa</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Regoli tal-pakkett</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Attiva l-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Żid mal-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Valur ġdid tal-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Nota tal-lista ta' permessi (fakultattiva)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Lista ta' permessi sensittiva għall-ittri kbar/żgħar</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Entrati tal-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Ġdid</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Pakkett ġdid</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Integrat</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Żid pakketti integrati</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Importa</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importa...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Esporta</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Esporta...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Semmi mill-ġdid</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Idduplika bħala personalizzat</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Ħassar il-pakkett</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Deskrizzjoni (fakultattiva)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Attiva l-lista ta' permessi għal dan il-profil</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Mexxi t-test</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Waħħal test ta' eżempju hawn biex tara previżjoni tal-ħabi u t-tqabbil tal-lista ta' permessi...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Test tad-dħul għat-test</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Test tal-ħruġ għat-test</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Regoli biss</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Mudell biss</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Regoli + Mudell</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Ittestja r-regoli</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Qed jittestja l-profil: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Attiva l-pakkett</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Personalizzat</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Użat minn %1 profili</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Mexxi 'l fuq</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Mexxi 'l isfel</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Attivati (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Pakketti diżattivati</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 regoli</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Żid mal-pakkett: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Ippermetti keyword</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Ippermetti l-mudell</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Isem (fakultattiv)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Isem ir-regola</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Test tal-kelma prinċipali</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Mudell Regex</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Iva</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Le</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Kelma ewlenija kelma sħiħa</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Injora l-ittri kbar/żgħar</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex injora l-ittri kbar/żgħar</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Ħassar</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Regola ġdida injora l-ittri kbar/żgħar</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Kelma ewlenija ġdida sensittiva għall-ittri kbar/żgħar</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>eż. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>eż. password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Isem il-pakkett:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Semmi l-pakkett mill-ġdid</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Isem il-pakkett</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Deskrizzjoni</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kopja)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Tħassar il-pakkett?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Tneħħi dan il-pakkett integrat mill-profili kollha? Tista' terġa' żżidu aktar tard b'Żid pakketti integrati.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Tħassar dan il-pakkett personalizzat u r-regoli tiegħu mill-profili kollha?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Disponibbli biex jiżdiedu</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Kollha</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Attiva għall-profil attwali</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 regola/regoli</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Miżjud</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Uri r-regoli: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Pakketti integrati miżjuda.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Ma setax jesporta l-pakkett.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Esporta pakkett</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Pakkett Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Ma setax jikteb il-fajl tal-pakkett.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Importa pakkett</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Ma setax jaqra l-fajl tal-pakkett.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Pakkett mhux validu</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Il-fajl magħżul mhuwiex dejta ta' pakkett JSON valida.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Il-validazzjoni tal-pakkett falliet.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Il-pakkett diġà jeżisti</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Pakkett bl-istess isem jew ID diġà jeżisti. Timportah bħala pakkett ġdid minflok?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importa bħala ġdid</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Ibdel il-pakkett personalizzat</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Regola miżjuda.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Il-lista ta' permessi hija mitfija: l-entrati jiġu injorati.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Attiva l-entrata tal-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Ittri kbar/żgħar tal-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Valur tal-kelma ewlenija tal-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Valur regex tal-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Nota tal-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Nota (fakultattiva)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Kelma sħiħa tal-lista ta' permessi</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex tal-lista ta' permessi injora l-ittri kbar/żgħar</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Test jew regex biex jinżamm mhux moħbi</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>L-entrata tal-lista ta' permessi hija wiesgħa ħafna</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Din l-entrata tista' twaqqaf il-ħabi ta' ħafna sigrieti jew partijiet kbar ta' prompts. Żgur li trid iżżidha?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Moħbi</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Miżmum mil-lista ta' permessi</translation>
     </message>
   </context>
   <context>

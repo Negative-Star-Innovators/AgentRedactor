@@ -485,7 +485,7 @@ async def test_keyword_delete(
     # wait for the engine-side list to drop the keyword before sending
     # traffic (same pattern as test_regex_toggle_and_delete).
     wait_until("keyword removed from engine",
-               lambda: gui.cli("keywords", "list").stdout,
+               lambda: gui.cli("rules", "list", "user.custom.default").stdout,
                lambda out: secret not in out)
 
     response = await _send_chat(gui, client, f"Mission {secret} today.")
@@ -525,7 +525,7 @@ async def test_regex_invalid_pattern_dialog(gui: GuiContext) -> None:
     """Adding an invalid pattern shows the validation dialog and adds no row."""
     gui.app.add_regex("[")
     lines = gui.app.dialog_text("Validation Error")
-    assert any("Invalid regex syntax." in line for line in lines), lines
+    assert any("invalid regex syntax" in line.lower() for line in lines), lines
     gui.app.dismiss_dialog("OK", title="Validation Error")
     assert "[" not in gui.app.regexes()
 
@@ -563,7 +563,7 @@ async def test_regex_toggle_and_delete(
     # The GUI row can disappear before the engine has applied the delete;
     # wait for the engine-side list to drop the pattern before sending traffic.
     wait_until("regex removed from engine",
-               lambda: gui.cli("regex", "list").stdout,
+               lambda: gui.cli("rules", "list", "user.custom.default").stdout,
                lambda out: pattern not in out)
     response = await _send_chat(gui, client, request_text)
     upstream = mock_llm.last_request
@@ -633,22 +633,22 @@ async def test_pii_master_switch(
 
 
 @pytest.mark.asyncio
-async def test_settings_page_separate_cards_and_back_hides_sidebar(gui: GuiContext) -> None:
+async def test_settings_top_tab_cards_and_return_to_proxy(gui: GuiContext) -> None:
+    """Settings is a persistent top-right tab: cards show, rail stays, Proxy tab returns."""
     app = gui.app
     app._ensure_settings_open()
     app.panel("Language", timeout=10)
     app.panel("Logs", timeout=10)
     app.panel("Updates", timeout=10)
-    assert app.find_all("panel", "Settings") == []
-    assert app.find_all("button", "Settings", showing=True) == []
+    assert "test-profile" in app.profiles()
 
-    app.press_until(
-        "Back closes Settings and restores sidebar",
-        lambda: app.find("button", "Back", timeout=5),
-        lambda: len(app.find_all("button", "Settings", showing=True)) > 0
-        and len(app.find_all("panel", "Updates", showing=True)) == 0,
-        timeout=20,
-        interval=1.0,
+    app.open_top_tab("Proxy")
+    wait_until(
+        "Proxy top tab restores Proxy cards and hides Settings cards",
+        lambda: len(app.find_all("panel", "API Proxy", showing=True)) > 0
+        and len(app.find_all("panel", "Logs", showing=True)) == 0,
+        lambda ok: ok is True,
+        timeout=15,
     )
 
 
@@ -706,10 +706,10 @@ async def test_settings_language_dropdown_stays_open_after_release(gui: GuiConte
     assert popup_open(), "Language popup did not stay open after mouse release"
     assert combo.get_name() == "English"
 
-    app.press_named("Back")
+    app.open_top_tab("Proxy")
     wait_until(
         "Settings closed after closing dropdown",
-        lambda: len(app.find_all("button", "Settings", showing=True)) > 0,
+        lambda: len(app.find_all("panel", "Logs", showing=True)) == 0,
         lambda closed: closed,
         timeout=10,
     )
@@ -870,8 +870,10 @@ async def test_master_password_lock_overlay_and_unlock(gui: GuiContext) -> None:
         lambda profiles: profiles[0]["use_openai_model"] is False,
     )
     profiles = api(gui.config_dir, "GET", "/profiles")
-    assert profiles[0]["keywords"][0]["text"] == keyword
-    assert profiles[0]["regex_patterns"][0]["pattern"] == pattern
+    detail = api(gui.config_dir, "GET", f"/packages/user.custom.default?profile={profiles[0]['id']}")
+    vals = [r.get("value", "") for r in detail.get("rules", [])]
+    assert keyword in vals
+    assert any(v.removeprefix("(?i)") == pattern for v in vals)
     key = api(gui.config_dir, "GET", f"/profiles/{profiles[0]['id']}/apikey")
     assert key["apiKey"] == "test-api-key"
 
@@ -910,22 +912,68 @@ async def test_language_switch_retranslates_ui(gui: GuiContext) -> None:
 
     r = gui.cli("set", "app-language", "de")
     assert r.returncode == 0, r.stdout + r.stderr
+    app.open_top_tab("Proxy")
     wait_until("German UI", lambda: app.find_all("panel", "API-Proxy"),
                lambda nodes: len(nodes) > 0, timeout=20)
-    assert app.find_all("panel", "Schlüsselwörter")
+    app.open_top_tab("AI Detection")
     assert app.find_all("panel", "KI-gestütztes Erkennungsmodell")
 
     r = gui.cli("set", "app-language", "ar")
     assert r.returncode == 0, r.stdout + r.stderr
+    app.open_top_tab("Proxy")
     wait_until("Arabic UI", lambda: app.find_all("panel", "وكيل واجهة برمجة التطبيقات"),
                lambda nodes: len(nodes) > 0, timeout=20)
+    app.open_top_tab("AI Detection")
     assert app.find_all("panel", "نموذج الكشف المدعوم بالذكاء الاصطناعي")
 
     r = gui.cli("set", "app-language", "en")
     assert r.returncode == 0, r.stdout + r.stderr
+    app.open_top_tab("Proxy")
     wait_until("English UI restored", lambda: app.find_all("panel", "API Proxy"),
                lambda nodes: len(nodes) > 0, timeout=20)
     assert "test-profile" in app.profiles()
+
+
+@pytest.mark.asyncio
+async def test_rtl_rules_layout_and_dynamic_rows(gui: GuiContext) -> None:
+    """RTL flips top bar, Rules sub-tabs, and package layout in-session without
+    a tab switch, and dynamically built rule rows retranslate in place both ways."""
+    app = gui.app
+    try:
+        r = gui.cli("rules", "add", "Custom rules", "keyword", "rtl_marker_word_xyz", "--name", "rtl-kw")
+        assert r.returncode == 0, r.stdout + r.stderr
+        r = gui.cli("set", "app-language", "en")
+        assert r.returncode == 0, r.stdout + r.stderr
+        app.ensure_custom_rules_package()
+        wait_until("English row accessible name",
+                   lambda: app.find_all("text", "Rule name"),
+                   lambda nodes: len(nodes) > 0, timeout=20)
+        proxy_en = app.find("button", "Proxy", timeout=10)
+        settings_en = app.find("button", "Settings", timeout=10)
+        assert proxy_en.get_extents(Atspi.CoordType.SCREEN).x < settings_en.get_extents(Atspi.CoordType.SCREEN).x
+
+        r = gui.cli("set", "app-language", "ar")
+        assert r.returncode == 0, r.stdout + r.stderr
+        # Do NOT call open_top_tab or any helper that changes tabs here.
+        wait_until("Arabic dynamic row accessible name without tab switch",
+                   lambda: app.find_all("text", "اسم القاعدة"),
+                   lambda nodes: len(nodes) > 0, timeout=25)
+        proxy_ar = app.find("button", "الوكيل", timeout=10)
+        settings_ar = app.find("button", "إعدادات", timeout=10)
+        assert proxy_ar.get_extents(Atspi.CoordType.SCREEN).x > settings_ar.get_extents(Atspi.CoordType.SCREEN).x
+
+        pkgs_btn = app.find("button", "الحزم", timeout=10)
+        allow_btn = app.find("button", "قائمة السماح", timeout=10)
+        assert pkgs_btn.get_extents(Atspi.CoordType.SCREEN).x > allow_btn.get_extents(Atspi.CoordType.SCREEN).x
+
+        r = gui.cli("set", "app-language", "en")
+        assert r.returncode == 0, r.stdout + r.stderr
+        wait_until("English dynamic row accessible name restored without tab switch",
+                   lambda: app.find_all("text", "Rule name"),
+                   lambda nodes: len(nodes) > 0, timeout=25)
+        assert not app.find_all("text", "اسم القاعدة")
+    finally:
+        gui.cli("set", "app-language", "en")
 
 
 @pytest.mark.asyncio
@@ -949,9 +997,46 @@ async def test_support_report_preview_and_cancel(gui: GuiContext, client: aiohtt
         preview_text,
         lambda text: "[Upstream] Request:" in text and "Channel: development" in text,
     )
-    app.press_named("Cancel")
-    wait_until(
+    app.press_until(
         "support report closed",
-        lambda: app.find_all(name="Information that will be sent"),
-        lambda nodes: len(nodes) == 0,
+        lambda: app.find("button", "Cancel", timeout=5),
+        lambda: len(app.find_all(name="Information that will be sent")) == 0,
+        timeout=25,
+        interval=1.0,
+    )
+
+
+@pytest.mark.asyncio
+async def test_top_test_tab_rules_only_dry_run(gui: GuiContext) -> None:
+    keyword = "DryRunSecret99"
+    gui.app.add_keyword(keyword, case_sensitive=False)
+    gui.app.open_top_tab("Test")
+    gui.app.set_field("Test input text", f"note {keyword} here")
+    gui.app.press_named("Run test")
+    out = wait_until(
+        "dry-run output redacts keyword",
+        lambda: gui.app.field_text("Test output text") or "",
+        lambda txt: "<<REDACTED_" in txt,
+        timeout=15.0,
+    )
+    assert keyword not in out
+
+    # AT-SPI do_action returns before Qt's main thread runs the slot, so verify with
+    # press_until (press + verify/retry). Mode buttons sit above the group box (unique names);
+    # Clear is inside the "Test rules" group box.
+    gui.app.press_until(
+        "Model only switch clears dry-run output",
+        lambda: gui.app.find(role="button", name="Model only", timeout=5),
+        lambda: (gui.app.field_text("Test output text") or "") == "",
+        timeout=20.0,
+    )
+    assert keyword in (gui.app.field_text("Test input text") or "")
+    gui.app.press_named("Rules only")
+    gui.app.press_until(
+        "Clear button wipes input and output",
+        lambda: gui.app.find(role="button", name="Clear",
+                            within=gui.app.find("panel", "Test rules", timeout=5), timeout=5),
+        lambda: ((gui.app.field_text("Test input text") or "") == ""
+                 and (gui.app.field_text("Test output text") or "") == ""),
+        timeout=20.0,
     )

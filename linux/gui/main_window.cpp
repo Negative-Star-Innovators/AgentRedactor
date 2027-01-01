@@ -2,6 +2,7 @@
 
 #include <QAbstractItemView>
 #include <QApplication>
+#include <QAbstractButton>
 #include <QCheckBox>
 #include <QClipboard>
 #include <QCloseEvent>
@@ -292,19 +293,92 @@ MainWindow::MainWindow(AppState* appState, TrayIcon* tray, TranslatorLoader* tra
 // UI construction
 // ---------------------------------------------------------------------------
 
+namespace {
+QScrollArea* makeShellScrollPage(QWidget* inner, QWidget* parent) {
+    auto* scroll = new QScrollArea(parent);
+    scroll->setWidgetResizable(true);
+    // Pin scrollbars so Qt's AT-SPI bridge never exposes an unstable child set.
+    scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setWidget(inner);
+    return scroll;
+}
+
+QWidget* makePageHost(QVBoxLayout*& layoutOut, QWidget* parent) {
+    auto* w = new QWidget(parent);
+    layoutOut = new QVBoxLayout(w);
+    layoutOut->setContentsMargins(22, 16, 22, 16);
+    layoutOut->setSpacing(14);
+    return w;
+}
+} // namespace
+
 void MainWindow::buildUi() {
     auto* central = new QWidget(this);
     centralStack_ = new QStackedLayout(central);
 
-    // ---- Page 0: content ----
+    // ---- Page 0: persistent top-tab shell ----
     auto* content = new QWidget(central);
-    auto* contentLayout = new QHBoxLayout(content);
+    auto* contentLayout = new QVBoxLayout(content);
+    contentLayout->setContentsMargins(0, 0, 0, 0);
+    contentLayout->setSpacing(0);
 
-    auto* splitter = new QSplitter(content);
-    mainSplitter_ = splitter;
+    // Top bar (covered by lockOverlay_ at centralStack_ index 1).
+    auto* topBar = new QWidget(content);
+    topBar->setObjectName(QStringLiteral("topTabBar"));
+    topBar->setAccessibleName(QStringLiteral("topTabBar"));
+    auto* topBarLayout = new QHBoxLayout(topBar);
+    topBarLayout->setContentsMargins(12, 8, 12, 4);
+    topBarLayout->setSpacing(6);
 
-    // Sidebar: profile list + add/remove
-    auto* sidebar = new QWidget(splitter);
+    topProxyBtn_ = new QPushButton(topBar);
+    topProxyBtn_->setObjectName(QStringLiteral("topTabProxy"));
+    topRulesBtn_ = new QPushButton(topBar);
+    topRulesBtn_->setObjectName(QStringLiteral("topTabRules"));
+    topAiBtn_ = new QPushButton(topBar);
+    topAiBtn_->setObjectName(QStringLiteral("topTabAIDetection"));
+    topTestBtn_ = new QPushButton(topBar);
+    topTestBtn_->setObjectName(QStringLiteral("topTabTest"));
+    topActivityBtn_ = new QPushButton(topBar);
+    topActivityBtn_->setObjectName(QStringLiteral("topTabActivity"));
+    settingsBtn_ = new QPushButton(topBar);
+    settingsBtn_->setObjectName(QStringLiteral("settingsButton"));
+    reportProblemBtn_ = new QPushButton(topBar);
+    reportProblemBtn_->setObjectName(QStringLiteral("reportProblemButton"));
+    for (auto* b : {topProxyBtn_, topRulesBtn_, topAiBtn_, topTestBtn_, topActivityBtn_, settingsBtn_}) {
+        b->setProperty("topTab", true);
+        b->setProperty("sel", false);
+    }
+
+    // Plain (non-checkable) push buttons: Qt maps checkable QPushButton to AT-SPI
+    // role "check box", which exposes Toggle instead of Press. Plain buttons give
+    // assistive tech the proper button role + Press action and fire `clicked`.
+    settingsBtn_->setProperty("topRightTab", true);
+    topBarLayout->addWidget(topProxyBtn_);
+    topBarLayout->addWidget(topRulesBtn_);
+    topBarLayout->addWidget(topAiBtn_);
+    topBarLayout->addWidget(topTestBtn_);
+    topBarLayout->addWidget(topActivityBtn_);
+    topBarLayout->addStretch(1);
+    topBarLayout->addWidget(settingsBtn_);
+    topBarLayout->addWidget(reportProblemBtn_);
+    contentLayout->addWidget(topBar);
+
+    connect(topProxyBtn_, &QPushButton::clicked, this, [this] { selectMainTab(0); });
+    connect(topRulesBtn_, &QPushButton::clicked, this, [this] { selectMainTab(1); });
+    connect(topAiBtn_, &QPushButton::clicked, this, [this] { selectMainTab(2); });
+    connect(topTestBtn_, &QPushButton::clicked, this, [this] { selectMainTab(3); });
+    connect(topActivityBtn_, &QPushButton::clicked, this, [this] { selectMainTab(4); });
+    connect(settingsBtn_, &QPushButton::clicked, this, &MainWindow::onOpenSettings);
+    connect(reportProblemBtn_, &QPushButton::clicked, this, &MainWindow::onReportProblem);
+
+    auto* body = new QWidget(content);
+    auto* bodyLayout = new QHBoxLayout(body);
+    bodyLayout->setContentsMargins(0, 0, 0, 0);
+    bodyLayout->setSpacing(0);
+
+    // Compact left profile rail (fixed 195 px like Windows HomePage.xaml).
+    auto* sidebar = new QWidget(body);
     sidebarPanel_ = sidebar;
     sidebar->setObjectName(QStringLiteral("sidebar"));
     auto* sidebarLayout = new QVBoxLayout(sidebar);
@@ -312,19 +386,10 @@ void MainWindow::buildUi() {
     profilesHeader_->setObjectName(QStringLiteral("profilesHeader"));
     sidebarLayout->addWidget(profilesHeader_);
     profileList_ = new QListWidget(sidebar);
+    profileList_->setAccessibleName(tr("Profiles"));
     connect(profileList_, &QListWidget::currentRowChanged,
         this, &MainWindow::onProfileSelectionChanged);
     sidebarLayout->addWidget(profileList_);
-    settingsBtn_ = new QPushButton(sidebar);
-    settingsBtn_->setObjectName(QStringLiteral("settingsButton"));
-    settingsBtn_->setFlat(true);
-    connect(settingsBtn_, &QPushButton::clicked, this, &MainWindow::onOpenSettings);
-    sidebarLayout->addWidget(settingsBtn_);
-    reportProblemBtn_ = new QPushButton(sidebar);
-    reportProblemBtn_->setObjectName(QStringLiteral("reportProblemButton"));
-    reportProblemBtn_->setFlat(true);
-    connect(reportProblemBtn_, &QPushButton::clicked, this, &MainWindow::onReportProblem);
-    sidebarLayout->addWidget(reportProblemBtn_);
     auto* sideBtns = new QHBoxLayout;
     addProfileBtn_ = new QPushButton(sidebar);
     removeProfileBtn_ = new QPushButton(sidebar);
@@ -333,67 +398,39 @@ void MainWindow::buildUi() {
     sideBtns->addWidget(addProfileBtn_);
     sideBtns->addWidget(removeProfileBtn_);
     sidebarLayout->addLayout(sideBtns);
-    sidebar->setMinimumWidth(220);
-    sidebar->setMaximumWidth(280);
-    splitter->addWidget(sidebar);
+    sidebar->setFixedWidth(195);
+    bodyLayout->addWidget(sidebar, 0);
 
-    // Cards in a scroll area
-    auto* scroll = new QScrollArea;
-    scroll->setWidgetResizable(true);
-    // Qt's AT-SPI bridge answers GetChildAtIndex without bounds checks while
-    // QAccessibleAbstractScrollArea exposes scrollbar containers only when the
-    // scrollbar is visible — a client holding a stale child count (e.g. an
-    // AT-SPI test walking the tree during a language switch) crashes the app.
-    // Pin scrollbar visibility so the accessible child set never changes.
-    scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
-    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    auto* cards = new QWidget(scroll);
-    auto* cardsLayout = new QVBoxLayout(cards);
-    cardsLayout->setContentsMargins(24, 24, 24, 24);
-    cardsLayout->setSpacing(16);
+    mainTabsStack_ = new QStackedWidget(body);
+    mainTabsStack_->setObjectName(QStringLiteral("mainTabsStack"));
+    bodyLayout->addWidget(mainTabsStack_, 1);
+    contentLayout->addWidget(body, 1);
+    centralStack_->addWidget(content);
 
-    auto markDirty = [this] { if (!loading_) dirty_ = true; };
-    // Controls with immediate effect: persist through the normal save path
-    // (validation included) instead of waiting for the Save button. Matches
-    // the keyword/regex row toggles, which already PUT on change.
-    auto autosave = [this] {
-        if (loading_) return;
-        dirty_ = true;
-        onSaveProfile();
-    };
+    auto markProxyDirty = [this] { if (!loading_) dirty_ = true; };
+    auto autosaveAi = [this] { saveAiSettings(); };
 
-    // -- Quick start card --
-    QVBoxLayout* quickStartLayout;
-    auto* quickStartCard = makeCard(QString(), quickStartLayout, cards); // title set in retranslateUi
-    quickStartCard->setObjectName(QStringLiteral("quickStartCard"));
-    quickStep1Label_ = new QLabel(quickStartCard);
-    quickStep1Label_->setWordWrap(true);
-    quickStep2Label_ = new QLabel(quickStartCard);
-    quickStep2Label_->setWordWrap(true);
-    quickStep3Label_ = new QLabel(quickStartCard);
-    quickStep3Label_->setWordWrap(true);
-    quickStartLayout->addWidget(quickStep1Label_);
-    quickStartLayout->addWidget(quickStep2Label_);
-    quickStartLayout->addWidget(quickStep3Label_);
-    cardsLayout->addWidget(quickStartCard);
+    // ================= Page 0: Proxy tab =================
+    // Order: collapsible QuickStart instructions above Proxy card, then Prompt card.
+    QVBoxLayout* proxyCardsLayout = nullptr;
+    auto* proxyHost = makePageHost(proxyCardsLayout, mainTabsStack_);
 
-    // -- API Proxy card (Windows: HomePage_ApiProxy) --
     QVBoxLayout* profileLayout;
-    auto* profileCard = makeCard(QString(), profileLayout, cards); // title set in retranslateUi
+    auto* profileCard = makeCard(QString(), profileLayout, proxyHost);
     profileCard->setObjectName(QStringLiteral("profileCard"));
     auto* profileForm = new QFormLayout;
     aliasLabel_ = new QLabel(profileCard);
-    portLabel_ = new QLabel(profileCard); // "Local URL" (labels the port box row)
+    portLabel_ = new QLabel(profileCard);
     urlLabel_ = new QLabel(profileCard);
     apiKeyLabel_ = new QLabel(profileCard);
     aliasBox_ = new QLineEdit(profileCard);
     portBox_ = new QLineEdit(profileCard);
     urlBox_ = new QLineEdit(profileCard);
+    portBox_->setLayoutDirection(Qt::LeftToRight);
+    urlBox_->setLayoutDirection(Qt::LeftToRight);
     apiKeyBox_ = new QLineEdit(profileCard);
     apiKeyBox_->setEchoMode(QLineEdit::Password);
     profileForm->addRow(aliasLabel_, aliasBox_);
-    // Local URL row (windows/HomePage.xaml): literal prefix, editable port,
-    // literal suffix, Copy button on the same line; hint underneath.
     auto* localUrlRow = new QWidget(profileCard);
     auto* localUrlLayout = new QHBoxLayout(localUrlRow);
     localUrlLayout->setContentsMargins(0, 0, 0, 0);
@@ -412,126 +449,144 @@ void MainWindow::buildUi() {
     forwardToHint_ = makeHint(profileCard);
     profileForm->addRow(forwardToHint_);
     profileForm->addRow(apiKeyLabel_, apiKeyBox_);
-    // Windows shows the reveal toggle under the password box, not in the
-    // button row.
     showKeyCheck_ = new QCheckBox(profileCard);
     connect(showKeyCheck_, &QCheckBox::toggled, this, &MainWindow::onToggleApiKeyVisible);
     profileForm->addRow(QString(), showKeyCheck_);
     profileLayout->addLayout(profileForm);
-    // textChanged (not textEdited): programmatic edits — assistive tech like
-    // AT-SPI setTextContents, which never emits textEdited — must also mark
-    // the form dirty, or a settings-poll reload can wipe an in-progress edit
-    // before it is saved. loadProfileIntoForm's own setText calls are covered
-    // by the loading_ guard in markDirty.
-    connect(aliasBox_, &QLineEdit::textChanged, this, markDirty);
-    connect(portBox_, &QLineEdit::textChanged, this, markDirty);
-    connect(urlBox_, &QLineEdit::textChanged, this, markDirty);
-    connect(apiKeyBox_, &QLineEdit::textChanged, this, markDirty);
+    connect(aliasBox_, &QLineEdit::textChanged, this, markProxyDirty);
+    connect(portBox_, &QLineEdit::textChanged, this, markProxyDirty);
+    connect(urlBox_, &QLineEdit::textChanged, this, markProxyDirty);
+    connect(apiKeyBox_, &QLineEdit::textChanged, this, markProxyDirty);
 
-    // Bottom row (Windows Grid.Row=4): port availability status on the left,
-    // Save on the right.
     auto* profileBtns = new QHBoxLayout;
     portStatusLabel_ = new QLabel(profileCard);
     portStatusLabel_->setVisible(false);
     saveBtn_ = new QPushButton(profileCard);
     saveBtn_->setProperty("accent", true);
+    discardProxyBtn_ = new QPushButton(profileCard);
+    discardProxyBtn_->setObjectName(QStringLiteral("discardProxyBtn"));
     connect(saveBtn_, &QPushButton::clicked, this, &MainWindow::onSaveProfile);
+    connect(discardProxyBtn_, &QPushButton::clicked, this, [this] {
+        dirty_ = false;
+        loadProfileIntoForm(profileList_->currentRow());
+    });
     profileBtns->addWidget(portStatusLabel_);
     profileBtns->addStretch();
+    profileBtns->addWidget(discardProxyBtn_);
     profileBtns->addWidget(saveBtn_);
     profileLayout->addLayout(profileBtns);
-    cardsLayout->addWidget(profileCard);
 
-    // Debounced port availability check (mirrors Windows UpdateProxyStatus).
     portStatusTimer_ = new QTimer(this);
     portStatusTimer_->setSingleShot(true);
     portStatusTimer_->setInterval(300);
     connect(portStatusTimer_, &QTimer::timeout, this, &MainWindow::updatePortStatus);
     connect(portBox_, &QLineEdit::textChanged, this, [this] { portStatusTimer_->start(); });
 
-    // -- Regex card --
-    QVBoxLayout* regexLayout;
-    auto* regexCard = makeCard(QString(), regexLayout, cards);
-    regexCard->setObjectName(QStringLiteral("regexCard"));
-    regexDescLabel_ = makeHint(regexCard);
-    regexLayout->addWidget(regexDescLabel_);
-    // Column headers aligned over the row columns (Windows RegexHeaderGrid);
-    // hidden while the list is empty (HomePage::LoadRegexList).
-    regexHeader_ = new QWidget(regexCard);
-    auto* regexHeaderLayout = new QHBoxLayout(regexHeader_);
-    regexHeaderLayout->setContentsMargins(0, 0, 0, 0);
-    regexEnabledHeader_ = makeColHeader(regexHeader_);
-    regexEnabledHeader_->setFixedWidth(kEnabledColumnWidth);
-    regexPatternHeader_ = makeColHeader(regexHeader_);
-    regexHeaderLayout->addWidget(regexEnabledHeader_);
-    regexHeaderLayout->addWidget(regexPatternHeader_, 1);
-    regexHeader_->setVisible(false);
-    regexLayout->addWidget(regexHeader_);
-    regexRows_ = new QVBoxLayout;
-    regexLayout->addLayout(regexRows_);
-    auto* newRegexRow = new QHBoxLayout;
-    newRegexBox_ = new QLineEdit(regexCard);
-    auto* addRegexBtn = new QPushButton(regexCard);
-    addRegexBtn->setObjectName(QStringLiteral("addRegexBtn"));
-    connect(addRegexBtn, &QPushButton::clicked, this, &MainWindow::onAddRegex);
-    connect(newRegexBox_, &QLineEdit::returnPressed, this, &MainWindow::onAddRegex);
-    newRegexRow->addWidget(newRegexBox_);
-    newRegexRow->addWidget(addRegexBtn);
-    regexLayout->addLayout(newRegexRow);
-    cardsLayout->addWidget(regexCard);
+    // Collapsible QuickStart instructions card (choice persisted in settings.ui).
+    QVBoxLayout* quickCardLayout = nullptr;
+    auto* quickStartCard = makeCard(QString(), quickCardLayout, proxyHost);
+    quickStartCard->setObjectName(QStringLiteral("quickStartCard"));
+    quickStartCard->setProperty("card", true);
+    quickStartCard->setAccessibleName(tr("How to use Agent Redactor"));
+    auto* quickHeadRow = new QHBoxLayout;
+    quickHeadRow->setSpacing(8);
+    quickHeadRow->setContentsMargins(0, 0, 0, 0);
+    quickStartToggleBtn_ = new QPushButton(quickStartCard);
+    quickStartToggleBtn_->setObjectName(QStringLiteral("quickStartToggleBtn"));
+    quickStartToggleBtn_->setProperty("compact", true);
+    quickStartToggleBtn_->setFixedWidth(32);
+    quickStartToggleBtn_->setAccessibleName(tr("How to use Agent Redactor"));
+    connect(quickStartToggleBtn_, &QPushButton::clicked, this, [this] {
+        updateQuickStartUi(!quickStartExpanded_, true);
+    });
+    quickStartTitleLabel_ = new QLabel(quickStartCard);
+    quickStartTitleLabel_->setProperty("cardTitle", true);
+    quickHeadRow->addWidget(quickStartToggleBtn_);
+    quickHeadRow->addWidget(quickStartTitleLabel_, 1);
+    quickCardLayout->addLayout(quickHeadRow);
+    quickStartBody_ = new QWidget(quickStartCard);
+    auto* quickBodyLayout = new QVBoxLayout(quickStartBody_);
+    quickBodyLayout->setContentsMargins(0, 4, 0, 0);
+    quickBodyLayout->setSpacing(6);
+    quickStep1Label_ = new QLabel(quickStartBody_);
+    quickStep1Label_->setWordWrap(true);
+    quickStep2Label_ = new QLabel(quickStartBody_);
+    quickStep2Label_->setWordWrap(true);
+    quickStep3Label_ = new QLabel(quickStartBody_);
+    quickStep3Label_->setWordWrap(true);
+    quickBodyLayout->addWidget(quickStep1Label_);
+    quickBodyLayout->addWidget(quickStep2Label_);
+    quickBodyLayout->addWidget(quickStep3Label_);
+    quickCardLayout->addWidget(quickStartBody_);
+    proxyCardsLayout->addWidget(quickStartCard);
+    proxyCardsLayout->addWidget(profileCard);
 
-    // -- Keywords card --
-    QVBoxLayout* keywordsLayout;
-    auto* keywordsCard = makeCard(QString(), keywordsLayout, cards);
-    keywordsCard->setObjectName(QStringLiteral("keywordsCard"));
-    keywordsDescLabel_ = makeHint(keywordsCard);
-    keywordsLayout->addWidget(keywordsDescLabel_);
-    // Column headers aligned over the row columns (Windows KeywordHeaderGrid);
-    // hidden while the list is empty (HomePage::LoadKeywordList).
-    keywordHeader_ = new QWidget(keywordsCard);
-    auto* keywordHeaderLayout = new QHBoxLayout(keywordHeader_);
-    keywordHeaderLayout->setContentsMargins(0, 0, 0, 0);
-    keywordEnabledHeader_ = makeColHeader(keywordHeader_);
-    keywordEnabledHeader_->setFixedWidth(kEnabledColumnWidth);
-    keywordCaseHeader_ = makeColHeader(keywordHeader_);
-    keywordCaseHeader_->setFixedWidth(kCaseColumnWidth);
-    keywordKeywordHeader_ = makeColHeader(keywordHeader_);
-    keywordHeaderLayout->addWidget(keywordEnabledHeader_);
-    keywordHeaderLayout->addWidget(keywordCaseHeader_);
-    keywordHeaderLayout->addWidget(keywordKeywordHeader_, 1);
-    keywordHeader_->setVisible(false);
-    keywordsLayout->addWidget(keywordHeader_);
-    keywordRows_ = new QVBoxLayout;
-    keywordsLayout->addLayout(keywordRows_);
-    auto* newKeywordRow = new QHBoxLayout;
-    newKeywordBox_ = new QLineEdit(keywordsCard);
-    newKeywordCaseCheck_ = new QCheckBox(keywordsCard);
-    newKeywordCaseCheck_->setObjectName(QStringLiteral("newKeywordCaseCheck"));
-    auto* addKeywordBtn = new QPushButton(keywordsCard);
-    addKeywordBtn->setObjectName(QStringLiteral("addKeywordBtn"));
-    connect(addKeywordBtn, &QPushButton::clicked, this, &MainWindow::onAddKeyword);
-    connect(newKeywordBox_, &QLineEdit::returnPressed, this, &MainWindow::onAddKeyword);
-    newKeywordRow->addWidget(newKeywordBox_);
-    newKeywordRow->addWidget(newKeywordCaseCheck_);
-    newKeywordRow->addWidget(addKeywordBtn);
-    keywordsLayout->addLayout(newKeywordRow);
-    cardsLayout->addWidget(keywordsCard);
+    // Prompt card on Proxy tab.
+    QVBoxLayout* promptLayout;
+    auto* promptCard = makeCard(QString(), promptLayout, proxyHost);
+    promptCard->setObjectName(QStringLiteral("promptCard"));
+    promptEnabledCheck_ = new QCheckBox(promptCard);
+    promptEnabledCheck_->setObjectName(QStringLiteral("promptEnabledCheck"));
+    connect(promptEnabledCheck_, &QCheckBox::toggled, this, &MainWindow::onTogglePromptEnabled);
+    promptLayout->addWidget(promptEnabledCheck_);
+    promptHintLabel_ = makeHint(promptCard);
+    promptLayout->addWidget(promptHintLabel_);
+    promptEdit_ = new QPlainTextEdit(promptCard);
+    promptEdit_->setObjectName(QStringLiteral("promptEdit"));
+    promptEdit_->setMinimumHeight(130);
+    promptEdit_->setMaximumHeight(340);
+    connect(promptEdit_, &QPlainTextEdit::textChanged, this, [this] {
+        if (!loading_) promptDirty_ = true;
+    });
+    promptLayout->addWidget(promptEdit_);
+    auto* promptBtns = new QHBoxLayout;
+    promptSaveBtn_ = new QPushButton(promptCard);
+    promptSaveBtn_->setObjectName(QStringLiteral("promptSaveBtn"));
+    connect(promptSaveBtn_, &QPushButton::clicked, this, &MainWindow::onSavePrompt);
+    promptDiscardBtn_ = new QPushButton(promptCard);
+    promptDiscardBtn_->setObjectName(QStringLiteral("promptDiscardBtn"));
+    connect(promptDiscardBtn_, &QPushButton::clicked, this, [this] {
+        promptDirty_ = false;
+        json* p = selectedProfile();
+        if (p) {
+            loading_ = true;
+            promptEdit_->setPlainText(QString::fromStdString(p->value("effective_prompt", std::string())));
+            loading_ = false;
+        }
+        promptStatusLabel_->clear();
+    });
+    promptResetBtn_ = new QPushButton(promptCard);
+    promptResetBtn_->setObjectName(QStringLiteral("promptResetBtn"));
+    connect(promptResetBtn_, &QPushButton::clicked, this, &MainWindow::onResetPrompt);
+    promptBtns->addWidget(promptSaveBtn_);
+    promptBtns->addWidget(promptDiscardBtn_);
+    promptBtns->addWidget(promptResetBtn_);
+    promptBtns->addStretch();
+    promptLayout->addLayout(promptBtns);
+    promptStatusLabel_ = makeHint(promptCard);
+    promptStatusLabel_->setStyleSheet(QStringLiteral("color: #ff8080;"));
+    promptLayout->addWidget(promptStatusLabel_);
+    proxyCardsLayout->addWidget(promptCard);
+    proxyCardsLayout->addStretch();
+    mainTabsStack_->addWidget(makeShellScrollPage(proxyHost, mainTabsStack_));
 
-    // -- AI Powered Detection Model card (Windows: SecurityCardBorder) --
+    // ================= Page 1: Rules tab =================
+    buildRulesPage();
+    mainTabsStack_->addWidget(rulesPage_);
+
+    // ================= Page 2: AI Detection tab =================
+    QVBoxLayout* aiCardsLayout = nullptr;
+    auto* aiHost = makePageHost(aiCardsLayout, mainTabsStack_);
     QVBoxLayout* detectionLayout;
-    auto* detectionCard = makeCard(QString(), detectionLayout, cards);
+    auto* detectionCard = makeCard(QString(), detectionLayout, aiHost);
     detectionCard->setObjectName(QStringLiteral("detectionCard"));
     detectionDescLabel_ = makeHint(detectionCard);
     detectionLayout->addWidget(detectionDescLabel_);
-    // Windows ToggleSwitch: a self-drawn sliding switch (AgentToggleSwitch,
-    // based on QCheckBox so its accessible role/checked/name contract is
-    // unchanged). The visible text is the On/Off state; the accessible name
-    // stays fixed so assistive tech can find the control regardless of state.
     useAiCheck_ = new AgentToggleSwitch(detectionCard);
     useAiCheck_->setObjectName(QStringLiteral("useAiSwitch"));
-    connect(useAiCheck_, &QCheckBox::toggled, this, autosave);
     connect(useAiCheck_, &QCheckBox::toggled, this, [this](bool on) {
-        useAiCheck_->setText(on ? tr("On") : tr("Off"));
+        if (!loading_) useAiCheck_->setText(on ? tr("On") : tr("Off"));
+        saveAiSettings();
     });
     detectionLayout->addWidget(useAiCheck_, 0, Qt::AlignLeft);
     detectionSlowLabel_ = makeHint(detectionCard);
@@ -541,25 +596,26 @@ void MainWindow::buildUi() {
     confidenceBox_ = new QLineEdit(detectionCard);
     detectionForm->addRow(confidenceLabel_, confidenceBox_);
     detectionLayout->addLayout(detectionForm);
-    connect(confidenceBox_, &QLineEdit::textEdited, this, markDirty);
-    // Autosave on commit (focus-out / Enter), not per keystroke: partial
-    // input like "0." would fail validation if saved mid-typing.
-    connect(confidenceBox_, &QLineEdit::editingFinished, this, autosave);
+    connect(confidenceBox_, &QLineEdit::editingFinished, this, autosaveAi);
     auto* piiGrid = new QGridLayout;
     int row = 0, col = 0;
     for (const auto& type : DEFAULT_PII_TYPES) {
         auto* check = new QCheckBox(piiTypeLabel(type), detectionCard);
-        connect(check, &QCheckBox::toggled, this, autosave);
+        connect(check, &QCheckBox::toggled, this, autosaveAi);
         piiChecks_.emplace_back(type, check);
         piiGrid->addWidget(check, row, col);
         if (++col == 4) { col = 0; ++row; }
     }
     detectionLayout->addLayout(piiGrid);
-    cardsLayout->addWidget(detectionCard);
+    aiCardsLayout->addWidget(detectionCard);
+    aiCardsLayout->addStretch();
+    mainTabsStack_->addWidget(makeShellScrollPage(aiHost, mainTabsStack_));
 
-    // -- Statistics card --
+    // ================= Page 3: Activity tab =================
+    QVBoxLayout* actCardsLayout = nullptr;
+    auto* actHost = makePageHost(actCardsLayout, mainTabsStack_);
     QVBoxLayout* statsLayout;
-    auto* statsCard = makeCard(QString(), statsLayout, cards);
+    auto* statsCard = makeCard(QString(), statsLayout, actHost);
     statsCard->setObjectName(QStringLiteral("statsCard"));
     statsLabel_ = new QLabel(statsCard);
     statsLayout->addWidget(statsLabel_);
@@ -567,11 +623,10 @@ void MainWindow::buildUi() {
     clearStatsBtn->setObjectName(QStringLiteral("clearStatsBtn"));
     connect(clearStatsBtn, &QPushButton::clicked, this, &MainWindow::onClearStatistics);
     statsLayout->addWidget(clearStatsBtn, 0, Qt::AlignLeft);
-    cardsLayout->addWidget(statsCard);
+    actCardsLayout->addWidget(statsCard);
 
-    // -- Session redactions card --
     QVBoxLayout* matchesLayout2;
-    auto* matchesCard = makeCard(QString(), matchesLayout2, cards);
+    auto* matchesCard = makeCard(QString(), matchesLayout2, actHost);
     matchesCard->setObjectName(QStringLiteral("matchesCard"));
     matchesDescLabel_ = makeHint(matchesCard);
     matchesLayout2->addWidget(matchesDescLabel_);
@@ -584,60 +639,12 @@ void MainWindow::buildUi() {
     clearMatchesBtn->setObjectName(QStringLiteral("clearMatchesBtn"));
     connect(clearMatchesBtn, &QPushButton::clicked, this, &MainWindow::onClearMatches);
     matchesLayout2->addWidget(clearMatchesBtn, 0, Qt::AlignLeft);
-    cardsLayout->addWidget(matchesCard);
+    actCardsLayout->addWidget(matchesCard);
+    actCardsLayout->addStretch();
+    mainTabsStack_->addWidget(buildTestPage());
+    mainTabsStack_->addWidget(makeShellScrollPage(actHost, mainTabsStack_));
 
-    // -- Prompt notice card (per-profile, bottom of main page) --
-    QVBoxLayout* promptLayout;
-    auto* promptCard = makeCard(QString(), promptLayout, cards);
-    promptCard->setObjectName(QStringLiteral("promptCard"));
-    promptEnabledCheck_ = new QCheckBox(promptCard);
-    promptEnabledCheck_->setObjectName(QStringLiteral("promptEnabledCheck"));
-    connect(promptEnabledCheck_, &QCheckBox::toggled, this, &MainWindow::onTogglePromptEnabled);
-    promptLayout->addWidget(promptEnabledCheck_);
-    promptHintLabel_ = makeHint(promptCard);
-    promptLayout->addWidget(promptHintLabel_);
-    promptEdit_ = new QPlainTextEdit(promptCard);
-    promptEdit_->setObjectName(QStringLiteral("promptEdit"));
-    promptEdit_->setMinimumHeight(150);
-    promptEdit_->setMaximumHeight(360);
-    connect(promptEdit_, &QPlainTextEdit::textChanged, this, [this] {
-        if (!loading_) promptDirty_ = true;
-    });
-    promptLayout->addWidget(promptEdit_);
-    auto* promptBtns = new QHBoxLayout;
-    promptSaveBtn_ = new QPushButton(promptCard);
-    promptSaveBtn_->setObjectName(QStringLiteral("promptSaveBtn"));
-    connect(promptSaveBtn_, &QPushButton::clicked, this, &MainWindow::onSavePrompt);
-    promptResetBtn_ = new QPushButton(promptCard);
-    promptResetBtn_->setObjectName(QStringLiteral("promptResetBtn"));
-    connect(promptResetBtn_, &QPushButton::clicked, this, &MainWindow::onResetPrompt);
-    promptBtns->addWidget(promptSaveBtn_);
-    promptBtns->addWidget(promptResetBtn_);
-    promptBtns->addStretch();
-    promptLayout->addLayout(promptBtns);
-    promptStatusLabel_ = makeHint(promptCard);
-    promptStatusLabel_->setStyleSheet(QStringLiteral("color: #ff8080;"));
-    promptLayout->addWidget(promptStatusLabel_);
-    cardsLayout->addWidget(promptCard);
-
-    cardsLayout->addStretch();
-    scroll->setWidget(cards);
-
-    auto* rightContainer = new QWidget(splitter);
-    auto* rightOuter = new QVBoxLayout(rightContainer);
-    rightOuter->setContentsMargins(0, 0, 0, 0);
-    rightStack_ = new QStackedWidget(rightContainer);
-    rightStack_->setObjectName(QStringLiteral("rightStack"));
-    rightOuter->addWidget(rightStack_);
-    rightStack_->addWidget(scroll);
-    splitter->addWidget(rightContainer);
-    splitter->setStretchFactor(0, 0); // sidebar keeps its fixed width
-    splitter->setStretchFactor(1, 1); // cards take the remaining space
-
-    contentLayout->addWidget(splitter);
-    centralStack_->addWidget(content);
-
-    // ---- Page 1: lock overlay (opaque; content page is hidden while shown) ----
+    // ---- Page 1 of centralStack_: lock overlay (covers top bar too) ----
     lockOverlay_ = new QWidget(central);
     lockOverlay_->setStyleSheet(QStringLiteral("background-color: #202020; color: white;"));
     auto* overlayOuter = new QVBoxLayout(lockOverlay_);
@@ -671,19 +678,18 @@ void MainWindow::buildUi() {
     overlayOuter->addStretch();
     centralStack_->addWidget(lockOverlay_);
 
-    // ---- Global Settings page in the right-pane stack (built by MainWindow
-    // so tr() context stays "MainWindow" and existing .ts translations apply
-    // unchanged). Sidebar is hidden while Settings is open; Back restores it. ----
-    settingsPage_ = new QWidget(rightStack_);
+    // ================= Page 4: Settings tab =================
+    settingsPage_ = new QWidget(mainTabsStack_);
     settingsPage_->setObjectName(QStringLiteral("settingsPage"));
     auto* settingsOuter = new QVBoxLayout(settingsPage_);
     settingsOuter->setContentsMargins(0, 0, 0, 0);
     settingsOuter->setSpacing(0);
 
     auto* settingsTopBar = new QHBoxLayout;
-    settingsTopBar->setContentsMargins(16, 12, 16, 4);
+    settingsTopBar->setContentsMargins(16, 8, 16, 4);
     auto* settingsBackBtn = new QPushButton(settingsPage_);
     settingsBackBtn->setObjectName(QStringLiteral("settingsBackButton"));
+    settingsBackBtn->setVisible(false); // Settings is a top-right tab; Back removed in Phase 1.
     connect(settingsBackBtn, &QPushButton::clicked, this, &MainWindow::onCloseSettings);
     settingsTitleLabel_ = new QLabel(settingsPage_);
     settingsTitleLabel_->setObjectName(QStringLiteral("settingsPageTitle"));
@@ -691,8 +697,6 @@ void MainWindow::buildUi() {
     settingsTitleFont.setBold(true);
     settingsTitleFont.setPointSize(14);
     settingsTitleLabel_->setFont(settingsTitleFont);
-    settingsTopBar->addWidget(settingsBackBtn);
-    settingsTopBar->addSpacing(12);
     settingsTopBar->addWidget(settingsTitleLabel_);
     settingsTopBar->addStretch();
     settingsOuter->addLayout(settingsTopBar);
@@ -703,16 +707,15 @@ void MainWindow::buildUi() {
     settingsScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     auto* settingsHost = new QWidget(settingsScroll);
     auto* settingsCardsLayout = new QVBoxLayout(settingsHost);
-    settingsCardsLayout->setContentsMargins(24, 16, 24, 24);
+    settingsCardsLayout->setContentsMargins(22, 16, 22, 16);
     settingsCardsLayout->setSpacing(16);
 
-    // Language card (one card per setting group, same order as Windows).
     QVBoxLayout* languageLayout;
     auto* languageCard = makeCard(QString(), languageLayout, settingsHost);
     languageCard->setObjectName(QStringLiteral("languageCard"));
     languageCombo_ = new LanguageComboBox(languageCard);
     languageCombo_->setObjectName(QStringLiteral("languageCombo"));
-    languageCombo_->addItem(QString(), QString()); // "System default" (retranslateUi)
+    languageCombo_->addItem(QString(), QString());
     for (const auto& lang : SUPPORTED_LANGUAGES) {
         languageCombo_->addItem(QString::fromStdWString(lang.nativeName),
             QString::fromStdWString(lang.tag));
@@ -721,16 +724,18 @@ void MainWindow::buildUi() {
     languageLayout->addWidget(languageCombo_);
     settingsCardsLayout->addWidget(languageCard);
 
-    // Start on Boot card (toggle-only card, like Windows/macOS).
     QVBoxLayout* bootLayout;
     auto* bootCard = makeCard(QString(), bootLayout, settingsHost);
     bootCard->setObjectName(QStringLiteral("startOnBootCard"));
-    startOnBootCheck_ = new QCheckBox(bootCard);
-    connect(startOnBootCheck_, &QCheckBox::toggled, this, &MainWindow::onStartOnBootToggled);
-    bootLayout->addWidget(startOnBootCheck_);
+    startOnBootCheck_ = new AgentToggleSwitch(bootCard);
+    startOnBootCheck_->setObjectName(QStringLiteral("startOnBootToggle"));
+    connect(startOnBootCheck_, &QCheckBox::toggled, this, [this](bool on) {
+        startOnBootCheck_->setText(on ? tr("On") : tr("Off"));
+        onStartOnBootToggled(on);
+    });
+    bootLayout->addWidget(startOnBootCheck_, 0, Qt::AlignLeft);
     settingsCardsLayout->addWidget(bootCard);
 
-    // Password card (moved from main page).
     QVBoxLayout* passwordLayout;
     auto* passwordCard = makeCard(QString(), passwordLayout, settingsHost);
     passwordCard->setObjectName(QStringLiteral("passwordCard"));
@@ -739,7 +744,6 @@ void MainWindow::buildUi() {
     passwordLayout->addWidget(requirePasswordCheck_);
     settingsCardsLayout->addWidget(passwordCard);
 
-    // Logs card (moved from main page).
     QVBoxLayout* logsLayout;
     auto* logsCard = makeCard(QString(), logsLayout, settingsHost);
     logsCard->setObjectName(QStringLiteral("logsCard"));
@@ -768,8 +772,6 @@ void MainWindow::buildUi() {
     logsLayout->addWidget(logsDisclaimerLabel_);
     settingsCardsLayout->addWidget(logsCard);
 
-    // Updates card: Check button on Velopack self-release builds; version-only
-    // card on non-selfrelease builds (Linux has no Microsoft Store package).
     QVBoxLayout* updatesLayout;
     auto* updatesCard = makeCard(QString(), updatesLayout, settingsHost);
     updatesCard->setObjectName(QStringLiteral("updatesCard"));
@@ -787,28 +789,92 @@ void MainWindow::buildUi() {
     settingsCardsLayout->addStretch();
     settingsScroll->setWidget(settingsHost);
     settingsOuter->addWidget(settingsScroll);
-    rightStack_->addWidget(settingsPage_);
+    mainTabsStack_->addWidget(settingsPage_);
 
     setCentralWidget(central);
     centralStack_->setCurrentIndex(0);
+    selectMainTab(0);
 
     retranslateUi();
 }
 
+void MainWindow::selectMainTab(int index) {
+    if (!mainTabsStack_) return;
+    index = std::max(0, std::min(5, index));
+    if (index != 5) lastContentTab_ = index;
+    activeMainTab_ = index;
+    mainTabsStack_->setCurrentIndex(index);
+    const std::array<QPushButton*, 6> tabs = {topProxyBtn_, topRulesBtn_, topAiBtn_, topTestBtn_, topActivityBtn_, settingsBtn_};
+    for (size_t i = 0; i < tabs.size(); ++i) {
+        const bool sel = static_cast<int>(i) == index;
+        if (tabs[i]->property("sel").toBool() != sel) {
+            tabs[i]->setProperty("sel", sel);
+            tabs[i]->style()->unpolish(tabs[i]);
+            tabs[i]->style()->polish(tabs[i]);
+        }
+    }
+    if (index == 1 && !isRulesRowEditing()) {
+        loadPackagesOverview(true);
+        loadAllowlist();
+    }
+    if (index == 3) updateTestModeUi();
+}
+
+void MainWindow::saveAiSettings() {
+    if (loading_) return;
+    QString id = selectedProfileId();
+    if (id.isEmpty()) return;
+    bool okNum = false;
+    double threshold = confidenceBox_->text().toDouble(&okNum);
+    if (!okNum || threshold < 0.0 || threshold > 1.0) {
+        QMessageBox::warning(this, tr("Validation Error"),
+            tr("Confidence threshold must be between 0.0 and 1.0."));
+        loadProfileIntoForm(profileList_->currentRow());
+        return;
+    }
+    json types = json::array();
+    for (const auto& [type, check] : piiChecks_) {
+        if (check->isChecked()) types.push_back(Utils::WideToUtf8(type));
+    }
+    json body = {
+        {"useOpenAIModel", useAiCheck_->isChecked()},
+        {"piiConfidenceThreshold", threshold},
+        {"enabledPIITypes", types}
+    };
+    json out;
+    if (!appState_->client().PutJson(L"/profiles/" + Utils::Utf8ToWide(id.toStdString()) + L"/ai", body, out)) {
+        QMessageBox::warning(this, tr("Validation Error"), q(out.value("message", std::string()).empty() ? L"The engine rejected the AI settings." : Utils::Utf8ToWide(out.value("message", std::string()))));
+        loadProfileIntoForm(profileList_->currentRow());
+    }
+}
+
 void MainWindow::retranslateUi() {
+    auto setCardTitle = [this](const char* name, const QString& title) {
+        if (auto* g = findChild<QGroupBox*>(QString::fromLatin1(name))) g->setTitle(title);
+    };
     setWindowTitle(tr("Agent Redactor"));
-    findChild<QGroupBox*>(QStringLiteral("quickStartCard"))->setTitle(tr("How to use Agent Redactor"));
-    findChild<QGroupBox*>(QStringLiteral("profileCard"))->setTitle(tr("API Proxy"));
-    findChild<QGroupBox*>(QStringLiteral("detectionCard"))->setTitle(tr("AI Powered Detection Model"));
-    findChild<QGroupBox*>(QStringLiteral("regexCard"))->setTitle(tr("Regex Patterns"));
-    findChild<QGroupBox*>(QStringLiteral("keywordsCard"))->setTitle(tr("Keywords"));
-    findChild<QGroupBox*>(QStringLiteral("passwordCard"))->setTitle(tr("Password"));
-    findChild<QGroupBox*>(QStringLiteral("statsCard"))->setTitle(tr("Statistics"));
-    findChild<QGroupBox*>(QStringLiteral("matchesCard"))->setTitle(tr("Session Redactions"));
-    findChild<QGroupBox*>(QStringLiteral("logsCard"))->setTitle(tr("Logs"));
-    findChild<QGroupBox*>(QStringLiteral("languageCard"))->setTitle(tr("Language"));
-    findChild<QGroupBox*>(QStringLiteral("updatesCard"))->setTitle(tr("Updates"));
-    findChild<QGroupBox*>(QStringLiteral("promptCard"))->setTitle(tr("Prompt"));
+    if (auto* qc = findChild<QGroupBox*>(QStringLiteral("quickStartCard"))) { qc->setTitle(QString()); qc->setAccessibleName(tr("How to use Agent Redactor")); }
+    setCardTitle("profileCard", tr("API Proxy"));
+    setCardTitle("detectionCard", tr("AI Powered Detection Model"));
+    setCardTitle("passwordCard", tr("Password"));
+    setCardTitle("statsCard", tr("Statistics"));
+    setCardTitle("matchesCard", tr("Session Redactions"));
+    setCardTitle("logsCard", tr("Logs"));
+    setCardTitle("languageCard", tr("Language"));
+    setCardTitle("startOnBootCard", tr("Start on Boot"));
+    setCardTitle("updatesCard", tr("Updates"));
+    setCardTitle("promptCard", tr("Prompt"));
+
+    topProxyBtn_->setText(tr("Proxy"));
+    topProxyBtn_->setAccessibleName(tr("Proxy"));
+    topRulesBtn_->setText(tr("Rules"));
+    topRulesBtn_->setAccessibleName(tr("Rules"));
+    topAiBtn_->setText(tr("AI Detection"));
+    topAiBtn_->setAccessibleName(tr("AI Detection"));
+    topTestBtn_->setText(tr("Test"));
+    topTestBtn_->setAccessibleName(tr("Test"));
+    topActivityBtn_->setText(tr("Activity"));
+    topActivityBtn_->setAccessibleName(tr("Activity"));
 
     aliasLabel_->setText(tr("Name:"));
     portLabel_->setText(tr("Local URL"));
@@ -816,8 +882,6 @@ void MainWindow::retranslateUi() {
     apiKeyLabel_->setText(tr("API Key"));
     confidenceLabel_->setText(tr("Confidence threshold:"));
 
-    // Help text reused verbatim from the Windows HomePage resw strings so the
-    // existing per-language catalogs translate them for free.
     profilesHeader_->setText(tr("Profiles"));
     quickStep1Label_->setText(tr("1. Configure your profile below (or use the default)"));
     quickStep2Label_->setText(tr("2. Point your LLM client (Claude Code, OpenClaw, etc.) at the Local URL shown below"));
@@ -826,18 +890,12 @@ void MainWindow::retranslateUi() {
     forwardToHint_->setText(tr("The real API endpoint that receives your redacted requests"));
     detectionDescLabel_->setText(tr("AI-powered detection runs locally as an additional layer of defense. May miss data or over-redact. Use Regex Patterns and Keywords below for deterministic redaction."));
     detectionSlowLabel_->setText(tr("Expect slightly slower responses when enabled. The model scans every message locally."));
-    regexDescLabel_->setText(tr("Text matching these patterns will be redacted before sending to the API"));
-    keywordsDescLabel_->setText(tr("Messages containing these words will be flagged for redaction"));
     matchesDescLabel_->setText(tr("Actual redactions detected in the current session."));
     matchesEmptyLabel_->setText(tr("No redactions in current session."));
     logsDisclaimerLabel_->setText(tr("Logs are stored on this PC. Redacted logs may still contain sensitive data that detection missed."));
 
-    // Hint text reused from the Windows HomePage placeholders so the existing
-    // per-language catalogs translate them for free.
     aliasBox_->setPlaceholderText(tr("e.g., Work OpenAI"));
     urlBox_->setPlaceholderText(tr("e.g. https://openrouter.ai/api/v1"));
-    newRegexBox_->setPlaceholderText(tr("e.g. sk-[a-zA-Z0-9]{20,}"));
-    newKeywordBox_->setPlaceholderText(tr("e.g. password"));
 
     addProfileBtn_->setText(tr("Add"));
     removeProfileBtn_->setText(tr("Remove"));
@@ -845,22 +903,19 @@ void MainWindow::retranslateUi() {
     settingsBtn_->setAccessibleName(tr("Settings"));
     reportProblemBtn_->setText(tr("Report a problem"));
     settingsTitleLabel_->setText(tr("Settings"));
-    findChild<QPushButton*>(QStringLiteral("settingsBackButton"))->setText(tr("Back"));
+    if (auto* back = findChild<QPushButton*>(QStringLiteral("settingsBackButton"))) back->setText(tr("Back"));
     promptEnabledCheck_->setText(tr("Include privacy notice prompt in requests"));
     promptHintLabel_->setText(tr("Sent as a system instruction so the AI understands placeholders and uses them correctly. The default prompt is in English."));
     promptSaveBtn_->setText(tr("Save prompt"));
+    if (promptDiscardBtn_) promptDiscardBtn_->setText(tr("Discard"));
+    if (discardProxyBtn_) discardProxyBtn_->setText(tr("Discard"));
     promptResetBtn_->setText(tr("Reset to default"));
     promptEdit_->setAccessibleName(tr("Prompt"));
     showKeyCheck_->setText(tr("Show API key"));
     copyUrlBtn_->setText(tr("Copy"));
     saveBtn_->setText(tr("Save"));
-    // The master detection toggle is a switch: its visible text is the On/Off
-    // state, its accessible name identifies the control.
     useAiCheck_->setText(useAiCheck_->isChecked() ? tr("On") : tr("Off"));
     useAiCheck_->setAccessibleName(tr("Use AI model for PII detection"));
-    newKeywordCaseCheck_->setText(tr("Case sensitive"));
-    findChild<QPushButton*>(QStringLiteral("addRegexBtn"))->setText(tr("Add"));
-    findChild<QPushButton*>(QStringLiteral("addKeywordBtn"))->setText(tr("Add"));
     requirePasswordCheck_->setText(tr("Require master password"));
     findChild<QPushButton*>(QStringLiteral("clearStatsBtn"))->setText(tr("Clear statistics"));
     findChild<QPushButton*>(QStringLiteral("clearMatchesBtn"))->setText(tr("Clear"));
@@ -869,7 +924,8 @@ void MainWindow::retranslateUi() {
     findChild<QPushButton*>(QStringLiteral("openLogBtn"))->setText(tr("Open log file"));
     findChild<QPushButton*>(QStringLiteral("openFolderBtn"))->setText(tr("Open folder"));
     findChild<QPushButton*>(QStringLiteral("clearLogsBtn"))->setText(tr("Delete all logs"));
-    startOnBootCheck_->setText(tr("Start on Boot"));
+    startOnBootCheck_->setText(startOnBootCheck_->isChecked() ? tr("On") : tr("Off"));
+    startOnBootCheck_->setAccessibleName(tr("Start on Boot"));
     languageCombo_->setAccessibleName(tr("Language"));
     languageCombo_->setItemText(0, tr("System default"));
     updatesVersionLabel_->setText(tr("Version %1").arg(QStringLiteral(AR_VERSION_STRING)));
@@ -879,36 +935,20 @@ void MainWindow::retranslateUi() {
     if (auto* t = findChild<QLabel*>(QStringLiteral("lockTitle")))
         t->setText(tr("Agent Redactor is locked"));
 
-    // Accessible names for widgets whose accessible label would otherwise be
-    // empty or fall back to the enclosing card title (the four Profile form
-    // boxes all reported "Profile" without these).
     profileList_->setAccessibleName(tr("Profiles"));
     aliasBox_->setAccessibleName(tr("Profile name"));
     portBox_->setAccessibleName(tr("Proxy port"));
     urlBox_->setAccessibleName(tr("Forward To URL"));
     apiKeyBox_->setAccessibleName(tr("API key"));
     confidenceBox_->setAccessibleName(tr("Confidence threshold"));
-    newRegexBox_->setAccessibleName(tr("New regex pattern"));
-    newKeywordBox_->setAccessibleName(tr("New keyword"));
     matchesList_->setAccessibleName(tr("Session redactions"));
     unlockBox_->setAccessibleName(tr("Master password"));
 
-    // PII grid labels are translated too (Windows PII_Type_* strings).
     for (auto& [type, check] : piiChecks_) check->setText(piiTypeLabel(type));
 
-    // Regex/keyword column headers (the rows themselves are rebuilt by
-    // reloadProfiles on language change).
-    regexEnabledHeader_->setText(tr("Enabled"));
-    regexPatternHeader_->setText(tr("Regex Pattern"));
-    keywordEnabledHeader_->setText(tr("Enabled"));
-    keywordCaseHeader_->setText(tr("Case"));
-    keywordKeywordHeader_->setText(tr("Keyword"));
-
-    // Re-render the port status in the new language.
+    updateQuickStartUi(quickStartExpanded_, false);
+    retranslateRulesUi();
     updatePortStatus();
-
-    // The Statistics card content holds localized "Requests: ..." text; render
-    // it again so it follows tr() without waiting for the next status tick.
     refreshStats();
 }
 
@@ -997,6 +1037,7 @@ void MainWindow::onSettingsChanged() {
     {
         QSignalBlocker b(startOnBootCheck_);
         startOnBootCheck_->setChecked(startOnBoot);
+        startOnBootCheck_->setText(startOnBoot ? tr("On") : tr("Off"));
     }
     tray_->setStartOnBoot(startOnBoot);
 
@@ -1010,9 +1051,6 @@ void MainWindow::onSettingsChanged() {
     translator_->applyLanguage(
         QString::fromStdString(settings.value("appLanguage", std::string())));
 
-    // Language controls: the engine reports the effective tag (empty/system
-    // is already resolved to the OS locale), so an unrecognized tag means
-    // "System default" — nothing is checked/selected beyond index 0.
     const QString langTag = QString::fromStdString(settings.value("appLanguage", std::string()));
     {
         QSignalBlocker b(languageCombo_);
@@ -1026,11 +1064,31 @@ void MainWindow::onSettingsChanged() {
         requirePasswordCheck_->setChecked(isProtected());
     }
 
-    // Cheap full-reload trigger: profile mutations bump profilesRevision.
+    if (settings.contains("ui") && settings["ui"].is_object()) {
+        const bool qe = settings["ui"].value("quickstart_expanded", true);
+        if (qe != quickStartExpanded_) {
+            uiSettingsGuard_ = true;
+            updateQuickStartUi(qe, false);
+            uiSettingsGuard_ = false;
+        }
+        const bool de = settings["ui"].value("disabled_packages_expanded", false);
+        if (de != disabledPackagesExpanded_) {
+            disabledPackagesExpanded_ = de;
+            if (rulesPage_) {
+                retranslateRulesUi();
+                renderPackageList();
+            }
+        }
+    }
+
     const uint64_t revision = settings.value("profilesRevision", uint64_t{0});
     if (revision != prevProfilesRevision_) {
         prevProfilesRevision_ = revision;
-        if (!dirty_) reloadProfiles(true);
+        if (!dirty_ && !promptDirty_) reloadProfiles(true);
+        if (activeMainTab_ == 1 && rulesPage_ && !isRulesRowEditing()) {
+            loadPackagesOverview(true);
+            if (rulesSubTab_ == 1) loadAllowlist();
+        }
     }
 
     ensureLockState(false);
@@ -1165,8 +1223,6 @@ void MainWindow::loadProfileIntoForm(int index) {
     portBox_->setText(QString::number(p.value("port", 0)));
     urlBox_->setText(QString::fromStdString(p.value("upstream_url", std::string())));
 
-    // The profiles list only ever serves the masked key; fetch the real one
-    // (403 while locked — then keep the masked placeholder).
     const std::wstring id = w(QString::fromStdString(p.value("id", std::string())));
     std::wstring key;
     if (appState_->client().GetApiKey(id, key)) {
@@ -1180,7 +1236,11 @@ void MainWindow::loadProfileIntoForm(int index) {
         showKeyCheck_->setChecked(false);
     }
 
-    useAiCheck_->setChecked(p.value("use_openai_model", true));
+    {
+        QSignalBlocker b(useAiCheck_);
+        useAiCheck_->setChecked(p.value("use_openai_model", true));
+    }
+    useAiCheck_->setText(useAiCheck_->isChecked() ? tr("On") : tr("Off"));
     confidenceBox_->setText(QString::number(p.value("pii_confidence_threshold", 0.9)));
 
     const std::vector<std::string> enabledTypes =
@@ -1189,176 +1249,6 @@ void MainWindow::loadProfileIntoForm(int index) {
         QSignalBlocker b(check);
         check->setChecked(std::find(enabledTypes.begin(), enabledTypes.end(),
             Utils::WideToUtf8(type)) != enabledTypes.end());
-    }
-
-    // Rebuild regex rows (each row is a widget so takeAt cleans up).
-    const auto regexPatterns = p.value("regex_patterns", json::array());
-    regexHeader_->setVisible(!regexPatterns.empty());
-    while (QLayoutItem* item = regexRows_->takeAt(0)) {
-        // deleteLater, not delete: the row being rebuilt may contain the
-        // widget whose signal handler triggered this reload (e.g. the Delete
-        // button mid-mouse-release) — destroying it synchronously returns
-        // into Qt event code on a deleted object (general protection fault
-        // in libQt6Widgets). The deferred delete runs once the handler
-        // returns to the event loop.
-        if (QWidget* row = item->widget()) row->deleteLater();
-        delete item;
-    }
-    for (const auto& r : regexPatterns) {
-        auto* rowWidget = new QWidget;
-        auto* rowLayout = new QHBoxLayout(rowWidget);
-        rowLayout->setContentsMargins(0, 0, 0, 0);
-        auto* enabled = new QCheckBox;
-        enabled->setChecked(r.value("enabled", true));
-        enabled->setAccessibleName(tr("Enable pattern"));
-        // Fixed-width column so the rows line up under the header labels.
-        auto* enabledCol = new QWidget(rowWidget);
-        auto* enabledColLayout = new QHBoxLayout(enabledCol);
-        enabledColLayout->setContentsMargins(0, 0, 0, 0);
-        enabledColLayout->addWidget(enabled);
-        enabledCol->setFixedWidth(kEnabledColumnWidth);
-        auto* pattern = new QLineEdit(QString::fromStdString(r.value("pattern", std::string())));
-        pattern->setAccessibleName(tr("Regex pattern"));
-        pattern->setFont(rowFont());
-        auto* del = new QPushButton(QString::fromUtf8("✕"));
-        del->setProperty("danger", true);
-        del->setAccessibleName(tr("Delete"));
-        rowLayout->addWidget(enabledCol);
-        rowLayout->addWidget(pattern, 1);
-        rowLayout->addWidget(del);
-        regexRows_->addWidget(rowWidget);
-
-        connect(enabled, &QCheckBox::toggled, this, [this, pattern, enabled] {
-            json* p = selectedProfile();
-            if (!p) return;
-            const std::string pat = pattern->text().toStdString();
-            for (auto& r : (*p)["regex_patterns"]) {
-                if (r.value("pattern", std::string()) == pat) r["enabled"] = enabled->isChecked();
-            }
-            appState_->client().PutProfile(w(selectedProfileId()), *p);
-        });
-        connect(pattern, &QLineEdit::editingFinished, this, [this, pattern] {
-            json* p = selectedProfile();
-            if (!p) return;
-            // Validate before applying (mirrors Windows LostFocus validation).
-            const std::wstring normalized =
-                Utils::NormalizeRegexBraces(pattern->text().toStdWString());
-            try {
-                std::regex re(Utils::WideToUtf8(normalized), std::regex_constants::ECMAScript);
-            } catch (const std::regex_error&) {
-                QMessageBox::warning(this, tr("Validation Error"),
-                    tr("Invalid regex syntax."));
-                // The revert reloads the whole form; keep pending profile
-                // text edits across it (Windows formDirty_ parity).
-                const bool wasDirty = dirty_;
-                const std::array<QString, 4> fields = savePendingFormText();
-                reloadProfiles(true);
-                restorePendingFormText(fields, wasDirty);
-                return;
-            }
-            dirty_ = true;
-            onSaveProfile();
-        });
-        // Programmatic edits (AT-SPI) never fire editingFinished; without
-        // textChanged a poll-triggered reload can wipe an unsaved row edit.
-        connect(pattern, &QLineEdit::textChanged, this,
-                [this] { if (!loading_) dirty_ = true; });
-        connect(del, &QPushButton::clicked, this, [this, pattern] {
-            json* p = selectedProfile();
-            if (!p) return;
-            const std::string pat = pattern->text().toStdString();
-            auto& arr = (*p)["regex_patterns"];
-            arr.erase(std::remove_if(arr.begin(), arr.end(), [&](const json& r) {
-                return r.value("pattern", std::string()) == pat;
-            }), arr.end());
-            const bool wasDirty = dirty_;
-            const std::array<QString, 4> fields = savePendingFormText();
-            if (appState_->client().PutProfile(w(selectedProfileId()), *p)) {
-                reloadProfiles(true);
-                restorePendingFormText(fields, wasDirty);
-            }
-        });
-    }
-
-    // Rebuild keyword rows. Deferred deletion for the same reason as the
-    // regex rows above: the triggering widget may be inside a row.
-    const auto keywords = p.value("keywords", json::array());
-    keywordHeader_->setVisible(!keywords.empty());
-    while (QLayoutItem* item = keywordRows_->takeAt(0)) {
-        if (QWidget* row = item->widget()) row->deleteLater();
-        delete item;
-    }
-    for (const auto& k : keywords) {
-        auto* rowWidget = new QWidget;
-        auto* rowLayout = new QHBoxLayout(rowWidget);
-        rowLayout->setContentsMargins(0, 0, 0, 0);
-        auto* enabled = new QCheckBox;
-        enabled->setChecked(k.value("enabled", true));
-        enabled->setAccessibleName(tr("Enable keyword"));
-        // Fixed-width columns so the rows line up under the header labels.
-        auto* enabledCol = new QWidget(rowWidget);
-        auto* enabledColLayout = new QHBoxLayout(enabledCol);
-        enabledColLayout->setContentsMargins(0, 0, 0, 0);
-        enabledColLayout->addWidget(enabled);
-        enabledCol->setFixedWidth(kEnabledColumnWidth);
-        // Windows uses a borderless Yes/No toggle button in the Case column.
-        auto* caseBtn = new QPushButton(k.value("case_sensitive", true)
-            ? tr("Yes") : tr("No"));
-        caseBtn->setFixedWidth(kCaseColumnWidth);
-        auto* text = new QLineEdit(QString::fromStdString(k.value("text", std::string())));
-        text->setAccessibleName(tr("Keyword text"));
-        text->setFont(rowFont());
-        auto* del = new QPushButton(QString::fromUtf8("✕"));
-        del->setProperty("danger", true);
-        del->setAccessibleName(tr("Delete"));
-        rowLayout->addWidget(enabledCol);
-        rowLayout->addWidget(caseBtn);
-        rowLayout->addWidget(text, 1);
-        rowLayout->addWidget(del);
-        keywordRows_->addWidget(rowWidget);
-
-        auto mutateKeyword = [this, text](std::function<void(json&)> mutate) {
-            json* p = selectedProfile();
-            if (!p) return;
-            const std::string t = text->text().toStdString();
-            for (auto& kw : (*p)["keywords"]) {
-                if (kw.value("text", std::string()) == t) mutate(kw);
-            }
-            appState_->client().PutProfile(w(selectedProfileId()), *p);
-        };
-        connect(enabled, &QCheckBox::toggled, this, [this, mutateKeyword](bool on) {
-            mutateKeyword([on](json& kw) { kw["enabled"] = on; });
-        });
-        // The Case column is a Yes/No toggle with the real value in the label
-        // (Windows: keywordCaseButtons_ content = Common_Yes / Common_No).
-        connect(caseBtn, &QPushButton::clicked, this, [this, caseBtn, mutateKeyword] {
-            const bool newValue = caseBtn->text() != tr("Yes"); // was No -> now Yes
-            mutateKeyword([newValue](json& kw) { kw["case_sensitive"] = newValue; });
-            caseBtn->setText(newValue ? tr("Yes") : tr("No"));
-        });
-        connect(text, &QLineEdit::editingFinished, this, [this] {
-            dirty_ = true;
-            onSaveProfile();
-        });
-        // Programmatic edits (AT-SPI) never fire editingFinished; without
-        // textChanged a poll-triggered reload can wipe an unsaved row edit.
-        connect(text, &QLineEdit::textChanged, this,
-                [this] { if (!loading_) dirty_ = true; });
-        connect(del, &QPushButton::clicked, this, [this, text] {
-            json* p = selectedProfile();
-            if (!p) return;
-            const std::string t = text->text().toStdString();
-            auto& arr = (*p)["keywords"];
-            arr.erase(std::remove_if(arr.begin(), arr.end(), [&](const json& kw) {
-                return kw.value("text", std::string()) == t;
-            }), arr.end());
-            const bool wasDirty = dirty_;
-            const std::array<QString, 4> fields = savePendingFormText();
-            if (appState_->client().PutProfile(w(selectedProfileId()), *p)) {
-                reloadProfiles(true);
-                restorePendingFormText(fields, wasDirty);
-            }
-        });
     }
 
     const std::string pid = p.value("id", std::string());
@@ -1392,64 +1282,15 @@ json* MainWindow::selectedProfile() {
 void MainWindow::onProfileSelectionChanged() {
     if (!loading_) {
         loadProfileIntoForm(profileList_->currentRow());
-        onCloseSettings();
+        if (rulesPage_ && !isRulesRowEditing()) {
+            loadPackagesOverview(true);
+            if (rulesSubTab_ == 1) loadAllowlist();
+        }
     }
 }
 
-json MainWindow::gatherProfileFromForm() {
-    json* base = selectedProfile();
-    json p = base ? *base : json::object();
-    p["alias"] = aliasBox_->text().toStdString();
-    p["port"] = portBox_->text().toInt();
-    // Strip accidental leading/trailing whitespace so a pasted URL or key
-    // with trailing spaces does not get used verbatim by the engine.
-    p["upstream_url"] = urlBox_->text().trimmed().toStdString();
-    p["api_key"] = apiKeyBox_->text().trimmed().toStdString();
-    p["use_openai_model"] = useAiCheck_->isChecked();
-    p["pii_confidence_threshold"] = confidenceBox_->text().toDouble();
-
-    std::vector<std::string> types;
-    for (const auto& [type, check] : piiChecks_) {
-        if (check->isChecked()) types.push_back(Utils::WideToUtf8(type));
-    }
-    p["enabled_pii_types"] = types;
-
-    // Row edits only mark the form dirty; the cached profile json still holds
-    // the pre-edit keywords/regexes. Rebuild both arrays from the row widgets
-    // so a save after editing a row text actually persists the new value.
-    json regexes = json::array();
-    for (int i = 0; i < regexRows_->count(); ++i) {
-        auto* rowWidget = regexRows_->itemAt(i)->widget();
-        if (!rowWidget) continue;
-        auto* enabled = rowWidget->findChild<QCheckBox*>();
-        auto* pattern = rowWidget->findChild<QLineEdit*>();
-        if (!enabled || !pattern) continue;
-        const std::wstring normalized =
-            Utils::NormalizeRegexBraces(pattern->text().toStdWString());
-        regexes.push_back({{"pattern", Utils::WideToUtf8(normalized)},
-            {"enabled", enabled->isChecked()}});
-    }
-    p["regex_patterns"] = regexes;
-
-    json keywords = json::array();
-    for (int i = 0; i < keywordRows_->count(); ++i) {
-        auto* rowWidget = keywordRows_->itemAt(i)->widget();
-        if (!rowWidget) continue;
-        auto* enabled = rowWidget->findChild<QCheckBox*>();
-        auto* caseBtn = rowWidget->findChild<QPushButton*>();
-        auto* text = rowWidget->findChild<QLineEdit*>();
-        if (!enabled || !caseBtn || !text) continue;
-        keywords.push_back({{"text", text->text().toStdString()},
-            {"case_sensitive", caseBtn->text() == tr("Yes")},
-            {"enabled", enabled->isChecked()}});
-    }
-    p["keywords"] = keywords;
-    return p;
-}
-
-bool MainWindow::validateForm(QString& error, bool& httpWarning) {
+bool MainWindow::validateProxyForm(QString& error, bool& httpWarning) {
     httpWarning = false;
-
     bool ok = false;
     const int port = portBox_->text().toInt(&ok);
     if (!ok || port < 1024 || port > 65535) {
@@ -1479,12 +1320,6 @@ bool MainWindow::validateForm(QString& error, bool& httpWarning) {
         !parsed.host().startsWith(QLatin1String("127."))) {
         httpWarning = true;
     }
-
-    const double confidence = confidenceBox_->text().toDouble(&ok);
-    if (!ok || confidence < 0.0 || confidence > 1.0) {
-        error = tr("Confidence threshold must be between 0.0 and 1.0.");
-        return false;
-    }
     return true;
 }
 
@@ -1494,8 +1329,9 @@ void MainWindow::onSaveProfile() {
 
     QString error;
     bool httpWarning = false;
-    if (!validateForm(error, httpWarning)) {
+    if (!validateProxyForm(error, httpWarning)) {
         QMessageBox::warning(this, tr("Validation Error"), error);
+        dirty_ = false;
         reloadProfiles(true);
         return;
     }
@@ -1504,19 +1340,25 @@ void MainWindow::onSaveProfile() {
             tr("You are using an HTTP (unencrypted) upstream URL. Your API key will be "
                "sent in plaintext over the network."),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
-        if (answer != QMessageBox::Yes) {
-            reloadProfiles(true);
-            return;
-        }
+        if (answer != QMessageBox::Yes) return;
     }
 
-    const json updated = gatherProfileFromForm();
-    if (!appState_->client().PutProfile(w(selectedProfileId()), updated)) {
-        QMessageBox::warning(this, tr("Error"),
-            tr("The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again."));
+    json body = {
+        {"alias", aliasBox_->text().trimmed().toStdString()},
+        {"port", portBox_->text().toInt()},
+        {"upstreamUrl", urlBox_->text().trimmed().toStdString()},
+        {"apiKey", apiKeyBox_->text().trimmed().toStdString()}
+    };
+    json out;
+    if (!appState_->client().PutJson(L"/profiles/" + w(selectedProfileId()) + L"/connection", body, out)) {
+        QString msg = q(out.value("message", std::string()).empty()
+            ? L"The engine rejected the connection settings."
+            : Utils::Utf8ToWide(out.value("message", std::string())));
+        QMessageBox::warning(this, tr("Validation Error"), msg);
+        dirty_ = false;
+        reloadProfiles(true);
         return;
     }
-    // PUT /profiles already restarts the listeners engine-side.
     dirty_ = false;
     reloadProfiles(true);
 }
@@ -1576,52 +1418,42 @@ void MainWindow::onRemoveProfile() {
 }
 
 void MainWindow::onOpenSettings() {
-    if (rightStack_ && settingsPage_) {
-        if (sidebarPanel_ && !sidebarPanel_->isHidden()) {
-            if (mainSplitter_) splitterSizesBeforeSettings_ = mainSplitter_->sizes();
-            sidebarPanel_->setVisible(false);
-        }
-        rightStack_->setCurrentWidget(settingsPage_);
-    }
+    selectMainTab(5);
 }
 
 void MainWindow::onCloseSettings() {
-    if (rightStack_) {
-        rightStack_->setCurrentIndex(0);
-    }
-    if (sidebarPanel_ && sidebarPanel_->isHidden()) {
-        sidebarPanel_->setVisible(true);
-        if (mainSplitter_ && !splitterSizesBeforeSettings_.isEmpty()) {
-            mainSplitter_->setSizes(splitterSizesBeforeSettings_);
+    selectMainTab(lastContentTab_);
+}
+
+namespace {
+void refreshProfileEntryInCache(const json& freshArr, const std::string& pid, json& profiles) {
+    for (const auto& fp : freshArr) {
+        if (fp.value("id", std::string()) == pid) {
+            for (auto& p : profiles) {
+                if (p.value("id", std::string()) == pid) { p = fp; break; }
+            }
+            return;
         }
     }
 }
+} // namespace
 
 void MainWindow::onTogglePromptEnabled(bool checked) {
     if (loading_) return;
     json* p = selectedProfile();
     if (!p) return;
     const std::string pid = p->value("id", std::string());
-    json updated = *p;
-    updated["prompt_enabled"] = checked;
-    if (!appState_->client().PutProfile(w(selectedProfileId()), updated)) {
+    json out;
+    if (!appState_->client().PutJson(L"/profiles/" + w(selectedProfileId()) + L"/prompt",
+            json{{"promptEnabled", checked}}, out)) {
         promptStatusLabel_->setText(tr("Could not save the prompt. The engine did not accept the update."));
         QSignalBlocker b(promptEnabledCheck_);
         promptEnabledCheck_->setChecked(p->value("prompt_enabled", true));
         return;
     }
     json fresh;
-    if (appState_->client().GetProfiles(fresh) && fresh.is_array()) {
-        for (const auto& fp : fresh) {
-            if (fp.value("id", std::string()) == pid) {
-                const int row = profileList_->currentRow();
-                if (row >= 0 && row < static_cast<int>(profiles_.size())) {
-                    profiles_[static_cast<size_t>(row)] = fp;
-                }
-                break;
-            }
-        }
-    }
+    if (appState_->client().GetProfiles(fresh) && fresh.is_array())
+        refreshProfileEntryInCache(fresh, pid, profiles_);
     if (!promptDirty_) promptStatusLabel_->clear();
 }
 
@@ -1633,23 +1465,16 @@ void MainWindow::onSavePrompt() {
         promptStatusLabel_->setText(tr("Prompt text cannot be empty. Use Reset to default to restore the default prompt."));
         return;
     }
-    json updated = *p;
-    updated["prompt_enabled"] = promptEnabledCheck_->isChecked();
-    updated["prompt_custom"] = text.toStdString();
     const std::string pid = p->value("id", std::string());
-    if (!appState_->client().PutProfile(w(selectedProfileId()), updated)) {
+    json out;
+    if (!appState_->client().PutJson(L"/profiles/" + w(selectedProfileId()) + L"/prompt",
+            json{{"promptCustom", text.toStdString()}}, out)) {
         promptStatusLabel_->setText(tr("Could not save the prompt. The engine did not accept the update."));
         return;
     }
     json fresh;
-    if (appState_->client().GetProfiles(fresh) && fresh.is_array()) {
-        for (const auto& fp : fresh) {
-            if (fp.value("id", std::string()) == pid) {
-                profiles_[static_cast<size_t>(profileList_->currentRow())] = fp;
-                break;
-            }
-        }
-    }
+    if (appState_->client().GetProfiles(fresh) && fresh.is_array())
+        refreshProfileEntryInCache(fresh, pid, profiles_);
     promptDirty_ = false;
     promptStatusLabel_->clear();
 }
@@ -1662,28 +1487,18 @@ void MainWindow::onResetPrompt() {
     if (answer != QMessageBox::Yes) return;
 
     const std::string pid = p->value("id", std::string());
-    json updated = *p;
-    updated["prompt_custom"] = std::string();
-    if (!appState_->client().PutProfile(w(selectedProfileId()), updated)) {
+    json out;
+    if (!appState_->client().PutJson(L"/profiles/" + w(selectedProfileId()) + L"/prompt",
+            json{{"promptCustom", std::string()}}, out)) {
         promptStatusLabel_->setText(tr("Could not save the prompt. The engine did not accept the update."));
         return;
     }
     json fresh;
-    if (appState_->client().GetProfiles(fresh) && fresh.is_array()) {
-        for (const auto& fp : fresh) {
-            if (fp.value("id", std::string()) == pid) {
-                const int row = profileList_->currentRow();
-                if (row >= 0 && row < static_cast<int>(profiles_.size())) {
-                    profiles_[row] = fp;
-                    loading_ = true;
-                    promptEdit_->setPlainText(QString::fromStdString(
-                        fp.value("effective_prompt", std::string())));
-                    loading_ = false;
-                }
-                break;
-            }
-        }
-    }
+    if (appState_->client().GetProfiles(fresh) && fresh.is_array())
+        refreshProfileEntryInCache(fresh, pid, profiles_);
+    loading_ = true;
+    if (json* np = selectedProfile()) promptEdit_->setPlainText(QString::fromStdString(np->value("effective_prompt", std::string())));
+    loading_ = false;
     promptDirty_ = false;
     promptStatusLabel_->clear();
 }
@@ -1751,69 +1566,8 @@ void MainWindow::updatePortStatus() {
 }
 
 // ---------------------------------------------------------------------------
-// Regex / keyword add
+// Password card + lock overlay
 // ---------------------------------------------------------------------------
-
-void MainWindow::onAddRegex() {
-    json* p = selectedProfile();
-    const QString pattern = newRegexBox_->text().trimmed();
-    if (!p || pattern.isEmpty()) return;
-
-    const std::wstring normalized = Utils::NormalizeRegexBraces(pattern.toStdWString());
-    try {
-        std::regex re(Utils::WideToUtf8(normalized), std::regex_constants::ECMAScript);
-    } catch (const std::regex_error&) {
-        QMessageBox::warning(this, tr("Validation Error"),
-            tr("Invalid regex syntax."));
-        return;
-    }
-
-    const std::string pat8 = Utils::WideToUtf8(normalized);
-    for (const auto& r : (*p)["regex_patterns"]) {
-        if (r.value("pattern", std::string()) == pat8) {
-            QMessageBox::warning(this, tr("Validation Error"),
-                tr("This entry already exists."));
-            return;
-        }
-    }
-
-    (*p)["regex_patterns"].push_back(
-        {{"pattern", pat8}, {"enabled", true}});
-    const bool wasDirty = dirty_;
-    const std::array<QString, 4> fields = savePendingFormText();
-    if (appState_->client().PutProfile(w(selectedProfileId()), *p)) {
-        newRegexBox_->clear();
-        reloadProfiles(true);
-        restorePendingFormText(fields, wasDirty);
-    }
-}
-
-void MainWindow::onAddKeyword() {
-    json* p = selectedProfile();
-    const QString text = newKeywordBox_->text().trimmed();
-    if (!p || text.isEmpty()) return;
-
-    const std::string text8 = text.toStdString();
-    const bool caseSensitive = newKeywordCaseCheck_->isChecked();
-    for (const auto& k : (*p)["keywords"]) {
-        if (k.value("text", std::string()) == text8
-            && k.value("case_sensitive", true) == caseSensitive) {
-            QMessageBox::warning(this, tr("Validation Error"),
-                tr("This entry already exists."));
-            return;
-        }
-    }
-
-    (*p)["keywords"].push_back({{"text", text8},
-        {"case_sensitive", caseSensitive}, {"enabled", true}});
-    const bool wasDirty = dirty_;
-    const std::array<QString, 4> fields = savePendingFormText();
-    if (appState_->client().PutProfile(w(selectedProfileId()), *p)) {
-        newKeywordBox_->clear();
-        reloadProfiles(true);
-        restorePendingFormText(fields, wasDirty);
-    }
-}
 
 // ---------------------------------------------------------------------------
 // Password card + lock overlay
@@ -1908,16 +1662,13 @@ void MainWindow::onUnlockClicked() {
 void MainWindow::onClearStatistics() {
     json* p = selectedProfile();
     if (!p) return;
-    (*p)["stats"] = {{"total_requests", 0}, {"total_pii_detected", 0},
-        {"total_regex_matches", 0}, {"total_keyword_matches", 0},
-        {"pii_type_breakdown", json::object()}};
-    // The stats reset reloads the whole form; keep pending profile text
-    // edits across it (Windows formDirty_ parity).
-    const bool wasDirty = dirty_;
-    const std::array<QString, 4> fields = savePendingFormText();
-    appState_->client().PutProfile(w(selectedProfileId()), *p);
-    reloadProfiles(true);
-    restorePendingFormText(fields, wasDirty);
+    json out;
+    if (appState_->client().PostJson(L"/profiles/" + w(selectedProfileId()) + L"/clear-stats", json::object(), out)) {
+        (*p)["stats"] = {{"total_requests", 0}, {"total_pii_detected", 0},
+            {"total_regex_matches", 0}, {"total_keyword_matches", 0},
+            {"pii_type_breakdown", json::object()}};
+        refreshStats();
+    }
 }
 
 void MainWindow::onClearMatches() {
@@ -2000,6 +1751,7 @@ void MainWindow::onStartOnBootToggled(bool checked) {
     } else {
         QSignalBlocker b(startOnBootCheck_);
         startOnBootCheck_->setChecked(!checked);
+        startOnBootCheck_->setText(!checked ? tr("On") : tr("Off"));
     }
 }
 
@@ -2202,9 +1954,14 @@ void MainWindow::changeEvent(QEvent* event) {
     if (event->type() == QEvent::LanguageChange) {
         retranslateUi();
         // Persistent/transient strings outside retranslateUi: the tray menu
-        // (built once) and the regex/keyword rows (rebuilt on profile load).
+        // (built once), plus package list/detail/rule and allowlist rows which
+        // are only rebuilt from cached/fresh package data.
         tray_->retranslate();
-        if (!dirty_ && !profiles_.empty()) reloadProfiles(true);
+        if (!dirty_ && !promptDirty_ && !profiles_.empty()) reloadProfiles(true);
+        if (rulesPage_ && !isRulesRowEditing()) {
+            loadPackagesOverview(true);
+            if (rulesSubTab_ == 1) loadAllowlist();
+        }
     }
     QMainWindow::changeEvent(event);
 }

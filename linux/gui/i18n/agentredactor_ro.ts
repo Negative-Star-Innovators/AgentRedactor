@@ -35,6 +35,14 @@
       <translation>Nu s-au putut verifica actualizările. Încercați din nou mai târziu.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profiluri</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Cum să utilizați Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Pe</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Oprit</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Cum să utilizați Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Eroare de validare</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Pragul de încredere trebuie să fie între 0,0 și 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Model de detectare alimentat de IA</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Modele Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Cuvinte cheie</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Limbă</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Începeți la Boot</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Actualizări</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Prompt</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proxy</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Reguli</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Detecție AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Testează</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Activitate</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Pragul de încredere:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profiluri</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Așteptați-vă la răspunsuri ușor mai lente când este activat. Modelul scanează fiecare mesaj local.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Textul care se potrivește acestor modele va fi redactat înainte de trimiterea către API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Mesajele care conțin aceste cuvinte vor fi marcate pentru redactare</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Redactări reale detectate în sesiunea curentă.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>ex. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>ex. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>ex. parolă</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Salvează promptul</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Renunță</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Resetează la implicit</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Salva</translation>
+      <translation>Salvează</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Utilizați modelul AI pentru detectarea PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Sensibil la majuscule/minuscule</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Șterge toate jurnalele</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Începeți la Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Pragul de încredere</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Model nou regex</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Cuvânt cheie nou</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Redacții de sesiune</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Parola principală</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Activat</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Model Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Majuscule/minuscule</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Cuvânt cheie</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Implicit</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Activați modelul</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Modelul Regex</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Şterge</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Eroare de validare</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Sintaxă regex invalidă.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Activați cuvântul cheie</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Da</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Nu</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Textul cuvântului cheie</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Portul trebuie să fie între 1024 și 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL-ul de redirecționare trebuie să înceapă cu http:// sau https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Pragul de încredere trebuie să fie între 0,0 și 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Avertisment de securitate</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Utilizați un URL upstream HTTP (necriptat). Cheia dvs. API va fi trimisă în text clar prin rețea.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Eroare</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Profilul nu a putut fi salvat deoarece motorul Agent Redactor nu răspunde. Închideți și redeschideți Agent Redactor, apoi încercați din nou.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profilul %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Eroare</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Portul %1 este deja utilizat</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Această înregistrare există deja.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Părăsiți Agent Redactor? Motorul continuă să funcționeze în fundal.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Motorul a respins modificarea.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Reguli personalizate</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(fără nume)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Pachete</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Listă de permisiuni</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Detalii pachet</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Descriere pachet</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Salvat</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Caută pachete</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Caută pachete sau reguli</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Adaugă regulă</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Cuvânt cheie</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Valoare regulă nouă</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Nume regulă (opțional)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Sensibil la majuscule/minuscule</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Cuvânt întreg</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Regulile pachetului</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Activează lista de permisiuni</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Adaugă în lista de permisiuni</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Valoare nouă în lista de permisiuni</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Notă listă de permisiuni (opțional)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Listă de permisiuni sensibilă la majuscule/minuscule</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Intrări în lista de permisiuni</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Nou</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Pachet nou</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Integrat</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Adaugă pachete integrate</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Importă</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importă...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Exportă</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Exportă...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Redenumește</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Duplică drept personalizat</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Șterge pachetul</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Descriere (opțional)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Activează lista de permisiuni pentru acest profil</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Rulează testul</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Lipește aici text exemplu pentru a previzualiza mascările și potrivirile din lista de permisiuni...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Text de intrare pentru test</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Text de ieșire pentru test</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Doar reguli</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Doar model</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Reguli + Model</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Testează regulile</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Se testează profilul: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Activează pachetul</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Personalizat</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Utilizat de %1 profiluri</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Mută în sus</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Mută în jos</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Activate (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Pachete dezactivate</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 reguli</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Adaugă la pachet: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Activați cuvântul cheie</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Activați modelul</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nume (opțional)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Nume regulă</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Textul cuvântului cheie</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Modelul Regex</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Da</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Nu</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Cuvânt cheie cuvânt întreg</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Ignoră majusculele/minusculele</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex ignoră majusculele/minusculele</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Şterge</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Regulă nouă ignoră majusculele/minusculele</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Cuvânt cheie nou sensibil la majuscule/minuscule</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>ex. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>ex. parolă</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Nume pachet:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Redenumește pachetul</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Numele pachetului</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Descriere</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(copie)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Ștergi pachetul?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Elimini acest pachet integrat din toate profilurile? Îl poți adăuga înapoi mai târziu cu Adaugă pachete integrate.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Ștergi acest pachet personalizat și regulile sale din toate profilurile?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Disponibile pentru adăugare</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Toate</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Activează pentru profilul curent</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 regulă/reguli</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Adăugat</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Afișează regulile: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Pachetele integrate au fost adăugate.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Pachetul nu a putut fi exportat.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Exportă pachet</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Pachet Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Fișierul de pachet nu a putut fi scris.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Importă pachet</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Fișierul de pachet nu a putut fi citit.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Pachet nevalid</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Fișierul selectat nu conține date de pachet JSON valide.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Validarea pachetului a eșuat.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Pachetul există deja</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Există deja un pachet cu același nume sau ID. Îl imporți ca pachet nou în schimb?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importă ca nou</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Înlocuiește pachetul personalizat</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Regulă adăugată.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Lista de permisiuni este dezactivată: intrările sunt ignorate.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Activează intrarea din lista de permisiuni</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Majuscule/minuscule listă de permisiuni</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Valoare cuvânt cheie listă de permisiuni</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Valoare regex listă de permisiuni</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Notă listă de permisiuni</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Notă (opțional)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Cuvânt întreg listă de permisiuni</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex listă de permisiuni ignoră majusculele</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Text sau regex de păstrat nemascat</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Intrarea din lista de permisiuni este foarte largă</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Această intrare ar putea suprima mascarea pentru multe secrete sau părți mari din prompturi. Sigur dorești să o adaugi?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Mascat</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Păstrat prin lista de permisiuni</translation>
     </message>
   </context>
   <context>

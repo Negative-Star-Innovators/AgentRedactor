@@ -35,6 +35,14 @@
       <translation>Չհաջողվեց ստուգել թարմացումները։ Փորձեք ավելի ուշ։</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Պրոֆիլներ</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Ինչպես օգտագործել Agent Redactor-ը</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Միացված է</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Անջատված</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Ինչպես օգտագործել Agent Redactor-ը</translation>
+      <source>Validation Error</source>
+      <translation>Վավերացման սխալ</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Վստահության շեմը պետք է լինի 0,0-1,0 միջակայքում:</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Արհեստական բանականությամբ աշխատող հայտնաբերման մոդել</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex նմուշներ</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Բանալի բառեր</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Լեզու</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Սկսեք Boot-ից</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Թարմացումներ</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Հուշում (Prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Պրոքսի</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Կանոններ</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>ԱԲ հայտնաբերում</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Փորձարկում</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Գործունեություն</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Վստահության շեմ.</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Պրոֆիլներ</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Միացված ժամանակ ակնկալեք մի փոքր ավելի դանդաղ պատասխաններ: Մոդելը տեղում սկանավորում է յուրաքանչյուր հաղորդագրություն:</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Այս նմուշներին համապատասխանող տեքստը կջնջվի API-ին ուղարկելուց առաջ</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Այս բառերը պարունակող հաղորդագրությունները կնշվեն ջնջման համար</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Ընթացիկ նստաշրջանում հայտնաբերված իրական ջնջումներ:</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>օր. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>օր. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>օր. գաղտնաբառ</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Պահպանել հուշումը</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Մերժել</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Վերականգնել լռելյայնը</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Օգտագործեք AI մոդելը PII հայտնաբերման համար</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Հաշվի առնել ռեգիստրը</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Ջնջել բոլոր մատյանները</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Սկսեք Boot-ից</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Վստահության շեմ</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Նոր ռեգեքսի նախշ</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Նոր հիմնաբառ</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Նիստի խմբագրումներ</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Հիմնական գաղտնաբառը</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Միացված է</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex նմուշ</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Տառատեսակի ռեգիստր</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Բանալի բառ</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Լռելյայն</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Միացնել նախշը</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Ռեգեքս օրինակ</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Ջնջել</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Վավերացման սխալ</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Անվավեր regex շարահյուսություն:</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Միացնել հիմնաբառը</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Այո</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Ոչ</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Հիմնաբառի տեքստ</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Պորտը պետք է լինի 1024-65535 միջակայքում:</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Փոխանցման URL-ը պետք է սկսվի http:// կամ https://-ով:</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Վստահության շեմը պետք է լինի 0,0-1,0 միջակայքում:</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Անվտանգության զգուշացում</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Դուք օգտագործում եք HTTP upstream URL (գաղտնագրված չէ): Ձեր API բանալին ցանցով կուղարկվի որպես պարզ տեքստ:</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Սխալ</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Պրոֆիլը հնարավոր չեղավ պահպանել, քանի որ Agent Redactor-ի շարժիչը չի արձագանքում։ Փակեք և նորից բացեք Agent Redactor-ը, ապա կրկին փորձեք։</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Պրոֆիլ %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Սխալ</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Պորտ %1-ն արդեն օգտագործվում է</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Այս գրառումն արդեն գոյություն ունի։</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Հրաժարվե՞լ Agent Redactor-ից: Շարժիչը շարունակում է աշխատել հետին պլանում:</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Շարժիչը մերժեց փոփոխությունը:</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Հատուկ կանոններ</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(անանուն)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Փաթեթներ</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Թույլատրված ցանկ</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Պրոֆիլ՝ %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Փաթեթի մանրամասներ</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Փաթեթի նկարագրություն</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Պահպանված է</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Որոնել փաթեթներ</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Որոնել փաթեթներ կամ կանոններ</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Ավելացնել կանոն</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Բանալի բառ</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Կանոնի նոր արժեք</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Կանոնի անուն (ըստ ցանկության)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Հաշվի առնել ռեգիստրը</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Ամբողջ բառ</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Փաթեթի կանոններ</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Միացնել թույլատրված ցանկը</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Ավելացնել թույլատրված ցանկում</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Թույլատրված ցանկի նոր արժեք</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Թույլատրված ցանկի նշում (ըստ ցանկության)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Թույլատրված ցանկը ռեգիստրազգայուն է</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Թույլատրված ցանկի գրառումներ</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Նոր</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Նոր փաթեթ</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Ներկառուցված</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Ավելացնել ներկառուցված փաթեթներ</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Ներմուծել</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Ներմուծել...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Արտահանել</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Արտահանել...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Վերանվանել</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Կրկնօրինակել որպես հատուկ</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Ջնջել փաթեթը</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Նկարագրություն (ըստ ցանկության)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Միացնել թույլատրված ցանկը այս պրոֆիլի համար</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Գործարկել փորձարկումը</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Տեղադրեք օրինակելի տեքստ այստեղ՝ թաքցումներն ու թույլատրված ցանկի համընկնումները նախադիտելու համար...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Փորձարկման մուտքային տեքստ</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Փորձարկման ելքային տեքստ</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Միայն կանոններ</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Միայն մոդել</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Կանոններ + Մոդել</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Փորձարկել կանոնները</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Փորձարկվում է պրոֆիլը՝ %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Միացնել փաթեթը</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Հատուկ</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Օգտագործվում է %1 պրոֆիլի կողմից</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Տեղափոխել վեր</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Տեղափոխել վար</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Միացված (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Անջատված փաթեթներ</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 կանոն</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Ավելացնել փաթեթում՝ %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Միացնել հիմնաբառը</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Միացնել նախշը</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Անուն (ըստ ցանկության)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Կանոնի անուն</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Հիմնաբառի տեքստ</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Ռեգեքս օրինակ</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Այո</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Ոչ</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Հիմնաբառ ամբողջ բառ</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Անտեսել ռեգիստրը</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex անտեսել ռեգիստրը</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Ջնջել</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Նոր կանոն անտեսել ռեգիստրը</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Նոր հիմնաբառ ռեգիստրազգայուն</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>օր. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>օր. գաղտնաբառ</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Փաթեթի անունը՝</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Վերանվանել փաթեթը</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Փաթեթի անունը</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Նկարագրություն</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(պատճեն)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Ջնջե՞լ փաթեթը:</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Հեռացնե՞լ այս ներկառուցված փաթեթը բոլոր պրոֆիլներից: Կարող եք հետագայում վերադարձնել Ավելացնել ներկառուցված փաթեթներ միջոցով:</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Ջնջե՞լ այս հատուկ փաթեթը և դրա կանոնները բոլոր պրոֆիլներից:</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Հասանելի ավելացման համար</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Բոլորը</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Միացնել ընթացիկ պրոֆիլի համար</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 կանոն</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Ավելացված է</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Ցույց տալ կանոնները՝ %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Ներկառուցված փաթեթներն ավելացվեցին:</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Չհաջողվեց արտահանել փաթեթը:</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Արտահանել փաթեթը</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor փաթեթ (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Չհաջողվեց գրել փաթեթի ֆայլը:</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Ներմուծել փաթեթը</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Չհաջողվեց կարդալ փաթեթի ֆայլը:</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Անվավեր փաթեթ</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Ընտրված ֆայլը վավեր JSON փաթեթի տվյալներ չի պարունակում:</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Փաթեթի վավերացումը ձախողվեց:</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Փաթեթն արդեն գոյություն ունի</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Նույն անունով կամ ID-ով փաթեթ արդեն գոյություն ունի: Փոխարենը ներմուծե՞լ որպես նոր փաթեթ:</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Ներմուծել որպես նոր</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Փոխարինել հատուկ փաթեթը</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Կանոնն ավելացված է:</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Թույլատրված ցանկն անջատված է. գրառումներն անտեսվում են:</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Միացնել թույլատրված ցանկի գրառումը</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Թույլատրված ցանկի ռեգիստր</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Թույլատրված ցանկի հիմնաբառի արժեք</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Թույլատրված ցանկի regex արժեք</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Թույլատրված ցանկի նշում</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Նշում (ըստ ցանկության)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Թույլատրված ցանկի ամբողջ բառ</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Թույլատրված ցանկի regex անտեսել ռեգիստրը</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Տեքստ կամ regex, որը պետք է թողնել չթաքցված</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Թույլատրված ցանկի գրառումը շատ լայն է</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Այս գրառումը կարող է կանխել բազմաթիվ գաղտնիքների կամ հուշումների մեծ մասերի թաքցումը: Վստա՞հ եք, որ ուզում եք ավելացնել այն:</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Թաքցված</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Պահպանված թույլատրված ցանկով</translation>
     </message>
   </context>
   <context>

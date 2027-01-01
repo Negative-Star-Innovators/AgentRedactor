@@ -34,6 +34,7 @@ FILE_CONTEXT = {
     "tray_icon.cpp": "TrayIcon",
     "password_dialog.cpp": None,  # split by qualifier
     "support_report_dialog.cpp": "SupportReportDialog",
+    "main_window_rules.cpp": "MainWindow",
 }
 
 
@@ -149,6 +150,11 @@ def load_existing_translations(ts_path: Path):
 # "Iniciar com o Windows" in de/fr/pt — wrong on Linux.
 EXCLUDE_REUSE = {"Start on Boot"}
 
+# English source -> exact resw key when multiple English keys share the value
+# and the first key is not the semantic match (Stats_Regex stays "Regex" in
+# locales such as zh-CN, whereas Rules_RegexType is the type/radio label).
+RESW_KEY_OVERRIDE = {"Regex": "Rules_RegexType"}
+
 
 def main():
     inventory = collect_inventory()
@@ -180,7 +186,7 @@ def main():
             for source in sources:
                 msg = ET.SubElement(ctx_el, "message")
                 ET.SubElement(msg, "source").text = source
-                key = None if source in EXCLUDE_REUSE else en_by_norm.get(normalize(source))
+                key = None if source in EXCLUDE_REUSE else (RESW_KEY_OVERRIDE.get(source) or en_by_norm.get(normalize(source)))
                 translation = None
                 finished = True
                 if key is not None and key in resw:

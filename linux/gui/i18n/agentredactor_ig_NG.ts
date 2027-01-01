@@ -35,6 +35,14 @@
       <translation>Enweghị ike ịlele mmelite. Gbalịa ọzọ mgbe e mesịrị.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profaịlụ</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Ka e si eji Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Gbanye</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Gbanyụọ</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Ka e si eji Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Validation Error</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Threshold nke nkwenye kwesịghị ịdị n'etiti 0.0 na 1.0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Nchọpụta Model na-akwọ AI</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex Patterns</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Keywords</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Asụsụ</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Bido na buut</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Mmelite</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Ntụziaka (Prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proksi</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Iwu</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Nchọpụta AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Ule</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Ọrụ</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Oke ntụkwasị obi:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profaịlụ</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Cheta na azịza ga-adị nwayọọ mgbe e kwụsịrị ya. Model na-enyocha ozi ọ bụla n'obodo.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Ederede na-egosi patterns ndị a ga-emebi emebi tupu e zipụọ API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Ozi nwere okwu ndị a ga-egosi ọkwa maka emebi emebi</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Mmebi emebi ziri ezi achọpụtara na session ugbu a.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>dị ka https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>dị ka sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>dị ka password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Chekwaa ntụziaka</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Tụfuo</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Tọgharịa na ndabere</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Chekwa</translation>
+      <translation>Chekwaa</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Jiri ụdị AI maka nchọpụta PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Case sensitive</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Hichapụ logs niile</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Bido na buut</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Oke ntụkwasị obi</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Ụkpụrụ regex ọhụrụ</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Okwu ọhụrụ</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Mweghachi nke oge</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Nna-ukwu paswọọdụ</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Kwụsịrị</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex Pattern</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Case</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Keyword</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Ndabere</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Kwado ụkpụrụ</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Usoro Regex</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Hichapụ</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Validation Error</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Regex syntax ezighị ezi.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Kwado isiokwu</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ee</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Mba</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Ederede isiokwu</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Port kwesịghị ịdị n'etiti 1024 na 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Forward To URL kwesịghị ịbụ na mmalite http:// ma ọ bụ https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Threshold nke nkwenye kwesịghị ịdị n'etiti 0.0 na 1.0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Ịdọ aka ná ntị nchebe</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Ị na-eji HTTP (agaghị akọtara) upstream URL. Akụkọ API gị ga-eziga dị ka plain text n'ụzọ netwọk.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Mmehie</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Enweghị ike ichekwa profaịlụ ahụ n'ihi na injin Agent Redactor anaghị azaghachi. Mechie ma mepee Agent Redactor ọzọ, wee nwaa ọzọ.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profaịlụ %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Mmehie</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Port %1 na-arụ ọrụ</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Ntinye a adịla adị.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Kwụsị Agent Redactor? Igwe ahụ na-aga n'ihu n'azụ.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Injini jụrụ mgbanwe ahụ.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Iwu ahaziri</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(enweghị aha)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Ngwugwu</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profaịlụ: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Nkọwa ngwugwu</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Nkọwa ngwugwu</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Echekwara</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Chọọ ngwugwu</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Chọọ ngwugwu ma ọ bụ iwu</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Tinye iwu</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Keyword</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Ụkpụrụ iwu ọhụrụ</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Aha iwu (nhọrọ)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Case sensitive</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Okwu zuru ezu</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Iwu ngwugwu</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Gbanye ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Tinye na ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Ụkpụrụ ndepụta ikike ọhụrụ</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Ndetu ndepụta ikike (nhọrọ)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Ndepụta ikike na-echebara mkpụrụedemede ukwu/obere echiche</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Ntinye ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Ọhụrụ</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Ngwugwu ọhụrụ</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Nke dị n'ime</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Tinye ngwugwu dị n'ime</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Bubata</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Bubata...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Bupụ</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Bupụ...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Gbanwee aha</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Mepụta oyiri dị ka ahaziri</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Hichapụ ngwugwu</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Nkọwa (nhọrọ)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Gbanye ndepụta ikike maka profaịlụ a</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Gbaa ule</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Tapawa ederede nlele ebe a iji hụchaa nzochi na nkwekọ ndepụta ikike...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Ederede ntinye ule</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Ederede mmepụta ule</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Iwu naanị</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Ụdị naanị</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Iwu + Ụdị</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Nwalee iwu</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Na-anwale profaịlụ: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Gbanye ngwugwu</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Nke ahaziri</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Profaịlụ %1 na-eji ya</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Bugharịa elu</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Bugharịa ala</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Agbanyere (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Ngwugwu agbanyụrụ</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>Iwu %1</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Tinye na ngwugwu: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Kwado isiokwu</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Kwado ụkpụrụ</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Aha (nhọrọ)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Aha iwu</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Ederede isiokwu</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Usoro Regex</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ee</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Mba</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Okwu isi okwu zuru ezu</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Leghara mkpụrụedemede ukwu/obere anya</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex leghara mkpụrụedemede ukwu/obere anya</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Hichapụ</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Iwu ọhụrụ leghara mkpụrụedemede ukwu/obere anya</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Okwu isi ọhụrụ na-echebara mkpụrụedemede ukwu/obere echiche</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>dị ka sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>dị ka password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Aha ngwugwu:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Gbanwee aha ngwugwu</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Aha ngwugwu</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Nkọwa</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(oyiri)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Hichapụ ngwugwu?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Wepụ ngwugwu dị n'ime a na profaịlụ niile? Ị nwere ike itinyeghachi ya emechaa na Tinye ngwugwu dị n'ime.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Hichapụ ngwugwu ahaziri a na iwu ya na profaịlụ niile?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Dị maka itinye</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Niile</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Gbanye maka profaịlụ dị ugbu a</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>iwu %1</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Etinyere</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Gosi iwu: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Etinyere ngwugwu dị n'ime.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Enweghị ike ibupụ ngwugwu.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Bupụ ngwugwu</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Ngwugwu Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Enweghị ike ide faịlụ ngwugwu.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Bubata ngwugwu</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Enweghị ike ịgụ faịlụ ngwugwu.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Ngwugwu ezighi ezi</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Faịlụ ahọpụtara abụghị data ngwugwu JSON ziri ezi.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Nnyocha ngwugwu kụrụ afọ n'ala.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Ngwugwu dịlarị</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Ngwugwu nwere otu aha ma ọ bụ ID dịlarị. Bubata dị ka ngwugwu ọhụrụ kama?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Bubata dị ka ọhụrụ</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Dochie ngwugwu ahaziri</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Etinyere iwu.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Agbanyụrụ ndepụta ikike: a na-eleghara ntinye anya.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Gbanye ntinye ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Mkpụrụedemede ukwu/obere ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Ụkpụrụ okwu isi ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Ụkpụrụ regex ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Ndetu ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Ndetu (nhọrọ)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Okwu zuru ezu ndepụta ikike</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex ndepụta ikike leghara mkpụrụedemede ukwu/obere anya</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Ederede ma ọ bụ regex ka edebe n'ezoghị ezo</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Ntinye ndepụta ikike sara mbara nke ukwuu</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Ntinye a nwere ike igbochi nzochi maka ọtụtụ ihe nzuzo ma ọ bụ nnukwu akụkụ nke ntụziaka. Ị ji n'aka na ịchọrọ itinye ya?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Ezochiri</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Ndepụta ikike debere ya</translation>
     </message>
   </context>
   <context>

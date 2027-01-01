@@ -33,6 +33,7 @@ namespace winrt::AgentRedactor::implementation
 
     void KeywordsPage::LocalizeStaticUI()
     {
+        ::AgentRedactor::ApplyCurrentFlowDirection(*this);
         Title().Text(::AgentRedactor::LocString(L"KeywordsPage_Title/Text").c_str());
         EditNewKeyword().PlaceholderText(::AgentRedactor::LocString(L"KeywordsPage_Placeholder/PlaceholderText").c_str());
         CheckCaseSensitive().Content(winrt::box_value(::AgentRedactor::LocString(L"KeywordsPage_CaseSensitiveCheck/Content")));

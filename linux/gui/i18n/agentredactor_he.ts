@@ -35,6 +35,14 @@
       <translation>לא ניתן היה לבדוק עדכונים. נסה שוב מאוחר יותר.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>פרופילים</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>איך להשתמש ב-Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>עַל</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>כבוי</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>איך להשתמש ב-Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>שגיאת אימות</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>סף הביטחון חייב להיות בין 0.0 ל-1.0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>מודל זיהוי מונע AI</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>תבניות Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>מילות מפתח</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>שפה</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>התחל באתחול</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>עדכונים</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>הנחיה (Prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>פרוקסי</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>כללים</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>זיהוי AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>בדיקה</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>פעילות</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>סף ביטחון:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>פרופילים</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>צפה לתגובות מעט אטיות יותר כאשר מופעל. המודל סורק כל הודעה מקומית.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>טקסט התואם לתבניות אלה יוסר לפני השליחה ל-API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>הודעות המכילות מילים אלה יסומנו להסרה</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>הסרות בפועל שזוהו בהפעלה הנוכחית.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>למשל https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>למשל sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>למשל password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>שמור הנחיה</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>בטל שינויים</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>אפס לברירת המחדל</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>לְהַצִיל</translation>
+      <translation>שמור</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>השתמש במודל AI לזיהוי PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>רישיות תווים</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>מחק את כל היומנים</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>התחל באתחול</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>סף ביטחון</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>תבנית רגקס חדשה</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>מילת מפתח חדשה</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>עריכת מפגשים</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>סיסמת מאסטר</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>מופעל</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>תבנית Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>רישיות</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>מילת מפתח</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>ברירת מחדל</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>אפשר דפוס</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>דפוס Regex</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>לִמְחוֹק</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>שגיאת אימות</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>תחביר regex לא חוקי.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>אפשר מילת מפתח</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>כן</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>לא</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>טקסט של מילת מפתח</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>הפורט חייב להיות בין 1024 ל-65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>כתובת ה-URL להעברה אליה חייבת להתחיל ב-http:// או https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>סף הביטחון חייב להיות בין 0.0 ל-1.0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>אזהרת אבטחה</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>אתה משתמש ב-URL upstream של HTTP (לא מוצפן). מפתח ה-API שלך יישלח כטקסט פשוט דרך הרשת.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>שגיאה</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>לא ניתן היה לשמור את הפרופיל מכיוון שמנוע Agent Redactor אינו מגיב. סגור ופתח מחדש את Agent Redactor, ולאחר מכן נסה שוב.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>פרופיל %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>שגיאה</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>פורט %1 כבר בשימוש</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>רשומה זו כבר קיימת.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>לעזוב את Agent Redactor? המנוע ממשיך לפעול ברקע.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>המנוע דחה את השינוי.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>כללים מותאמים אישית</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(ללא שם)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>חבילות</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>רשימת היתרים</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>פרופיל: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>פרטי חבילה</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>תיאור החבילה</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>נשמר</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>חיפוש חבילות</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>חיפוש חבילות או כללים</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>הוספת כלל</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>מילת מפתח</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>ערך כלל חדש</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>שם כלל (אופציונלי)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>רישיות תווים</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>מילה שלמה</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>כללי חבילה</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>הפעל רשימת היתרים</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>הוסף לרשימת ההיתרים</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>ערך חדש ברשימת ההיתרים</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>הערה לרשימת ההיתרים (אופציונלי)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>רשימת היתרים תלוית רישיות</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>רשומות ברשימת ההיתרים</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>חדש</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>חבילה חדשה</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>מובנה</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>הוספת חבילות מובנות</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>ייבוא</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>ייבוא...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>ייצוא</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>ייצוא...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>שינוי שם</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>שכפל כמותאם אישית</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>מחיקת חבילה</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>תיאור (אופציונלי)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>הפעל רשימת היתרים עבור פרופיל זה</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>הפעל בדיקה</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>הדבק כאן טקסט לדוגמה כדי להציג תצוגה מקדימה של הסתרות והתאמות ברשימת ההיתרים...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>טקסט קלט לבדיקה</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>טקסט פלט לבדיקה</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>כללים בלבד</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>מודל בלבד</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>כללים + מודל</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>בדיקת כללים</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>בודק פרופיל: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>הפעל חבילה</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>מותאם אישית</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>בשימוש על ידי %1 פרופילים</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>הזז למעלה</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>הזז למטה</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>מופעל (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>חבילות מושבתות</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 כללים</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>הוספה לחבילה: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>אפשר מילת מפתח</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>אפשר דפוס</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>שם (אופציונלי)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>שם כלל</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>טקסט של מילת מפתח</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>דפוס Regex</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>כן</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>לא</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>מילת מפתח מילה שלמה</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>התעלם מרישיות</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex התעלם מרישיות</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>לִמְחוֹק</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>כלל חדש התעלם מרישיות</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>מילת מפתח חדשה תלוית רישיות</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>למשל sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>למשל password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>שם החבילה:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>שינוי שם חבילה</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>שם החבילה</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>תיאור</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(עותק)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>למחוק את החבילה?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>להסיר חבילה מובנית זו מכל הפרופילים? ניתן להוסיף אותה חזרה מאוחר יותר עם הוספת חבילות מובנות.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>למחוק חבילה מותאמת אישית זו ואת כלליה מכל הפרופילים?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>זמין להוספה</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>הכול</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>הפעל עבור הפרופיל הנוכחי</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 כללים</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>נוסף</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>הצג כללים: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>החבילות המובנות נוספו.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>לא ניתן לייצא את החבילה.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>ייצוא חבילה</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>חבילת Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>לא ניתן לכתוב את קובץ החבילה.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>ייבוא חבילה</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>לא ניתן לקרוא את קובץ החבילה.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>חבילה לא תקינה</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>הקובץ שנבחר אינו מכיל נתוני חבילת JSON תקינים.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>אימות החבילה נכשל.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>החבילה כבר קיימת</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>חבילה עם אותו שם או מזהה כבר קיימת. לייבא כחבילה חדשה במקום זאת?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>ייבוא כחדשה</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>החלף חבילה מותאמת אישית</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>הכלל נוסף.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>רשימת ההיתרים כבויה: המערכת מתעלמת מהרשומות.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>הפעל רשומה ברשימת ההיתרים</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>רישיות רשימת היתרים</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>ערך מילת מפתח ברשימת ההיתרים</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>ערך regex ברשימת ההיתרים</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>הערת רשימת היתרים</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>הערה (אופציונלי)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>מילה שלמה ברשימת ההיתרים</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex ברשימת ההיתרים התעלם מרישיות</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>טקסט או regex להשארה ללא הסתרה</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>הרשומה ברשימת ההיתרים רחבה מאוד</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>רשומה זו עלולה למנוע הסתרה של סודות רבים או חלקים גדולים מהנחיות. האם אתה בטוח שברצונך להוסיף אותה?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>מוסתר</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>נשמר על ידי רשימת ההיתרים</translation>
     </message>
   </context>
   <context>

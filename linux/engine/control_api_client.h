@@ -21,7 +21,7 @@ public:
     bool Get(const std::wstring& path, json& out) const;
     bool Post(const std::wstring& path, const json& body, json* out) const;
     bool Put(const std::wstring& path, const json& body, json* out) const;
-    bool Delete(const std::wstring& path) const;
+    bool Delete(const std::wstring& path, json* out = nullptr) const;
 
     // HTTP status of the most recent request (0 = transport failure). The
     // typed getters collapse non-200 to false; callers that need to

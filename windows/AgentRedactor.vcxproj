@@ -198,6 +198,7 @@
     <ClInclude Include="App.h" />
     <ClInclude Include="MainWindow.h" />
     <ClInclude Include="HomePage.h" />
+    <ClInclude Include="RulesPage.h" />
     <ClInclude Include="engine\hello_unlock.h" />
     <ClInclude Include="RegexPage.h" />
     <ClInclude Include="KeywordsPage.h" />
@@ -215,6 +216,7 @@
     <ClInclude Include="..\core\include\localization.h" />
     <ClInclude Include="..\core\include\logging.h" />
     <ClInclude Include="..\core\include\api_key_profile.h" />
+    <ClInclude Include="..\core\include\rule_core.h" />
     <ClInclude Include="..\core\include\log_manager.h" />
     <ClInclude Include="..\core\include\http_server.h" />
     <ClInclude Include="..\core\include\proxy_engine.h" />
@@ -233,6 +235,7 @@
     <ClCompile Include="App.cpp" />
     <ClCompile Include="MainWindow.cpp" />
     <ClCompile Include="HomePage.cpp" />
+    <ClCompile Include="RulesPage.cpp" />
     <ClCompile Include="SupportReportDialog.cpp" />
     <ClCompile Include="SupportReportClient.cpp" />
     <ClCompile Include="engine\hello_unlock.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
@@ -255,6 +258,8 @@
     <ClCompile Include="..\core\src\proxy_engine.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
     <ClCompile Include="..\core\src\regex_engine.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
     <ClCompile Include="..\core\src\keyword_engine.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="..\core\src\rule_core.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
+    <ClCompile Include="..\core\src\settings_rules.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
     <ClCompile Include="src\secure_storage.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
     <ClCompile Include="src\startup_task.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
     <ClCompile Include="src\update_manager.cpp"><PrecompiledHeader>NotUsing</PrecompiledHeader></ClCompile>
@@ -433,6 +438,7 @@
     </ApplicationDefinition>
     <Page Include="MainWindow.xaml" />
     <Page Include="HomePage.xaml" />
+    <Page Include="RulesPage.xaml" />
     <Page Include="RegexPage.xaml" />
     <Page Include="KeywordsPage.xaml" />
     <Page Include="SettingsPage.xaml" />
@@ -441,6 +447,7 @@
     <Midl Include="App.idl" />
     <Midl Include="MainWindow.idl" />
     <Midl Include="HomePage.idl" />
+    <Midl Include="RulesPage.idl" />
     <Midl Include="RegexPage.idl" />
     <Midl Include="KeywordsPage.idl" />
     <Midl Include="SettingsPage.idl" />

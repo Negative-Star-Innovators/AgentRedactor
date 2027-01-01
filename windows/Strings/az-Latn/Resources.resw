@@ -761,4 +761,280 @@ Kanal: {5} | Paket: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Prompt mətni boş ola bilməz. Standart promptu bərpa etmək üçün "Standarta sıfırla" seçimindən istifadə edin.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Promptu yadda saxlamaq mümkün olmadı. Mühərrik yeniləməni qəbul etmədi.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Agent Redactor mühərriki cavab vermədiyi üçün profil yadda saxlanıla bilmədi. Agent Redactor-u bağlayıb yenidən açın, sonra yenidən cəhd edin.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proksi</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Qaydalar</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>Sİ aşkarlaması</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Fəaliyyət</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Parametrlər bu profilə tətbiq olunur: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Daxili</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Fərdi</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>{0} profil tərəfindən istifadə olunur</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} qayda</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Qayda silindi</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Paketlər</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>İcazə siyahısı</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Aktiv ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Deaktiv paketlər ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Yeni paket</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>İdxal et...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>İxrac et...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Paket və ya qaydaları axtar</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Paketə əlavə et: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Növ</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Şablon / açar söz</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Seçimlər</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Ad (ixtiyari)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(adsız)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Açar söz</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Bütöv söz</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Registrə məhəl qoyma</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Registrə həssas</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Yuxarı köçür</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Aşağı köçür</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Adını dəyiş</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Paketi sil</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Fərdi paket kimi dublikat et</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Qayda paketi silinsin?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Bu, paketi və onun qaydalarını ondan istifadə edən bütün profillər üçün siləcək. Bunu geri qaytarmaq olmaz.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Yeni qayda paketi</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Paketin adını dəyiş</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Paket adı</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Təsvir (ixtiyari)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Bu qayda bu profil üçün fərdi qaydada təyin edilib.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Qayda paketini idxal et</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>"{0}" paketi ({1} qayda) idxal edilsin?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Profil üçün aktiv et: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Yeni nüsxə kimi idxal et</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Mövcud fərdi paketi əvəz et ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Daxili paket idxal ilə əvəz edilə bilməz. Onu redaktə edilə bilən fərdi nüsxə kimi idxal etmək olar.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Paket idxal edilə bilmədi</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Etibarsız paket faylı</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Paket buraya ixrac edildi: {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>İcazə siyahısındakı dəyərlər heç vaxt maskalanmır, hətta qayda və ya Sİ modeli onları uyğunlaşdırdıqda belə. İcazə siyahısı profil üzrədir.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>İcazə siyahısındakı dəyər daha böyük uyğunluğun (məsələn, e-poçt ünvanının) hissəsidirsə, həmin böyük uyğunluq bütövlükdə saxlanılır.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Bu profil üçün icazə siyahısını aktiv et</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Bu profil üçün icazə siyahısı hazırda deaktivdir.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Maskalanmadan saxlanılacaq mətn və ya regex</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Qeyd (ixtiyari)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Geniş icazə siyahısı qeydi</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Bu qeyd çox qısadır və ya ümumi qısa sətirlərlə üst-üstə düşür və bir çox məlumatın maskalanmasını dayandıra bilər. Yenə də əlavə edilsin?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Qaydaları sına</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Qaydaları və icazə siyahısını sınamaq üçün nümunə mətn yapışdırın (şəbəkə üzərindən heç nə göndərilmir)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Sİ modeli aşkarlamalarını daxil et</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Sınağı başlat</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Maskalanmış önizləmə</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Maskalanmış</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>İcazə siyahısı ilə saxlanılmış</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Ləğv et</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Yadda saxla</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Yadda saxlanılmamış dəyişikliklər</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Proksi və ya sorğu parametrlərində yadda saxlanılmamış dəyişiklikləriniz var. Profili dəyişməzdən əvvəl yadda saxlanılsın?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Daxili paketlər əlavə et</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Qayda əlavə et</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Fərdi qaydalar</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Əlavə etmək üçün mövcud</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Hamısı</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Əlavə edildi</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Bütün daxili paketlər artıq əlavə edilib.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Profil üçün aktiv et: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Daxili paketlər əlavə edildi.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Bu, daxili paketi bütün profillərdən silir. Onu istənilən vaxt Daxili paketlər əlavə et ilə geri əlavə edə bilərsiniz.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>İdxal</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>İxrac</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Sınaq</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Yalnız qaydalar</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Yalnız model</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Qaydalar + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Yadda saxlanıldı</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (nüsxə)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Bu profil üçün aktivdir</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>İcazə siyahısı qeydləri</value>
+  </data>
 </root>

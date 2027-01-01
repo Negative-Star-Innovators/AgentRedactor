@@ -35,6 +35,14 @@
       <translation>Posodobitev ni bilo mogoče preveriti. Poskusite znova pozneje.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profili</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kako uporabljati Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Vklopljeno</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Izključeno</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kako uporabljati Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Napaka pri preverjanju</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Prag zaupanja mora biti med 0,0 in 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Model zaznave, poganjan z umetno inteligenco</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex vzorci</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Ključne besede</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Jezik</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Začnite pri zagonu</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Posodobitve</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Poziv (prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Posredniški strežnik</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Pravila</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Zaznavanje UI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Preizkus</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Dejavnost</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Prag zaupanja:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profili</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Pričakujte nekoliko počasnejše odgovore, ko je omogočeno. Model pregleda vsako sporočilo lokalno.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Besedilo, ki se ujema s temi vzorci, bo urejeno pred pošiljanjem v API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Sporočila, ki vsebujejo te besede, bodo označena za urejanje</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Dejanska urejanja zaznana v trenutni seji.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>npr. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>npr. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>npr. geslo</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Shrani poziv</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Zavrzi</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Ponastavi na privzeto</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Uporabite model AI za odkrivanje PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Razlikovanje velikih/malih črk</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Izbriši vse dnevnike</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Začnite pri zagonu</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Prag zaupanja</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Nov vzorec regularnega izraza</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Nova ključna beseda</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Redakcije sej</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Glavno geslo</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Omogočeno</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex vzorec</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Velike/male črke</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Ključna beseda</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Privzeto</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Omogoči vzorec</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex vzorec</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Izbriši</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Napaka pri preverjanju</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Neveljavna regex sintaksa.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Omogoči ključno besedo</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Da</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Ne</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Besedilo ključne besede</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Vrata morajo biti med 1024 in 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL za posredovanje se mora začeti s http:// ali https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Prag zaupanja mora biti med 0,0 in 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Varnostno opozorilo</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Uporabljate HTTP upstream URL (nešifriran). Vaš API ključ bo poslan v čistem besedilu preko omrežja.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Napaka</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Profila ni bilo mogoče shraniti, ker se pogon Agent Redactor ne odziva. Zaprite in znova odprite Agent Redactor ter poskusite znova.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Napaka</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Vrata %1 so že v uporabi</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Ta vnos že obstaja.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Zapustiti Agent Redactor? Motor teče v ozadju.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Pogon je zavrnil spremembo.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Pravila po meri</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(brez imena)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Paketi</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Seznam dovoljenih</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Podrobnosti paketa</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Opis paketa</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Shranjeno</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Iskanje paketov</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Iskanje paketov ali pravil</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Dodaj pravilo</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Ključna beseda</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Nova vrednost pravila</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Ime pravila (izbirno)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Razlikovanje velikih/malih črk</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Cela beseda</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pravila paketa</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Omogoči seznam dovoljenih</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Dodaj na seznam dovoljenih</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Nova vrednost seznama dovoljenih</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Opomba seznama dovoljenih (izbirno)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Seznam dovoljenih razlikuje velikost črk</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Vnosi seznama dovoljenih</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Novo</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Nov paket</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Vgrajeno</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Dodaj vgrajene pakete</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Uvozi</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Uvozi...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Izvozi</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Izvozi...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Preimenuj</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Podvoji kot po meri</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Izbriši paket</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Opis (izbirno)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Omogoči seznam dovoljenih za ta profil</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Zaženi preizkus</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Sem prilepite vzorčno besedilo za predogled prikrivanj in ujemanj seznama dovoljenih...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Vhodno besedilo preizkusa</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Izhodno besedilo preizkusa</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Samo pravila</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Samo model</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Pravila + Model</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Preizkusi pravila</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Preizkušanje profila: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Omogoči paket</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Po meri</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Uporablja %1 profilov</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Premakni gor</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Premakni dol</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Omogočeno (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Onemogočeni paketi</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 pravil</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Dodaj v paket: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Omogoči ključno besedo</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Omogoči vzorec</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Ime (izbirno)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Ime pravila</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Besedilo ključne besede</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex vzorec</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Da</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Ne</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Ključna beseda cela beseda</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Prezri velikost črk</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex prezri velikost črk</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Izbriši</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Novo pravilo prezri velikost črk</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Nova ključna beseda razlikuj velikost črk</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>npr. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>npr. geslo</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Ime paketa:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Preimenuj paket</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Ime paketa</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Opis</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kopija)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Izbrisati paket?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Odstraniti ta vgrajeni paket iz vseh profilov? Pozneje ga lahko dodate nazaj z Dodaj vgrajene pakete.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Izbrisati ta paket po meri in njegova pravila iz vseh profilov?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Na voljo za dodajanje</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Vse</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Omogoči za trenutni profil</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 pravil(o)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Dodano</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Pokaži pravila: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Vgrajeni paketi dodani.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Paketa ni bilo mogoče izvoziti.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Izvozi paket</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Paket Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Datoteke paketa ni bilo mogoče zapisati.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Uvozi paket</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Datoteke paketa ni bilo mogoče prebrati.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Neveljaven paket</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Izbrana datoteka ni veljavna podatkovna datoteka paketa JSON.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Preverjanje veljavnosti paketa ni uspelo.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Paket že obstaja</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Paket z istim imenom ali ID-jem že obstaja. Ga želite raje uvoziti kot nov paket?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Uvozi kot nov</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Zamenjaj paket po meri</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Pravilo dodano.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Seznam dovoljenih je izklopljen: vnosi so prezrti.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Omogoči vnos seznama dovoljenih</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Velikost črk seznama dovoljenih</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Vrednost ključne besede seznama dovoljenih</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Vrednost regex seznama dovoljenih</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Opomba seznama dovoljenih</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Opomba (izbirno)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Cela beseda seznama dovoljenih</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex seznama dovoljenih prezri velikost črk</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Besedilo ali regex, ki naj ostane neprikrito</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Vnos seznama dovoljenih je zelo širok</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Ta vnos bi lahko preprečil prikrivanje številnih skrivnosti ali velikih delov pozivov. Ste prepričani, da ga želite dodati?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Prikrito</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Ohranjeno s seznamom dovoljenih</translation>
     </message>
   </context>
   <context>

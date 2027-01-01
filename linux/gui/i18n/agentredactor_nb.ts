@@ -35,6 +35,14 @@
       <translation>Kunne ikke se etter oppdateringer. Prøv igjen senere.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profiler</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Slik bruker du Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>På</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Av</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Slik bruker du Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Valideringsfeil</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Konfidensgrensen må være mellom 0,0 og 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI-drevet deteksjonsmodell</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex-mønstre</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Nøkkelord</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Språk</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Start ved oppstart</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Oppdateringer</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Ledetekst</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proxy</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Regler</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>KI-gjenkjenning</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Test</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Aktivitet</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Konfidensgrense:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profiler</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Forvent litt tregere svar når aktivert. Modellen skanner hver melding lokalt.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Tekst som samsvarer med disse mønstrene, vil bli redigert før den sendes til API-en</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Meldinger som inneholder disse ordene, vil bli markert for redigering</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Faktiske redigeringer oppdaget i gjeldende økt.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>f.eks. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>f.eks. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>f.eks. passord</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Lagre ledetekst</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Forkast</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Tilbakestill til standard</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Spare</translation>
+      <translation>Lagre</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Bruk AI-modell for PII-deteksjon</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Skill store/små bokstaver</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Slett alle logger</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Start ved oppstart</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Konfidensgrense</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Nytt regex-mønster</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Nytt nøkkelord</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Redaksjoner av økter</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Hovedpassord</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Aktivert</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex-mønster</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Store/små bokstaver</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Nøkkelord</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Standard</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Aktiver mønster</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex-mønster</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Slett</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Valideringsfeil</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Ugyldig regex-syntaks.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Aktiver søkeord</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ja</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Nei</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Søkeordtekst</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Porten må være mellom 1024 og 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Videresendings-URL må starte med http:// eller https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Konfidensgrensen må være mellom 0,0 og 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Sikkerhetsadvarsel</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Du bruker en HTTP-upstream-URL (ukryptert). API-nøkkelen din sendes i klartekst over nettverket.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Feil</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Kunne ikke lagre profilen fordi motoren i Agent Redactor ikke svarer. Lukk og åpne Agent Redactor på nytt, og prøv deretter igjen.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Feil</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Port %1 er allerede i bruk</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Denne oppføringen finnes allerede.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Vil du avslutte Agent Redactor? Motoren fortsetter å gå i bakgrunnen.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Motoren avviste endringen.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Egendefinerte regler</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(uten navn)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Pakker</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Pakkedetaljer</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Pakkebeskrivelse</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Lagret</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Søk i pakker</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Søk i pakker eller regler</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Legg til regel</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Nøkkelord</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Ny regelverdi</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Regelnavn (valgfritt)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Skill store/små bokstaver</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Helt ord</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pakkeregler</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Aktiver tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Legg til i tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Ny verdi for tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Notat for tillatelsesliste (valgfritt)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Tillatelsesliste skiller mellom store/små bokstaver</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Oppføringer på tillatelseslisten</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Ny</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Ny pakke</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Innebygd</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Legg til innebygde pakker</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Importer</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importer...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Eksporter</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Eksporter...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Gi nytt navn</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Dupliser som egendefinert</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Slett pakke</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Beskrivelse (valgfritt)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Aktiver tillatelsesliste for denne profilen</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Kjør test</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Lim inn eksempeltekst her for å forhåndsvise sladding og treff i tillatelseslisten...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Test-inndatatekst</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Test-utdatatekst</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Kun regler</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Kun modell</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Regler + Modell</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Test regler</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Tester profil: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Aktiver pakke</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Egendefinert</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Brukes av %1 profiler</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Flytt opp</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Flytt ned</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Aktivert (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Deaktiverte pakker</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 regler</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Legg til i pakke: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Aktiver søkeord</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Aktiver mønster</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Navn (valgfritt)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Regelnavn</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Søkeordtekst</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex-mønster</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ja</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Nei</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Nøkkelord helt ord</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Ignorer store/små bokstaver</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex ignorer store/små bokstaver</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Slett</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Ny regel ignorer store/små bokstaver</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Nytt nøkkelord skill mellom store/små bokstaver</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>f.eks. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>f.eks. passord</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Pakkenavn:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Gi pakken nytt navn</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Pakkenavn</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Beskrivelse</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kopi)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Slette pakke?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Fjerne denne innebygde pakken fra alle profiler? Du kan legge den til igjen senere med Legg til innebygde pakker.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Slette denne egendefinerte pakken og reglene i den fra alle profiler?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Tilgjengelig å legge til</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Alle</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Aktiver for gjeldende profil</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 regel/regler</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Lagt til</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Vis regler: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Innebygde pakker lagt til.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Kunne ikke eksportere pakke.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Eksporter pakke</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor-pakke (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Kunne ikke skrive pakkefil.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Importer pakke</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Kunne ikke lese pakkefil.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Ugyldig pakke</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Den valgte filen er ikke gyldige JSON-pakkedata.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Pakkevalidering mislyktes.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Pakken finnes allerede</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>En pakke med samme navn eller ID finnes allerede. Importere som ny pakke i stedet?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importer som ny</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Erstatt egendefinert pakke</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Regel lagt til.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Tillatelseslisten er av: oppføringer ignoreres.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Aktiver oppføring i tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Store/små bokstaver for tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Nøkkelordverdi for tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Regex-verdi for tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Notat for tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Notat (valgfritt)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Helt ord for tillatelsesliste</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Tillatelsesliste regex ignorer store/små bokstaver</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Tekst eller regex som skal beholdes usladdet</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Oppføringen på tillatelseslisten er svært bred</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Denne oppføringen kan hindre sladding av mange hemmeligheter eller store deler av ledetekster. Er du sikker på at du vil legge den til?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Sladdet</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Beholdt av tillatelsesliste</translation>
     </message>
   </context>
   <context>

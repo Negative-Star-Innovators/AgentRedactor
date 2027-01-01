@@ -35,6 +35,14 @@
       <translation>Det gick inte att söka efter uppdateringar. Försök igen senare.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profiler</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Så här använder du Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>På</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Av</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Så här använder du Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Valideringsfel</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Konfidensgränsen måste vara mellan 0,0 och 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI-driven detektionsmodell</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex-mönster</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Nyckelord</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Språk</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Börja på Boot</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Uppdateringar</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Prompt</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proxy</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Regler</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>AI-detektering</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Testa</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Aktivitet</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Förtroendetröskel:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profiler</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Förvänta dig något långsammare svar när aktiverad. Modellen skannar varje meddelande lokalt.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Text som matchar dessa mönster redigeras innan den skickas till API:et</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Meddelanden som innehåller dessa ord markeras för redigering</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Faktiska redigeringar upptäckta i den aktuella sessionen.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>t.ex. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>t.ex. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>t.ex. lösenord</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Spara prompt</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Ignorera</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Återställ till standard</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Använd AI-modell för PII-detektion</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Skiftlägeskänslig</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Ta bort alla loggar</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Börja på Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Förtroendetröskel</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Nytt regexmönster</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Nytt sökord</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Sessionsredigeringar</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Huvudlösenord</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Aktiverad</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex-mönster</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Skiftläge</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Nyckelord</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Standard</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Aktivera mönster</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex mönster</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Radera</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Valideringsfel</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Ogiltig regex-syntax.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Aktivera sökord</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ja</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Nej</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Nyckelordstext</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Porten måste vara mellan 1024 och 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Vidarebefordrings-URL måste börja med http:// eller https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Konfidensgränsen måste vara mellan 0,0 och 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Säkerhetsvarning</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Du använder en HTTP-upstream-URL (okrypterad). Din API-nyckel skickas i klartext över nätverket.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Fel</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Det gick inte att spara profilen eftersom motorn i Agent Redactor inte svarar. Stäng och öppna Agent Redactor igen och försök sedan igen.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Fel</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Port %1 används redan</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Den här posten finns redan.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Avsluta Agent Redactor? Motorn fortsätter att gå i bakgrunden.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Motorn avvisade ändringen.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Anpassade regler</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(namnlös)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Paket</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Paketinformation</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paketbeskrivning</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Sparat</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Sök paket</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Sök paket eller regler</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Lägg till regel</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Nyckelord</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Nytt regelvärde</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Regelnamn (valfritt)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Skiftlägeskänslig</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Helt ord</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paketregler</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Aktivera tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Lägg till i tillåtelselista</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Nytt värde i tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Anteckning för tillåtelselista (valfritt)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Skiftlägeskänslig tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Poster i tillåtelselista</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Nytt</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Nytt paket</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Inbyggd</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Lägg till inbyggda paket</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Importera</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importera...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Exportera</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Exportera...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Byt namn</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Duplicera som anpassat</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Ta bort paket</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Beskrivning (valfritt)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Aktivera tillåtelselista för denna profil</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Kör test</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Klistra in exempeltext här för att förhandsgranska maskeringar och träffar i tillåtelselistan...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testindatatext</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testutdatatext</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Endast regler</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Endast modell</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Regler + Modell</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Testa regler</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Testar profil: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Aktivera paket</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Anpassad</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Används av %1 profiler</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Flytta upp</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Flytta ned</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Aktiverade (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Inaktiverade paket</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 regler</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Lägg till i paket: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Aktivera sökord</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Aktivera mönster</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Namn (valfritt)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Regelnamn</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Nyckelordstext</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex mönster</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ja</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Nej</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Nyckelord helt ord</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Ignorera skiftläge</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex ignorera skiftläge</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Radera</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Ny regel ignorera skiftläge</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Nytt nyckelord skiftlägeskänsligt</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>t.ex. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>t.ex. lösenord</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Paketnamn:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Byt namn på paket</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Paketnamn</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Beskrivning</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kopia)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Ta bort paket?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Ta bort detta inbyggda paket från alla profiler? Du kan lägga till det senare med Lägg till inbyggda paket.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Ta bort detta anpassade paket och dess regler från alla profiler?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Tillgängliga att lägga till</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Alla</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Aktivera för aktuell profil</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 regel/regler</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Tillagt</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Visa regler: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Inbyggda paket tillagda.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Kunde inte exportera paket.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Exportera paket</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor-paket (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Kunde inte skriva paketfil.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Importera paket</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Kunde inte läsa paketfil.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Ogiltigt paket</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Den valda filen är inte giltig JSON-paketdata.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Paketvalidering misslyckades.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Paketet finns redan</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Ett paket med samma namn eller ID finns redan. Importera som ett nytt paket i stället?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importera som nytt</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Ersätt anpassat paket</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Regel tillagd.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Tillåtelselistan är av: poster ignoreras.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Aktivera post i tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Skiftläge för tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Nyckelordsvärde för tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Regex-värde för tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Anteckning för tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Anteckning (valfritt)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Helt ord för tillåtelselista</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Tillåtelselista regex ignorera skiftläge</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Text eller regex att behålla omaskerad</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Posten i tillåtelselistan är mycket bred</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Den här posten kan förhindra maskering av många hemligheter eller stora delar av prompter. Är du säker på att du vill lägga till den?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Maskerat</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Behållet av tillåtelselista</translation>
     </message>
   </context>
   <context>

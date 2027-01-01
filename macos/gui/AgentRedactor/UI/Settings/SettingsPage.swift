@@ -6,22 +6,10 @@ import SwiftUI
 struct SettingsPage: View {
     @EnvironmentObject var appState: AppState
     @ObservedObject private var loc = LocalizationManager.shared
-    var onBack: (() -> Void)? = nil
 
     var body: some View {
         VStack(spacing: 16) {
             HStack(spacing: 10) {
-                Button {
-                    onBack?()
-                } label: {
-                    Label {
-                        LocText("SettingsPage_BackButton.Content")
-                    } icon: {
-                        Image(systemName: "chevron.left")
-                    }
-                }
-                .buttonStyle(.borderless)
-                .accessibilityIdentifier("settings.back")
                 LocText("SettingsPage_Title.Text")
                     .font(.title2)
                     .fontWeight(.bold)

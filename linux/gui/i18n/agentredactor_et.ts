@@ -35,6 +35,14 @@
       <translation>Värskendusi ei saanud kontrollida. Proovige hiljem uuesti.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profiilid</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Kuidas kasutada Agent Redactorit</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Sees</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Väljas</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Kuidas kasutada Agent Redactorit</translation>
+      <source>Validation Error</source>
+      <translation>Valideerimisviga</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Kindluse lävend peab olema vahemikus 0,0 kuni 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Tehisintellektil põhinev tuvastusmudel</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex mustrid</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Märksõnad</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Keel</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Alustage alglaadimisest</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Värskendused</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Viip</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Puhverserver</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Reeglid</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>AI-tuvastus</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Testi</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Tegevus</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Usalduslävi:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profiilid</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Lubamisel oodake veidi aeglasemaid vastuseid. Mudel skaneerib iga sõnumi kohapeal.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Nende mustritele vastav tekst redigeeritakse enne API-sse saatmist</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Sõnumid, mis sisaldavad neid sõnu, märgistatakse redigeerimiseks</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Praeguses seansis tuvastatud tegelikud redigeerimised.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>nt. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>nt. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>nt. parool</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Salvesta viip</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Hülga</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Taasta vaikeväärtus</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Kasutage PII tuvastamiseks tehisintellekti mudelit</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Tõstutundlik</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Kustuta kõik logid</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Alustage alglaadimisest</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Usalduse lävi</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Uus regex-muster</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Uus märksõna</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Seansi redigeerimised</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Peaparool</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Lubatud</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex muster</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Suur- ja väiketähed</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Märksõna</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Vaikimisi</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Luba muster</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex muster</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Kustuta</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Valideerimisviga</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Sobimatu regex süntaks.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Luba märksõna</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Jah</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Ei</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Märksõna tekst</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Port peab olema vahemikus 1024 kuni 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Edastamise URL peab algama http:// või https://-ga.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Kindluse lävend peab olema vahemikus 0,0 kuni 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Turvahoiatus</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Kasutate HTTP upstream URL-i (krüpteerimata). Teie API võti saadetakse võrgu kaudu lihttekstina.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Viga</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Profiili ei saanud salvestada, kuna Agent Redactori mootor ei reageeri. Sulgege ja avage Agent Redactor uuesti ning proovige siis uuesti.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profiil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Viga</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Port %1 on juba kasutusel</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>See kirje on juba olemas.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Kas lahkuda Agent Redactorist? Mootor jätkab taustal töötamist.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Mootor lükkas muudatuse tagasi.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Kohandatud reeglid</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(nimetu)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Paketid</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Lubatud loend</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profiil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Paketi üksikasjad</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Paketi kirjeldus</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Salvestatud</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Otsi pakette</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Otsi pakette või reegleid</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Lisa reegel</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Märksõna</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Uue reegli väärtus</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Reegli nimi (valikuline)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Tõstutundlik</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Terve sõna</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Paketi reeglid</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Luba lubatud loend</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Lisa lubatud loendisse</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Uus lubatud loendi väärtus</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Lubatud loendi märkus (valikuline)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Lubatud loend tõstutundlik</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Lubatud loendi kirjed</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Uus</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Uus pakett</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Sisseehitatud</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Lisa sisseehitatud paketid</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Impordi</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Impordi...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Ekspordi</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Ekspordi...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Nimeta ümber</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Dubleeri kohandatuna</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Kustuta pakett</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Kirjeldus (valikuline)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Luba sellele profiilile lubatud loend</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Käivita test</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Kleebi siia näidistekst peitmiste ja lubatud loendi vastete eelvaateks...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testi sisendtekst</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testi väljundtekst</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Ainult reeglid</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Ainult mudel</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Reeglid + Mudel</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Testi reegleid</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Profiili testimine: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Luba pakett</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Kohandatud</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Kasutusel %1 profiilis</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Liiguta üles</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Liiguta alla</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Lubatud (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Keelatud paketid</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 reeglit</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Lisa paketti: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Luba märksõna</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Luba muster</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Nimi (valikuline)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Reegli nimi</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Märksõna tekst</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex muster</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Jah</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Ei</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Märksõna terve sõna</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Eira tõstutundlikkust</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex eira tõstutundlikkust</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Kustuta</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Uus reegel eira tõstutundlikkust</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Uus märksõna tõstutundlik</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>nt. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>nt. parool</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Paketi nimi:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Nimeta pakett ümber</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Paketi nimi</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Kirjeldus</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(koopia)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Kas kustutada pakett?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Kas eemaldada see sisseehitatud pakett kõigist profiilidest? Saad selle hiljem tagasi lisada valikuga Lisa sisseehitatud paketid.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Kas kustutada see kohandatud pakett ja selle reeglid kõigist profiilidest?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Saadaval lisamiseks</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Kõik</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Luba praegusele profiilile</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 reegel(t)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Lisatud</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Kuva reeglid: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Sisseehitatud paketid lisatud.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Paketti ei saanud eksportida.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Ekspordi pakett</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactori pakett (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Paketifaili ei saanud kirjutada.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Impordi pakett</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Paketifaili ei saanud lugeda.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Vigane pakett</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Valitud fail ei sisalda kehtivaid JSON-paketiandmeid.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Paketi valideerimine ebaõnnestus.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Pakett on juba olemas</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Sama nime või ID-ga pakett on juba olemas. Kas importida see hoopis uue paketina?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Impordi uuena</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Asenda kohandatud pakett</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Reegel lisatud.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Lubatud loend on väljas: kirjeid eiratakse.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Luba lubatud loendi kirje</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Lubatud loendi tõstutundlikkus</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Lubatud loendi märksõna väärtus</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Lubatud loendi regex-väärtus</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Lubatud loendi märkus</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Märkus (valikuline)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Lubatud loendi terve sõna</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Lubatud loendi regex eira tõstutundlikkust</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Tekst või regex, mida jätta peitmata</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Lubatud loendi kirje on väga lai</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>See kirje võib takistada paljude saladuste või viipade suurte osade peitmist. Kas oled kindel, et soovid selle lisada?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Peidetud</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Lubatud loendiga säilitatud</translation>
     </message>
   </context>
   <context>

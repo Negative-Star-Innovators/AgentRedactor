@@ -37,6 +37,9 @@ struct PromptCard: View {
                     set: { newValue in
                         draftText = newValue
                         dirty = true
+                        appState.promptDraftText = newValue
+                        appState.promptDraftProfileID = profile.id
+                        appState.promptDraftDirty = true
                     }
                 ))
                 .font(.body)
@@ -58,6 +61,14 @@ struct PromptCard: View {
                     }
                     .disabled(saving)
                     .accessibilityIdentifier("prompt.save")
+
+                    Button {
+                        discardDraft()
+                    } label: {
+                        LocText("Common_Discard")
+                    }
+                    .disabled(saving || !dirty)
+                    .accessibilityIdentifier("prompt.discard")
 
                     Button {
                         showResetConfirm = true
@@ -95,17 +106,31 @@ struct PromptCard: View {
 
     private func loadFromProfile() {
         promptEnabled = profile.promptEnabled
+        if appState.promptDraftProfileID == profile.id, let saved = appState.promptDraftText {
+            draftText = saved
+            dirty = saved != profile.effectivePrompt
+        } else {
+            draftText = profile.effectivePrompt
+            dirty = false
+            appState.promptDraftProfileID = profile.id
+            appState.promptDraftText = draftText
+        }
+        appState.promptDraftDirty = dirty
+        errorMessage = nil
+    }
+
+    private func discardDraft() {
         draftText = profile.effectivePrompt
         dirty = false
+        appState.promptDraftText = draftText
+        appState.promptDraftDirty = false
         errorMessage = nil
     }
 
     @MainActor
     private func saveEnabled(_ newValue: Bool) async {
         saving = true
-        var updated = profile
-        updated.promptEnabled = newValue
-        let result = await appState.saveProfile(updated)
+        let result = await appState.savePromptFields(id: profile.id, body: ["promptEnabled": newValue])
         saving = false
         switch result {
         case .success:
@@ -124,19 +149,15 @@ struct PromptCard: View {
             return
         }
         saving = true
-        var updated = profile
-        updated.promptEnabled = promptEnabled
-        updated.promptCustom = draftText
-        updated.effectivePrompt = draftText
-        let result = await appState.saveProfile(updated)
+        let result = await appState.savePromptFields(id: profile.id, body: ["promptCustom": draftText])
         saving = false
         switch result {
         case .success:
             dirty = false
+            appState.promptDraftDirty = false
+            appState.promptDraftText = draftText
+            appState.promptDraftProfileID = profile.id
             errorMessage = nil
-            if let fresh = appState.profiles.first(where: { $0.id == profile.id }) {
-                draftText = fresh.effectivePrompt
-            }
         case .failure(let error):
             errorMessage = LocString("Prompt_SaveError.Text") + " " + error.surfacedMessage
         }
@@ -145,9 +166,7 @@ struct PromptCard: View {
     @MainActor
     private func resetToDefault() async {
         saving = true
-        var updated = profile
-        updated.promptCustom = ""
-        let result = await appState.saveProfile(updated)
+        let result = await appState.savePromptFields(id: profile.id, body: ["promptCustom": ""])
         saving = false
         switch result {
         case .success:
@@ -155,6 +174,9 @@ struct PromptCard: View {
                 draftText = fresh.effectivePrompt
             }
             dirty = false
+            appState.promptDraftText = draftText
+            appState.promptDraftProfileID = profile.id
+            appState.promptDraftDirty = false
             errorMessage = nil
         case .failure(let error):
             errorMessage = LocString("Prompt_SaveError.Text") + " " + error.surfacedMessage

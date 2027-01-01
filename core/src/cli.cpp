@@ -119,7 +119,7 @@ int CompareSemVersion(const SemVersion& a, const SemVersion& b) {
 
 // Latest version advertised by a Velopack channel feed; valid=false on any
 // failure (offline, unreadable feed, no parseable asset versions). One-shot
-// fetch, no caching — `status` calls this on demand.
+// fetch, no caching - `status` calls this on demand.
 SemVersion FeedLatestVersion(const std::wstring& channel) {
     SemVersion latest;
     std::string body;
@@ -168,6 +168,19 @@ struct CliOptions {
     std::optional<std::wstring> file;        // prompt set --file
     bool ignoreCase = false;
     bool all = false;                        // prompt ... --all
+    std::optional<std::wstring> name;
+    std::optional<std::wstring> description;
+    std::optional<std::wstring> onConflict;
+    std::optional<std::wstring> group;
+    std::optional<std::wstring> validator;
+    bool caseSensitive = false;
+    bool wholeWord = false;
+    bool substring = false;
+    bool regexFlag = false;
+    bool disabled = false;
+    bool noEnable = false;
+    bool force = false;
+    bool yes = false;
 };
 
 bool ParseOptions(const std::vector<std::wstring>& args, CliOptions& opts, std::wstring& error) {
@@ -201,8 +214,31 @@ bool ParseOptions(const std::vector<std::wstring>& args, CliOptions& opts, std::
         r = flagged(L"--file", opts.file);
         if (r < 0) return false;
         if (r > 0) continue;
+        r = flagged(L"--name", opts.name);
+        if (r < 0) return false;
+        if (r > 0) continue;
+        r = flagged(L"--description", opts.description);
+        if (r < 0) return false;
+        if (r > 0) continue;
+        r = flagged(L"--on-conflict", opts.onConflict);
+        if (r < 0) return false;
+        if (r > 0) continue;
+        r = flagged(L"--group", opts.group);
+        if (r < 0) return false;
+        if (r > 0) continue;
+        r = flagged(L"--validator", opts.validator);
+        if (r < 0) return false;
+        if (r > 0) continue;
         if (a == L"--all") { opts.all = true; continue; }
         if (a == L"--ignore-case") { opts.ignoreCase = true; continue; }
+        if (a == L"--case-sensitive") { opts.caseSensitive = true; continue; }
+        if (a == L"--whole-word") { opts.wholeWord = true; continue; }
+        if (a == L"--substring") { opts.substring = true; continue; }
+        if (a == L"--regex") { opts.regexFlag = true; continue; }
+        if (a == L"--disabled") { opts.disabled = true; continue; }
+        if (a == L"--no-enable") { opts.noEnable = true; continue; }
+        if (a == L"--force") { opts.force = true; continue; }
+        if (a == L"--yes") { opts.yes = true; continue; }
         if (!a.empty() && a[0] == L'-' && a != L"-") {
             error = L"unknown option: " + a;
             return false;
@@ -305,7 +341,7 @@ struct Ctx {
 
     // Resolves --profile against GET /profiles. Without --profile a single
     // configured profile is implied. On success `profile` holds the full
-    // profile JSON (api_key masked — it round-trips as "unchanged" on PUT).
+    // profile JSON (api_key masked - it round-trips as "unchanged" on PUT).
     bool SelectProfile(json& profile) const {
         json profiles;
         if (!t.get(L"/profiles", profiles) || !profiles.is_array()) {
@@ -475,7 +511,7 @@ int CmdPassword(const Ctx& ctx) {
         if (ctx.t.createNativeSecret) {
             // macOS native protection: no typed password exists. A random
             // secret is generated and stored in the OS key store (Keychain,
-            // gated by Touch ID / Mac password) — the same item the GUI
+            // gated by Touch ID / Mac password) - the same item the GUI
             // uses, so either surface can unlock what the other enabled.
             std::wstring secret, nativeError;
             if (!ctx.t.createNativeSecret(secret, nativeError)) {
@@ -491,7 +527,7 @@ int CmdPassword(const Ctx& ctx) {
         }
         // Windows-Hello-only protection: no typed password exists. The GUI
         // asks for the consent prompt before enabling; the CLI (a headless
-        // tool) enables directly — the locked session still demands the Hello
+        // tool) enables directly - the locked session still demands the Hello
         // prompt before anything sensitive is readable.
         if (!ctx.t.put(L"/settings/enableMasterPassword", json{{"value", ""}, {"hello", true}}, nullptr)) {
             ctx.Error(L"failed to enable windows hello protection");
@@ -940,7 +976,7 @@ int CmdProfilesDelete(const Ctx& ctx) {
         ctx.Error(L"cannot delete the last profile");
         return 2;
     }
-    if (!ctx.t.del(L"/profiles/" + JStr(target, "id"))) {
+    if (!ctx.t.del(L"/profiles/" + JStr(target, "id"), nullptr)) {
         ctx.Error(L"failed to delete the profile");
         return 1;
     }
@@ -1043,203 +1079,615 @@ int CmdPiiTypes(const Ctx& ctx) {
     if (changed) {
         json arr = json::array();
         for (const auto& t : enabled) arr.push_back(Utils::WideToUtf8(t));
-        profile["enabled_pii_types"] = arr;
-        if (!ctx.PutProfile(profile)) return 1;
+        json out;
+        if (!ctx.t.put(L"/profiles/" + JStr(profile, "id") + L"/ai", json{{"enabledPIITypes", arr}}, &out)) {
+            ctx.Error(L"failed to update PII types");
+            return 1;
+        }
     }
     ctx.Print(L"ok");
     return 0;
 }
 
+
 // ---------------------------------------------------------------------------
-// regex / keywords
+// Packages / rules / allowlist (package-native rule management)
 // ---------------------------------------------------------------------------
 
-// Shared list-mutation flow for regex_patterns and keywords: fetch profile,
-// apply `mutate` to the entry array, PUT the profile back.
-int MutateList(const Ctx& ctx, const char* field,
-               const std::function<bool(json& entries)>& mutate) {
+int PrintTransportError(const Ctx& ctx, const json& out, const std::wstring& fallback) {
+    if (out.is_object()) {
+        if (out.contains("errors") && out["errors"].is_array()) {
+            ctx.Error(JStr(out, "message").empty() ? L"invalid package" : JStr(out, "message"));
+            for (const auto& e : out["errors"]) {
+                std::wstring line = L"  rule #" + std::to_wstring(e.value("index", 0) + 1) + L": " + JStr(e, "reason");
+                ctx.Print(line);
+            }
+            return 1;
+        }
+        std::wstring msg = JStr(out, "message");
+        if (!msg.empty()) { ctx.Error(msg); return 1; }
+        std::wstring code = JStr(out, "error");
+        if (!code.empty()) { ctx.Error(code); return 1; }
+    }
+    ctx.Error(fallback);
+    return 1;
+}
+
+bool SelectPackageJson(const Ctx& ctx, const std::wstring& sel, json& pkgOut) {
+    json overview;
+    if (!ctx.t.get(L"/packages", overview)) {
+        ctx.Error(L"could not read packages from the engine");
+        return false;
+    }
+    json arr = overview.is_array() ? overview : overview.value("packages", json::array());
+    std::wstring selLower = WideLower(sel);
+    for (const auto& p : arr) {
+        if (JStr(p, "id") == sel) { pkgOut = p; return true; }
+    }
+    for (const auto& p : arr) {
+        if (WideLower(JStr(p, "name")) == selLower) { pkgOut = p; return true; }
+    }
+    ctx.Error(L"package not found: " + sel);
+    return false;
+}
+
+bool FetchPackageDetail(const Ctx& ctx, const std::wstring& pkgId, const std::optional<std::wstring>& profileId, json& out) {
+    std::wstring path = L"/packages/" + pkgId;
+    if (profileId) path += L"?profile=" + *profileId;
+    if (!ctx.t.get(path, out)) {
+        ctx.Error(L"could not load package details");
+        return false;
+    }
+    return true;
+}
+
+bool SelectRuleInDetail(const Ctx& ctx, const json& detail, const std::wstring& sel, json& ruleOut) {
+    json rules = detail.value("rules", json::array());
+    for (const auto& r : rules) {
+        if (JStr(r, "id") == sel) { ruleOut = r; return true; }
+    }
+    std::vector<json> byName;
+    for (const auto& r : rules) if (JStr(r, "name") == sel && !sel.empty()) byName.push_back(r);
+    if (byName.size() == 1) { ruleOut = byName[0]; return true; }
+    if (byName.size() > 1) {
+        std::wstring msg = L"rule name is ambiguous ('" + sel + L"'); use rule id: ";
+        for (size_t i = 0; i < byName.size(); ++i) {
+            if (i) msg += L", ";
+            msg += JStr(byName[i], "id");
+        }
+        ctx.Error(msg);
+        return false;
+    }
+    for (const auto& r : rules) if (JStr(r, "value") == sel) byName.push_back(r);
+    if (byName.size() == 1) { ruleOut = byName[0]; return true; }
+    ctx.Error(L"rule not found in package: " + sel);
+    return false;
+}
+
+std::wstring PackageKindLabel(const json& p) {
+    return p.value("origin", std::string("custom")) == "builtin" ? L"builtin" : L"custom";
+}
+
+int CmdPackages(const Ctx& ctx) {
+    if (ctx.opts.positional.size() < 2) {
+        ctx.Error(L"usage: agentredactor packages list|show|create|rename|delete|enable|disable|export|import|builtin|restore ...");
+        return 2;
+    }
+    const std::wstring action = WideLower(ctx.opts.positional[1]);
+
+    if (action == L"export" && !ctx.opts.force && ctx.opts.positional.size() >= 4) {
+        std::wstring path = ctx.opts.positional[3];
+        if (std::filesystem::exists(std::filesystem::path(path))) {
+            ctx.Error(L"file already exists (pass --force to overwrite): " + path);
+            return 1;
+        }
+    }
+
+    json status;
+    if (!ctx.Gate(status)) return 1;
+
+    if (action == L"list") {
+        if (!ctx.NoExtraArgs(2)) return 2;
+        json profile;
+        std::wstring query = L"/packages";
+        bool hasProf = false;
+        if (ctx.opts.profile) {
+            if (!ctx.SelectProfile(profile)) return 1;
+            query += L"?profile=" + JStr(profile, "id");
+            hasProf = true;
+        }
+        json out;
+        if (!ctx.t.get(query, out)) return PrintTransportError(ctx, out, L"failed to list packages");
+        json arr = out.value("packages", json::array());
+        for (const auto& p : arr) {
+            bool en = hasProf ? p.value("enabledForProfile", false) : p.value("defaultEnabled", true);
+            std::wstring line = JStr(p, "id") + L"  " + JStr(p, "name") + L"  " + PackageKindLabel(p) +
+                L"  " + (en ? L"enabled" : L"disabled") + L"  rules=" + std::to_wstring(p.value("ruleCount", 0)) +
+                L"  v" + JStr(p, "version");
+            ctx.Print(line);
+        }
+        return 0;
+    }
+
+    if (action == L"builtin") {
+        if (!ctx.NoExtraArgs(2)) return 2;
+        if (!ctx.Gate(status)) return 1;
+        std::wstring path = L"/builtin-packages/catalog";
+        if (ctx.opts.profile) {
+            json profile;
+            if (!ctx.SelectProfile(profile)) return 1;
+            path += L"?profile=" + JStr(profile, "id");
+        }
+        json out;
+        if (!ctx.t.get(path, out)) return PrintTransportError(ctx, out, L"failed to list built-in packages");
+        for (const auto& p : out.value("packages", json::array())) {
+            std::wstring line = JStr(p, "id") + L"  " + JStr(p, "name") + L"  " +
+                (p.value("installed", false) ? L"added" : L"available") +
+                L"  rules=" + std::to_wstring(p.value("ruleCount", 0)) + L"  v" + JStr(p, "version");
+            ctx.Print(line);
+        }
+        return 0;
+    }
+
+    if (action == L"restore") {
+        if (ctx.opts.positional.size() != 3 || !ctx.NoExtraArgs(3)) {
+            ctx.Error(L"usage: agentredactor packages restore <package> [--profile P] [--no-enable]");
+            return 2;
+        }
+        if (!ctx.Gate(status)) return 1;
+        json cat;
+        if (!ctx.t.get(L"/builtin-packages/catalog", cat)) {
+            return PrintTransportError(ctx, cat, L"failed to read built-in catalog");
+        }
+        std::wstring sel = ctx.opts.positional[2];
+        std::wstring selLower = WideLower(sel);
+        json found;
+        for (const auto& p : cat.value("packages", json::array())) {
+            if (JStr(p, "id") == sel || WideLower(JStr(p, "name")) == selLower) { found = p; break; }
+        }
+        if (found.is_null() || found.empty()) { ctx.Error(L"built-in package not found: " + sel); return 1; }
+        json body = {{"packageIds", json::array({Utils::WideToUtf8(JStr(found, "id"))})}, {"enableOnProfile", false}};
+        if (ctx.opts.profile) {
+            json profile;
+            if (!ctx.SelectProfile(profile)) return 1;
+            body["profileId"] = Utils::WideToUtf8(JStr(profile, "id"));
+            body["enableOnProfile"] = !ctx.opts.noEnable;
+        }
+        json out;
+        if (!ctx.t.post(L"/builtin-packages/install", body, &out)) {
+            return PrintTransportError(ctx, out, L"failed to restore built-in package");
+        }
+        ctx.Print(L"added built-in package " + JStr(found, "id") + L" (" + JStr(found, "name") + L")");
+        return 0;
+    }
+
+    if (action == L"create") {
+        if (ctx.opts.positional.size() < 3 || !ctx.NoExtraArgs(3)) {
+            if (ctx.opts.positional.size() < 3) ctx.Error(L"usage: agentredactor packages create <name> [--description D] [--profile P] [--no-enable]");
+            return 2;
+        }
+        json body = {{"name", Utils::WideToUtf8(ctx.opts.positional[2])}};
+        if (ctx.opts.description) body["description"] = Utils::WideToUtf8(*ctx.opts.description);
+        if (ctx.opts.profile) {
+            json profile;
+            if (!ctx.SelectProfile(profile)) return 1;
+            body["profileId"] = Utils::WideToUtf8(JStr(profile, "id"));
+            body["enableOnProfile"] = !ctx.opts.noEnable;
+        }
+        json out;
+        if (!ctx.t.post(L"/packages", body, &out)) return PrintTransportError(ctx, out, L"failed to create package");
+        json p = out.value("package", json::object());
+        ctx.Print(L"created package " + JStr(p, "id") + L" (" + JStr(p, "name") + L")");
+        return 0;
+    }
+
+    if (action == L"import") {
+        if (ctx.opts.positional.size() < 3 || !ctx.NoExtraArgs(3)) {
+            if (ctx.opts.positional.size() < 3) ctx.Error(L"usage: agentredactor packages import <file> [--profile P] [--no-enable] [--on-conflict rename|replace|skip]");
+            return 2;
+        }
+        std::wstring onConflict = ctx.opts.onConflict ? WideLower(*ctx.opts.onConflict) : L"rename";
+        if (onConflict != L"rename" && onConflict != L"replace" && onConflict != L"skip") {
+            ctx.Error(L"--on-conflict must be rename, replace, or skip");
+            return 2;
+        }
+        std::filesystem::path fpath = std::filesystem::path(ctx.opts.positional[2]);
+        std::error_code ec;
+        auto fsize = std::filesystem::file_size(fpath, ec);
+        if (ec || fsize > 5 * 1024 * 1024) {
+            ctx.Error(L"package file missing or exceeds 5 MiB limit");
+            return 1;
+        }
+        std::ifstream in(fpath, std::ios::binary);
+        std::string raw((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        json doc;
+        try { doc = json::parse(raw); }
+        catch (const std::exception& e) {
+            ctx.Error(std::wstring(L"invalid JSON in package file: ") + Utils::Utf8ToWide(e.what()));
+            return 1;
+        }
+        json body = {{"document", doc}, {"onConflict", Utils::WideToUtf8(onConflict)}};
+        if (ctx.opts.profile) {
+            json profile;
+            if (!ctx.SelectProfile(profile)) return 1;
+            body["enableOnProfileId"] = Utils::WideToUtf8(JStr(profile, "id"));
+            body["enableOnProfile"] = !ctx.opts.noEnable;
+        } else {
+            body["enableOnProfile"] = false;
+        }
+        json out;
+        if (!ctx.t.post(L"/packages/import", body, &out)) return PrintTransportError(ctx, out, L"package import failed");
+        std::wstring st = JStr(out, "status");
+        if (st == L"skipped") {
+            ctx.Print(L"skipped: package already exists");
+            return 0;
+        }
+        json p = out.value("package", json::object());
+        ctx.Print(L"imported package " + JStr(p, "id") + L" (" + JStr(p, "name") + L")");
+        return 0;
+    }
+
+    // Remaining actions take <package> at positional[2]
+    size_t expectedArgs = 3;
+    if (action == L"rename" || action == L"export") expectedArgs = 4;
+    if (action != L"list" && action != L"show" && action != L"create" && action != L"rename" &&
+        action != L"delete" && action != L"enable" && action != L"disable" &&
+        action != L"export" && action != L"import") {
+        ctx.Error(L"unknown packages action: " + action + L" (list|show|create|rename|delete|enable|disable|export|import|builtin|restore)");
+        return 2;
+    }
+    if (ctx.opts.positional.size() < expectedArgs || !ctx.NoExtraArgs(expectedArgs)) {
+        if (ctx.opts.positional.size() < expectedArgs) ctx.Error(L"missing argument for packages " + action);
+        return 2;
+    }
+
+    json pkg;
+    if (!SelectPackageJson(ctx, ctx.opts.positional[2], pkg)) return 1;
+    const std::wstring pkgId = JStr(pkg, "id");
+    const std::wstring pkgPath = L"/packages/" + pkgId;
+
+    if (action == L"show") {
+        json detail;
+        std::optional<std::wstring> profId;
+        if (ctx.opts.profile) {
+            json profile;
+            if (!ctx.SelectProfile(profile)) return 1;
+            profId = JStr(profile, "id");
+        }
+        if (!FetchPackageDetail(ctx, pkgId, profId, detail)) return 1;
+        json meta = detail.value("package", json::object());
+        ctx.Print(L"package: " + JStr(meta, "name") + L" (" + pkgId + L", " + PackageKindLabel(meta) + L")");
+        for (const auto& r : detail.value("rules", json::array())) {
+            bool en = profId ? r.value("enabledForProfile", r.value("enabled", true)) : r.value("enabled", true);
+            std::wstring line = JStr(r, "id") + L"\t" + JStr(r, "type") + L"\t" + (en ? L"enabled" : L"disabled") +
+                L"\t" + JStr(r, "name") + L"\t" + JStr(r, "value");
+            if (JStr(r, "type") == L"keyword") line += r.value("case_sensitive", true) ? L"  (case-sensitive)" : L"  (ignore case)";
+            if (r.value("whole_word", false)) line += L"  (whole word)";
+            if (r.contains("group") && r.value("group", 0) > 0) line += L"  (group=" + std::to_wstring(r.value("group", 0)) + L")";
+            std::wstring val = JStr(r, "validator");
+            if (!val.empty()) line += L"  (validator=" + val + L")";
+            ctx.Print(line);
+        }
+        return 0;
+    }
+    if (action == L"rename") {
+        json out;
+        json body = {{"name", Utils::WideToUtf8(ctx.opts.positional[3])}};
+        if (!ctx.t.put(pkgPath, body, &out)) return PrintTransportError(ctx, out, L"rename failed");
+        ctx.Print(L"ok");
+        return 0;
+    }
+    if (action == L"delete") {
+        json out;
+        if (!ctx.t.del(pkgPath, &out)) return PrintTransportError(ctx, out, L"delete failed");
+        ctx.Print(L"deleted package " + pkgId);
+        return 0;
+    }
+    if (action == L"enable" || action == L"disable") {
+        json profile;
+        if (!ctx.SelectProfile(profile)) return 1;
+        bool on = (action == L"enable");
+        json out;
+        json body = {{"enabled", on}};
+        if (!ctx.t.put(L"/profiles/" + JStr(profile, "id") + L"/packages/" + pkgId, body, &out)) {
+            return PrintTransportError(ctx, out, L"failed to change package state");
+        }
+        ctx.Print(L"ok");
+        return 0;
+    }
+    if (action == L"export") {
+        std::wstring path = pkgPath + L"/export";
+        json out;
+        if (!ctx.t.get(path, out)) return PrintTransportError(ctx, out, L"export failed");
+        std::filesystem::path fpath = std::filesystem::path(ctx.opts.positional[3]);
+        std::ofstream f(fpath, std::ios::binary | std::ios::trunc);
+        if (!f) { ctx.Error(L"cannot write file: " + ctx.opts.positional[3]); return 1; }
+        std::string dump = out.dump(2);
+        f.write(dump.data(), static_cast<std::streamsize>(dump.size()));
+        f.close();
+        if (!f) { ctx.Error(L"file write failed"); return 1; }
+        ctx.Print(L"exported package to " + ctx.opts.positional[3]);
+        return 0;
+    }
+    return 2;
+}
+
+int CmdRules(const Ctx& ctx) {
+    if (ctx.opts.positional.size() < 2) {
+        ctx.Error(L"usage: agentredactor rules list|add|remove|enable|disable ...");
+        return 2;
+    }
+    const std::wstring action = WideLower(ctx.opts.positional[1]);
+
+    if (action == L"add") {
+        if (!ctx.NoExtraArgs(5)) return 2;
+        if (ctx.opts.positional.size() != 5) {
+            ctx.Error(L"usage: agentredactor rules add <package> <regex|keyword> <value> [--name N] [--ignore-case] [--whole-word] [--group N] [--validator NAME] [--disabled]");
+            return 2;
+        }
+        std::wstring kind = WideLower(ctx.opts.positional[3]);
+        if (kind != L"regex" && kind != L"keyword") { ctx.Error(L"rule kind must be regex or keyword"); return 2; }
+        if (ctx.opts.ignoreCase && ctx.opts.caseSensitive) { ctx.Error(L"--ignore-case and --case-sensitive cannot be combined"); return 2; }
+        if (kind == L"keyword" && (ctx.opts.group || ctx.opts.validator)) { ctx.Error(L"--group/--validator apply only to regex rules"); return 2; }
+        if (kind == L"regex" && ctx.opts.wholeWord) { ctx.Error(L"--whole-word applies only to keyword rules"); return 2; }
+        int group = 0;
+        if (ctx.opts.group) {
+            if (!IsInteger(*ctx.opts.group)) { ctx.Error(L"--group must be a non-negative integer"); return 2; }
+            try { group = std::stoi(*ctx.opts.group); } catch (...) { ctx.Error(L"invalid --group value"); return 2; }
+        }
+        if (ctx.opts.validator) {
+            std::wstring v = WideLower(*ctx.opts.validator);
+            if (!IsSupportedRuleValidator(v)) {
+                ctx.Error(L"--validator must be one of: luhn, iban, br-cpf, fr-nir, it-codice-fiscale, kr-rrn, cn-resident-id, de-svnr");
+                return 2;
+            }
+        }
+
+        std::wstring value = ctx.opts.positional[4];
+        if (kind == L"regex") {
+            std::wstring checkVal = value;
+            if (ctx.opts.ignoreCase && checkVal.compare(0, 4, L"(?i)") != 0) checkVal = L"(?i)" + checkVal;
+            PackRule prCheck;
+            prCheck.type = L"regex";
+            prCheck.value = checkVal;
+            prCheck.group = group;
+            if (ctx.opts.validator) prCheck.validator = WideLower(*ctx.opts.validator);
+            std::string verr;
+            if (!ValidatePackRuleFields(prCheck, verr, true)) {
+                ctx.Error(L"invalid regex: " + Utils::Utf8ToWide(verr));
+                return 2;
+            }
+        }
+
+        json status;
+        if (!ctx.Gate(status)) return 1;
+        json pkg;
+        if (!SelectPackageJson(ctx, ctx.opts.positional[2], pkg)) return 1;
+        std::wstring pkgId = JStr(pkg, "id");
+        json body = {{"type", Utils::WideToUtf8(kind)}, {"enabled", !ctx.opts.disabled}};
+        if (kind == L"keyword") {
+            bool csFlag = true;
+            if (ctx.opts.ignoreCase) csFlag = false;
+            else if (ctx.opts.caseSensitive) csFlag = true;
+            body["case_sensitive"] = csFlag;
+            body["whole_word"] = ctx.opts.wholeWord;
+            body["value"] = Utils::WideToUtf8(value);
+        } else {
+            if (ctx.opts.ignoreCase && value.compare(0, 4, L"(?i)") != 0) value = L"(?i)" + value;
+            body["value"] = Utils::WideToUtf8(value);
+            body["group"] = group;
+            if (ctx.opts.validator) body["validator"] = Utils::WideToUtf8(WideLower(*ctx.opts.validator));
+        }
+        if (ctx.opts.name) body["name"] = Utils::WideToUtf8(*ctx.opts.name);
+
+        json out;
+        if (!ctx.t.post(L"/packages/" + pkgId + L"/rules", body, &out)) {
+            return PrintTransportError(ctx, out, L"failed to add rule");
+        }
+        ctx.Print(L"added rule " + JStr(out.value("rule", json::object()), "id") + L" to package " + pkgId);
+        return 0;
+    }
+
+    size_t expected = 4;
+    if (action == L"list") expected = 3;
+    else if (action != L"remove" && action != L"enable" && action != L"disable") {
+        ctx.Error(L"unknown rules action: " + action + L" (list|add|remove|enable|disable)");
+        return 2;
+    }
+    if (ctx.opts.positional.size() < expected || !ctx.NoExtraArgs(expected)) {
+        if (ctx.opts.positional.size() < expected) ctx.Error(L"missing argument for rules " + action);
+        return 2;
+    }
+
+    json status;
+    if (!ctx.Gate(status)) return 1;
+    json pkg;
+    if (!SelectPackageJson(ctx, ctx.opts.positional[2], pkg)) return 1;
+    std::wstring pkgId = JStr(pkg, "id");
+
+    if (action == L"list") {
+        json detail;
+        std::optional<std::wstring> profId;
+        if (ctx.opts.profile) {
+            json profile;
+            if (!ctx.SelectProfile(profile)) return 1;
+            profId = JStr(profile, "id");
+        }
+        if (!FetchPackageDetail(ctx, pkgId, profId, detail)) return 1;
+        for (const auto& r : detail.value("rules", json::array())) {
+            bool en = profId ? r.value("enabledForProfile", true) : r.value("enabled", true);
+            std::wstring line = JStr(r, "id") + L"\t" + JStr(r, "type") + L"\t" + (en ? L"enabled" : L"disabled") +
+                L"\t" + JStr(r, "name") + L"\t" + JStr(r, "value");
+            if (JStr(r, "type") == L"keyword") line += r.value("case_sensitive", true) ? L"  (case-sensitive)" : L"  (ignore case)";
+            if (r.value("whole_word", false)) line += L"  (whole word)";
+            std::wstring val = JStr(r, "validator");
+            if (!val.empty()) line += L"  (validator=" + val + L")";
+            ctx.Print(line);
+        }
+        return 0;
+    }
+
+    json detail;
+    if (!FetchPackageDetail(ctx, pkgId, std::nullopt, detail)) return 1;
+    json rule;
+    if (!SelectRuleInDetail(ctx, detail, ctx.opts.positional[3], rule)) return 1;
+    std::wstring ruleId = JStr(rule, "id");
+
+    json out;
+    if (action == L"remove") {
+        if (!ctx.t.del(L"/packages/" + pkgId + L"/rules/" + ruleId, &out)) {
+            return PrintTransportError(ctx, out, L"failed to remove rule");
+        }
+        ctx.Print(L"removed rule " + ruleId);
+        return 0;
+    }
+
+    bool on = (action == L"enable");
+    json body = {{"enabled", on}};
+    json profile;
+    if (!ctx.SelectProfile(profile)) return 1;
+    body["profileId"] = Utils::WideToUtf8(JStr(profile, "id"));
+    if (!ctx.t.post(L"/packages/" + pkgId + L"/rules/" + ruleId + L"/enabled", body, &out)) {
+        return PrintTransportError(ctx, out, L"failed to change rule state");
+    }
+    ctx.Print(L"ok");
+    return 0;
+}
+
+int CmdAllowlist(const Ctx& ctx) {
+    if (ctx.opts.positional.size() < 2) {
+        ctx.Error(L"usage: agentredactor allowlist list|add|remove|enable|disable ...");
+        return 2;
+    }
+    const std::wstring action = WideLower(ctx.opts.positional[1]);
+
+    if (action == L"add") {
+        if (!ctx.NoExtraArgs(3)) return 2;
+        if (ctx.opts.positional.size() != 3) {
+            ctx.Error(L"usage: agentredactor allowlist add <text> [--regex] [--ignore-case] [--case-sensitive] [--whole-word] [--substring] [--name N] [--yes] [--profile P]");
+            return 2;
+        }
+        if (ctx.opts.ignoreCase && ctx.opts.caseSensitive) { ctx.Error(L"--ignore-case and --case-sensitive cannot be combined"); return 2; }
+        if (ctx.opts.wholeWord && ctx.opts.substring) { ctx.Error(L"--whole-word and --substring cannot be combined"); return 2; }
+        if (ctx.opts.regexFlag && (ctx.opts.wholeWord || ctx.opts.substring || ctx.opts.caseSensitive)) {
+            ctx.Error(L"case/word boundary flags for allowlist apply to keywords; regex case uses --ignore-case"); return 2;
+        }
+
+        json status;
+        if (!ctx.Gate(status)) return 1;
+        json profile;
+        if (!ctx.SelectProfile(profile)) return 1;
+
+        json body;
+        if (ctx.opts.regexFlag) {
+            std::wstring value = ctx.opts.positional[2];
+            if (ctx.opts.ignoreCase && value.compare(0, 4, L"(?i)") != 0) value = L"(?i)" + value;
+            body = {{"type", "regex"}, {"value", Utils::WideToUtf8(value)}};
+        } else {
+            body = {{"type", "keyword"}, {"value", Utils::WideToUtf8(ctx.opts.positional[2])},
+                    {"case_sensitive", ctx.opts.caseSensitive && !ctx.opts.ignoreCase},
+                    {"whole_word", !ctx.opts.substring}};
+        }
+        if (ctx.opts.name) body["name"] = Utils::WideToUtf8(*ctx.opts.name);
+        if (ctx.opts.yes) body["confirmBroad"] = true;
+
+        json out;
+        if (!ctx.t.post(L"/profiles/" + JStr(profile, "id") + L"/allowlist", body, &out)) {
+            if (JStr(out, "error") == L"broad_allow_entry" && !ctx.opts.yes) {
+                ctx.Error(L"broad allowlist entry - re-run with --yes to confirm");
+                return 1;
+            }
+            return PrintTransportError(ctx, out, L"failed to add allowlist entry");
+        }
+        ctx.Print(L"added allowlist entry " + JStr(out.value("entry", json::object()), "id"));
+        return 0;
+    }
+
+    size_t expected = 2;
+    if (action == L"remove") expected = 3;
+    else if (action != L"list" && action != L"enable" && action != L"disable") {
+        ctx.Error(L"unknown allowlist action: " + action + L" (list|add|remove|enable|disable)");
+        return 2;
+    }
+    if (ctx.opts.positional.size() < expected || !ctx.NoExtraArgs(expected)) {
+        if (ctx.opts.positional.size() < expected) ctx.Error(L"missing argument for allowlist " + action);
+        return 2;
+    }
+
     json status;
     if (!ctx.Gate(status)) return 1;
     json profile;
     if (!ctx.SelectProfile(profile)) return 1;
-    if (!profile.contains(field) || !profile[field].is_array()) profile[field] = json::array();
-    if (!mutate(profile[field])) return 2;
-    if (!ctx.PutProfile(profile)) return 1;
+    const std::wstring pid = JStr(profile, "id");
+
+    if (action == L"enable" || action == L"disable") {
+        json out;
+        json body = {{"enabled", action == L"enable"}};
+        if (!ctx.t.put(L"/profiles/" + pid + L"/allowlist-enabled", body, &out)) {
+            return PrintTransportError(ctx, out, L"failed to change allowlist state");
+        }
+        ctx.Print(L"ok");
+        return 0;
+    }
+
+    json listOut;
+    if (!ctx.t.get(L"/profiles/" + pid + L"/allowlist", listOut)) {
+        return PrintTransportError(ctx, listOut, L"failed to read allowlist");
+    }
+    json entries = listOut.value("entries", json::array());
+
+    if (action == L"list") {
+        ctx.Print(std::wstring(L"enabled: ") + BoolStr(listOut.value("enabled", true)));
+        int i = 0;
+        for (const auto& e : entries) {
+            ++i;
+            std::wstring line = std::to_wstring(i) + L"\t" + JStr(e, "id") + L"\t" + JStr(e, "type") +
+                L"\t" + (e.value("enabled", true) ? L"enabled" : L"disabled") + L"\t" + JStr(e, "value");
+            if (JStr(e, "type") == L"keyword") line += e.value("case_sensitive", false) ? L"  (case-sensitive)" : L"  (ignore case)";
+            std::wstring nm = JStr(e, "name");
+            if (!nm.empty()) line += L"\t" + nm;
+            ctx.Print(line);
+        }
+        return 0;
+    }
+
+    std::wstring sel = ctx.opts.positional[2];
+    json chosen;
+    for (const auto& e : entries) if (JStr(e, "id") == sel) { chosen = e; break; }
+    if (chosen.is_null() || chosen.empty()) {
+        if (IsInteger(sel)) {
+            size_t n = static_cast<size_t>(std::stoul(sel));
+            if (n >= 1 && n <= entries.size()) chosen = entries[n - 1];
+        }
+    }
+    if (chosen.is_null() || chosen.empty()) {
+        std::vector<json> exact;
+        for (const auto& e : entries) if (JStr(e, "value") == sel) exact.push_back(e);
+        if (ctx.opts.ignoreCase) {
+            for (const auto& e : exact) {
+                if (JStr(e, "type") == L"keyword" && !e.value("case_sensitive", true)) { chosen = e; break; }
+            }
+        } else {
+            for (const auto& e : exact) {
+                if (JStr(e, "type") != L"keyword" || e.value("case_sensitive", true)) { chosen = e; break; }
+            }
+            if (chosen.empty() && !exact.empty()) chosen = exact[0];
+        }
+        if ((chosen.is_null() || chosen.empty()) && !exact.empty()) chosen = exact[0];
+    }
+    if (chosen.is_null() || chosen.empty()) {
+        ctx.Error(L"allowlist entry not found: " + sel);
+        return 1;
+    }
+    json out;
+    if (!ctx.t.del(L"/profiles/" + pid + L"/allowlist/" + JStr(chosen, "id"), &out)) {
+        return PrintTransportError(ctx, out, L"failed to remove allowlist entry");
+    }
+    ctx.Print(L"ok");
     return 0;
 }
 
-// How a text selector matches keyword entries by case-sensitivity.
-// Regex patterns carry no case-sensitivity and always use Any.
-enum class RemoveMatch {
-    Any,                 // first exact text match, list order
-    PreferCaseSensitive, // first case-sensitive match, else first ignore-case
-    IgnoreCaseOnly,      // --ignore-case: only ignore-case entries
-};
 
-// Resolves a remove selector (1-based list index or exact text match). For
-// keywords the user's --ignore-case choice is honored: with the flag only
-// ignore-case entries match; without it a case-sensitive entry wins regardless
-// of list order, falling back to an ignore-case entry when no case-sensitive
-// one exists (deterministic — plain list order used to decide).
-bool RemoveEntry(const Ctx& ctx, json& entries, const std::wstring& sel, const char* textField,
-                 RemoveMatch match = RemoveMatch::Any) {
-    size_t index = 0;
-    if (IsInteger(sel)) {
-        const size_t n = static_cast<size_t>(std::stoul(sel));
-        if (n < 1 || n > entries.size()) {
-            ctx.Error(L"list index out of range: " + sel);
-            return false;
-        }
-        index = n - 1;
-    } else {
-        bool found = false, wrongCaseFlag = false;
-        for (int pass = 0; pass < 2 && !found; ++pass) {
-            for (size_t k = 0; k < entries.size(); ++k) {
-                if (JStr(entries[k], textField) != sel) continue;
-                const bool cs = entries[k].value("case_sensitive", true);
-                if (match == RemoveMatch::IgnoreCaseOnly && cs) { wrongCaseFlag = true; continue; }
-                if (match == RemoveMatch::PreferCaseSensitive && ((pass == 0) != cs)) continue;
-                index = k; found = true; break;
-            }
-            if (match != RemoveMatch::PreferCaseSensitive) break;
-        }
-        if (!found) {
-            if (wrongCaseFlag) {
-                ctx.Error(L"no ignore-case entry: " + sel
-                    + L" (a case-sensitive entry exists; omit --ignore-case)");
-            } else {
-                ctx.Error(L"no such entry: " + sel);
-            }
-            return false;
-        }
-    }
-    entries.erase(entries.begin() + static_cast<ptrdiff_t>(index));
-    ctx.Print(L"ok");
-    return true;
-}
-
-void PrintEntries(const Ctx& ctx, const json& entries, const char* textField, bool keywords) {
-    if (entries.empty()) {
-        ctx.Print(L"(none)");
-        return;
-    }
-    int i = 0;
-    for (const auto& e : entries) {
-        std::wstring line = std::to_wstring(++i) + L"  "
-            + (e.value("enabled", true) ? L"[x] " : L"[ ] ")
-            + JStr(e, textField);
-        if (keywords) line += std::wstring(e.value("case_sensitive", true) ? L"  (case-sensitive)" : L"  (ignore case)");
-        ctx.Print(line);
-    }
-}
-
-int CmdRegex(const Ctx& ctx) {
-    if (ctx.opts.positional.size() < 2) {
-        ctx.Error(L"usage: agentredactor regex list|add <pattern>|remove <n|pattern> [--profile P]");
-        return 2;
-    }
-    const std::wstring action = WideLower(ctx.opts.positional[1]);
-
-    if (action == L"list") {
-        if (!ctx.NoExtraArgs(2)) return 2;
-        json status;
-        if (!ctx.Gate(status)) return 1;
-        json profile;
-        if (!ctx.SelectProfile(profile)) return 1;
-        PrintEntries(ctx, profile["regex_patterns"], "pattern", false);
-        return 0;
-    }
-    if (action == L"add") {
-        if (ctx.opts.positional.size() < 3) { ctx.Error(L"regex add requires a pattern"); return 2; }
-        if (!ctx.NoExtraArgs(3)) return 2;
-        std::wstring pattern = ctx.opts.positional[2];
-        if (Trim(pattern).empty()) { ctx.Error(L"regex pattern must not be empty"); return 2; }
-        // Mirror the GUI's ValidateRegex: reject an unparseable pattern before
-        // it reaches the engine/pipeline. The "{,N}" shorthand is normalized
-        // (see Utils::NormalizeRegexBraces) so it is accepted and stored in
-        // the form the runtime engine can compile.
-        pattern = Utils::NormalizeRegexBraces(pattern);
-        try {
-            std::wregex re(pattern, std::regex_constants::ECMAScript);
-        } catch (const std::regex_error& e) {
-            ctx.Error(L"invalid regex: " + Utils::Utf8ToWide(e.what()));
-            return 2;
-        }
-        return MutateList(ctx, "regex_patterns", [&](json& entries) {
-            const std::string pat8 = Utils::WideToUtf8(pattern);
-            for (const auto& e : entries) {
-                if (e.value("pattern", std::string()) == pat8) {
-                    ctx.Error(L"regex pattern already exists");
-                    return false;
-                }
-            }
-            entries.push_back({{"pattern", pat8}, {"enabled", true}});
-            ctx.Print(L"ok");
-            return true;
-        });
-    }
-    if (action == L"remove") {
-        if (ctx.opts.positional.size() < 3) { ctx.Error(L"regex remove requires an index or pattern"); return 2; }
-        if (!ctx.NoExtraArgs(3)) return 2;
-        const std::wstring sel = ctx.opts.positional[2];
-        return MutateList(ctx, "regex_patterns", [&](json& entries) {
-            return RemoveEntry(ctx, entries, sel, "pattern");
-        });
-    }
-    ctx.Error(L"unknown regex action: " + action + L" (list|add|remove)");
-    return 2;
-}
-
-int CmdKeywords(const Ctx& ctx) {
-    if (ctx.opts.positional.size() < 2) {
-        ctx.Error(L"usage: agentredactor keywords list|add <text>|remove <n|text> [--ignore-case] [--profile P]");
-        return 2;
-    }
-    const std::wstring action = WideLower(ctx.opts.positional[1]);
-
-    if (action == L"list") {
-        if (!ctx.NoExtraArgs(2)) return 2;
-        json status;
-        if (!ctx.Gate(status)) return 1;
-        json profile;
-        if (!ctx.SelectProfile(profile)) return 1;
-        PrintEntries(ctx, profile["keywords"], "text", true);
-        return 0;
-    }
-    if (action == L"add") {
-        if (ctx.opts.positional.size() < 3) { ctx.Error(L"keywords add requires the keyword text"); return 2; }
-        if (!ctx.NoExtraArgs(3)) return 2;
-        const std::wstring text = ctx.opts.positional[2];
-        const bool caseSensitive = !ctx.opts.ignoreCase;
-        return MutateList(ctx, "keywords", [&](json& entries) {
-            const std::string text8 = Utils::WideToUtf8(text);
-            for (const auto& e : entries) {
-                if (e.value("text", std::string()) == text8
-                    && e.value("case_sensitive", true) == caseSensitive) {
-                    ctx.Error(L"keyword already exists");
-                    return false;
-                }
-            }
-            entries.push_back({{"text", text8},
-                               {"case_sensitive", caseSensitive},
-                               {"enabled", true}});
-            ctx.Print(L"ok");
-            return true;
-        });
-    }
-    if (action == L"remove") {
-        if (ctx.opts.positional.size() < 3) { ctx.Error(L"keywords remove requires an index or the keyword text"); return 2; }
-        if (!ctx.NoExtraArgs(3)) return 2;
-        const std::wstring sel = ctx.opts.positional[2];
-        return MutateList(ctx, "keywords", [&](json& entries) {
-            return RemoveEntry(ctx, entries, sel, "text",
-                               ctx.opts.ignoreCase ? RemoveMatch::IgnoreCaseOnly
-                                                   : RemoveMatch::PreferCaseSensitive);
-        });
-    }
-    ctx.Error(L"unknown keywords action: " + action + L" (list|add|remove)");
-    return 2;
-}
 
 // ---------------------------------------------------------------------------
 // prompt
@@ -1427,7 +1875,7 @@ int CmdDownloadModel(const Ctx& ctx) {
             return 1;
         }
         if (s.value("modelDownloadRequired", false)) {
-            // Waiting between automatic retries — keep polling silently.
+            // Waiting between automatic retries - keep polling silently.
             continue;
         }
         ctx.Print(L"model download complete");
@@ -1520,13 +1968,31 @@ void PrintUsage(const Ctx& ctx) {
     ctx.Print(L"");
     PrintValidKeys(ctx);
     ctx.Print(L"");
-    ctx.Print(L"redaction lists (profile-scoped):");
-    ctx.Print(L"  regex list [--profile P]");
-    ctx.Print(L"  regex add <pattern> [--profile P]");
-    ctx.Print(L"  regex remove <n|pattern> [--profile P]");
-    ctx.Print(L"  keywords list [--profile P]");
-    ctx.Print(L"  keywords add <text> [--ignore-case] [--profile P]");
-    ctx.Print(L"  keywords remove <n|text> [--profile P]");
+    ctx.Print(L"rule packages (per-profile enable; package rules shared):");
+    ctx.Print(L"  packages list [--profile P]");
+    ctx.Print(L"  packages show <package> [--profile P]");
+    ctx.Print(L"  packages create <name> [--description D] [--profile P] [--no-enable]");
+    ctx.Print(L"  packages rename <package> <newName>");
+    ctx.Print(L"  packages delete <package>             deletes custom or official package from library");
+    ctx.Print(L"  packages enable | disable <package> [--profile P]");
+    ctx.Print(L"  packages builtin                     list bundled official packages (added/available)");
+    ctx.Print(L"  packages restore <package> [--profile P] [--no-enable]  restore bundled official package");
+    ctx.Print(L"  packages export <package> <file.arpkg.json> [--force]");
+    ctx.Print(L"  packages import <file.arpkg.json> [--profile P] [--no-enable]");
+    ctx.Print(L"                    [--on-conflict rename|replace|skip]  imports as editable custom package");
+    ctx.Print(L"  rules list <package> [--profile P]");
+    ctx.Print(L"  rules add <package> <regex|keyword> <value> [--name N] [--ignore-case]");
+    ctx.Print(L"                    [--whole-word] [--group N] [--validator NAME] [--disabled]");
+    ctx.Print(L"                    custom packages only; --validator: luhn, iban, br-cpf, fr-nir,");
+    ctx.Print(L"                    it-codice-fiscale, kr-rrn, cn-resident-id, de-svnr");
+    ctx.Print(L"  rules remove <package> <ruleId|name|value>");
+    ctx.Print(L"  rules enable | disable <package> <ruleId|name|value> [--profile P]");
+    ctx.Print(L"  allowlist list [--profile P]");
+    ctx.Print(L"  legacy regex and keywords subcommands are retired (exit 2); use rules/packages.");
+    ctx.Print(L"  allowlist add <text> [--regex] [--ignore-case] [--case-sensitive]");
+    ctx.Print(L"                    [--whole-word] [--substring] [--name N] [--yes] [--profile P]");
+    ctx.Print(L"  allowlist remove <id|n|value> [--ignore-case] [--profile P]");
+    ctx.Print(L"  allowlist enable | disable [--profile P]");
     ctx.Print(L"  pii-types list [--profile P]");
     ctx.Print(L"  pii-types enable | disable <type> [--profile P]");
     ctx.Print(L"              PII types (single type only): account_number,");
@@ -1566,11 +2032,15 @@ void PrintUsage(const Ctx& ctx) {
     ctx.Print(L"  --port N        profiles add: explicit proxy port");
     ctx.Print(L"  --upstream-url U profiles add: upstream endpoint");
     ctx.Print(L"  --api-key K     profiles add: API key");
-    ctx.Print(L"  --ignore-case   keywords add/remove: case-insensitive matching");
+    ctx.Print(L"  --ignore-case   rules add: case-insensitive keyword (or (?i) regex)");
+    ctx.Print(L"  --name N        optional rule/allowlist display label");
+    ctx.Print(L"  --whole-word    keyword matches whole words only");
+    ctx.Print(L"  --force         overwrite existing file on packages export");
+    ctx.Print(L"  --yes           confirm broad allowlist entries non-interactively");
     ctx.Print(L"  --all           prompt enable/disable/set/reset: apply to all profiles");
     ctx.Print(L"");
     ctx.Print(L"shell note: quote patterns containing { } [ ] etc. so the shell does not");
-    ctx.Print(L"  expand or misinterpret them, e.g. agentredactor regex add 'sk-[a-zA-Z0-9]{20,}'");
+    ctx.Print(L"  expand or misinterpret them, e.g. agentredactor rules add 'Custom rules' regex 'sk-[a-zA-Z0-9]{20,}'");
     ctx.Print(L"  (PowerShell/cmd.exe: use double quotes: \"sk-[a-zA-Z0-9]{20,}\")");
 #ifndef _WIN32
     ctx.Print(L"");
@@ -1628,8 +2098,17 @@ int AgentRedactor::RunCli(const std::vector<std::wstring>& args,
     if (cmd == L"get") return CmdGet(ctx);
     if (cmd == L"set") return CmdSet(ctx);
     if (cmd == L"profiles") return CmdProfiles(ctx);
-    if (cmd == L"regex") return CmdRegex(ctx);
-    if (cmd == L"keywords") return CmdKeywords(ctx);
+    if (cmd == L"regex") {
+        ctx.Error(L"'regex' was replaced by 'agentredactor rules' and 'agentredactor packages' (e.g. rules add <package> regex <pattern>). Run 'agentredactor help' for usage.");
+        return 2;
+    }
+    if (cmd == L"keywords") {
+        ctx.Error(L"'keywords' was replaced by 'agentredactor rules' and 'agentredactor packages' (e.g. rules add <package> keyword <text>). Run 'agentredactor help' for usage.");
+        return 2;
+    }
+    if (cmd == L"packages") return CmdPackages(ctx);
+    if (cmd == L"rules") return CmdRules(ctx);
+    if (cmd == L"allowlist") return CmdAllowlist(ctx);
     if (cmd == L"prompt") return CmdPrompt(ctx);
     if (cmd == L"pii-types") return CmdPiiTypes(ctx);
     if (cmd == L"download-model") return CmdDownloadModel(ctx);

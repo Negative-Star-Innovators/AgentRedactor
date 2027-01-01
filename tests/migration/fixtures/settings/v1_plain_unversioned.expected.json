@@ -2,6 +2,12 @@
   "app_language": "fr",
   "logging_enabled": false,
   "onnx_provider": "cpu",
-  "settings_version": 3,
-  "start_on_boot": false
+  "settings_version": 5,
+  "start_on_boot": false,
+  "installed_official_package_ids": [
+    "com.agentredactor.packs.cloud-secrets",
+    "com.agentredactor.packs.private-keys-credentials",
+    "com.agentredactor.packs.financial-cards-iban",
+    "com.agentredactor.packs.government-ids"
+  ]
 }

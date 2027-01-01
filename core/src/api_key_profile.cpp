@@ -104,8 +104,21 @@ void ApiKeyProfile::ToJson(json& j) const {
         {"stats", statsJson},
         {"enabled", enabled},
         {"prompt_enabled", promptEnabled},
-        {"prompt_custom", Utils::WideToUtf8(promptCustom)}
+        {"prompt_custom", Utils::WideToUtf8(promptCustom)},
+        {"rule_packages_migrated", rulePackagesMigrated},
+        {"allowlist_enabled", allowlistEnabled}
     };
+    json pkgIds = json::array();
+    for (const auto& id : enabledPackageIds) pkgIds.push_back(Utils::WideToUtf8(id));
+    j["enabled_package_ids"] = std::move(pkgIds);
+    json overrides = json::object();
+    for (const auto& [k, v] : ruleOverrides) overrides[Utils::WideToUtf8(k)] = v;
+    j["rule_overrides"] = std::move(overrides);
+    if (!allowlist.empty()) {
+        json arr = json::array();
+        for (const auto& e : allowlist) arr.push_back(AllowEntryToJson(e));
+        j["allowlist"] = std::move(arr);
+    }
 }
 
 ApiKeyProfile ApiKeyProfile::FromJson(const json& j) {
@@ -141,9 +154,8 @@ ApiKeyProfile ApiKeyProfile::FromJson(const json& j) {
         if (rp.is_array()) {
             for (const auto& p : rp) {
                 RegexEntry entry;
-                if (p.contains("pattern")) entry.pattern = Utils::Utf8ToWide(p.at("pattern").get<std::string>());
-                if (p.contains("enabled")) p.at("enabled").get_to(entry.enabled);
-                else entry.enabled = true;
+                if (p.contains("pattern") && p.at("pattern").is_string()) entry.pattern = Utils::Utf8ToWide(p.at("pattern").get<std::string>());
+                if (p.contains("enabled") && p.at("enabled").is_boolean()) entry.enabled = p.at("enabled").get<bool>();
                 profile.regexPatterns.push_back(entry);
             }
         } else if (rp.is_object() && rp.contains("_enc")) {
@@ -173,6 +185,34 @@ ApiKeyProfile ApiKeyProfile::FromJson(const json& j) {
     if (j.contains("prompt_enabled") && j.at("prompt_enabled").is_boolean()) j.at("prompt_enabled").get_to(profile.promptEnabled);
     if (j.contains("prompt_custom") && j.at("prompt_custom").is_string()) {
         profile.promptCustom = Utils::Utf8ToWide(j.at("prompt_custom").get<std::string>());
+    }
+    if (j.contains("enabled_package_ids") && j.at("enabled_package_ids").is_array()) {
+        for (const auto& v : j.at("enabled_package_ids")) {
+            if (v.is_string()) profile.enabledPackageIds.push_back(Utils::Utf8ToWide(v.get<std::string>()));
+        }
+    }
+    if (j.contains("rule_overrides") && j.at("rule_overrides").is_object()) {
+        for (const auto& [k, v] : j.at("rule_overrides").items()) {
+            if (v.is_boolean()) profile.ruleOverrides[Utils::Utf8ToWide(k)] = v.get<bool>();
+        }
+    }
+    if (j.contains("allowlist")) {
+        const auto& al = j.at("allowlist");
+        if (al.is_array()) {
+            for (const auto& item : al) {
+                AllowEntry e;
+                std::string err;
+                if (AllowEntryFromJson(item, e, err, true)) profile.allowlist.push_back(std::move(e));
+            }
+        } else if (al.is_object() && al.contains("_enc")) {
+            profile.allowlistUnavailable = true;
+        }
+    }
+    if (j.contains("allowlist_enabled") && j.at("allowlist_enabled").is_boolean()) {
+        profile.allowlistEnabled = j.at("allowlist_enabled").get<bool>();
+    }
+    if (j.contains("rule_packages_migrated") && j.at("rule_packages_migrated").is_boolean()) {
+        profile.rulePackagesMigrated = j.at("rule_packages_migrated").get<bool>();
     }
     return profile;
 }

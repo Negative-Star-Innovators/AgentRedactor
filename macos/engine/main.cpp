@@ -113,7 +113,7 @@ int RunCliCommand(const std::vector<std::wstring>& args) {
     transport.get = [&client](const std::wstring& path, json& out) { return client.Get(path, out); };
     transport.post = [&client](const std::wstring& path, const json& body, json* out) { return client.Post(path, body, out); };
     transport.put = [&client](const std::wstring& path, const json& body, json* out) { return client.Put(path, body, out); };
-    transport.del = [&client](const std::wstring& path) { return client.Delete(path); };
+    transport.del = [&client](const std::wstring& path, json* out) { return client.Delete(path, out); };
 
     // Native protection flow (Keychain secret behind Touch ID / the Mac
     // password, mirroring the GUI) needs a human at an interactive terminal:
@@ -271,6 +271,47 @@ int RunInteractiveStart() {
 
 } // namespace
 
+namespace {
+
+static int RunRuleHooks(const std::vector<std::wstring>& args) {
+    for (size_t i = 0; i < args.size(); ++i) {
+        if (args[i] == L"--selftest-rules") {
+            bool ok = AgentRedactor::RunRuleSelfTest();
+            std::printf(ok ? "RULE_SELFTEST_OK\n" : "RULE_SELFTEST_FAIL\n");
+            return ok ? 0 : 1;
+        }
+        if (args[i] == L"--validate-ruleset" && i + 1 < args.size()) {
+            std::ifstream f(std::filesystem::path(args[i + 1]), std::ios::binary);
+            if (!f) { std::printf("{\"valid\":false,\"message\":\"cannot open file\"}\n"); return 1; }
+            try {
+                AgentRedactor::RuleJson doc = AgentRedactor::RuleJson::parse(f);
+                AgentRedactor::RulePackage pkg;
+                AgentRedactor::RuleJson errors;
+                std::string topErr;
+                int topStatus = 0;
+                bool ok = AgentRedactor::ValidateAndParsePackage(doc, pkg, errors, topErr, topStatus);
+                AgentRedactor::RuleJson out;
+                out["valid"] = ok;
+                if (ok) { out["ruleCount"] = pkg.rules.size(); out["name"] = AgentRedactor::RuleWideToUtf8(pkg.name); }
+                else {
+                    out["message"] = topErr;
+                    if (errors.is_object() && errors.contains("errors")) out["errors"] = errors["errors"];
+                }
+                std::string text = out.dump() + "\n";
+                std::fwrite(text.data(), 1, text.size(), stdout);
+                return ok ? 0 : 1;
+            } catch (const std::exception& e) {
+                std::string m = std::string("{\"valid\":false,\"message\":\"") + e.what() + "\"}\n";
+                std::fwrite(m.data(), 1, m.size(), stdout);
+                return 1;
+            }
+        }
+    }
+    return -1;
+}
+
+} // namespace
+
 int main(int argc, char* argv[]) {
     // Upstream writes to a closed client socket must not kill the process.
     std::signal(SIGPIPE, SIG_IGN);
@@ -279,6 +320,8 @@ int main(int argc, char* argv[]) {
     for (int i = 1; i < argc; ++i) {
         args.push_back(Utils::Utf8ToWide(argv[i]));
     }
+
+    if (int rc = RunRuleHooks(args); rc >= 0) return rc;
 
     // Headless test hook: load + migrate + save the settings for the resolved
     // config dir (AGENTREDACTOR_CONFIG_DIR honored), print a machine-readable

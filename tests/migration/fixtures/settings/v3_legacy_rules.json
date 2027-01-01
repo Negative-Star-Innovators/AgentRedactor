@@ -1,0 +1,74 @@
+{
+  "settings_version": 3,
+  "app_language": "en",
+  "logging_enabled": false,
+  "start_on_boot": false,
+  "profiles": [
+    {
+      "id": "prof-a",
+      "alias": "Alpha",
+      "port": 19080,
+      "upstream_url": "http://127.0.0.1:19079",
+      "api_key": "",
+      "use_openai_model": false,
+      "enabled_pii_types": [],
+      "pii_confidence_threshold": 0.9,
+      "keywords": [
+        {
+          "text": "AlphaOnly",
+          "case_sensitive": true,
+          "enabled": true
+        },
+        {
+          "text": "SharedWord",
+          "case_sensitive": false,
+          "enabled": false
+        }
+      ],
+      "regex_patterns": [
+        {
+          "pattern": "beta-\\d{4}",
+          "enabled": true
+        },
+        {
+          "pattern": "common-\\d+",
+          "enabled": false
+        }
+      ],
+      "enabled": true,
+      "prompt_enabled": false,
+      "prompt_custom": ""
+    },
+    {
+      "id": "prof-b",
+      "alias": "Beta",
+      "port": 19081,
+      "upstream_url": "http://127.0.0.1:19079",
+      "api_key": "",
+      "use_openai_model": false,
+      "enabled_pii_types": [],
+      "pii_confidence_threshold": 0.9,
+      "keywords": [
+        {
+          "text": "SharedWord",
+          "case_sensitive": false,
+          "enabled": true
+        },
+        {
+          "text": "BetaOnly",
+          "case_sensitive": true,
+          "enabled": true
+        }
+      ],
+      "regex_patterns": [
+        {
+          "pattern": "common-{,4}",
+          "enabled": true
+        }
+      ],
+      "enabled": true,
+      "prompt_enabled": false,
+      "prompt_custom": ""
+    }
+  ]
+}

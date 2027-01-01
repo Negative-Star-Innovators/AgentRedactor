@@ -761,4 +761,280 @@ OS: {2} {3} | கட்டமைப்பு: {4}
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>ப்ராம்ப்ட் உரை காலியாக இருக்கக்கூடாது. இயல்புநிலை ப்ராம்ப்ட்டை மீட்டெடுக்க "இயல்புநிலைக்கு மீட்டமை" என்பதைப் பயன்படுத்தவும்.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>ப்ராம்ப்ட்டைச் சேமிக்க முடியவில்லை. இயந்திரம் புதுப்பிப்பை ஏற்கவில்லை.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Agent Redactor இயந்திரம் பதிலளிக்காததால் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. Agent Redactor ஐ மூடி மீண்டும் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>ப்ராக்ஸி</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>விதிகள்</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>AI கண்டறிதல்</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>செயல்பாடு</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>அமைப்புகள் சுயவிவரத்திற்குப் பொருந்தும்: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>உள்ளமைந்த</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>தனிப்பயன்</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>{0} சுயவிவரங்களால் பயன்படுத்தப்படுகிறது</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} விதிகள்</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>விதி நீக்கப்பட்டது</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>தொகுப்புகள்</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>அனுமதிப் பட்டியல்</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>இயக்கப்பட்டவை ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>முடக்கப்பட்ட தொகுப்புகள் ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>புதிய தொகுப்பு</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>இறக்குமதி...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>ஏற்றுமதி...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>தொகுப்புகள் அல்லது விதிகளைத் தேடு</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>தொகுப்பில் சேர்: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>வகை</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>பெயர்</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>முறை / முக்கியச்சொல்</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>விருப்பங்கள்</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>பெயர் (விருப்பம்)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(பெயரிடப்படாதது)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>முக்கியச்சொல்</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>முழு சொல்</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>எழுத்து வடிவைப் புறக்கணி</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>எழுத்து வடிவு உணர்திறன்</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>மேலே நகர்த்து</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>கீழே நகர்த்து</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>மறுபெயரிடு</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>தொகுப்பை நீக்கு</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>தனிப்பயன் தொகுப்பாக நகலெடு</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>விதித் தொகுப்பை நீக்கவா?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>இது பயன்படுத்தும் அனைத்து சுயவிவரங்களுக்கும் தொகுப்பையும் அதன் விதிகளையும் நீக்கும். இதைச் செயல்தவிர்க்க முடியாது.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>புதிய விதித் தொகுப்பு</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>தொகுப்பை மறுபெயரிடு</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>தொகுப்புப் பெயர்</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>விளக்கம் (விருப்பம்)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>இந்த விதி இந்தச் சுயவிவரத்திற்காகத் தனிப்பட்ட முறையில் அமைக்கப்பட்டுள்ளது.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>விதித் தொகுப்பை இறக்குமதி செய்</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>"{0}" தொகுப்பை ({1} விதிகள்) இறக்குமதி செய்யவா?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>சுயவிவரத்திற்கு இயக்கு: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>புதிய நகலாக இறக்குமதி செய்</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>தற்போதுள்ள தனிப்பயன் தொகுப்பை மாற்று ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>உள்ளமைந்த தொகுப்பை இறக்குமதி மூலம் மாற்ற முடியாது. திருத்தக்கூடிய தனிப்பயன் நகலாக இறக்குமதி செய்யலாம்.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>தொகுப்பை இறக்குமதி செய்ய முடியவில்லை</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>தவறான தொகுப்பு கோப்பு</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>தொகுப்பு {0} இல் ஏற்றுமதி செய்யப்பட்டது</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>விதி அல்லது AI மாதிரி பொருந்தினாலும் அனுமதிப் பட்டியலில் உள்ள மதிப்புகள் ஒருபோதும் மறைக்கப்படாது. அனுமதிப் பட்டியல் சுயவிவரத்திற்கு ஏற்ப இருக்கும்.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>அனுமதிக்கப்பட்ட மதிப்பு ஒரு பெரிய பொருத்தத்தின் (எடுத்துக்காட்டாக மின்னஞ்சல் முகவரி) பகுதியாக இருந்தால், அந்த முழு பெரிய பொருத்தமும் தக்கவைக்கப்படும்.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>இந்தச் சுயவிவரத்திற்கு அனுமதிப் பட்டியலை இயக்கு</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>இந்தச் சுயவிவரத்திற்கு அனுமதிப் பட்டியல் தற்போது முடக்கப்பட்டுள்ளது.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>மறைக்காமல் வைத்திருக்க வேண்டிய உரை அல்லது regex</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>குறிப்பு (விருப்பம்)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>பரந்த அனுமதிப் பட்டியல் உள்ளீடு</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>இந்த உள்ளீடு மிகவும் சிறியது அல்லது பொதுவான குறுகிய சரங்களுடன் பொருந்துகிறது மற்றும் பலவற்றை மறைப்பதைத் தடுக்கலாம். எப்படியும் சேர்க்கவா?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>விதிகளைச் சோதி</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>விதிகள் மற்றும் அனுமதிப் பட்டியலைச் சோதிக்க மாதிரி உரையை ஒட்டவும் (பிணையத்தில் எதுவும் அனுப்பப்படாது)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>AI மாதிரி கண்டறிதல்களைச் சேர்</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>சோதனையை இயக்கு</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>மறைக்கப்பட்ட முன்னோட்டம்</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>மறைக்கப்பட்டது</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>அனுமதிப் பட்டியலால் தக்கவைக்கப்பட்டது</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>நிராகரி</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>சேமி</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>சேமிக்கப்படாத மாற்றங்கள்</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>ப்ராக்ஸி அல்லது ப்ராம்ப்ட் அமைப்புகளில் சேமிக்கப்படாத மாற்றங்கள் உள்ளன. சுயவிவரத்தை மாற்றுவதற்கு முன் அவற்றைச் சேமிக்கவா?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>உள்ளமைந்த தொகுப்புகளைச் சேர்</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>விதியைச் சேர்</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>தனிப்பயன் விதிகள்</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>சேர்க்கக் கிடைப்பவை</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>அனைத்தும்</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>சேர்க்கப்பட்டது</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>அனைத்து உள்ளமைந்த தொகுப்புகளும் ஏற்கனவே சேர்க்கப்பட்டுவிட்டன.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>சுயவிவரத்திற்கு இயக்கு: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>உள்ளமைந்த தொகுப்புகள் சேர்க்கப்பட்டன.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>இது அனைத்து சுயவிவரங்களிலிருந்தும் உள்ளமைந்த தொகுப்பை நீக்கும். உள்ளமைந்த தொகுப்புகளைச் சேர் மூலம் எப்போது வேண்டுமானாலும் மீண்டும் சேர்க்கலாம்.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>சுயவிவரம்: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>புதியது</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>இறக்குமதி</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>ஏற்றுமதி</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>சோதனை</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>விதிகள் மட்டும்</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>மாதிரி மட்டும்</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>விதிகள் + மாதிரி</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>சேமிக்கப்பட்டது</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (நகல்)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>இந்தச் சுயவிவரத்திற்கு இயக்கப்பட்டது</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>அனுமதிப் பட்டியல் உள்ளீடுகள்</value>
+  </data>
 </root>

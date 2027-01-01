@@ -229,6 +229,8 @@ struct EngineSettings: Equatable {
     var helloEnabled: Bool = false
     var unlocked: Bool = true
     var profilesRevision: Int = 0
+    var quickStartExpanded: Bool = true
+    var disabledPackagesExpanded: Bool = false
 
     static func fromJSON(_ raw: Any?) -> EngineSettings {
         guard let dict = raw as? [String: Any] else { return EngineSettings() }
@@ -242,6 +244,10 @@ struct EngineSettings: Equatable {
         settings.helloEnabled = dict["helloEnabled"] as? Bool ?? false
         settings.unlocked = dict["unlocked"] as? Bool ?? true
         settings.profilesRevision = dict["profilesRevision"] as? Int ?? 0
+        if let ui = dict["ui"] as? [String: Any] {
+            settings.quickStartExpanded = ui["quickstart_expanded"] as? Bool ?? true
+            settings.disabledPackagesExpanded = ui["disabled_packages_expanded"] as? Bool ?? false
+        }
         return settings
     }
 }

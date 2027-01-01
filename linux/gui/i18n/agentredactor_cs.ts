@@ -35,6 +35,14 @@
       <translation>Nepodařilo se zkontrolovat aktualizace. Zkuste to znovu později.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Profily</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Jak používat Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Na</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Vypnuto</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Jak používat Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Chyba ověření</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Prah spolehlivosti musí být mezi 0,0 a 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Model detekce poháněný umělou inteligencí</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex vzory</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Klíčová slova</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Jazyk</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Začněte při spuštění</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Aktualizace</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Výzva (prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proxy</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Pravidla</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Detekce AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Test</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Aktivita</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Práh spolehlivosti:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Profily</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Po povolení očekávejte mírně pomalejší odpovědi. Model lokálně skenuje každou zprávu.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Text odpovídající těmto vzorům bude redigován před odesláním do API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Zprávy obsahující tato slova budou označeny k redigování</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Skutečné redigace zjištěné v aktuální relaci.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>např. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>např. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>např. heslo</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Uložit výzvu</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Zahodit</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Obnovit výchozí</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Použijte model AI pro detekci PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Rozlišovat velikost písmen</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Smazat všechny logy</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Začněte při spuštění</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Práh důvěry</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Nový vzor regulárního výrazu</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Nové klíčové slovo</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Redakce relací</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Hlavní heslo</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Povoleno</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex vzor</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Velikost písmen</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Klíčové slovo</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Výchozí</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Povolit vzor</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex vzor</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Vymazat</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Chyba ověření</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Neplatná regex syntaxe.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Povolit klíčové slovo</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ano</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Ne</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Text klíčového slova</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Port musí být mezi 1024 a 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL pro přeposlání musí začínat http:// nebo https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Prah spolehlivosti musí být mezi 0,0 a 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Bezpečnostní varování</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Používáte HTTP upstream URL (nešifrované). Váš API klíč bude odeslán po síti jako prostý text.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Chyba</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Profil se nepodařilo uložit, protože engine Agent Redactor neodpovídá. Zavřete a znovu otevřete Agent Redactor a poté to zkuste znovu.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Profil %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Chyba</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Port %1 je již používán</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Tato položka již existuje.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Ukončit Agent Redactor? Motor běží na pozadí.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Jádro změnu odmítlo.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Vlastní pravidla</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(bez názvu)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Balíčky</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Seznam povolených</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Profil: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Podrobnosti balíčku</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Popis balíčku</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Uloženo</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Hledat balíčky</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Hledat balíčky nebo pravidla</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Přidat pravidlo</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Klíčové slovo</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Nová hodnota pravidla</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Název pravidla (volitelné)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Rozlišovat velikost písmen</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Celé slovo</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pravidla balíčku</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Povolit seznam povolených</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Přidat na seznam povolených</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Nová hodnota seznamu povolených</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Poznámka seznamu povolených (volitelné)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Seznam povolených rozlišuje velikost písmen</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Položky seznamu povolených</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Nový</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Nový balíček</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Vestavěný</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Přidat vestavěné balíčky</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Import</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Importovat...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Export</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Exportovat...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Přejmenovat</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Duplikovat jako vlastní</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Smazat balíček</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Popis (volitelné)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Povolit seznam povolených pro tento profil</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Spustit test</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Vložte sem ukázkový text pro náhled maskování a shod se seznamem povolených...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Testovací vstupní text</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Testovací výstupní text</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Pouze pravidla</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Pouze model</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Pravidla + Model</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Testovat pravidla</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Testování profilu: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Povolit balíček</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Vlastní</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Používáno %1 profily</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Posunout nahoru</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Posunout dolů</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Povoleno (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Zakázané balíčky</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 pravidel</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Přidat do balíčku: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Povolit klíčové slovo</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Povolit vzor</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Název (volitelné)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Název pravidla</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Text klíčového slova</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex vzor</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ano</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Ne</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Klíčové slovo celé slovo</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Ignorovat velikost písmen</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex ignorovat velikost písmen</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Vymazat</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Nové pravidlo ignorovat velikost písmen</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Nové klíčové slovo rozlišovat velikost písmen</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>např. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>např. heslo</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Název balíčku:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Přejmenovat balíček</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Název balíčku</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Popis</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(kopie)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Smazat balíček?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Odebrat tento vestavěný balíček ze všech profilů? Později jej můžete přidat zpět pomocí Přidat vestavěné balíčky.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Smazat tento vlastní balíček a jeho pravidla ze všech profilů?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>K dispozici k přidání</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Vše</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Povolit pro aktuální profil</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 pravidel</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Přidáno</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Zobrazit pravidla: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Vestavěné balíčky přidány.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Balíček se nepodařilo exportovat.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Exportovat balíček</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Balíček Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Soubor balíčku se nepodařilo zapsat.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Importovat balíček</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Soubor balíčku se nepodařilo přečíst.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Neplatný balíček</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Vybraný soubor neobsahuje platná data balíčku JSON.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Ověření balíčku selhalo.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Balíček již existuje</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Balíček se stejným názvem nebo ID již existuje. Importovat jej místo toho jako nový balíček?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Importovat jako nový</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Nahradit vlastní balíček</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Pravidlo přidáno.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Seznam povolených je vypnutý: položky jsou ignorovány.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Povolit položku seznamu povolených</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Velikost písmen seznamu povolených</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Hodnota klíčového slova seznamu povolených</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Hodnota regexu seznamu povolených</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Poznámka seznamu povolených</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Poznámka (volitelné)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Celé slovo seznamu povolených</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex seznamu povolených ignorovat velikost písmen</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Text nebo regex k ponechání bez maskování</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Položka seznamu povolených je velmi široká</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Tato položka by mohla potlačit maskování mnoha tajných údajů nebo velkých částí promptů. Opravdu ji chcete přidat?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Maskováno</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Ponecháno seznamem povolených</translation>
     </message>
   </context>
   <context>

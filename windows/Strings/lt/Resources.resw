@@ -761,4 +761,280 @@ Kanalas: {5} | Paketas: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Raginimo tekstas negali būti tuščias. Norėdami atkurti numatytąjį raginimą, naudokite „Atkurti numatytąjį“.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Nepavyko įrašyti raginimo. Variklis nepriėmė atnaujinimo.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Nepavyko įrašyti profilio, nes „Agent Redactor“ variklis neatsako. Uždarykite ir vėl atidarykite „Agent Redactor“, tada bandykite dar kartą.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Įgaliotasis serveris</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Taisyklės</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>DI aptikimas</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Veikla</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Nustatymai taikomi profiliui: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Integruota</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Pasirinktinė</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Naudoja {0} profiliai</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} taisyklės</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Taisyklė pašalinta</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Paketai</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Leidžiamų sąrašas</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Įjungta ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Išjungti paketai ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Naujas paketas</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Importuoti...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Eksportuoti...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Ieškoti paketų arba taisyklių</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Pridėti į paketą: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Tipas</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Pavadinimas</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Šablonas / raktažodis</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Parinktys</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Pavadinimas (nebūtina)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(be pavadinimo)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Raktažodis</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Visas žodis</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Nepaisyti raidžių registro</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Skirti didžiąsias ir mažąsias raides</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Perkelti aukštyn</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Perkelti žemyn</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Pervadinti</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Ištrinti paketą</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Dubliuoti kaip pasirinktinį paketą</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Ištrinti taisyklių paketą?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Tai ištrina paketą ir jo taisykles visuose jį naudojančiuose profiliuose. Šio veiksmo atšaukti negalima.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Naujas taisyklių paketas</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Pervadinti paketą</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Paketo pavadinimas</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Aprašas (nebūtina)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Ši taisyklė nustatyta individualiai šiam profiliui.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Importuoti taisyklių paketą</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Importuoti paketą „{0}“ ({1} taisyklės)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Įjungti profiliui: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Importuoti kaip naują kopiją</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Pakeisti esamą pasirinktinį paketą ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Integruoto paketo negalima pakeisti importuojant. Jį galima importuoti kaip redaguojamą pasirinktinę kopiją.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Nepavyko importuoti paketo</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Netinkamas paketo failas</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Paketas eksportuotas į {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Leidžiamų sąrašo reikšmės niekada neslepiamos, net kai jas atitinka taisyklė ar DI modelis. Leidžiamų sąrašas taikomas kiekvienam profiliui.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Jei leidžiama reikšmė yra didesnio atitikmens (pavyzdžiui, el. pašto adreso) dalis, išsaugomas visas tas didesnis atitikmuo.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Įjungti leidžiamų sąrašą šiam profiliui</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Šiuo metu leidžiamų sąrašas šiam profiliui išjungtas.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Tekstas arba regex, kurį palikti nepaslėptą</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Pastaba (nebūtina)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Platus leidžiamų sąrašo įrašas</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Šis įrašas yra labai trumpas arba atitinka dažnas trumpas eilutes ir gali neleisti paslėpti daugelio duomenų. Vis tiek pridėti?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Testuoti taisykles</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Įklijuokite pavyzdinį tekstą taisyklėms ir leidžiamų sąrašui patikrinti (tinklu niekas nesiunčiama)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Įtraukti DI modelio aptikimus</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Vykdyti testą</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Paslėpta peržiūra</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Paslėpta</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Palikta pagal leidžiamų sąrašą</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Atmesti</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Išsaugoti</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Neišsaugoti pakeitimai</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Turite neišsaugotų įgaliotojo serverio arba užklausos nustatymų pakeitimų. Išsaugoti prieš keičiant profilį?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Pridėti integruotus paketus</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Pridėti taisyklę</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Pasirinktinės taisyklės</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Galima pridėti</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Visi</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Pridėta</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Visi integruoti paketai jau pridėti.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Įjungti profiliui: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Integruoti paketai pridėti.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Tai pašalina integruotą paketą iš visų profilių. Bet kada galite jį vėl pridėti naudodami Pridėti integruotus paketus.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profilis: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Naujas</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Importuoti</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Eksportuoti</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Testuoti</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Tik taisyklės</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Tik modelis</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Taisyklės + Modelis</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Išsaugota</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (kopija)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Įjungta šiam profiliui</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Leidžiamų sąrašo įrašai</value>
+  </data>
 </root>

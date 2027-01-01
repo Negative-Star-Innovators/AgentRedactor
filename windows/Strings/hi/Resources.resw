@@ -761,4 +761,280 @@ OS: {2} {3} | आर्किटेक्चर: {4}
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>प्रॉम्प्ट टेक्स्ट खाली नहीं हो सकता। डिफ़ॉल्ट प्रॉम्प्ट पुनर्स्थापित करने के लिए "डिफ़ॉल्ट पर रीसेट करें" का उपयोग करें।</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>प्रॉम्प्ट सहेजा नहीं जा सका। इंजन ने अपडेट स्वीकार नहीं किया।</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>प्रोफ़ाइल सहेजी नहीं जा सकी क्योंकि Agent Redactor इंजन जवाब नहीं दे रहा है। Agent Redactor को बंद करके फिर से खोलें, और फिर से प्रयास करें।</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>प्रॉक्सी</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>नियम</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>AI पहचान</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>गतिविधि</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>सेटिंग्स प्रोफ़ाइल पर लागू होती हैं: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>अंतर्निहित</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>कस्टम</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>{0} प्रोफ़ाइल द्वारा उपयोग किया गया</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} नियम</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>नियम हटाया गया</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>पैकेज</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>अनुमति सूची</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>सक्षम ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>अक्षम पैकेज ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>नया पैकेज</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>आयात करें...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>निर्यात करें...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>पैकेज या नियम खोजें</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>पैकेज में जोड़ें: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>पैटर्न / कीवर्ड</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>विकल्प</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>नाम (वैकल्पिक)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(अनाम)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>कीवर्ड</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>पूरा शब्द</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>अक्षर-आकार अनदेखा करें</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>अक्षर-आकार संवेदनशील</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>ऊपर ले जाएं</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>नीचे ले जाएं</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>नाम बदलें</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>पैकेज हटाएं</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>कस्टम पैकेज के रूप में डुप्लिकेट करें</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>नियम पैकेज हटाएं?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>यह पैकेज और उसके नियमों को उन सभी प्रोफ़ाइलों के लिए हटा देता है जो इसका उपयोग करते हैं। इसे पूर्ववत नहीं किया जा सकता।</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>नया नियम पैकेज</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>पैकेज का नाम बदलें</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>पैकेज का नाम</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>विवरण (वैकल्पिक)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>यह नियम इस प्रोफ़ाइल के लिए व्यक्तिगत रूप से सेट किया गया है।</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>नियम पैकेज आयात करें</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>पैकेज "{0}" ({1} नियम) आयात करें?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>प्रोफ़ाइल के लिए सक्षम करें: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>नई प्रति के रूप में आयात करें</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>मौजूदा कस्टम पैकेज बदलें ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>अंतर्निहित पैकेज को आयात द्वारा बदला नहीं जा सकता। इसे संपादन योग्य कस्टम प्रति के रूप में आयात किया जा सकता है।</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>पैकेज आयात नहीं किया जा सका</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>अमान्य पैकेज फ़ाइल</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>पैकेज {0} पर निर्यात किया गया</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>अनुमति सूची में शामिल मान कभी नहीं छिपाए जाते, भले ही कोई नियम या AI मॉडल उनसे मेल खाए। अनुमति सूची प्रत्येक प्रोफ़ाइल के लिए अलग होती है।</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>यदि अनुमति प्राप्त मान किसी बड़े मिलान (उदाहरण के लिए ईमेल पते) का हिस्सा है, तो वह पूरा बड़ा मिलान रखा जाता है।</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>इस प्रोफ़ाइल के लिए अनुमति सूची सक्षम करें</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>इस प्रोफ़ाइल के लिए अनुमति सूची वर्तमान में बंद है।</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>बिना छिपाए रखने के लिए टेक्स्ट या regex</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>नोट (वैकल्पिक)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>व्यापक अनुमति सूची प्रविष्टि</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>यह प्रविष्टि बहुत छोटी है या सामान्य छोटी स्ट्रिंग से मेल खाती है और कई चीज़ों को छिपाने से रोक सकती है। क्या फिर भी जोड़ें?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>नियमों का परीक्षण करें</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>नियमों और अनुमति सूची का परीक्षण करने के लिए नमूना टेक्स्ट पेस्ट करें (नेटवर्क पर कुछ नहीं भेजा जाता)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>AI मॉडल पहचान शामिल करें</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>परीक्षण चलाएं</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>छिपा हुआ पूर्वावलोकन</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>छिपाया गया</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>अनुमति सूची द्वारा रखा गया</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>छोड़ें</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>सहेजे न गए परिवर्तन</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>आपके पास प्रॉक्सी या प्रॉम्प्ट सेटिंग्स में सहेजे न गए परिवर्तन हैं। प्रोफ़ाइल बदलने से पहले उन्हें सहेजें?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>अंतर्निहित पैकेज जोड़ें</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>नियम जोड़ें</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>कस्टम नियम</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>जोड़ने के लिए उपलब्ध</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>जोड़ा गया</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>सभी अंतर्निहित पैकेज पहले ही जोड़े जा चुके हैं।</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>प्रोफ़ाइल के लिए सक्षम करें: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>अंतर्निहित पैकेज जोड़े गए।</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>यह सभी प्रोफ़ाइलों से अंतर्निहित पैकेज को हटा देता है। आप अंतर्निहित पैकेज जोड़ें से इसे कभी भी वापस जोड़ सकते हैं।</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>प्रोफ़ाइल: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>नया</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>आयात</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>निर्यात</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>परीक्षण</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>केवल नियम</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>केवल मॉडल</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>नियम + मॉडल</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>सहेजा गया</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (प्रति)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>इस प्रोफ़ाइल के लिए सक्षम</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>अनुमति सूची प्रविष्टियाँ</value>
+  </data>
 </root>

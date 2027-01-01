@@ -35,6 +35,14 @@
       <translation>Không thể kiểm tra cập nhật. Thử lại sau.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Hồ sơ</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Cách sử dụng Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>TRÊN</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Tắt</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Cách sử dụng Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Lỗi xác thực</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Ngưỡng tin cậy phải nằm trong khoảng từ 0.0 đến 1.0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Mô hình phát hiện do AI cung cấp</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Mẫu Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Từ khóa</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Ngôn ngữ</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Bắt đầu khi khởi động</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Cập nhật</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Câu lệnh (Prompt)</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Proxy</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Quy tắc</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Phát hiện AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Kiểm tra</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Hoạt động</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Ngưỡng tin cậy:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Hồ sơ</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Khi bật, phản hồi có thể chậm hơn một chút. Mô hình quét từng tin nhắn cục bộ.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Văn bản khớp với các mẫu này sẽ bị xóa trước khi gửi đến API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Tin nhắn chứa các từ này sẽ được đánh dấu để xóa</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Các lần xóa thực tế được phát hiện trong phiên hiện tại.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>ví dụ: https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>ví dụ: sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>ví dụ: password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Lưu câu lệnh</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Hủy bỏ</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Đặt lại về mặc định</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Cứu</translation>
+      <translation>Lưu</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Sử dụng mô hình AI để phát hiện PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Phân biệt chữ hoa/chữ thường</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Xóa tất cả nhật ký</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Bắt đầu khi khởi động</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Ngưỡng tin cậy</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Mẫu biểu thức chính quy mới</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Từ khóa mới</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Biên tập phiên</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Mật khẩu chính</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Đã bật</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Mẫu Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Chữ hoa/chữ thường</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Từ khóa</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Mặc định</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Bật mẫu</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Mẫu biểu thức chính quy</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Xóa bỏ</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Lỗi xác thực</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Cú pháp regex không hợp lệ.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Bật từ khóa</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Có</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Không</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Văn bản từ khóa</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Cổng phải nằm trong khoảng từ 1024 đến 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>URL chuyển tiếp đến phải bắt đầu bằng http:// hoặc https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Ngưỡng tin cậy phải nằm trong khoảng từ 0.0 đến 1.0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Cảnh báo bảo mật</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Bạn đang sử dụng URL upstream HTTP (không mã hóa). Khóa API của bạn sẽ được gửi dưới dạng văn bản thô qua mạng.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Lỗi</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Không thể lưu hồ sơ vì công cụ xử lý Agent Redactor không phản hồi. Hãy đóng và mở lại Agent Redactor, sau đó thử lại.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Hồ sơ %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Lỗi</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Cổng %1 đã được sử dụng</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Mục nhập này đã tồn tại.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Thoát khỏi Agent Redactor? Động cơ tiếp tục chạy ở chế độ nền.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Công cụ đã từ chối thay đổi.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Quy tắc tùy chỉnh</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(chưa đặt tên)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Gói</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Hồ sơ: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Chi tiết gói</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Mô tả gói</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Đã lưu</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Tìm kiếm gói</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Tìm kiếm gói hoặc quy tắc</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Thêm quy tắc</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Từ khóa</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Giá trị quy tắc mới</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Tên quy tắc (tùy chọn)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Phân biệt chữ hoa/chữ thường</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Toàn bộ từ</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Quy tắc của gói</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Bật danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Thêm vào danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Giá trị danh sách cho phép mới</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Ghi chú danh sách cho phép (tùy chọn)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Danh sách cho phép phân biệt hoa/thường</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Các mục danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Mới</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Gói mới</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Tích hợp sẵn</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Thêm gói tích hợp sẵn</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Nhập</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Nhập...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Xuất</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Xuất...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Đổi tên</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Nhân bản thành tùy chỉnh</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Xóa gói</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Mô tả (tùy chọn)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Bật danh sách cho phép cho hồ sơ này</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Chạy kiểm tra</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Dán văn bản mẫu vào đây để xem trước kết quả che và khớp danh sách cho phép...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Văn bản đầu vào kiểm tra</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Văn bản đầu ra kiểm tra</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Chỉ quy tắc</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Chỉ mô hình</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Quy tắc + Mô hình</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Kiểm tra quy tắc</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Đang kiểm tra hồ sơ: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Bật gói</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Được dùng bởi %1 hồ sơ</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Di chuyển lên</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Di chuyển xuống</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Đã bật (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Các gói đã tắt</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 quy tắc</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Thêm vào gói: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Bật từ khóa</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Bật mẫu</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Tên (tùy chọn)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Tên quy tắc</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Văn bản từ khóa</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Mẫu biểu thức chính quy</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Có</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Không</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Từ khóa toàn bộ từ</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Không phân biệt hoa/thường</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex không phân biệt hoa/thường</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Xóa bỏ</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Quy tắc mới không phân biệt hoa/thường</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Từ khóa mới phân biệt hoa/thường</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>ví dụ: sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>ví dụ: password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Tên gói:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Đổi tên gói</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Tên gói</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Mô tả</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(bản sao)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Xóa gói?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Xóa gói tích hợp sẵn này khỏi mọi hồ sơ? Bạn có thể thêm lại sau bằng Thêm gói tích hợp sẵn.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Xóa gói tùy chỉnh này và các quy tắc của nó khỏi mọi hồ sơ?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Có sẵn để thêm</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Tất cả</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Bật cho hồ sơ hiện tại</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 quy tắc</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Đã thêm</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Hiện quy tắc: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Đã thêm các gói tích hợp sẵn.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Không thể xuất gói.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Xuất gói</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Gói Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Không thể ghi tệp gói.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Nhập gói</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Không thể đọc tệp gói.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Gói không hợp lệ</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Tệp đã chọn không phải là dữ liệu gói JSON hợp lệ.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Xác thực gói thất bại.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Gói đã tồn tại</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Đã tồn tại gói có cùng tên hoặc ID. Thay vào đó, nhập dưới dạng gói mới?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Nhập dưới dạng mới</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Thay thế gói tùy chỉnh</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Đã thêm quy tắc.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Danh sách cho phép đang tắt: các mục bị bỏ qua.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Bật mục danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Chữ hoa/thường danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Giá trị từ khóa danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Giá trị regex danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Ghi chú danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Ghi chú (tùy chọn)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Toàn bộ từ danh sách cho phép</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex danh sách cho phép không phân biệt hoa/thường</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Văn bản hoặc regex để giữ nguyên không che</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Mục danh sách cho phép quá rộng</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Mục này có thể bỏ qua việc che nhiều bí mật hoặc phần lớn lời nhắc. Bạn có chắc chắn muốn thêm không?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Đã che</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Được giữ lại bởi danh sách cho phép</translation>
     </message>
   </context>
   <context>

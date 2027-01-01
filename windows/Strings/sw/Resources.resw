@@ -761,4 +761,280 @@ Chaneli: {5} | Kifurushi: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Maandishi ya maelekezo hayawezi kuwa tupu. Tumia "Weka upya kwenye chaguo-msingi" ili kurejesha maelekezo chaguo-msingi.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Haikuweza kuhifadhi maelekezo. Injini haikukubali sasisho.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Wasifu haukuweza kuhifadhiwa kwa sababu injini ya Agent Redactor haijibu. Funga kisha ufungue tena Agent Redactor, halafu ujaribu tena.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proksi</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Kanuni</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>Ugunduzi wa AI</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Shughuli</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Mipangilio inatumika kwa wasifu: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Iliyojengwa ndani</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Maalum</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Inatumiwa na wasifu {0}</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>Kanuni {0}</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Kanuni imeondolewa</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Vifurushi</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Orodha ya ruhusa</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Imewashwa ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Vifurushi vilivyozimwa ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Kifurushi kipya</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Leta...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Hamisha...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Tafuta vifurushi au kanuni</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Ongeza kwenye kifurushi: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Aina</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Jina</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Mchoro / neno kuu</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Chaguo</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Jina (hiari)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(bila jina)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Neno kuu</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Neno zima</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Puuza herufi kubwa/ndogo</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Zingatia herufi kubwa/ndogo</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Sogeza juu</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Sogeza chini</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Badilisha jina</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Futa kifurushi</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Rudufu kama kifurushi maalum</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Futa kifurushi cha kanuni?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Hii hufuta kifurushi na kanuni zake kwa wasifu wote unaokitumia. Kitendo hiki hakiwezi kutenduliwa.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Kifurushi kipya cha kanuni</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Badilisha jina la kifurushi</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Jina la kifurushi</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Maelezo (hiari)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Kanuni hii imewekwa kibinafsi kwa wasifu huu.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Leta kifurushi cha kanuni</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Leta kifurushi "{0}" (kanuni {1})?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Washa kwa wasifu: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Leta kama nakala mpya</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Badilisha kifurushi maalum kilichopo ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Kifurushi kilichojengwa ndani hakiwezi kubadilishwa kwa kuleta. Kinaweza kuletwa kama nakala maalum inayoweza kuhaririwa.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Kifurushi hakikuweza kuletwa</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Faili ya kifurushi si sahihi</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Kifurushi kimehamishwa kwenda {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Thamani zilizo kwenye orodha ya ruhusa hazifichwi kamwe, hata wakati kanuni au muundo wa AI unapolingana nazo. Orodha ya ruhusa ni kwa kila wasifu.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Ikiwa thamani iliyoruhusiwa ni sehemu ya ulinganifu mkubwa zaidi (kwa mfano anwani ya barua pepe), ulinganifu huo wote mkubwa huhifadhiwa.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Washa orodha ya ruhusa kwa wasifu huu</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Orodha ya ruhusa imezimwa kwa sasa kwa wasifu huu.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Maandishi au regex ya kuweka bila kufichwa</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Dokezo (hiari)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Ingizo pana la orodha ya ruhusa</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Ingizo hili ni fupi sana au linalingana na mifuatano mifupi ya kawaida na linaweza kuzuia vitu vingi visifichwe. Ongeza hata hivyo?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Jaribu kanuni</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Bandika maandishi ya mfano ili kujaribu kanuni na orodha ya ruhusa (hakuna kinachotumwa kupitia mtandao)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Jumuisha ugunduzi wa muundo wa AI</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Endesha jaribio</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Hakikisho lililofichwa</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Imefichwa</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Imehifadhiwa na orodha ya ruhusa</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Tupa</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Hifadhi</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Mabadiliko ambayo hayajahifadhiwa</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Una mabadiliko ambayo hayajahifadhiwa katika mipangilio ya proksi au kidokezo. Yahifadhi kabla ya kubadilisha wasifu?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Ongeza vifurushi vilivyojengwa ndani</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Ongeza kanuni</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Kanuni maalum</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Vinapatikana kuongeza</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Vyote</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Imeongezwa</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Vifurushi vyote vilivyojengwa ndani tayari vimeongezwa.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Washa kwa wasifu: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Vifurushi vilivyojengwa ndani vimeongezwa.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Hii huondoa kifurushi kilichojengwa ndani kutoka kwa wasifu wote. Unaweza kukiongeza tena wakati wowote ukitumia Ongeza vifurushi vilivyojengwa ndani.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Wasifu: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Mpya</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Leta</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Hamisha</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Jaribu</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Kanuni pekee</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Muundo pekee</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Kanuni + Muundo</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Imehifadhiwa</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (nakala)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Imewashwa kwa wasifu huu</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Maingizo ya orodha ya ruhusa</value>
+  </data>
 </root>

@@ -156,6 +156,25 @@ final class AppState: ObservableObject, @unchecked Sendable {
     /// True while protection is on and the engine session is locked.
     @Published private(set) var isLocked = false
 
+    // Persistent shell tab and package/rule/allowlist state (thin client).
+    @Published var selectedTab: MainTab = .proxy
+    @Published var packagesOverview: [RulePackageMeta] = []
+    @Published var packageDetailMeta: RulePackageMeta? = nil
+    @Published var packageDetailRules: [PackRuleItem] = []
+    @Published var selectedPackageID: String? = nil
+    @Published var allowlist = AllowlistModel(enabled: true, entries: [])
+    @Published var quickStartExpanded = true
+    @Published var disabledPackagesExpanded = false
+    private var autoExpandedDisabledPackagesOnce = false
+    @Published var proxyDraftDirty = false
+    @Published var promptDraftDirty = false
+
+    // Non-published draft buffers: survive tab and language changes without
+    // broadcasting on every keystroke.
+    var proxyDraft: ProxyDraftState? = nil
+    var promptDraftText: String? = nil
+    var promptDraftProfileID: String? = nil
+
     let client = EngineClient()
     private(set) lazy var settingsFacade = SettingsFacade(client: client)
     private(set) lazy var proxyFacade = ProxyFacade(client: client)
@@ -349,6 +368,12 @@ final class AppState: ObservableObject, @unchecked Sendable {
                 }
                 self.connectionLost = false
                 self.applyLanguageIfNeeded(newSettings.appLanguage)
+                if self.quickStartExpanded != newSettings.quickStartExpanded {
+                    self.quickStartExpanded = newSettings.quickStartExpanded
+                }
+                if self.disabledPackagesExpanded != newSettings.disabledPackagesExpanded {
+                    self.disabledPackagesExpanded = newSettings.disabledPackagesExpanded
+                }
                 // Surrender the optimistic overrides only on engine
                 // confirmation — no visible bounce while a write is pending.
                 if let override = self.startOnBootOverride,
@@ -370,6 +395,9 @@ final class AppState: ObservableObject, @unchecked Sendable {
             if newSettings.profilesRevision != profilesRevision {
                 profilesRevision = newSettings.profilesRevision
                 reloadProfilesBlocking()
+                if selectedTab == .rules {
+                    Task { @MainActor in await self.loadPackages(preserveSelection: true) }
+                }
             }
             refreshLiveStatsBlocking()
             refreshMatchesBlocking()
@@ -908,3 +936,566 @@ let PII_CATEGORIES: [PIICategory] = [
 ]
 
 func piiTypeLabelKey(_ type: String) -> String { "PII_Type_\(type)" }
+
+
+
+// MARK: - Scoped profile saves and package/allowlist APIs (thin client)
+
+private func arControlNSError(_ message: String, code: Int = 0) -> NSError {
+    NSError(domain: "AgentRedactorControl", code: code,
+            userInfo: [NSLocalizedDescriptionKey: message])
+}
+
+private func arCheckResponse(_ resp: EngineResponse) throws -> [String: Any] {
+    if resp.status < 200 || resp.status >= 300 {
+        let dict = resp.body as? [String: Any]
+        var msg = dict?["message"] as? String ?? dict?["error"] as? String
+        if msg == nil || msg?.isEmpty == true {
+            msg = LocString("Error_SaveProfileFailed")
+        }
+        if let errs = dict?["errors"] as? [[String: Any]], !errs.isEmpty {
+            let reasons = errs.prefix(5).compactMap { $0["reason"] as? String }
+            if !reasons.isEmpty { msg = "\(msg!)\n" + reasons.joined(separator: "\n") }
+        }
+        throw arControlNSError(msg!, code: resp.status)
+    }
+    return resp.body as? [String: Any] ?? [:]
+}
+
+private extension AppState {
+    func loadPackageDetailOnly(_ pkgId: String) async {
+        guard let pid = selectedProfileID else { return }
+        let path = "/packages/\(pkgId)?profile=\(pid)"
+        let result = await runOnEngineQueueResult { try self.client.getRaw(path) }
+        if case .success(let resp) = result, let dict = try? arCheckResponse(resp) {
+            packageDetailMeta = RulePackageMeta.fromJSON(dict["package"])
+            packageDetailRules = (dict["rules"] as? [Any] ?? []).compactMap(PackRuleItem.fromJSON)
+        }
+    }
+
+    func loadPackagesOverviewOnly() async {
+        guard let pid = selectedProfileID else { return }
+        let path = "/packages?profile=\(pid)"
+        let result = await runOnEngineQueueResult { try self.client.getRaw(path) }
+        if case .success(let resp) = result, let dict = try? arCheckResponse(resp) {
+            packagesOverview = (dict["packages"] as? [Any] ?? []).compactMap(RulePackageMeta.fromJSON)
+        }
+    }
+}
+
+extension AppState {
+    // MARK: Scoped profile saves
+
+    @MainActor
+    @discardableResult
+    func saveProxyConnection(id: String, alias: String, port: Int, upstreamUrl: String, apiKey: String) async -> Result<Void, Error> {
+        let body: [String: Any] = [
+            "alias": alias,
+            "port": port,
+            "upstreamUrl": upstreamUrl,
+            "apiKey": apiKey,
+        ]
+        let result = await runOnEngineQueueResult { () throws -> [ApiKeyProfileModel] in
+            try arCheckResponse(self.client.putRaw("/profiles/\(id)/connection", body: body))
+            return try self.settingsFacade.getProfiles()
+        }
+        if case .success(let list) = result {
+            publishProfiles(list, selectedID: selectedProfileID)
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func saveProfileAi(id: String, body: [String: Any], optimistic: ApiKeyProfileModel? = nil) async -> Result<Void, Error> {
+        let previous = profiles.first { $0.id == id }
+        if let optimistic, let idx = profiles.firstIndex(where: { $0.id == id }) {
+            profiles[idx] = optimistic
+        }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.putRaw("/profiles/\(id)/ai", body: body))
+        }
+        if case .failure = result, let prev = previous,
+           let idx = profiles.firstIndex(where: { $0.id == id }) {
+            profiles[idx] = prev
+        }
+        if case .success = result {
+            await refreshProfilesFull()
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func savePromptFields(id: String, body: [String: Any]) async -> Result<Void, Error> {
+        let result = await runOnEngineQueueResult { () throws -> [ApiKeyProfileModel] in
+            try arCheckResponse(self.client.putRaw("/profiles/\(id)/prompt", body: body))
+            return try self.settingsFacade.getProfiles()
+        }
+        if case .success(let list) = result {
+            publishProfiles(list, selectedID: selectedProfileID)
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    func clearProfileStats(id: String) async {
+        _ = await runOnEngineQueueResult {
+            try self.client.postRaw("/profiles/\(id)/clear-stats", body: [:])
+        }
+        await refreshProfilesFull()
+    }
+
+    @MainActor
+    func setQuickStartExpanded(_ expanded: Bool) async {
+        quickStartExpanded = expanded
+        _ = await runOnEngineQueueResult {
+            try self.client.putRaw("/settings/ui", body: ["quickstart_expanded": expanded])
+        }
+    }
+
+    @MainActor
+    func setDisabledPackagesExpanded(_ expanded: Bool) async {
+        disabledPackagesExpanded = expanded
+        _ = await runOnEngineQueueResult {
+            try self.client.putRaw("/settings/ui", body: ["disabled_packages_expanded": expanded])
+        }
+    }
+
+    // MARK: Packages
+
+    @MainActor
+    func loadPackages(preserveSelection: Bool = true) async {
+        guard let pid = selectedProfileID else {
+            packagesOverview = []
+            packageDetailMeta = nil
+            packageDetailRules = []
+            selectedPackageID = nil
+            return
+        }
+        let prevId = preserveSelection ? selectedPackageID : nil
+        let result = await runOnEngineQueueResult {
+            try self.client.getRaw("/packages?profile=\(pid)")
+        }
+        guard case .success(let resp) = result, let dict = try? arCheckResponse(resp) else { return }
+        let metas = (dict["packages"] as? [Any] ?? []).compactMap(RulePackageMeta.fromJSON)
+        packagesOverview = metas
+        if !autoExpandedDisabledPackagesOnce {
+            autoExpandedDisabledPackagesOnce = true
+            if !disabledPackagesExpanded && metas.contains(where: { !$0.enabledForProfile }) {
+                await setDisabledPackagesExpanded(true)
+            }
+        }
+        var chosen = prevId
+        if chosen == nil || !metas.contains(where: { $0.id == chosen }) {
+            chosen = metas.contains(where: { $0.id == "user.custom.default" }) ? "user.custom.default" : metas.first?.id
+        }
+        selectedPackageID = chosen
+        if let chosen { await loadPackageDetailOnly(chosen) }
+    }
+
+    @MainActor
+    func selectPackage(id: String) async {
+        selectedPackageID = id
+        await loadPackageDetailOnly(id)
+    }
+
+    @MainActor
+    @discardableResult
+    func setPackageEnabledForProfile(_ pkgId: String, enabled: Bool) async -> Result<Void, Error> {
+        guard let pid = selectedProfileID else { return .success(()) }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.putRaw("/profiles/\(pid)/packages/\(pkgId)", body: ["enabled": enabled]))
+        }
+        if case .success = result {
+            await loadPackages(preserveSelection: true)
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func movePackage(_ pkgId: String, delta: Int) async -> Result<Void, Error> {
+        var enabledIds = packagesOverview.filter { $0.enabledForProfile }.map { $0.id }
+        var disabledIds = packagesOverview.filter { !$0.enabledForProfile }.map { $0.id }
+        let order: [String]
+        if let idx = enabledIds.firstIndex(of: pkgId) {
+            let target = idx + delta
+            guard target >= 0, target < enabledIds.count else { return .success(()) }
+            enabledIds.swapAt(idx, target)
+            order = enabledIds + disabledIds
+        } else if let idx = disabledIds.firstIndex(of: pkgId) {
+            let target = idx + delta
+            guard target >= 0, target < disabledIds.count else { return .success(()) }
+            disabledIds.swapAt(idx, target)
+            order = enabledIds + disabledIds
+        } else {
+            return .success(())
+        }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.postRaw("/packages/reorder", body: ["order": order]))
+        }
+        if case .success = result {
+            await loadPackages(preserveSelection: true)
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func createOrDuplicatePackage(name: String, description: String = "", duplicateFrom: String? = nil) async -> Result<String, Error> {
+        guard let pid = selectedProfileID else { return .failure(arControlNSError("No profile selected")) }
+        var body: [String: Any] = [
+            "name": name,
+            "profileId": pid,
+            "enableOnProfile": true,
+        ]
+        if let duplicateFrom {
+            body["duplicateFromPackageId"] = duplicateFrom
+        } else if !description.isEmpty {
+            body["description"] = description
+        }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.postRaw("/packages", body: body))
+        }
+        switch result {
+        case .success(let out):
+            let newId = (out["package"] as? [String: Any])?["id"] as? String ?? ""
+            await loadPackages(preserveSelection: false)
+            if !newId.isEmpty { selectedPackageID = newId; await loadPackageDetailOnly(newId) }
+            return .success(newId)
+        case .failure(let error):
+            return .failure(error)
+        }
+    }
+
+    @MainActor
+    @discardableResult
+    func updatePackageMeta(id: String, name: String? = nil, description: String? = nil) async -> Result<Void, Error> {
+        var body: [String: Any] = [:]
+        if let name { body["name"] = name }
+        if let description { body["description"] = description }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.putRaw("/packages/\(id)", body: body))
+        }
+        if case .success = result {
+            await loadPackages(preserveSelection: true)
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func deletePackage(id: String) async -> Result<Void, Error> {
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.deleteRaw("/packages/\(id)"))
+        }
+        if case .success = result {
+            selectedPackageID = nil
+            await loadPackages(preserveSelection: false)
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    func loadBuiltinCatalog() async -> [BuiltinCatalogPackage] {
+        let result = await runOnEngineQueueResult { try self.client.getRaw("/builtin-packages/catalog") }
+        guard case .success(let resp) = result, let dict = try? arCheckResponse(resp) else { return [] }
+        return (dict["packages"] as? [Any] ?? []).compactMap(BuiltinCatalogPackage.fromJSON)
+    }
+
+    @MainActor
+    @discardableResult
+    func installBuiltinPackages(ids: [String], enableOnProfile: Bool) async -> Result<Void, Error> {
+        var body: [String: Any] = ["packageIds": ids, "enableOnProfile": enableOnProfile]
+        if let pid = selectedProfileID { body["profileId"] = pid }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.postRaw("/builtin-packages/install", body: body))
+        }
+        if case .success = result {
+            if let first = ids.first { selectedPackageID = first }
+            await loadPackages(preserveSelection: true)
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    func exportPackageData(id: String) async -> Result<Data, Error> {
+        let result = await runOnEngineQueueResult { () throws -> Data in
+            let resp = try self.client.getRaw("/packages/\(id)/export")
+            let dict = try arCheckResponse(resp)
+            return try JSONSerialization.data(withJSONObject: dict, options: [.prettyPrinted])
+        }
+        return result
+    }
+
+    @MainActor
+    func previewImportPackage(data: Data) async -> Result<PackageImportPreview, Error> {
+        guard let parsed = try? JSONSerialization.jsonObject(with: data), let doc = parsed as? [String: Any] else {
+            return .failure(arControlNSError(LocString("Rules_InvalidPackageFileTitle")))
+        }
+        let body: [String: Any] = ["document": doc, "dryRun": true]
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.postRaw("/packages/import", body: body))
+        }
+        switch result {
+        case .success(let out):
+            return .success(PackageImportPreview(
+                packageName: out["packageName"] as? String ?? "",
+                ruleCount: out["ruleCount"] as? Int ?? 0,
+                conflict: out["conflict"] as? String ?? "none",
+                existingName: out["existingName"] as? String ?? ""))
+        case .failure(let error):
+            return .failure(error)
+        }
+    }
+
+    @MainActor
+    func commitImportPackage(data: Data, onConflict: String) async -> Result<String, Error> {
+        guard let parsed = try? JSONSerialization.jsonObject(with: data), let doc = parsed as? [String: Any],
+              let pid = selectedProfileID else {
+            return .failure(arControlNSError(LocString("Rules_InvalidPackageFileTitle")))
+        }
+        let body: [String: Any] = [
+            "document": doc,
+            "onConflict": onConflict,
+            "profileId": pid,
+            "enableOnProfileId": pid,
+            "enableOnProfile": true,
+        ]
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.postRaw("/packages/import", body: body))
+        }
+        switch result {
+        case .success(let out):
+            let newId = (out["package"] as? [String: Any])?["id"] as? String ?? ""
+            await loadPackages(preserveSelection: false)
+            if !newId.isEmpty { selectedPackageID = newId; await loadPackageDetailOnly(newId) }
+            return .success(newId)
+        case .failure(let error):
+            return .failure(error)
+        }
+    }
+
+    // MARK: Package rules
+
+    @MainActor
+    @discardableResult
+    func addPackageRule(pkgId: String, body: [String: Any]) async -> Result<Void, Error> {
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.postRaw("/packages/\(pkgId)/rules", body: body))
+        }
+        if case .success = result {
+            await loadPackageDetailOnly(pkgId)
+            await loadPackagesOverviewOnly()
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func updatePackageRule(pkgId: String, ruleId: String, patch: [String: Any]) async -> Result<Void, Error> {
+        var body = patch
+        if let pid = selectedProfileID { body["profileId"] = pid }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.putRaw("/packages/\(pkgId)/rules/\(ruleId)", body: body))
+        }
+        if case .success(let out) = result,
+           let r = out["rule"] as? [String: Any],
+           let idx = packageDetailRules.firstIndex(where: { $0.id == ruleId }) {
+            if let newValue = r["value"] as? String { packageDetailRules[idx].value = newValue }
+            if let newName = r["name"] as? String { packageDetailRules[idx].name = newName }
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func setPackageRuleEnabled(pkgId: String, ruleId: String, enabled: Bool) async -> Result<Void, Error> {
+        guard let pid = selectedProfileID else { return .failure(arControlNSError("No profile selected")) }
+        let idx = packageDetailRules.firstIndex { $0.id == ruleId }
+        let oldValue = idx.map { packageDetailRules[$0].enabledForProfile }
+        if let idx { packageDetailRules[idx].enabledForProfile = enabled }
+        let body: [String: Any] = ["enabled": enabled, "profileId": pid]
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.postRaw("/packages/\(pkgId)/rules/\(ruleId)/enabled", body: body))
+        }
+        if case .failure = result, let idx, let oldValue {
+            packageDetailRules[idx].enabledForProfile = oldValue
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func deletePackageRule(pkgId: String, ruleId: String) async -> Result<Void, Error> {
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.deleteRaw("/packages/\(pkgId)/rules/\(ruleId)"))
+        }
+        if case .success = result {
+            packageDetailRules.removeAll { $0.id == ruleId }
+            await loadPackagesOverviewOnly()
+        }
+        return result.map { _ in () }
+    }
+
+    // MARK: Allowlist
+
+    @MainActor
+    func loadAllowlist() async {
+        guard let pid = selectedProfileID else {
+            allowlist = AllowlistModel(enabled: true, entries: [])
+            return
+        }
+        let result = await runOnEngineQueueResult {
+            try self.client.getRaw("/profiles/\(pid)/allowlist")
+        }
+        if case .success(let resp) = result, let dict = try? arCheckResponse(resp) {
+            allowlist = AllowlistModel(
+                enabled: dict["enabled"] as? Bool ?? true,
+                entries: (dict["entries"] as? [Any] ?? []).compactMap(AllowlistEntryModel.fromJSON))
+        }
+    }
+
+    /// Returns true when added, false when the server asked for broad-entry confirmation.
+    @MainActor
+    func addAllowlistEntry(body: [String: Any], confirmBroad: Bool = false) async -> Result<Bool, Error> {
+        guard let pid = selectedProfileID else { return .failure(arControlNSError("No profile selected")) }
+        var payload = body
+        if confirmBroad { payload["confirmBroad"] = true }
+        let result = await runOnEngineQueueResult {
+            try self.client.postRaw("/profiles/\(pid)/allowlist", body: payload)
+        }
+        switch result {
+        case .success(let resp):
+            if resp.status >= 200 && resp.status < 300 {
+                await loadAllowlist()
+                return .success(true)
+            }
+            let dict = resp.body as? [String: Any] ?? [:]
+            if dict["error"] as? String == "broad_allow_entry" && !confirmBroad {
+                return .success(false)
+            }
+            let msg = dict["message"] as? String ?? dict["error"] as? String ?? "Rejected"
+            return .failure(arControlNSError(msg, code: resp.status))
+        case .failure(let error):
+            return .failure(error)
+        }
+    }
+
+    @MainActor
+    @discardableResult
+    func updateAllowlistEntry(entryId: String, patch: [String: Any]) async -> Result<Void, Error> {
+        guard let pid = selectedProfileID else { return .success(()) }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.putRaw("/profiles/\(pid)/allowlist/\(entryId)", body: patch))
+        }
+        if case .success = result {
+            await loadAllowlist()
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func deleteAllowlistEntry(entryId: String) async -> Result<Void, Error> {
+        guard let pid = selectedProfileID else { return .success(()) }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.deleteRaw("/profiles/\(pid)/allowlist/\(entryId)"))
+        }
+        if case .success = result {
+            allowlist.entries.removeAll { $0.id == entryId }
+        }
+        return result.map { _ in () }
+    }
+
+    @MainActor
+    @discardableResult
+    func setAllowlistEnabled(_ enabled: Bool) async -> Result<Void, Error> {
+        guard let pid = selectedProfileID else { return .success(()) }
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.putRaw("/profiles/\(pid)/allowlist-enabled", body: ["enabled": enabled]))
+        }
+        if case .success = result {
+            allowlist.enabled = enabled
+        }
+        return result.map { _ in () }
+    }
+
+    // MARK: Dry-run preview
+
+    @MainActor
+    func testRedaction(text: String, includeRules: Bool = true, includeAI: Bool) async -> Result<DryRunSummary, Error> {
+        guard let pid = selectedProfileID else { return .failure(arControlNSError("No profile selected")) }
+        let body: [String: Any] = ["text": text, "includeRules": includeRules, "includeAiModel": includeAI]
+        let result = await runOnEngineQueueResult {
+            try arCheckResponse(self.client.postRaw("/profiles/\(pid)/test-redaction", body: body))
+        }
+        switch result {
+        case .success(let out):
+            let reds = out["redactions"] as? [[String: Any]] ?? []
+            let als = out["allowlisted"] as? [[String: Any]] ?? []
+            var lines: [String] = ["\(LocString("Test_RedactedHeader")) (\(reds.count)):"]
+            for r in reds {
+                let lbl = r["label"] as? String ?? ""
+                let m = r["matchedText"] as? String ?? ""
+                var line = "  \(lbl)  <-  \(m)"
+                if let rn = r["ruleName"] as? String, !rn.isEmpty {
+                    line += "  (\(rn))"
+                } else if let pt = r["piiType"] as? String, !pt.isEmpty {
+                    line += "  (\(pt))"
+                }
+                lines.append(line)
+            }
+            lines.append("")
+            lines.append("\(LocString("Test_AllowlistedHeader")) (\(als.count)):")
+            for a in als {
+                var line = "  \(a["text"] as? String ?? "")"
+                if let en = a["entryName"] as? String, !en.isEmpty { line += "  (\(en))" }
+                lines.append(line)
+            }
+            return .success(DryRunSummary(
+                redactedText: out["redactedText"] as? String ?? "",
+                redactionCount: reds.count,
+                allowlistedCount: als.count,
+                detailLines: lines))
+        case .failure(let error):
+            return .failure(error)
+        }
+    }
+}
+
+extension AppState {
+    @MainActor
+    func saveAllDirtyDrafts() async -> Result<Void, Error> {
+        if proxyDraftDirty, let d = proxyDraft,
+           let port = Int(d.portText), (1024...65535).contains(port) {
+            var key = d.apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
+            if key.isEmpty && !d.apiKeyLoaded { key = "...****" }
+            if case .failure(let error) = await saveProxyConnection(
+                id: d.profileID, alias: d.alias, port: port,
+                upstreamUrl: d.upstreamUrl.trimmingCharacters(in: .whitespacesAndNewlines), apiKey: key) {
+                return .failure(error)
+            }
+            proxyDraftDirty = false
+        }
+        if promptDraftDirty, let pid = promptDraftProfileID, let text = promptDraftText {
+            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty else { return .failure(arControlNSError(LocString("Prompt_EmptyError.Text"))) }
+            if case .failure(let error) = await savePromptFields(id: pid, body: ["promptCustom": text]) {
+                return .failure(error)
+            }
+            promptDraftDirty = false
+        }
+        return .success(())
+    }
+
+    @MainActor
+    func discardAllDrafts() {
+        proxyDraft = nil
+        proxyDraftDirty = false
+        promptDraftText = nil
+        promptDraftProfileID = nil
+        promptDraftDirty = false
+    }
+}

@@ -35,6 +35,14 @@
       <translation>புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>சுயவிவரங்கள்</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor ஐ எவ்வாறு பயன்படுத்துவது</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>அன்று</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>ஆஃப்</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor ஐ எவ்வாறு பயன்படுத்துவது</translation>
+      <source>Validation Error</source>
+      <translation>சரிபார்ப்புப் பிழை</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>நம்பகத்தன்மை வரம்பு 0.0 மற்றும் 1.0 க்கு இடையில் இருக்க வேண்டும்.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI இயக்கிய கண்டறிதல் மாதிரி</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex முறைகள்</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>முக்கியசொற்கள்</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>மொழி</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>துவக்கத்தில் தொடங்கவும்</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>புதுப்பிப்புகள்</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>ப்ராம்ப்ட்</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>ப்ராக்ஸி</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>விதிகள்</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>AI கண்டறிதல்</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>சோதனை</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>செயல்பாடு</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>நம்பிக்கை வரம்பு:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>சுயவிவரங்கள்</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>இயக்கப்படும்போது சற்று மெதுவான பதில்களை எதிர்பார்க்கவும். மாதிரி ஒவ்வொரு செய்தியையும் உள்ளூரில் பரிசோதிக்கிறது.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>இந்த முறைகளுடன் பொருந்தும் உரை API க்கு அனுப்புவதற்கு முன் மறைக்கப்படும்</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>இந்த சொற்களைக் கொண்ட செய்திகள் மறைப்புக்காகக் குறிக்கப்படும்</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>தற்போதைய அமர்வில் கண்டறியப்பட்ட உண்மையான மறைப்புகள்.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>எ.கா. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>எ.கா. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>எ.கா. password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>ப்ராம்ப்ட்டைச் சேமி</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>நிராகரி</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>இயல்புநிலைக்கு மீட்டமை</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>சேமிக்கவும்</translation>
+      <translation>சேமி</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>PII கண்டறிதலுக்கு AI மாதிரியைப் பயன்படுத்தவும்</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>எழுத்துப்பிரிவு உணர்திறன்</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>அனைத்து பதிவுகளையும் நீக்கு</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>துவக்கத்தில் தொடங்கவும்</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>நம்பிக்கை வாசல்</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>புதிய ரீஜெக்ஸ் முறை</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>புதிய முக்கிய சொல்</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>அமர்வு திருத்தங்கள்</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>முதன்மை கடவுச்சொல்</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>இயக்கப்பட்டது</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex முறை</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>எழுத்துப்பிரிவு</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>முக்கியசொல்</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>இயல்புநிலை</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>பேட்டர்னை இயக்கு</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>ரெஜெக்ஸ் முறை</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>நீக்கு</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>சரிபார்ப்புப் பிழை</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>தவறான regex தொடரமைப்பு.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>முக்கிய சொல்லை இயக்கு</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>ஆம்</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>இல்லை</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>முக்கிய உரை</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>போர்ட் 1024 மற்றும் 65535 க்கு இடையில் இருக்க வேண்டும்.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Forward To URL http:// அல்லது https:// என தொடங்க வேண்டும்.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>நம்பகத்தன்மை வரம்பு 0.0 மற்றும் 1.0 க்கு இடையில் இருக்க வேண்டும்.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>பாதுகாப்பு எச்சரிக்கை</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>நீங்கள் HTTP (மறைக்கப்படாத) அப்ஸ்ட்ரீம் URL ஐப் பயன்படுத்துகிறீர்கள். உங்கள் API விசை பிளேன் டெக்ஸ்ட் மூலம் பிணையத்தில் அனுப்பப்படும்.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>பிழை</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Agent Redactor இயந்திரம் பதிலளிக்காததால் சுயவிவரத்தைச் சேமிக்க முடியவில்லை. Agent Redactor ஐ மூடி மீண்டும் திறந்து, பின்னர் மீண்டும் முயற்சிக்கவும்.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>சுயவிவரம்%1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>பிழை</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>போர்ட் %1 ஏற்கனவே பயன்பாட்டில் உள்ளது</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>இந்த பதிவு ஏற்கனவே உள்ளது.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>ஏஜென்ட் ரெடாக்டரை விட்டு வெளியேறவா? எஞ்சின் பின்னணியில் இயங்கிக் கொண்டே இருக்கும்.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>பொறி மாற்றத்தை நிராகரித்தது.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>தனிப்பயன் விதிகள்</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(பெயரிடப்படாதது)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>தொகுப்புகள்</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>அனுமதிப் பட்டியல்</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>சுயவிவரம்: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>தொகுப்பு விவரங்கள்</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>தொகுப்பு விளக்கம்</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>சேமிக்கப்பட்டது</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>தொகுப்புகளைத் தேடு</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>தொகுப்புகள் அல்லது விதிகளைத் தேடு</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>விதியைச் சேர்</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>முக்கியசொல்</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>புதிய விதி மதிப்பு</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>விதிப் பெயர் (விருப்பம்)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>எழுத்துப்பிரிவு உணர்திறன்</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>முழு சொல்</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>தொகுப்பு விதிகள்</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>அனுமதிப் பட்டியலை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>அனுமதிப் பட்டியலில் சேர்</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>புதிய அனுமதிப் பட்டியல் மதிப்பு</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>அனுமதிப் பட்டியல் குறிப்பு (விருப்பம்)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>அனுமதிப் பட்டியல் எழுத்து வடிவு உணர்திறன்</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>அனுமதிப் பட்டியல் உள்ளீடுகள்</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>புதியது</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>புதிய தொகுப்பு</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>உள்ளமைந்த</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>உள்ளமைந்த தொகுப்புகளைச் சேர்</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>இறக்குமதி</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>இறக்குமதி...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>ஏற்றுமதி</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>ஏற்றுமதி...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>மறுபெயரிடு</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>தனிப்பயனாக நகலெடு</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>தொகுப்பை நீக்கு</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>விளக்கம் (விருப்பம்)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>இந்தச் சுயவிவரத்திற்கு அனுமதிப் பட்டியலை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>சோதனையை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>மறைப்புகளையும் அனுமதிப் பட்டியல் பொருத்தங்களையும் முன்னோட்டமிட மாதிரி உரையை இங்கே ஒட்டவும்...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>சோதனை உள்ளீட்டு உரை</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>சோதனை வெளியீட்டு உரை</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>விதிகள் மட்டும்</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>மாதிரி மட்டும்</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>விதிகள் + மாதிரி</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>விதிகளைச் சோதி</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>சுயவிவரத்தைச் சோதிக்கிறது: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>தொகுப்பை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>தனிப்பயன்</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>%1 சுயவிவரங்களால் பயன்படுத்தப்படுகிறது</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>மேலே நகர்த்து</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>கீழே நகர்த்து</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>இயக்கப்பட்டவை (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>முடக்கப்பட்ட தொகுப்புகள்</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 விதிகள்</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>தொகுப்பில் சேர்: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>முக்கிய சொல்லை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>பேட்டர்னை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>பெயர் (விருப்பம்)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>விதிப் பெயர்</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>முக்கிய உரை</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>ரெஜெக்ஸ் முறை</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>ஆம்</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>இல்லை</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>முக்கியச்சொல் முழு சொல்</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>எழுத்து வடிவைப் புறக்கணி</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex எழுத்து வடிவைப் புறக்கணி</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>நீக்கு</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>புதிய விதி எழுத்து வடிவைப் புறக்கணி</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>புதிய முக்கியச்சொல் எழுத்து வடிவு உணர்திறன்</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>எ.கா. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>எ.கா. password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>தொகுப்புப் பெயர்:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>தொகுப்பை மறுபெயரிடு</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>தொகுப்புப் பெயர்</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>விளக்கம்</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(நகல்)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>தொகுப்பை நீக்கவா?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>அனைத்து சுயவிவரங்களிலிருந்தும் இந்த உள்ளமைந்த தொகுப்பை நீக்கவா? உள்ளமைந்த தொகுப்புகளைச் சேர் மூலம் பின்னர் மீண்டும் சேர்க்கலாம்.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>அனைத்து சுயவிவரங்களிலிருந்தும் இந்தத் தனிப்பயன் தொகுப்பையும் அதன் விதிகளையும் நீக்கவா?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>சேர்க்கக் கிடைப்பவை</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>அனைத்தும்</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>தற்போதைய சுயவிவரத்திற்கு இயக்கு</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 விதி(கள்)</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>சேர்க்கப்பட்டது</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>விதிகளைக் காட்டு: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>உள்ளமைந்த தொகுப்புகள் சேர்க்கப்பட்டன.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>தொகுப்பை ஏற்றுமதி செய்ய முடியவில்லை.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>தொகுப்பை ஏற்றுமதி செய்</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor தொகுப்பு (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>தொகுப்பு கோப்பை எழுத முடியவில்லை.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>தொகுப்பை இறக்குமதி செய்</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>தொகுப்பு கோப்பைப் படிக்க முடியவில்லை.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>தவறான தொகுப்பு</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>தேர்ந்தெடுக்கப்பட்ட கோப்பு சரியான JSON தொகுப்புத் தரவு அல்ல.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>தொகுப்பு சரிபார்ப்பு தோல்வியடைந்தது.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>தொகுப்பு ஏற்கனவே உள்ளது</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>அதே பெயர் அல்லது ID கொண்ட தொகுப்பு ஏற்கனவே உள்ளது. அதற்குப் பதிலாக புதிய தொகுப்பாக இறக்குமதி செய்யவா?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>புதியதாக இறக்குமதி செய்</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>தனிப்பயன் தொகுப்பை மாற்று</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>விதி சேர்க்கப்பட்டது.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>அனுமதிப் பட்டியல் முடக்கப்பட்டுள்ளது: உள்ளீடுகள் புறக்கணிக்கப்படும்.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>அனுமதிப் பட்டியல் உள்ளீட்டை இயக்கு</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>அனுமதிப் பட்டியல் எழுத்து வடிவு</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>அனுமதிப் பட்டியல் முக்கியச்சொல் மதிப்பு</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>அனுமதிப் பட்டியல் regex மதிப்பு</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>அனுமதிப் பட்டியல் குறிப்பு</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>குறிப்பு (விருப்பம்)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>அனுமதிப் பட்டியல் முழு சொல்</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>அனுமதிப் பட்டியல் regex எழுத்து வடிவைப் புறக்கணி</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>மறைக்காமல் வைத்திருக்க வேண்டிய உரை அல்லது regex</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>அனுமதிப் பட்டியல் உள்ளீடு மிகவும் பரந்தது</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>இந்த உள்ளீடு பல ரகசியங்கள் அல்லது ப்ராம்ப்டுகளின் பெரிய பகுதிகளை மறைப்பதைத் தடுக்கலாம். நிச்சயமாக இதைச் சேர்க்க விரும்புகிறீர்களா?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>மறைக்கப்பட்டது</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>அனுமதிப் பட்டியலால் தக்கவைக்கப்பட்டது</translation>
     </message>
   </context>
   <context>

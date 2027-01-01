@@ -23,9 +23,8 @@ struct StatisticsCard: View {
                 }
                 Spacer()
                 Button {
-                    guard var updated = profile else { return }
-                    updated.stats = .empty
-                    Task { await appState.saveProfile(updated) }
+                    guard let id = profile?.id else { return }
+                    Task { await appState.clearProfileStats(id: id) }
                 } label: {
                     LocText("HomePage_Statistics_ClearButton.Content")
                 }

@@ -472,8 +472,109 @@ class AtspiGui:
 
     # -- structure helpers ----------------------------------------------------
 
+    _PANEL_TOP_TAB = {
+        "API Proxy": "Proxy",
+        "Prompt": "Proxy",
+        "AI Powered Detection Model": "AI Detection",
+        "Statistics": "Activity",
+        "Session Redactions": "Activity",
+        "Language": "Settings",
+        "Password": "Settings",
+        "Logs": "Settings",
+        "Updates": "Settings",
+        "Package rules": "Rules",
+        "Add rule": "Rules",
+        "Package details": "Rules",
+        "Allowlist entries": "Rules",
+    }
+
+    def _bar_buttons(self, bar_name: str) -> list[Any]:
+        bars = [n for n in self.find_all(None, bar_name)]
+        assert bars, f"bar {bar_name!r} not found"
+        out = []
+        for node in _walk(bars[0]):
+            try:
+                role = node.get_role_name()
+                # Qt maps checkable QPushButton to AT-SPI role "check box".
+                if (role == "check box" or _role_matches(role, "button")) and node is not bars[0]:
+                    out.append(node)
+            except Exception:
+                continue
+        return out
+
+    def _press_bar_button(self, bar_name: str, index: int) -> None:
+        def _finder() -> Any:
+            btns = self._bar_buttons(bar_name)
+            assert len(btns) > index, f"bar {bar_name!r} has only {len(btns)} buttons"
+            return btns[index]
+        self.press_refound(_finder)
+        time.sleep(0.3)
+
+    def open_top_tab(self, tab_label: str) -> None:
+        idx = {"Proxy": 0, "Rules": 1, "AI Detection": 2, "Test": 3, "Activity": 4, "Settings": 5}[tab_label]
+        self._press_bar_button("topTabBar", idx)
+
+    def ensure_packages_subtab(self) -> None:
+        if self.find_all("panel", "Package rules"):
+            return
+        self._press_bar_button("rulesSubTabBar", 0)
+
+    def ensure_add_rule_form(self) -> None:
+        self.ensure_custom_rules_package()
+        if self.find_all(name="New rule value"):
+            return
+        self.press_named("Add rule", role="button", timeout=10)
+        wait_until("Add rule form expanded",
+                   lambda: self.find_all(name="New rule value"),
+                   lambda nodes: len(nodes) > 0)
+
+    def click_node_center(self, node: Any) -> None:
+        import ctypes
+        ext = node.get_extents(Atspi.CoordType.SCREEN)
+        cx, cy = ext.x + ext.width // 2, ext.y + ext.height // 2
+        x11 = ctypes.cdll.LoadLibrary("libX11.so.6")
+        xtst = ctypes.cdll.LoadLibrary("libXtst.so.6")
+        x11.XOpenDisplay.restype = ctypes.c_void_p
+        dpy = x11.XOpenDisplay(None)
+        assert dpy
+        xtst.XTestFakeMotionEvent.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_ulong]
+        xtst.XTestFakeButtonEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_int, ctypes.c_ulong]
+        x11.XFlush.argtypes = [ctypes.c_void_p]
+        xtst.XTestFakeMotionEvent(dpy, -1, cx, cy, 0)
+        x11.XFlush(dpy)
+        time.sleep(0.05)
+        xtst.XTestFakeButtonEvent(dpy, 1, 1, 0)
+        x11.XFlush(dpy)
+        time.sleep(0.05)
+        xtst.XTestFakeButtonEvent(dpy, 1, 0, 0)
+        x11.XFlush(dpy)
+
+    def ensure_custom_rules_package(self) -> None:
+        self.open_top_tab("Rules")
+        self.ensure_packages_subtab()
+        for _ in range(5):
+            try:
+                detail_card = self.find("panel", "Package details", timeout=10)
+                if self.find_all("label", "Custom rules", within=detail_card):
+                    return
+            except Exception:
+                pass
+            try:
+                left_card = self.find("panel", "Packages", timeout=10)
+                nodes = self.find_all("label", "Custom rules", within=left_card)
+                assert nodes, "Custom rules row label not found in package list card"
+                self.click_node_center(nodes[0])
+            except (GLib.GError, AssertionError):
+                pass
+            time.sleep(0.4)
+
     def panel(self, title: str, timeout: float = 20.0) -> Any:
-        """A card (group box) by title, e.g. panel('Keywords')."""
+        """A card (group box) by title; auto-opens its owning top tab first."""
+        tab = self._PANEL_TOP_TAB.get(title)
+        if tab is not None:
+            self.open_top_tab(tab)
+            if tab == "Rules":
+                self.ensure_packages_subtab()
         return self.find("panel", title, timeout=timeout)
 
     def set_field(self, accessible_name: str, value: str, *, within: Any | None = None) -> None:
@@ -617,18 +718,67 @@ class AtspiGui:
         # The save round-trips through the engine and reloads the rows.
         time.sleep(1.0)
 
-    # -- keywords / regexes ------------------------------------------------------
+    # -- keywords / regexes (inside Rules -> Packages -> Custom rules) ------------
+
+    def _selected_profile_alias(self) -> str | None:
+        try:
+            plist = self.profile_list()
+            for i in range(plist.get_child_count()):
+                it = plist.get_child_at_index(i)
+                if it is not None and it.get_state_set().contains(Atspi.StateType.SELECTED):
+                    return it.get_name()
+        except Exception:
+            pass
+        return None
+
+    def _engine_custom_rules(self) -> list[dict[str, Any]]:
+        args = ["rules", "list", "user.custom.default"]
+        alias = self._selected_profile_alias()
+        if alias:
+            args += ["--profile", alias]
+        out = self.cli(*args).stdout
+        rules: list[dict[str, Any]] = []
+        for line in out.splitlines():
+            parts = line.split("\t")
+            if len(parts) < 5:
+                continue
+            val = parts[4]
+            cs = "  (case-sensitive)" in val
+            for suffix in ("  (whole word)", "  (case-sensitive)", "  (ignore case)"):
+                if val.endswith(suffix):
+                    val = val[: -len(suffix)]
+            rules.append({
+                "id": parts[0],
+                "type": parts[1],
+                "enabled": parts[2] == "enabled",
+                "value": val,
+                "case_sensitive": cs if parts[1] == "keyword" else None,
+            })
+        return rules
+
+    def _press_rule_radio(self, card: Any, label: str) -> None:
+        try:
+            self.press_refound(lambda: self.find("radio button", label, within=card, timeout=3))
+        except AssertionError:
+            self.press_refound(lambda: self.find("button", label, within=card, timeout=3))
 
     def add_keyword(self, text: str, case_sensitive: bool = False) -> None:
-        card = self.panel("Keywords")
-        self.set_field("New keyword", text, within=card)
-        self.set_checkbox("Case sensitive", case_sensitive, within=card)
+        self.ensure_add_rule_form()
+        card = self.panel("Add rule")
+        self._press_rule_radio(card, "Keyword")
+        self.set_field("New rule value", text, within=card)
+        self.set_checkbox("New keyword case sensitive", case_sensitive, within=card)
         self.press_named("Add", within=card)
+        wait_until(
+            "keyword row added in engine",
+            lambda: [r["value"] for r in self._engine_custom_rules() if r["type"] == "keyword"],
+            lambda vals: text in vals,
+        )
         wait_until("keyword row added", lambda: self.keywords(), lambda ks: text in ks)
 
     def keywords(self) -> dict[str, dict[str, Any]]:
-        """Keyword rows: text -> {enabled, case_sensitive}."""
-        card = self.panel("Keywords")
+        """Keyword rows in selected package: text -> {enabled, case_sensitive}."""
+        card = self.panel("Package rules")
         rows: dict[str, dict[str, Any]] = {}
         for box in self.find_all("text", "Keyword text", within=card):
             row_widget = box.get_parent()
@@ -646,14 +796,12 @@ class AtspiGui:
                     case_btn = node
             rows[value] = {
                 "enabled": _checked(enabled_box) if enabled_box is not None else None,
-                "case_sensitive": (case_btn.get_name() == "Yes")
-                if case_btn is not None
-                else None,
+                "case_sensitive": (case_btn.get_name() == "Yes") if case_btn is not None else None,
             }
         return rows
 
     def _keyword_row_child(self, text: str, role: str, name: str | None = None) -> Any:
-        card = self.panel("Keywords")
+        card = self.panel("Package rules")
         box = self.find("text", "Keyword text", text=text, within=card)
         row_widget = box.get_parent()
         for node in _walk(row_widget):
@@ -667,16 +815,6 @@ class AtspiGui:
                 continue
         raise AssertionError(f"no {role} {name!r} in keyword row {text!r}")
 
-    # -- engine-side state (the source of truth) -----------------------------
-    #
-    # The AT-SPI tree reflects the GUI model, which applies clicks
-    # optimistically and can revert them when the next settings poll sees the
-    # engine never got the change (a click swallowed by the row rebuild).
-    # Predicates for press_until/wait_until therefore read the ENGINE's lists
-    # via the CLI, never the tree — a swallowed click keeps being re-pressed
-    # until the engine confirms, and a transient tree flip can never satisfy
-    # the wait early.
-
     def cli(self, *args: str) -> subprocess.CompletedProcess:
         """Run the engine CLI against this GUI's engine/config dir."""
         return subprocess.run(
@@ -685,36 +823,26 @@ class AtspiGui:
         )
 
     def keyword_enabled_engine(self, text: str) -> bool | None:
-        """Engine-side keyword enabled flag; None when the keyword is absent.
-
-        PrintEntries lines look like: '1  [x]  Project Chimera  (ignore case)'.
-        """
-        out = self.cli("keywords", "list").stdout
-        for line in out.splitlines():
-            if text in line:
-                return "[x]" in line
+        for r in self._engine_custom_rules():
+            if r["type"] == "keyword" and r["value"] == text:
+                return bool(r["enabled"])
         return None
 
     def keyword_case_engine(self, text: str) -> bool | None:
-        """Engine-side keyword case-sensitivity flag; None when absent."""
-        out = self.cli("keywords", "list").stdout
-        for line in out.splitlines():
-            if text in line:
-                return "(case-sensitive)" in line
+        for r in self._engine_custom_rules():
+            if r["type"] == "keyword" and r["value"] == text:
+                return bool(r["case_sensitive"])
         return None
 
     def regex_enabled_engine(self, pattern: str) -> bool | None:
-        """Engine-side regex enabled flag; None when the pattern is absent."""
-        out = self.cli("regex", "list").stdout
-        for line in out.splitlines():
-            if pattern in line:
-                return "[x]" in line
+        for r in self._engine_custom_rules():
+            v = r["value"]
+            bare = v[4:] if v.startswith("(?i)") else v
+            if r["type"] == "regex" and bare == pattern:
+                return bool(r["enabled"])
         return None
 
     def _keyword_state(self, text: str) -> dict[str, Any]:
-        """Row state for `text`, waiting out the settings-poll reload that can
-        briefly drop a just-added row from the panel between reads (a bare
-        keywords()[text] then raises KeyError)."""
         return wait_until(f"keyword {text!r} row present", self.keywords,
                           lambda ks: text in ks)[text]
 
@@ -735,7 +863,7 @@ class AtspiGui:
         )
 
     def _keyword_case_button(self, text: str) -> Any:
-        card = self.panel("Keywords")
+        card = self.panel("Package rules")
         box = self.find("text", "Keyword text", text=text, within=card)
         for node in _walk(box.get_parent()):
             try:
@@ -747,29 +875,36 @@ class AtspiGui:
         raise AssertionError(f"no case button in keyword row {text!r}")
 
     def set_keyword_text(self, old: str, new: str) -> None:
-        """Edit the row text, then Save (set_text never fires editingFinished)."""
-        self.set_text_refound(
-            lambda: self._keyword_row_child(old, "text", "Keyword text"), new)
-        self.save_profile()
-        wait_until("keyword renamed", self.keywords, lambda ks: new in ks and old not in ks)
+        """Edit row text; GUI autosaves via debounced PUT without profile Save."""
+        card = self.panel("Package rules")
+        box = self.find("text", "Keyword text", text=old, within=card)
+        self.set_text_refound(lambda: box, new)
+        wait_until(
+            "keyword renamed in engine",
+            lambda: [r["value"] for r in self._engine_custom_rules() if r["type"] == "keyword"],
+            lambda vals: new in vals and old not in vals,
+            timeout=15.0,
+        )
+        wait_until("keyword renamed in UI", self.keywords, lambda ks: new in ks and old not in ks)
 
     def delete_keyword(self, text: str) -> None:
-        # Retry the delete press until the row actually disappears; a press
-        # that lands during the settings-poll reload can be swallowed.
         self.press_until(
             "delete keyword",
             lambda: self._keyword_row_child(text, "button", "Delete"),
-            lambda: text not in self.keywords(),
+            lambda: self.keyword_enabled_engine(text) is None,
         )
 
     def add_regex(self, pattern: str) -> None:
-        card = self.panel("Regex Patterns")
-        self.set_field("New regex pattern", pattern, within=card)
+        self.ensure_add_rule_form()
+        card = self.panel("Add rule")
+        self._press_rule_radio(card, "Regex")
+        self.set_field("New rule value", pattern, within=card)
+        self.set_checkbox("New rule ignore case", False, within=card)
         self.press_named("Add", within=card)
 
     def regexes(self) -> dict[str, bool]:
-        """Regex rows: pattern -> enabled."""
-        card = self.panel("Regex Patterns")
+        """Regex rows in selected package: pattern -> enabled."""
+        card = self.panel("Package rules")
         rows: dict[str, bool] = {}
         for box in self.find_all("text", "Regex pattern", within=card):
             row_widget = box.get_parent()
@@ -786,7 +921,7 @@ class AtspiGui:
         return rows
 
     def _regex_row_child(self, pattern: str, role: str, name: str | None = None) -> Any:
-        card = self.panel("Regex Patterns")
+        card = self.panel("Package rules")
         box = self.find("text", "Regex pattern", text=pattern, within=card)
         row_widget = box.get_parent()
         for node in _walk(row_widget):
@@ -801,9 +936,6 @@ class AtspiGui:
         raise AssertionError(f"no {role} {name!r} in regex row {pattern!r}")
 
     def _regex_state(self, pattern: str) -> bool:
-        """Row state for `pattern`, waiting out the settings-poll reload that
-        can briefly drop a just-added row from the panel between reads (a
-        bare regexes()[pattern] then raises KeyError)."""
         return wait_until(f"regex {pattern!r} row present", self.regexes,
                           lambda rs: pattern in rs)[pattern]
 
@@ -816,13 +948,11 @@ class AtspiGui:
         )
 
     def delete_regex(self, pattern: str) -> None:
-        # ARM64 CI can be slow enough that the settings-poll rebuild collides
-        # with the accessible click; retry rapidly and for longer.
         time.sleep(0.5)
         self.press_until(
             f"regex {pattern!r} deleted",
             lambda: self._regex_row_child(pattern, "button", "Delete"),
-            lambda: pattern not in self.regexes(),
+            lambda: self.regex_enabled_engine(pattern) is None,
             timeout=60.0,
             interval=0.25,
         )
@@ -883,18 +1013,10 @@ class AtspiGui:
         self.press_named("Clear", within=card)
 
     def _ensure_settings_open(self) -> None:
-        try:
-            self.panel("Logs", timeout=0.5)
+        if self.find_all("panel", "Logs"):
             return
-        except Exception:
-            pass
-        self.press_until(
-            "Settings page open",
-            lambda: self.find("button", "Settings", timeout=10),
-            lambda: len(self.find_all("panel", "Logs", showing=True)) > 0,
-            timeout=20,
-            interval=1.0,
-        )
+        self.open_top_tab("Settings")
+        self.panel("Logs", timeout=15)
 
     def clear_logs(self) -> None:
         self._ensure_settings_open()

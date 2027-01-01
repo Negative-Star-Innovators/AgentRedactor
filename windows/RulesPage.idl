@@ -1,0 +1,11 @@
+namespace AgentRedactor
+{
+    [default_interface]
+    runtimeclass RulesPage : Microsoft.UI.Xaml.Controls.UserControl
+    {
+        RulesPage();
+        void SetProfileId(String value);
+        void RefreshFromEngine();
+        void LocalizeStaticUI();
+    }
+}

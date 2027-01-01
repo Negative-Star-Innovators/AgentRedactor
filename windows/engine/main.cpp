@@ -1,3 +1,7 @@
+#include "settings_manager.h"
+#include "rule_core.h"
+#include <fstream>
+#include <cstdio>
 // agentredactor.exe — engine/CLI process (console subsystem, dual-mode).
 //
 // Engine mode: invoked with no arguments (or `engine run`, internal/dev-only)
@@ -99,7 +103,7 @@ int RunCliCommand(const std::vector<std::wstring>& args) {
         [&client](const std::wstring& path, json& out) { return client->Get(path, out); },
         [&client](const std::wstring& path, const json& body, json* out) { return client->Post(path, body, out); },
         [&client](const std::wstring& path, const json& body, json* out) { return client->Put(path, body, out); },
-        [&client](const std::wstring& path) { return client->Delete(path); },
+        [&client](const std::wstring& path, json* out) { return client->Delete(path, out); },
         [&client]() { return client->ConsentWithHello(); },
     };
     CliConsole console{
@@ -271,6 +275,49 @@ int wmain(int argc, wchar_t* argv[]) {
             return RunCliCommand({L"help"});
         }
         return RunEngine(false);
+    }
+
+
+    for (size_t i = 0; i < args.size(); ++i) {
+        const auto& a = args[i];
+        if (a == L"--selftest-migrate-settings") {
+            try {
+                AgentRedactor::SettingsManager settings({});
+                std::printf("SETTINGS_MIGRATION_OK\n");
+                return 0;
+            } catch (const std::exception& e) {
+                std::printf("SETTINGS_MIGRATION_FAIL %s\n", e.what());
+                return 1;
+            }
+        }
+        if (a == L"--selftest-locked-settings") {
+            bool ok = AgentRedactor::RunLockedSettingsSelfTest();
+            std::printf(ok ? "LOCKED_SETTINGS_OK\n" : "LOCKED_SETTINGS_FAIL\n");
+            return ok ? 0 : 1;
+        }
+        if (a == L"--selftest-rules") {
+            bool ok = AgentRedactor::RunRuleSelfTest();
+            std::printf(ok ? "RULE_SELFTEST_OK\n" : "RULE_SELFTEST_FAIL\n");
+            return ok ? 0 : 1;
+        }
+        if (a == L"--validate-ruleset" && i + 1 < args.size()) {
+            std::ifstream f(std::filesystem::path(args[i + 1]), std::ios::binary);
+            if (!f) { std::printf("{\"valid\":false}\n"); return 1; }
+            try {
+                AgentRedactor::RuleJson doc = AgentRedactor::RuleJson::parse(f);
+                AgentRedactor::RulePackage pkg;
+                AgentRedactor::RuleJson errors;
+                std::string topErr;
+                int topStatus = 0;
+                bool ok = AgentRedactor::ValidateAndParsePackage(doc, pkg, errors, topErr, topStatus);
+                std::string out = std::string("{\"valid\":") + (ok ? "true" : "false") + "}\n";
+                std::fwrite(out.data(), 1, out.size(), stdout);
+                return ok ? 0 : 1;
+            } catch (...) {
+                std::printf("{\"valid\":false}\n");
+                return 1;
+            }
+        }
     }
 
     const std::wstring& command = args[0];

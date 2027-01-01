@@ -35,6 +35,14 @@
       <translation>업데이트를 확인할 수 없습니다. 나중에 다시 시도하세요.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>프로필</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Agent Redactor 사용 방법</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>~에</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>끄다</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Agent Redactor 사용 방법</translation>
+      <source>Validation Error</source>
+      <translation>유효성 검사 오류</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>신뢰도 임계값은 0.0에서 1.0 사이여야 합니다.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>AI 기반 검출 모델</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>정규식 패턴</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>키워드</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>언어</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>부팅 시 시작</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>업데이트</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>프롬프트</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>프록시</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>규칙</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>AI 탐지</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>테스트</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>활동</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>신뢰도 임계값:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>프로필</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>사용 시 응답이 약간 느려질 수 있습니다. 모델은 모든 메시지를 로컬에서 검사합니다.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>이러한 패턴과 일치하는 텍스트는 API로 전송되기 전에 삭제됩니다</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>이러한 단어가 포함된 메시지는 삭제 대상으로 표시됩니다</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>현재 세션에서 감지된 실제 삭제 항목입니다.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>예: https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>예: sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>예: password</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>프롬프트 저장</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>버리기</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>기본값으로 재설정</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>구하다</translation>
+      <translation>저장</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>PII 감지를 위해 AI 모델 사용</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>대소문자 구분</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>모든 로그 삭제</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>부팅 시 시작</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>신뢰도 임계값</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>새로운 정규식 패턴</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>새 키워드</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>세션 수정</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>마스터 비밀번호</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>사용</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>정규식 패턴</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>대소문자</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>키워드</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>기본값</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>패턴 활성화</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>정규식 패턴</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>삭제</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>유효성 검사 오류</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>정규식 구문이 잘못되었습니다.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>키워드 활성화</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>예</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>아니요</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>키워드 텍스트</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>포트는 1024에서 65535 사이여야 합니다.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>전달 대상 URL은 http:// 또는 https://로 시작해야 합니다.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>신뢰도 임계값은 0.0에서 1.0 사이여야 합니다.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>보안 경고</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>HTTP(암호화되지 않은) 업스트림 URL을 사용하고 있습니다. API 키가 네트워크를 통해 일반 텍스트로 전송됩니다.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>오류</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Agent Redactor 엔진이 응답하지 않아 프로필을 저장할 수 없습니다. Agent Redactor를 닫았다가 다시 연 다음, 다시 시도하세요.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>프로필%1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>오류</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>포트 %1이(가) 이미 사용 중입니다</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>이미 존재하는 항목입니다.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Agent Redactor를 종료하시겠습니까? 엔진은 백그라운드에서 계속 실행됩니다.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>엔진이 변경 사항을 거부했습니다.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>사용자 지정 규칙</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(이름 없음)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>패키지</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>허용 목록</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>프로필: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>패키지 세부 정보</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>패키지 설명</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>저장됨</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>패키지 검색</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>패키지 또는 규칙 검색</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>규칙 추가</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>키워드</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>정규식</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>새 규칙 값</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>규칙 이름(선택 사항)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>대소문자 구분</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>전체 단어</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>패키지 규칙</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>허용 목록 사용</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>허용 목록에 추가</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>새 허용 목록 값</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>허용 목록 메모(선택 사항)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>허용 목록 대소문자 구분</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>허용 목록 항목</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>새로 만들기</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>새 패키지</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>기본 제공</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>기본 제공 패키지 추가</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>가져오기</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>가져오기...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>내보내기</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>내보내기...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>이름 바꾸기</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>사용자 지정으로 복제</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>패키지 삭제</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>설명(선택 사항)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>이 프로필에 허용 목록 사용</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>테스트 실행</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>마스킹 결과와 허용 목록 일치를 미리 보려면 여기에 샘플 텍스트를 붙여넣으세요...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>테스트 입력 텍스트</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>테스트 출력 텍스트</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>규칙만</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>모델만</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>규칙 + 모델</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>규칙 테스트</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>프로필 테스트 중: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>패키지 사용</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>사용자 지정</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>%1개 프로필에서 사용 중</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>위로 이동</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>아래로 이동</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>사용 중 (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>사용 안 함 패키지</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>규칙 %1개</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>패키지에 추가: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>키워드 활성화</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>패턴 활성화</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>이름(선택 사항)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>규칙 이름</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>키워드 텍스트</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>정규식 패턴</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>예</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>아니요</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>키워드 전체 단어</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>대소문자 무시</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>정규식 대소문자 무시</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>삭제</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>새 규칙 대소문자 무시</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>새 키워드 대소문자 구분</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>예: sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>예: password</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>패키지 이름:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>패키지 이름 바꾸기</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>패키지 이름</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>설명</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(복사본)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>패키지를 삭제할까요?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>모든 프로필에서 이 기본 제공 패키지를 제거할까요? 나중에 기본 제공 패키지 추가로 다시 추가할 수 있습니다.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>모든 프로필에서 이 사용자 지정 패키지와 규칙을 삭제할까요?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>추가 가능</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>전체</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>현재 프로필에 사용</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>규칙 %1개</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>추가됨</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>규칙 표시: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>기본 제공 패키지가 추가되었습니다.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>패키지를 내보낼 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>패키지 내보내기</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor 패키지 (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>패키지 파일을 쓸 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>패키지 가져오기</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>패키지 파일을 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>잘못된 패키지</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>선택한 파일이 올바른 JSON 패키지 데이터가 아닙니다.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>패키지 유효성 검사에 실패했습니다.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>패키지가 이미 존재함</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>같은 이름이나 ID의 패키지가 이미 존재합니다. 대신 새 패키지로 가져올까요?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>새로 가져오기</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>사용자 지정 패키지 바꾸기</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>규칙이 추가되었습니다.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>허용 목록이 꺼져 있어 항목이 무시됩니다.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>허용 목록 항목 사용</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>허용 목록 대소문자</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>허용 목록 키워드 값</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>허용 목록 정규식 값</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>허용 목록 메모</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>메모(선택 사항)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>허용 목록 전체 단어</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>허용 목록 정규식 대소문자 무시</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>마스킹하지 않고 유지할 텍스트 또는 정규식</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>허용 목록 항목이 너무 포괄적임</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>이 항목은 많은 비밀 정보나 프롬프트의 큰 부분에 대한 마스킹을 억제할 수 있습니다. 정말 추가할까요?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>마스킹됨</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>허용 목록으로 유지됨</translation>
     </message>
   </context>
   <context>

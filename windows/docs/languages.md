@@ -71,7 +71,7 @@ Only three supported languages are laid out right-to-left:
 | `he` | עברית |
 | `ur` | اردو |
 
-When one of these is selected, the app sets `FlowDirection="RightToLeft"` on the main window frame and on the current page.
+When one of these is selected, the app sets `FlowDirection="RightToLeft"` on the window root grid, page frame, and pages (including the embedded Rules and Settings pages, refreshed on every in-session language switch without requiring a tab switch). In RTL the top bar, Profiles rail, and Rules master/detail columns mirror: app tabs and the Profiles rail sit on the right, system tabs (`Settings`, `Report a problem`) on the left, and the package list column sits to the right of rule details. Regex pattern boxes and port/URL fields stay left-to-right so regex syntax and URLs are not reordered by bidi text layout.
 
 The RTL check is performed by `IsLanguageRtl()` in `include/constants.h`. It matches the following primary subtags: `ar`, `he`, `ur`, `fa`, `ps`, `sd`, `ug`, `dv`, `yi`. Among the currently supported languages, only `ar`, `he`, and `ur` are present.
 

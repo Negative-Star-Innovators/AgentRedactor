@@ -35,6 +35,14 @@
       <translation>Ekki tókst að athuga uppfærslur. Reyndu aftur síðar.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Prófílar</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Hvernig á að nota Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Á</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Slökkt</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Hvernig á að nota Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Staðfestingarvilla</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Traustmörk verða að vera á milli 0,0 og 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Gervigreindardrifinn greiningarlíkan</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Regex mynstur</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Lykilorð</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Tungumál</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Byrjaðu á Boot</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Uppfærslur</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Kvaðning</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Milliþjónn</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Reglur</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Gervigreindargreining</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Prófa</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Virkni</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Sjálfstraustsþröskuldur:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Prófílar</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Gerðu ráð fyrir aðeins hægari svörum þegar virkt. Líkanið skannar hver skilaboð staðbundið.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Texti sem passar við þessi mynstur verður afskráður áður en hann er sendur API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Skilaboð sem innihalda þessi orð verða merkt fyrir afskráningu</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Raunverulegar afskráningar sem fundust í núverandi lotu.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>t.d. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>t.d. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>t.d. lykilorð</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Vista kvaðningu</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Fleygja</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Endurstilla á sjálfgefið</translation>
     </message>
@@ -229,10 +241,6 @@
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Notaðu gervigreind líkan fyrir PII uppgötvun</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Mismunandi á hástöfum/lágstöfum</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Eyða öllum skrám</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Byrjaðu á Boot</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Þröskuldur sjálfstrausts</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Nýtt regex mynstur</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Nýtt leitarorð</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Ritgerðir þings</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Aðal lykilorð</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Virkt</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Regex mynstur</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Hástafir/lágstafir</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Lykilorð</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Sjálfgefið</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Virkja mynstur</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex mynstur</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Eyða</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Staðfestingarvilla</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Ógild regex setningafræði.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Virkja leitarorð</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Já</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Nei</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Leitarorðatexti</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Port verður að vera á milli 1024 og 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Áframsendingar URL verður að byrja á http:// eða https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Traustmörk verða að vera á milli 0,0 og 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Öryggisviðvörun</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Þú ert að nota HTTP upstream URL (ódulkóðað). API lykillinn þinn verður sendur sem hreinn texti yfir netið.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Villa</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Ekki tókst að vista sniðið vegna þess að vél Agent Redactor svarar ekki. Lokaðu og opnaðu Agent Redactor aftur og reyndu síðan aftur.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Prófíll %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Villa</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Port %1 er þegar í notkun</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Þessi færsla er þegar til.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Hætta í Agent Redactor? Vélin heldur áfram að keyra í bakgrunni.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Vélin hafnaði breytingunni.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Sérsniðnar reglur</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(ónefnt)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Pakkar</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Leyfislisti</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Snið: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Upplýsingar um pakka</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Lýsing pakka</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Vistað</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Leita í pökkum</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Leita í pökkum eða reglum</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Bæta við reglu</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Lykilorð</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Nýtt reglugildi</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Heiti reglu (valfrjálst)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Mismunandi á hástöfum/lágstöfum</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Heilt orð</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Pakkareglur</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Virkja leyfislista</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Bæta á leyfislista</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Nýtt gildi á leyfislista</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Athugasemd leyfislista (valfrjáls)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Leyfislisti háður há-/lágstöfum</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Færslur á leyfislista</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Nýtt</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Nýr pakki</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Innbyggt</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Bæta við innbyggðum pökkum</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Flytja inn</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Flytja inn...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Flytja út</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Flytja út...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Endurnefna</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Tvöfalda sem sérsniðinn</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Eyða pakka</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Lýsing (valfrjáls)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Virkja leyfislista fyrir þetta snið</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Keyra próf</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Límdu sýnistexta hér til að forskoða hulun og samsvaranir á leyfislista...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Inntakstexti prófs</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Úttakstexti prófs</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Aðeins reglur</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Aðeins líkan</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Reglur + Líkan</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Prófa reglur</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Prófa snið: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Virkja pakka</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Sérsniðið</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Notað af %1 sniðum</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Færa upp</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Færa niður</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Virkjað (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Óvirkir pakkar</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 reglur</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Bæta í pakka: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Virkja leitarorð</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Virkja mynstur</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Heiti (valfrjálst)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Heiti reglu</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Leitarorðatexti</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex mynstur</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Já</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Nei</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Lykilorð heilt orð</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Hunsa há-/lágstafi</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex hunsa há-/lágstafi</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Eyða</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Ný regla hunsa há-/lágstafi</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Nýtt lykilorð háð há-/lágstöfum</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>t.d. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>t.d. lykilorð</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Heiti pakka:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Endurnefna pakka</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Heiti pakka</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Lýsing</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(afrit)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Eyða pakka?</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Fjarlægja þennan innbyggða pakka af öllum sniðum? Þú getur bætt honum við aftur síðar með Bæta við innbyggðum pökkum.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Eyða þessum sérsniðna pakka og reglum hans af öllum sniðum?</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Tiltækt til að bæta við</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Allt</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Virkja fyrir núverandi snið</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 regla/reglur</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Bætt við</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Sýna reglur: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Innbyggðum pökkum bætt við.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Ekki tókst að flytja út pakka.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Flytja út pakka</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Agent Redactor-pakki (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Ekki tókst að skrifa pakkaskrá.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Flytja inn pakka</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Ekki tókst að lesa pakkaskrá.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Ógildur pakki</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Valin skrá inniheldur ekki gild JSON-pakkagögn.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Staðfesting pakka mistókst.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Pakki er þegar til</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Pakki með sama heiti eða auðkenni er þegar til. Flytja inn sem nýjan pakka í staðinn?</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Flytja inn sem nýjan</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Skipta út sérsniðnum pakka</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Reglu bætt við.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Leyfislisti er óvirkur: færslur eru hunsaðar.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Virkja færslu á leyfislista</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Há-/lágstafir leyfislista</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Lykilorðsgildi leyfislista</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Regex-gildi leyfislista</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Athugasemd leyfislista</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Athugasemd (valfrjáls)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Heilt orð leyfislista</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Leyfislisti regex hunsa há-/lágstafi</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Texti eða regex sem á að halda óhuldu</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Færsla á leyfislista er mjög víðtæk</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Þessi færsla gæti komið í veg fyrir hulun margra leyndarmála eða stórra hluta kvaðninga. Ertu viss um að þú viljir bæta henni við?</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Hulið</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Haldið af leyfislista</translation>
     </message>
   </context>
   <context>

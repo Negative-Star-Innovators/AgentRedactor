@@ -761,4 +761,280 @@ Saluran: {5} | Pakej: {6}</value></data>
 <data name="Prompt_EmptyError.Text" xml:space="preserve"><value>Teks prompt tidak boleh kosong. Gunakan "Tetapkan semula ke lalai" untuk memulihkan prompt lalai.</value></data>
 <data name="Prompt_SaveError.Text" xml:space="preserve"><value>Tidak dapat menyimpan prompt. Enjin tidak menerima kemas kini.</value></data>
 <data name="Error_SaveProfileFailed" xml:space="preserve"><value>Profil tidak dapat disimpan kerana enjin Agent Redactor tidak bertindak balas. Tutup dan buka semula Agent Redactor, kemudian cuba lagi.</value></data>
+  <data name="Tab_Proxy" xml:space="preserve">
+    <value>Proksi</value>
+  </data>
+  <data name="Tab_Rules" xml:space="preserve">
+    <value>Peraturan</value>
+  </data>
+  <data name="Tab_AIDetection" xml:space="preserve">
+    <value>Pengesanan AI</value>
+  </data>
+  <data name="Tab_Activity" xml:space="preserve">
+    <value>Aktiviti</value>
+  </data>
+  <data name="Rules_ScopeFormat" xml:space="preserve">
+    <value>Tetapan terpakai pada profil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinBadge" xml:space="preserve">
+    <value>Terbina dalam</value>
+  </data>
+  <data name="Rules_CustomBadge" xml:space="preserve">
+    <value>Tersuai</value>
+  </data>
+  <data name="Rules_UsedByFormat" xml:space="preserve">
+    <value>Digunakan oleh {0} profil</value>
+  </data>
+  <data name="Rules_RuleCountFormat" xml:space="preserve">
+    <value>{0} peraturan</value>
+  </data>
+  <data name="Rules_StatusRuleRemoved" xml:space="preserve">
+    <value>Peraturan dialih keluar</value>
+  </data>
+  <data name="Rules_PackagesTab" xml:space="preserve">
+    <value>Pakej</value>
+  </data>
+  <data name="Rules_AllowlistTab" xml:space="preserve">
+    <value>Senarai izin</value>
+  </data>
+  <data name="Rules_EnabledGroupFormat" xml:space="preserve">
+    <value>Didayakan ({0})</value>
+  </data>
+  <data name="Rules_DisabledGroupFormat" xml:space="preserve">
+    <value>Pakej dinyahdayakan ({0})</value>
+  </data>
+  <data name="Rules_NewPackageButton" xml:space="preserve">
+    <value>Pakej baharu</value>
+  </data>
+  <data name="Rules_ImportButton" xml:space="preserve">
+    <value>Import...</value>
+  </data>
+  <data name="Rules_ExportButton" xml:space="preserve">
+    <value>Eksport...</value>
+  </data>
+  <data name="Rules_SearchPlaceholder" xml:space="preserve">
+    <value>Cari pakej atau peraturan</value>
+  </data>
+  <data name="Rules_AddToLabelFormat" xml:space="preserve">
+    <value>Tambah ke pakej: {0}</value>
+  </data>
+  <data name="Rules_TypeColumn" xml:space="preserve">
+    <value>Jenis</value>
+  </data>
+  <data name="Rules_NameColumn" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="Rules_ValueColumn" xml:space="preserve">
+    <value>Corak / kata kunci</value>
+  </data>
+  <data name="Rules_OptionsColumn" xml:space="preserve">
+    <value>Pilihan</value>
+  </data>
+  <data name="Rules_NameOptionalPlaceholder" xml:space="preserve">
+    <value>Nama (pilihan)</value>
+  </data>
+  <data name="Rules_UnnamedLabel" xml:space="preserve">
+    <value>(tanpa nama)</value>
+  </data>
+  <data name="Rules_RegexType" xml:space="preserve">
+    <value>Regex</value>
+  </data>
+  <data name="Rules_KeywordType" xml:space="preserve">
+    <value>Kata kunci</value>
+  </data>
+  <data name="Rules_WholeWordLabel" xml:space="preserve">
+    <value>Seluruh perkataan</value>
+  </data>
+  <data name="Rules_IgnoreCaseLabel" xml:space="preserve">
+    <value>Abaikan huruf besar/kecil</value>
+  </data>
+  <data name="Rules_CaseSensitiveLabel" xml:space="preserve">
+    <value>Peka huruf besar/kecil</value>
+  </data>
+  <data name="Rules_MoveUp" xml:space="preserve">
+    <value>Alih ke atas</value>
+  </data>
+  <data name="Rules_MoveDown" xml:space="preserve">
+    <value>Alih ke bawah</value>
+  </data>
+  <data name="Rules_RenameLabel" xml:space="preserve">
+    <value>Nama semula</value>
+  </data>
+  <data name="Rules_DeletePackageLabel" xml:space="preserve">
+    <value>Padam pakej</value>
+  </data>
+  <data name="Rules_DuplicateAsCustomLabel" xml:space="preserve">
+    <value>Duplikat sebagai pakej tersuai</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmTitle" xml:space="preserve">
+    <value>Padam pakej peraturan?</value>
+  </data>
+  <data name="Rules_DeletePackageConfirmMessage" xml:space="preserve">
+    <value>Ini memadamkan pakej dan peraturannya untuk semua profil yang menggunakannya. Tindakan ini tidak boleh dibuat asal.</value>
+  </data>
+  <data name="Rules_NewPackageDialogTitle" xml:space="preserve">
+    <value>Pakej peraturan baharu</value>
+  </data>
+  <data name="Rules_RenamePackageDialogTitle" xml:space="preserve">
+    <value>Nama semula pakej</value>
+  </data>
+  <data name="Rules_PackageNameLabel" xml:space="preserve">
+    <value>Nama pakej</value>
+  </data>
+  <data name="Rules_PackageDescriptionLabel" xml:space="preserve">
+    <value>Perihalan (pilihan)</value>
+  </data>
+  <data name="Rules_OverrideHint" xml:space="preserve">
+    <value>Peraturan ini ditetapkan secara individu untuk profil ini.</value>
+  </data>
+  <data name="Rules_ImportDialogTitle" xml:space="preserve">
+    <value>Import pakej peraturan</value>
+  </data>
+  <data name="Rules_ImportConfirmFormat" xml:space="preserve">
+    <value>Import pakej "{0}" ({1} peraturan)?</value>
+  </data>
+  <data name="Rules_ImportEnableCheckboxFormat" xml:space="preserve">
+    <value>Dayakan untuk profil: {0}</value>
+  </data>
+  <data name="Rules_ImportAsNewOption" xml:space="preserve">
+    <value>Import sebagai salinan baharu</value>
+  </data>
+  <data name="Rules_ImportReplaceOptionFormat" xml:space="preserve">
+    <value>Gantikan pakej tersuai sedia ada ({0})</value>
+  </data>
+  <data name="Rules_ImportBuiltinNote" xml:space="preserve">
+    <value>Pakej terbina dalam tidak boleh digantikan melalui import. Ia boleh diimport sebagai salinan tersuai yang boleh diedit.</value>
+  </data>
+  <data name="Rules_ImportFailedTitle" xml:space="preserve">
+    <value>Pakej tidak dapat diimport</value>
+  </data>
+  <data name="Rules_InvalidPackageFileTitle" xml:space="preserve">
+    <value>Fail pakej tidak sah</value>
+  </data>
+  <data name="Rules_ExportSavedFormat" xml:space="preserve">
+    <value>Pakej dieksport ke {0}</value>
+  </data>
+  <data name="Allowlist_Intro" xml:space="preserve">
+    <value>Nilai dalam senarai izin tidak pernah disamarkan, walaupun apabila peraturan atau model AI memadankannya. Senarai izin adalah mengikut profil.</value>
+  </data>
+  <data name="Allowlist_OverlapHint" xml:space="preserve">
+    <value>Jika nilai senarai izin adalah sebahagian daripada padanan yang lebih besar (contohnya alamat e-mel), keseluruhan padanan yang lebih besar itu dikekalkan.</value>
+  </data>
+  <data name="Allowlist_EnableMasterLabel" xml:space="preserve">
+    <value>Dayakan senarai izin untuk profil ini</value>
+  </data>
+  <data name="Allowlist_OffStatus" xml:space="preserve">
+    <value>Senarai izin kini dimatikan untuk profil ini.</value>
+  </data>
+  <data name="Allowlist_ValuePlaceholder" xml:space="preserve">
+    <value>Teks atau regex untuk dikekalkan tanpa disamarkan</value>
+  </data>
+  <data name="Allowlist_NotePlaceholder" xml:space="preserve">
+    <value>Nota (pilihan)</value>
+  </data>
+  <data name="Allowlist_BroadTitle" xml:space="preserve">
+    <value>Entri senarai izin terlalu luas</value>
+  </data>
+  <data name="Allowlist_BroadMessage" xml:space="preserve">
+    <value>Entri ini sangat pendek atau memadankan rentetan pendek yang biasa dan boleh menghalang banyak perkara daripada disamarkan. Tambah juga?</value>
+  </data>
+  <data name="Test_PanelTitle" xml:space="preserve">
+    <value>Uji peraturan</value>
+  </data>
+  <data name="Test_InputPlaceholder" xml:space="preserve">
+    <value>Tampal teks sampel untuk menguji peraturan dan senarai izin (tiada apa-apa dihantar melalui rangkaian)</value>
+  </data>
+  <data name="Test_IncludeAiLabel" xml:space="preserve">
+    <value>Sertakan pengesanan model AI</value>
+  </data>
+  <data name="Test_RunButton" xml:space="preserve">
+    <value>Jalankan ujian</value>
+  </data>
+  <data name="Test_OutputPlaceholder" xml:space="preserve">
+    <value>Pratonton disamarkan</value>
+  </data>
+  <data name="Test_RedactedHeader" xml:space="preserve">
+    <value>Disamarkan</value>
+  </data>
+  <data name="Test_AllowlistedHeader" xml:space="preserve">
+    <value>Dikekalkan oleh senarai izin</value>
+  </data>
+  <data name="Common_Discard" xml:space="preserve">
+    <value>Buang</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="Profile_UnsavedChangesTitle" xml:space="preserve">
+    <value>Perubahan belum disimpan</value>
+  </data>
+  <data name="Profile_UnsavedChangesMessage" xml:space="preserve">
+    <value>Anda mempunyai perubahan yang belum disimpan pada tetapan proksi atau gesaan. Simpan sebelum bertukar profil?</value>
+  </data>
+  <data name="Rules_AddBuiltinPackagesBtn" xml:space="preserve">
+    <value>Tambah pakej terbina dalam</value>
+  </data>
+  <data name="Rules_AddRuleToggleLabel" xml:space="preserve">
+    <value>Tambah peraturan</value>
+  </data>
+  <data name="Rules_CustomRulesName" xml:space="preserve">
+    <value>Peraturan tersuai</value>
+  </data>
+  <data name="Rules_BuiltinAvailableTab" xml:space="preserve">
+    <value>Tersedia untuk ditambah</value>
+  </data>
+  <data name="Rules_BuiltinAllTab" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="Rules_BuiltinAddedBadge" xml:space="preserve">
+    <value>Ditambah</value>
+  </data>
+  <data name="Rules_NoBuiltinPackagesToAdd" xml:space="preserve">
+    <value>Semua pakej terbina dalam telah pun ditambah.</value>
+  </data>
+  <data name="Rules_EnableOnCurrentProfileFormat" xml:space="preserve">
+    <value>Dayakan untuk profil: {0}</value>
+  </data>
+  <data name="Rules_BuiltinPackagesAddedStatus" xml:space="preserve">
+    <value>Pakej terbina dalam ditambah.</value>
+  </data>
+  <data name="Rules_DeleteBuiltinConfirmMessage" xml:space="preserve">
+    <value>Ini mengalih keluar pakej terbina dalam daripada semua profil. Anda boleh menambahkannya semula bila-bila masa dengan Tambah pakej terbina dalam.</value>
+  </data>
+  <data name="Rules_ProfileScopeFormat" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="Rules_NewShortBtn" xml:space="preserve">
+    <value>Baharu</value>
+  </data>
+  <data name="Rules_ImportShortBtn" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Rules_ExportShortBtn" xml:space="preserve">
+    <value>Eksport</value>
+  </data>
+  <data name="Tab_Test" xml:space="preserve">
+    <value>Uji</value>
+  </data>
+  <data name="Test_ModeRules" xml:space="preserve">
+    <value>Peraturan sahaja</value>
+  </data>
+  <data name="Test_ModeModel" xml:space="preserve">
+    <value>Model sahaja</value>
+  </data>
+  <data name="Test_ModeAll" xml:space="preserve">
+    <value>Peraturan + Model</value>
+  </data>
+  <data name="Common_Saved" xml:space="preserve">
+    <value>Disimpan</value>
+  </data>
+  <data name="Rules_CopySuffix" xml:space="preserve">
+    <value> (salinan)</value>
+  </data>
+  <data name="Rules_EnabledForProfile" xml:space="preserve">
+    <value>Didayakan untuk profil ini</value>
+  </data>
+  <data name="Allowlist_EntriesTitle" xml:space="preserve">
+    <value>Entri senarai izin</value>
+  </data>
 </root>

@@ -35,6 +35,14 @@
       <translation>Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Δοκιμάστε ξανά αργότερα.</translation>
     </message>
     <message>
+      <source>Profiles</source>
+      <translation>Προφίλ</translation>
+    </message>
+    <message>
+      <source>How to use Agent Redactor</source>
+      <translation>Πώς να χρησιμοποιήσετε το Agent Redactor</translation>
+    </message>
+    <message>
       <source>On</source>
       <translation>Επί</translation>
     </message>
@@ -43,8 +51,12 @@
       <translation>Μακριά από</translation>
     </message>
     <message>
-      <source>How to use Agent Redactor</source>
-      <translation>Πώς να χρησιμοποιήσετε το Agent Redactor</translation>
+      <source>Validation Error</source>
+      <translation>Σφάλμα επικύρωσης</translation>
+    </message>
+    <message>
+      <source>Confidence threshold must be between 0.0 and 1.0.</source>
+      <translation>Το κατώφλι εμπιστοσύνης πρέπει να είναι μεταξύ 0,0 και 1,0.</translation>
     </message>
     <message>
       <source>API Proxy</source>
@@ -53,14 +65,6 @@
     <message>
       <source>AI Powered Detection Model</source>
       <translation>Μοντέλο ανίχνευσης με τεχνητή νοημοσύνη</translation>
-    </message>
-    <message>
-      <source>Regex Patterns</source>
-      <translation>Μοτίβα Regex</translation>
-    </message>
-    <message>
-      <source>Keywords</source>
-      <translation>Λέξεις-κλειδιά</translation>
     </message>
     <message>
       <source>Password</source>
@@ -83,12 +87,36 @@
       <translation>Γλώσσα</translation>
     </message>
     <message>
+      <source>Start on Boot</source>
+      <translation>Ξεκινήστε από την εκκίνηση</translation>
+    </message>
+    <message>
       <source>Updates</source>
       <translation>Ενημερώσεις</translation>
     </message>
     <message>
       <source>Prompt</source>
       <translation>Προτροπή</translation>
+    </message>
+    <message>
+      <source>Proxy</source>
+      <translation>Διακομιστής μεσολάβησης</translation>
+    </message>
+    <message>
+      <source>Rules</source>
+      <translation>Κανόνες</translation>
+    </message>
+    <message>
+      <source>AI Detection</source>
+      <translation>Ανίχνευση AI</translation>
+    </message>
+    <message>
+      <source>Test</source>
+      <translation>Δοκιμή</translation>
+    </message>
+    <message>
+      <source>Activity</source>
+      <translation>Δραστηριότητα</translation>
     </message>
     <message>
       <source>Name:</source>
@@ -109,10 +137,6 @@
     <message>
       <source>Confidence threshold:</source>
       <translation>Όριο εμπιστοσύνης:</translation>
-    </message>
-    <message>
-      <source>Profiles</source>
-      <translation>Προφίλ</translation>
     </message>
     <message>
       <source>1. Configure your profile below (or use the default)</source>
@@ -143,14 +167,6 @@
       <translation>Αναμένετε κάπως πιο αργές απαντήσεις όταν είναι ενεργοποιημένο. Το μοντέλο σαρώνει κάθε μήνυμα τοπικά.</translation>
     </message>
     <message>
-      <source>Text matching these patterns will be redacted before sending to the API</source>
-      <translation>Το κείμενο που ταιριάζει με αυτά τα μοτίβα θα αποκρύπτεται πριν σταλεί στο API</translation>
-    </message>
-    <message>
-      <source>Messages containing these words will be flagged for redaction</source>
-      <translation>Μηνύματα που περιέχουν αυτές τις λέξεις θα σημανθούν για απόκρυψη</translation>
-    </message>
-    <message>
       <source>Actual redactions detected in the current session.</source>
       <translation>Πραγματικές αποκρύψεις που εντοπίστηκαν στην τρέχουσα συνεδρία.</translation>
     </message>
@@ -169,14 +185,6 @@
     <message>
       <source>e.g. https://openrouter.ai/api/v1</source>
       <translation>π.χ. https://openrouter.ai/api/v1</translation>
-    </message>
-    <message>
-      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
-      <translation>π.χ. sk-[a-zA-Z0-9]{20,}</translation>
-    </message>
-    <message>
-      <source>e.g. password</source>
-      <translation>π.χ. κωδικός πρόσβασης</translation>
     </message>
     <message>
       <source>Add</source>
@@ -211,6 +219,10 @@
       <translation>Αποθήκευση προτροπής</translation>
     </message>
     <message>
+      <source>Discard</source>
+      <translation>Απόρριψη</translation>
+    </message>
+    <message>
       <source>Reset to default</source>
       <translation>Επαναφορά προεπιλογής</translation>
     </message>
@@ -224,15 +236,11 @@
     </message>
     <message>
       <source>Save</source>
-      <translation>Εκτός</translation>
+      <translation>Αποθήκευση</translation>
     </message>
     <message>
       <source>Use AI model for PII detection</source>
       <translation>Χρησιμοποιήστε μοντέλο AI για ανίχνευση PII</translation>
-    </message>
-    <message>
-      <source>Case sensitive</source>
-      <translation>Διάκριση πεζών-κεφαλαίων</translation>
     </message>
     <message>
       <source>Require master password</source>
@@ -265,10 +273,6 @@
     <message>
       <source>Delete all logs</source>
       <translation>Διαγραφή όλων των αρχείων καταγραφής</translation>
-    </message>
-    <message>
-      <source>Start on Boot</source>
-      <translation>Ξεκινήστε από την εκκίνηση</translation>
     </message>
     <message>
       <source>System default</source>
@@ -311,36 +315,12 @@
       <translation>Όριο εμπιστοσύνης</translation>
     </message>
     <message>
-      <source>New regex pattern</source>
-      <translation>Νέο μοτίβο regex</translation>
-    </message>
-    <message>
-      <source>New keyword</source>
-      <translation>Νέα λέξη-κλειδί</translation>
-    </message>
-    <message>
       <source>Session redactions</source>
       <translation>Διασκευές συνεδρίας</translation>
     </message>
     <message>
       <source>Master password</source>
       <translation>Κύριος κωδικός πρόσβασης</translation>
-    </message>
-    <message>
-      <source>Enabled</source>
-      <translation>Ενεργοποιημένο</translation>
-    </message>
-    <message>
-      <source>Regex Pattern</source>
-      <translation>Μοτίβο Regex</translation>
-    </message>
-    <message>
-      <source>Case</source>
-      <translation>Κεφαλαία/μικρά</translation>
-    </message>
-    <message>
-      <source>Keyword</source>
-      <translation>Λέξη-κλειδί</translation>
     </message>
     <message>
       <source>Account number</source>
@@ -383,42 +363,6 @@
       <translation>Προεπιλογή</translation>
     </message>
     <message>
-      <source>Enable pattern</source>
-      <translation>Ενεργοποίηση μοτίβου</translation>
-    </message>
-    <message>
-      <source>Regex pattern</source>
-      <translation>Regex μοτίβο</translation>
-    </message>
-    <message>
-      <source>Delete</source>
-      <translation>Διαγράφω</translation>
-    </message>
-    <message>
-      <source>Validation Error</source>
-      <translation>Σφάλμα επικύρωσης</translation>
-    </message>
-    <message>
-      <source>Invalid regex syntax.</source>
-      <translation>Μη έγκυρη σύνταξη regex.</translation>
-    </message>
-    <message>
-      <source>Enable keyword</source>
-      <translation>Ενεργοποίηση λέξης-κλειδιού</translation>
-    </message>
-    <message>
-      <source>Yes</source>
-      <translation>Ναι</translation>
-    </message>
-    <message>
-      <source>No</source>
-      <translation>Όχι</translation>
-    </message>
-    <message>
-      <source>Keyword text</source>
-      <translation>Κείμενο λέξης-κλειδιού</translation>
-    </message>
-    <message>
       <source>Port must be between 1024 and 65535.</source>
       <translation>Η θύρα πρέπει να είναι μεταξύ 1024 και 65535.</translation>
     </message>
@@ -431,10 +375,6 @@
       <translation>Η URL προώθησης πρέπει να αρχίζει με http:// ή https://.</translation>
     </message>
     <message>
-      <source>Confidence threshold must be between 0.0 and 1.0.</source>
-      <translation>Το κατώφλι εμπιστοσύνης πρέπει να είναι μεταξύ 0,0 και 1,0.</translation>
-    </message>
-    <message>
       <source>Security Warning</source>
       <translation>Προειδοποίηση ασφαλείας</translation>
     </message>
@@ -443,16 +383,12 @@
       <translation>Χρησιμοποιείτε HTTP upstream URL (μη κρυπτογραφημένο). Το κλειδί API σας θα σταλεί σε απλό κείμενο μέσω του δικτύου.</translation>
     </message>
     <message>
-      <source>Error</source>
-      <translation>Σφάλμα</translation>
-    </message>
-    <message>
-      <source>The profile could not be saved because the Agent Redactor engine is not responding. Close and reopen Agent Redactor, then try again.</source>
-      <translation>Δεν ήταν δυνατή η αποθήκευση του προφίλ επειδή η μηχανή του Agent Redactor δεν αποκρίνεται. Κλείστε και ανοίξτε ξανά το Agent Redactor και, στη συνέχεια, προσπαθήστε ξανά.</translation>
-    </message>
-    <message>
       <source>Profile %1</source>
       <translation>Προφίλ %1</translation>
+    </message>
+    <message>
+      <source>Error</source>
+      <translation>Σφάλμα</translation>
     </message>
     <message>
       <source>The engine rejected the new profile.</source>
@@ -493,10 +429,6 @@
     <message>
       <source>Port %1 is already in use</source>
       <translation>Η θύρα %1 χρησιμοποιείται ήδη</translation>
-    </message>
-    <message>
-      <source>This entry already exists.</source>
-      <translation>Αυτή η καταχώρηση υπάρχει ήδη.</translation>
     </message>
     <message>
       <source>Wrong password.</source>
@@ -553,6 +485,466 @@
     <message>
       <source>Quit Agent Redactor? The engine keeps running in the background.</source>
       <translation>Αποχώρηση από το Agent Redactor; Ο κινητήρας συνεχίζει να λειτουργεί στο παρασκήνιο.</translation>
+    </message>
+    <message>
+      <source>The engine rejected the change.</source>
+      <translation>Η μηχανή απέρριψε την αλλαγή.</translation>
+    </message>
+    <message>
+      <source>Custom rules</source>
+      <translation>Προσαρμοσμένοι κανόνες</translation>
+    </message>
+    <message>
+      <source>(unnamed)</source>
+      <translation>(χωρίς όνομα)</translation>
+    </message>
+    <message>
+      <source>Packages</source>
+      <translation>Πακέτα</translation>
+    </message>
+    <message>
+      <source>Allowlist</source>
+      <translation>Λίστα επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Profile: %1</source>
+      <translation>Προφίλ: %1</translation>
+    </message>
+    <message>
+      <source>Package details</source>
+      <translation>Λεπτομέρειες πακέτου</translation>
+    </message>
+    <message>
+      <source>Package description</source>
+      <translation>Περιγραφή πακέτου</translation>
+    </message>
+    <message>
+      <source>Saved</source>
+      <translation>Αποθηκεύτηκε</translation>
+    </message>
+    <message>
+      <source>Search packages</source>
+      <translation>Αναζήτηση πακέτων</translation>
+    </message>
+    <message>
+      <source>Search packages or rules</source>
+      <translation>Αναζήτηση πακέτων ή κανόνων</translation>
+    </message>
+    <message>
+      <source>Add rule</source>
+      <translation>Προσθήκη κανόνα</translation>
+    </message>
+    <message>
+      <source>Keyword</source>
+      <translation>Λέξη-κλειδί</translation>
+    </message>
+    <message>
+      <source>Regex</source>
+      <translation>Regex</translation>
+    </message>
+    <message>
+      <source>New rule value</source>
+      <translation>Νέα τιμή κανόνα</translation>
+    </message>
+    <message>
+      <source>Rule name (optional)</source>
+      <translation>Όνομα κανόνα (προαιρετικό)</translation>
+    </message>
+    <message>
+      <source>Case sensitive</source>
+      <translation>Διάκριση πεζών-κεφαλαίων</translation>
+    </message>
+    <message>
+      <source>Whole word</source>
+      <translation>Ολόκληρη λέξη</translation>
+    </message>
+    <message>
+      <source>Package rules</source>
+      <translation>Κανόνες πακέτου</translation>
+    </message>
+    <message>
+      <source>Enable allowlist</source>
+      <translation>Ενεργοποίηση λίστας επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Add to allowlist</source>
+      <translation>Προσθήκη στη λίστα επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>New allowlist value</source>
+      <translation>Νέα τιμή λίστας επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Allowlist note (optional)</source>
+      <translation>Σημείωση λίστας επιτρεπόμενων (προαιρετικό)</translation>
+    </message>
+    <message>
+      <source>Allowlist case sensitive</source>
+      <translation>Διάκριση πεζών/κεφαλαίων στη λίστα επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Allowlist entries</source>
+      <translation>Καταχωρίσεις λίστας επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>New</source>
+      <translation>Νέο</translation>
+    </message>
+    <message>
+      <source>New package</source>
+      <translation>Νέο πακέτο</translation>
+    </message>
+    <message>
+      <source>Built-in</source>
+      <translation>Ενσωματωμένο</translation>
+    </message>
+    <message>
+      <source>Add built-in packages</source>
+      <translation>Προσθήκη ενσωματωμένων πακέτων</translation>
+    </message>
+    <message>
+      <source>Import</source>
+      <translation>Εισαγωγή</translation>
+    </message>
+    <message>
+      <source>Import...</source>
+      <translation>Εισαγωγή...</translation>
+    </message>
+    <message>
+      <source>Export</source>
+      <translation>Εξαγωγή</translation>
+    </message>
+    <message>
+      <source>Export...</source>
+      <translation>Εξαγωγή...</translation>
+    </message>
+    <message>
+      <source>Rename</source>
+      <translation>Μετονομασία</translation>
+    </message>
+    <message>
+      <source>Duplicate as custom</source>
+      <translation>Δημιουργία διπλότυπου ως προσαρμοσμένο</translation>
+    </message>
+    <message>
+      <source>Delete package</source>
+      <translation>Διαγραφή πακέτου</translation>
+    </message>
+    <message>
+      <source>Description (optional)</source>
+      <translation>Περιγραφή (προαιρετικό)</translation>
+    </message>
+    <message>
+      <source>Enable allowlist for this profile</source>
+      <translation>Ενεργοποίηση λίστας επιτρεπόμενων για αυτό το προφίλ</translation>
+    </message>
+    <message>
+      <source>Run test</source>
+      <translation>Εκτέλεση δοκιμής</translation>
+    </message>
+    <message>
+      <source>Paste sample text here to preview redactions and allowlist matches...</source>
+      <translation>Επικολλήστε δείγμα κειμένου εδώ για προεπισκόπηση αποκρύψεων και αντιστοιχίσεων λίστας επιτρεπόμενων...</translation>
+    </message>
+    <message>
+      <source>Test input text</source>
+      <translation>Κείμενο εισόδου δοκιμής</translation>
+    </message>
+    <message>
+      <source>Test output text</source>
+      <translation>Κείμενο εξόδου δοκιμής</translation>
+    </message>
+    <message>
+      <source>Rules only</source>
+      <translation>Μόνο κανόνες</translation>
+    </message>
+    <message>
+      <source>Model only</source>
+      <translation>Μόνο μοντέλο</translation>
+    </message>
+    <message>
+      <source>Rules + Model</source>
+      <translation>Κανόνες + Μοντέλο</translation>
+    </message>
+    <message>
+      <source>Test rules</source>
+      <translation>Δοκιμή κανόνων</translation>
+    </message>
+    <message>
+      <source>Testing profile: %1</source>
+      <translation>Δοκιμή προφίλ: %1</translation>
+    </message>
+    <message>
+      <source>Enable package</source>
+      <translation>Ενεργοποίηση πακέτου</translation>
+    </message>
+    <message>
+      <source>Custom</source>
+      <translation>Προσαρμοσμένο</translation>
+    </message>
+    <message>
+      <source>Used by %1 profiles</source>
+      <translation>Χρησιμοποιείται από %1 προφίλ</translation>
+    </message>
+    <message>
+      <source>Move up</source>
+      <translation>Μετακίνηση πάνω</translation>
+    </message>
+    <message>
+      <source>Move down</source>
+      <translation>Μετακίνηση κάτω</translation>
+    </message>
+    <message>
+      <source>Enabled (%1)</source>
+      <translation>Ενεργοποιημένα (%1)</translation>
+    </message>
+    <message>
+      <source>Disabled packages</source>
+      <translation>Απενεργοποιημένα πακέτα</translation>
+    </message>
+    <message>
+      <source>%1 rules</source>
+      <translation>%1 κανόνες</translation>
+    </message>
+    <message>
+      <source>Add to package: %1</source>
+      <translation>Προσθήκη στο πακέτο: %1</translation>
+    </message>
+    <message>
+      <source>Enable keyword</source>
+      <translation>Ενεργοποίηση λέξης-κλειδιού</translation>
+    </message>
+    <message>
+      <source>Enable pattern</source>
+      <translation>Ενεργοποίηση μοτίβου</translation>
+    </message>
+    <message>
+      <source>Name (optional)</source>
+      <translation>Όνομα (προαιρετικό)</translation>
+    </message>
+    <message>
+      <source>Rule name</source>
+      <translation>Όνομα κανόνα</translation>
+    </message>
+    <message>
+      <source>Keyword text</source>
+      <translation>Κείμενο λέξης-κλειδιού</translation>
+    </message>
+    <message>
+      <source>Regex pattern</source>
+      <translation>Regex μοτίβο</translation>
+    </message>
+    <message>
+      <source>Yes</source>
+      <translation>Ναι</translation>
+    </message>
+    <message>
+      <source>No</source>
+      <translation>Όχι</translation>
+    </message>
+    <message>
+      <source>Keyword whole word</source>
+      <translation>Λέξη-κλειδί ολόκληρη λέξη</translation>
+    </message>
+    <message>
+      <source>Ignore case</source>
+      <translation>Αγνόηση πεζών/κεφαλαίων</translation>
+    </message>
+    <message>
+      <source>Regex ignore case</source>
+      <translation>Regex αγνόηση πεζών/κεφαλαίων</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>Διαγράφω</translation>
+    </message>
+    <message>
+      <source>New rule ignore case</source>
+      <translation>Νέος κανόνας αγνόηση πεζών/κεφαλαίων</translation>
+    </message>
+    <message>
+      <source>New keyword case sensitive</source>
+      <translation>Νέα λέξη-κλειδί με διάκριση πεζών/κεφαλαίων</translation>
+    </message>
+    <message>
+      <source>e.g. sk-[a-zA-Z0-9]{20,}</source>
+      <translation>π.χ. sk-[a-zA-Z0-9]{20,}</translation>
+    </message>
+    <message>
+      <source>e.g. password</source>
+      <translation>π.χ. κωδικός πρόσβασης</translation>
+    </message>
+    <message>
+      <source>Package name:</source>
+      <translation>Όνομα πακέτου:</translation>
+    </message>
+    <message>
+      <source>Rename package</source>
+      <translation>Μετονομασία πακέτου</translation>
+    </message>
+    <message>
+      <source>Package name</source>
+      <translation>Όνομα πακέτου</translation>
+    </message>
+    <message>
+      <source>Description</source>
+      <translation>Περιγραφή</translation>
+    </message>
+    <message>
+      <source> (copy)</source>
+      <translation>(αντίγραφο)</translation>
+    </message>
+    <message>
+      <source>Delete package?</source>
+      <translation>Διαγραφή πακέτου;</translation>
+    </message>
+    <message>
+      <source>Remove this built-in package from all profiles? You can add it back later with Add built-in packages.</source>
+      <translation>Αφαίρεση αυτού του ενσωματωμένου πακέτου από όλα τα προφίλ; Μπορείτε να το προσθέσετε ξανά αργότερα με Προσθήκη ενσωματωμένων πακέτων.</translation>
+    </message>
+    <message>
+      <source>Delete this custom package and its rules from all profiles?</source>
+      <translation>Διαγραφή αυτού του προσαρμοσμένου πακέτου και των κανόνων του από όλα τα προφίλ;</translation>
+    </message>
+    <message>
+      <source>Available to add</source>
+      <translation>Διαθέσιμα για προσθήκη</translation>
+    </message>
+    <message>
+      <source>All</source>
+      <translation>Όλα</translation>
+    </message>
+    <message>
+      <source>Enable for current profile</source>
+      <translation>Ενεργοποίηση για το τρέχον προφίλ</translation>
+    </message>
+    <message>
+      <source>%1 rule(s)</source>
+      <translation>%1 κανόνας/ες</translation>
+    </message>
+    <message>
+      <source>Added</source>
+      <translation>Προστέθηκε</translation>
+    </message>
+    <message>
+      <source>Show rules: %1</source>
+      <translation>Εμφάνιση κανόνων: %1</translation>
+    </message>
+    <message>
+      <source>Built-in packages added.</source>
+      <translation>Τα ενσωματωμένα πακέτα προστέθηκαν.</translation>
+    </message>
+    <message>
+      <source>Could not export package.</source>
+      <translation>Δεν ήταν δυνατή η εξαγωγή του πακέτου.</translation>
+    </message>
+    <message>
+      <source>Export package</source>
+      <translation>Εξαγωγή πακέτου</translation>
+    </message>
+    <message>
+      <source>Agent Redactor package (*.arpkg.json *.json)</source>
+      <translation>Πακέτο Agent Redactor (*.arpkg.json *.json)</translation>
+    </message>
+    <message>
+      <source>Could not write package file.</source>
+      <translation>Δεν ήταν δυνατή η εγγραφή του αρχείου πακέτου.</translation>
+    </message>
+    <message>
+      <source>Import package</source>
+      <translation>Εισαγωγή πακέτου</translation>
+    </message>
+    <message>
+      <source>Could not read package file.</source>
+      <translation>Δεν ήταν δυνατή η ανάγνωση του αρχείου πακέτου.</translation>
+    </message>
+    <message>
+      <source>Invalid package</source>
+      <translation>Μη έγκυρο πακέτο</translation>
+    </message>
+    <message>
+      <source>The selected file is not valid JSON package data.</source>
+      <translation>Το επιλεγμένο αρχείο δεν περιέχει έγκυρα δεδομένα πακέτου JSON.</translation>
+    </message>
+    <message>
+      <source>Package validation failed.</source>
+      <translation>Η επικύρωση του πακέτου απέτυχε.</translation>
+    </message>
+    <message>
+      <source>Package already exists</source>
+      <translation>Το πακέτο υπάρχει ήδη</translation>
+    </message>
+    <message>
+      <source>A package with the same name or ID already exists. Import as a new package instead?</source>
+      <translation>Υπάρχει ήδη ένα πακέτο με το ίδιο όνομα ή αναγνωριστικό. Να εισαχθεί ως νέο πακέτο αντ' αυτού;</translation>
+    </message>
+    <message>
+      <source>Import as new</source>
+      <translation>Εισαγωγή ως νέο</translation>
+    </message>
+    <message>
+      <source>Replace custom package</source>
+      <translation>Αντικατάσταση προσαρμοσμένου πακέτου</translation>
+    </message>
+    <message>
+      <source>Rule added.</source>
+      <translation>Ο κανόνας προστέθηκε.</translation>
+    </message>
+    <message>
+      <source>Allowlist is off: entries are ignored.</source>
+      <translation>Η λίστα επιτρεπόμενων είναι απενεργοποιημένη: οι καταχωρίσεις αγνοούνται.</translation>
+    </message>
+    <message>
+      <source>Enable allowlist entry</source>
+      <translation>Ενεργοποίηση καταχώρισης λίστας επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Allowlist case</source>
+      <translation>Πεζά/κεφαλαία λίστας επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Allowlist keyword value</source>
+      <translation>Τιμή λέξης-κλειδιού λίστας επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Allowlist regex value</source>
+      <translation>Τιμή regex λίστας επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Allowlist note</source>
+      <translation>Σημείωση λίστας επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Note (optional)</source>
+      <translation>Σημείωση (προαιρετικό)</translation>
+    </message>
+    <message>
+      <source>Allowlist whole word</source>
+      <translation>Ολόκληρη λέξη λίστας επιτρεπόμενων</translation>
+    </message>
+    <message>
+      <source>Allowlist regex ignore case</source>
+      <translation>Regex λίστας επιτρεπόμενων αγνόηση πεζών/κεφαλαίων</translation>
+    </message>
+    <message>
+      <source>Text or regex to keep unredacted</source>
+      <translation>Κείμενο ή regex που θα παραμένει χωρίς απόκρυψη</translation>
+    </message>
+    <message>
+      <source>Allowlist entry is very broad</source>
+      <translation>Η καταχώριση στη λίστα επιτρεπόμενων είναι πολύ ευρεία</translation>
+    </message>
+    <message>
+      <source>This entry could suppress redaction for many secrets or large parts of prompts. Are you sure you want to add it?</source>
+      <translation>Αυτή η καταχώριση θα μπορούσε να αποτρέψει την απόκρυψη πολλών μυστικών ή μεγάλων τμημάτων των προτροπών. Είστε βέβαιοι ότι θέλετε να την προσθέσετε;</translation>
+    </message>
+    <message>
+      <source>Redacted</source>
+      <translation>Σε απόκρυψη</translation>
+    </message>
+    <message>
+      <source>Kept by allowlist</source>
+      <translation>Διατηρήθηκε από τη λίστα επιτρεπόμενων</translation>
     </message>
   </context>
   <context>

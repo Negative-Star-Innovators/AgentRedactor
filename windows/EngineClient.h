@@ -58,6 +58,8 @@ public:
     bool Post(const std::wstring& path, const json& body, json* out = nullptr) const;
     bool Put(const std::wstring& path, const json& body, json* out = nullptr) const;
     bool Delete(const std::wstring& path) const;
+    bool Call(const std::wstring& method, const std::wstring& path,
+        const json* body, json& out, int& statusCode) const;
 
     int Port() const { return port_; }
 
