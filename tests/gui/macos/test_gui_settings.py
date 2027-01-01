@@ -243,10 +243,10 @@ def test_rtl_language_switch_mirrors_shell_and_rules(app: MacAppProcess) -> None
                               lambda: gui_driver.get_title(pid, "rules.subtab.packages"),
                               lambda t: t == "الحزم", timeout=15)
 
-        # Package list column and detail pane swapped sides.
+        # Package list column swapped to the opposite side of the banner's trailing buttons.
         def master_detail_swapped() -> bool:
             search_x = gui_driver.get_rect(pid, "packages.search")[0]
-            detail_x = gui_driver.get_rect(pid, "packages.detail.title")[0]
+            detail_x = gui_driver.get_rect(pid, "packages.duplicate")[0]
             return search_x > detail_x
         gui_driver.wait_until("Package list on right of detail in RTL",
                               master_detail_swapped, lambda v: v, timeout=20)

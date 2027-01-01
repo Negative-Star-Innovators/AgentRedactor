@@ -364,7 +364,6 @@ struct RulesView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .accessibilityIdentifier("packages.detail.card")
         } else {
             Card(nil) {
                 Text(LocString("Rules_PackagesTab"))
