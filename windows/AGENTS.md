@@ -216,8 +216,12 @@ Windows Hello unlock (Windows only; Linux/CLI core stays password-only):
   unlocked session) — all under the padlock overlay. When
   protection is on, the window shows a **lock overlay** (opaque
   black scrim + lock icon + "Windows Hello required" + Try again button) and
-  the Windows Hello prompt runs immediately on every appearance: first start,
-  and close-to-tray → tray Open re-open. The engine is locked on window hide
+  the Windows Hello prompt runs immediately on every appearance when the
+  engine session is locked: first start, and close-to-tray → tray Open re-open.
+  `EnsureLockState` queries live `GET /status` (not the cached snapshot) and
+  never calls `LockSession()` when `/status` reports `unlocked: true` (so an
+  external unlock via API/CLI is not overwritten by a window show/retry timer).
+  The engine is locked on window hide
   and after **10 minutes without input** (any keyboard/mouse/touch activity
   resets the timer), at which point the overlay + prompt re-appear. A failed
   or cancelled prompt simply stays on the padlock overlay (no retry/exit

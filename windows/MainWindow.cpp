@@ -753,14 +753,14 @@ namespace winrt::AgentRedactor::implementation
     {
         auto app = ::AgentRedactor::AppState::Instance();
         if (!app) return;
-        json snap;
-        if (!app->GetSettingsSnapshot(snap)) {
-            // First launch: the engine has not served a /status snapshot yet.
-            // Retry shortly instead of skipping the startup prompt. Stop once
-            // the window is hidden (closed to tray) â€” the next appearance
-            // triggers the flow again â€” and never run after destruction.
+        json live;
+        if (!app->Engine() || !app->Engine()->Get(L"/status", live)) {
+            // First launch: the engine has not served /status yet. Retry shortly
+            // instead of skipping the startup prompt. Stop once the window is
+            // hidden (closed to tray) — the next appearance triggers the flow
+            // again — and never run after destruction.
             if (windowDestroyed_ || !hwnd_ || !IsWindowVisible(hwnd_)) return;
-            LOG(L"[MainWindow] Lock state: engine snapshot not ready, retrying");
+            LOG(L"[MainWindow] Lock state: engine /status not ready, retrying");
             lockStatePendingPrompt_ = autoPrompt;
             if (!lockStateRetryTimer_) {
                 lockStateRetryTimer_ = DispatcherQueue().CreateTimer();
@@ -777,7 +777,13 @@ namespace winrt::AgentRedactor::implementation
             return;
         }
         lockStatePendingPrompt_ = false;
-        if (!snap.value("masterPasswordEnabled", false)) {
+        if (!live.value("masterPasswordEnabled", false)) {
+            HideLockOverlay();
+            return;
+        }
+        if (live.value("unlocked", false)) {
+            // Engine session is already unlocked (e.g. unlocked via API/CLI or
+            // left running unlocked): never re-lock an active session on show.
             HideLockOverlay();
             return;
         }
