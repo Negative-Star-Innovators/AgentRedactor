@@ -250,14 +250,27 @@ def test_rtl_language_switch_mirrors_shell_and_rules(app: MacAppProcess) -> None
         allow_x = gui_driver.get_rect(pid, "rules.subtab.allowlist")[0]
         return proxy_x < settings_x and pkgs_x < allow_x
 
+    def on_rules_tab(want_rtl: bool) -> bool:
+        # Language switch rebuilds the root view via .id(loc.effectiveTag);
+        # a click right after select_popup can land on a stale AX tab element.
+        # Re-click a fresh tab.rules until Rules sub-tabs exist and positions match.
+        try:
+            if (not gui_driver.exists(pid, "rules.subtab.packages")
+                    or not gui_driver.exists(pid, "rules.subtab.allowlist")):
+                gui_driver.click(pid, "tab.rules")
+                return False
+            return is_rtl() if want_rtl else is_ltr()
+        except Exception:
+            return False
+
     try:
         gui_driver.click(pid, "settings.open")
         gui_driver.wait_until("language picker shown",
                               lambda: gui_driver.exists(pid, "settings.language"),
                               lambda v: v)
         gui_driver.select_popup(pid, "settings.language", "العربية")
-        gui_driver.click(pid, "tab.rules")
-        gui_driver.wait_until("Arabic RTL shell and Rules tabs", is_rtl, lambda v: v, timeout=30)
+        gui_driver.wait_until("Arabic RTL shell and Rules tabs",
+                              lambda: on_rules_tab(True), lambda v: v, timeout=30, interval=0.5)
 
         gui_driver.wait_until("Test tab title localized",
                               lambda: gui_driver.get_title(pid, "tab.test"),
@@ -279,11 +292,25 @@ def test_rtl_language_switch_mirrors_shell_and_rules(app: MacAppProcess) -> None
                               lambda: gui_driver.exists(pid, "settings.language"),
                               lambda v: v)
         gui_driver.select_popup(pid, "settings.language", "English")
-        gui_driver.click(pid, "tab.rules")
-        gui_driver.wait_until("Back to LTR shell and Rules tabs", is_ltr, lambda v: v, timeout=30)
+        gui_driver.wait_until("Back to LTR shell and Rules tabs",
+                              lambda: on_rules_tab(False), lambda v: v, timeout=30, interval=0.5)
         gui_driver.wait_until("Test tab title back to English",
                               lambda: gui_driver.get_title(pid, "tab.test"),
                               lambda t: t == "Test", timeout=15)
+    except Exception:
+        exists_map = {k: gui_driver.exists(pid, k) for k in (
+            "tab.proxy", "tab.rules", "settings.open", "rules.subtab.packages",
+            "rules.subtab.allowlist", "settings.language")}
+        try:
+            lang = app.api("GET", "/settings").get("appLanguage")
+        except Exception as exc:
+            lang = f"unavailable: {exc}"
+        print("\n--- RTL SWITCH DIAGNOSTICS ---\n", {
+            "exists": exists_map, "settings_appLanguage": lang,
+            "title_tab_test": (gui_driver.get_title(pid, "tab.test")
+                               if gui_driver.exists(pid, "tab.test") else None),
+        }, "\nAX DUMP:\n", gui_driver.dump(pid)[:20000], file=sys.stderr)
+        raise
     finally:
         try:
             app.api("PUT", "/settings/appLanguage", {"value": "en"})
