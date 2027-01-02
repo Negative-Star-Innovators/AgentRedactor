@@ -44,14 +44,15 @@ int g_lockFd = -1;
 bool AcquireSingleInstanceLock(const std::filesystem::path& configDir) {
     g_lockFd = open((configDir / "engine.lock").c_str(), O_RDWR | O_CREAT | O_CLOEXEC, 0600);
     if (g_lockFd < 0) return true; // cannot lock -> do not block startup
-    // Bounded retry (~3 s): outgoing engine process teardown can briefly overlap
-    // a new engine spawn after its listener has already closed. Absorb that
-    // overlap instead of exiting immediately.
-    for (int attempt = 0; attempt < 60; ++attempt) {
+    // Bounded retry (~2 s steady_clock deadline): outgoing engine process
+    // teardown can briefly overlap a new engine spawn after its listener has
+    // already closed. Deadline-based so OS sleep coalescing cannot stretch it.
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(2000);
+    while (std::chrono::steady_clock::now() < deadline) {
         if (flock(g_lockFd, LOCK_EX | LOCK_NB) == 0) {
             return true;
         }
-        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        std::this_thread::sleep_for(std::chrono::milliseconds(25));
     }
     close(g_lockFd);
     g_lockFd = -1;

@@ -8,7 +8,8 @@ This folder builds the engine/CLI (`macos/engine/`, CMake — see
 - `engine/` — dual-mode engine/CLI binary (`agentredactor`) built via CMake;
   output lands in `macos/build/engine/agentredactor`. `AcquireSingleInstanceLock`
   opens `engine.lock` with `O_CLOEXEC` and retries `flock(LOCK_EX|LOCK_NB)` every
-  50 ms for ~3 s before exiting 0 (with stderr notice) on contention, absorbing
+  25 ms up to a ~2 s `steady_clock` deadline before exiting 0 (with stderr notice)
+  on contention, absorbing
   the window where an outgoing engine closed its listener but has not finished
   process exit yet. On the GUI side, `AppState.ensureEngineRunningBlocking`
   (on `engineQueue`) waits for the old engine's real PID exit (`kill(pid, 0)`

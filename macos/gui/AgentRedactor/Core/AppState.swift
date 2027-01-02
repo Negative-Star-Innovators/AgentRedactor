@@ -1044,6 +1044,7 @@ private extension AppState {
         guard let pid = selectedProfileID else { return }
         let path = "/packages/\(pkgId)?profile=\(pid)"
         let result = await runOnEngineQueueResult { try self.client.getRaw(path) }
+        guard pkgId == selectedPackageID, pid == selectedProfileID else { return }
         if case .success(let resp) = result, let dict = try? arCheckResponse(resp) {
             packageDetailMeta = RulePackageMeta.fromJSON(dict["package"])
             packageDetailRules = (dict["rules"] as? [Any] ?? []).compactMap(PackRuleItem.fromJSON)
@@ -1167,7 +1168,7 @@ extension AppState {
         if chosen == nil || !metas.contains(where: { $0.id == chosen }) {
             chosen = metas.contains(where: { $0.id == "user.custom.default" }) ? "user.custom.default" : metas.first?.id
         }
-        selectedPackageID = chosen
+        if selectedPackageID != chosen { selectedPackageID = chosen }
         if let chosen { await loadPackageDetailOnly(chosen) }
     }
 
