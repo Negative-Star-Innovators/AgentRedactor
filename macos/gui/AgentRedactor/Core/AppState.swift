@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 import AppKit
 import ServiceManagement
 
@@ -182,6 +183,8 @@ final class AppState: ObservableObject, @unchecked Sendable {
     // MARK: Internals
 
     private let engineQueue = DispatchQueue(label: "com.negativestarinnovators.agentredactor.engine")
+    /// Child engine spawned by this GUI; touched only on engineQueue.
+    private var engineProcess: Process?
     private var pollSource: DispatchSourceTimer?
     private var stopPolling = false
     private var consecutivePollFailures = 0
@@ -273,18 +276,34 @@ final class AppState: ObservableObject, @unchecked Sendable {
 
     private func ensureEngineRunningBlocking() -> Bool {
         stopPolling = false
-        if connectAndPing() {
-            if let version = try? statusVersion(), version != "dev", version != appVersion {
-                NSLog("[AppState] engine version %@ does not match GUI %@; restarting", version, appVersion)
-                _ = try? client.post("/engine/stop")
-                waitForEngineExit(maxSeconds: 5)
-            } else {
-                publishOnMain { self.engineReady = true }
+        // Up to 3 spawn rounds: an outgoing engine can release engine.lock a
+        // moment after its listener closes, so an early-spawned child may exit
+        // on lock contention and need one clean re-spawn.
+        for attempt in 1...3 {
+            if connectAndPing() {
+                if let version = try? statusVersion(), version != "dev", version != appVersion {
+                    NSLog("[AppState] engine version %@ does not match GUI %@; restarting", version, appVersion)
+                    let oldPid = readControlFilePid()
+                    _ = try? client.post("/engine/stop")
+                    stopOldEngineAndWaitForExit(pid: oldPid, maxSeconds: 20)
+                } else {
+                    publishOnMain { self.engineReady = true }
+                    return true
+                }
+            }
+            if attempt > 1 {
+                Thread.sleep(forTimeInterval: 0.4)
+                if connectAndPing(), let version = try? statusVersion(), version == appVersion || version == "dev" {
+                    publishOnMain { self.engineReady = true }
+                    return true
+                }
+            }
+            if spawnEngine(), waitForEngineReady(maxSeconds: 30) {
                 return true
             }
+            NSLog("[AppState] engine not ready after spawn attempt %d", attempt)
         }
-        guard spawnEngine() else { return false }
-        return waitForEngineReady(maxSeconds: 30)
+        return false
     }
 
     private func statusVersion() throws -> String? {
@@ -299,35 +318,93 @@ final class AppState: ObservableObject, @unchecked Sendable {
         }
         let process = Process()
         process.executableURL = engineURL
+        process.arguments = ["--console"]
         // Inherit the environment so AGENTREDACTOR_CONFIG_DIR test overrides
         // propagate to the engine exactly like the other platforms.
+        process.terminationHandler = { p in
+            NSLog("[AppState] spawned engine pid %d exited with status %d", p.processIdentifier, p.terminationStatus)
+        }
         do {
             try process.run()
         } catch {
             NSLog("[AppState] failed to spawn engine: %@", error.localizedDescription)
             return false
         }
+        engineProcess = process
         publishOnMain { self.engineSpawned = true }
         return true
     }
 
     private func waitForEngineReady(maxSeconds: Int) -> Bool {
+        guard let process = engineProcess else { return false }
+        let expectedPid = Int32(process.processIdentifier)
         for _ in 0..<(maxSeconds * 10) {
             if stopPolling { return false }
             Thread.sleep(forTimeInterval: 0.1)
+            if !process.isRunning {
+                NSLog("[AppState] spawned engine exited early (status %d)", process.terminationStatus)
+                return false
+            }
             if connectAndPing() {
-                publishOnMain { self.engineReady = true }
-                return true
+                // Accept only once control.json belongs to this child (never
+                // latch onto a stale file from a process still tearing down).
+                let controlPid = readControlFilePid()
+                if controlPid == nil || controlPid == expectedPid {
+                    publishOnMain { self.engineReady = true }
+                    return true
+                }
             }
         }
         return false
     }
 
-    private func waitForEngineExit(maxSeconds: Int) {
-        for _ in 0..<(maxSeconds * 10) {
+    private func readControlFilePid() -> Int32? {
+        guard let data = try? Data(contentsOf: AppPaths.controlFile),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let pid = obj["pid"] as? Int else {
+            return nil
+        }
+        return Int32(pid)
+    }
+
+    private func isProcessAlive(_ pid: Int32) -> Bool {
+        guard pid > 1 else { return false }
+        if kill(pid, 0) == 0 { return true }
+        return errno != ESRCH
+    }
+
+    private func isEngineExecutableProcess(_ pid: Int32) -> Bool {
+        guard pid > 1 else { return false }
+        var buf = [CChar](repeating: 0, count: 4096)
+        let n = proc_pidpath(pid, &buf, UInt32(buf.count))
+        guard n > 0 else { return false }
+        return String(cString: buf).contains("agentredactor")
+    }
+
+    /// Waits for the outgoing engine's actual process exit (engine.lock flock
+    /// release), not merely for its HTTP listener to close — listener shutdown
+    /// precedes process exit, and spawning into that window loses engine.lock.
+    private func stopOldEngineAndWaitForExit(pid: Int32?, maxSeconds: Int) {
+        let deadline = Date().addingTimeInterval(TimeInterval(maxSeconds))
+        while Date() < deadline {
+            if let pid {
+                if !isProcessAlive(pid) { return }
+            } else {
+                client.connect(configDir: AppPaths.configDir)
+                if !client.ping() {
+                    Thread.sleep(forTimeInterval: 0.5)
+                    return
+                }
+            }
             Thread.sleep(forTimeInterval: 0.1)
-            client.connect(configDir: AppPaths.configDir)
-            if !client.ping() { return }
+        }
+        if let pid, isProcessAlive(pid), isEngineExecutableProcess(pid) {
+            NSLog("[AppState] old engine pid %d still alive after stop; sending SIGTERM", pid)
+            kill(pid, SIGTERM)
+            let termDeadline = Date().addingTimeInterval(5)
+            while Date() < termDeadline && isProcessAlive(pid) {
+                Thread.sleep(forTimeInterval: 0.1)
+            }
         }
     }
 

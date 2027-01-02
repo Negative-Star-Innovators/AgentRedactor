@@ -295,6 +295,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         alert.informativeText = LocString("MacEngine_StartFailed_Message")
         alert.addButton(withTitle: LocString("Dialog_ExitButton"))
         alert.runModal()
+        terminating = true
         NSApp.terminate(nil)
     }
 }
