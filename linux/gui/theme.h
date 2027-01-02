@@ -19,5 +19,6 @@ class QApplication;
 namespace Theme {
 
 void Apply(QApplication& app);
+void ApplyMode(QApplication& app, bool dark);
 
 } // namespace Theme
