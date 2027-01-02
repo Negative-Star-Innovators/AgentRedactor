@@ -45,8 +45,31 @@ def test_keyword_and_regex_rules(app: MacAppProcess) -> None:
             r.get("value") == "Project Chimera" and r.get("case_sensitive") is False
             and r.get("type") == "keyword" for r in rules))
 
+    def form_cleared() -> bool:
+        try:
+            return gui_driver.get_text(app.pid, "rules.new.value") == ""
+        except Exception:
+            return False
+
     pattern = r"\bPN-\d{5}\b"
-    gui_driver.click(app.pid, "rules.new.type.regex")
+    try:
+        # Server save is visible before GUI post-save reloads/form clear finish.
+        gui_driver.wait_until(
+            "add-rule form settled after keyword save",
+            form_cleared, lambda ok: ok, timeout=10)
+        gui_driver.click(app.pid, "rules.new.type.regex")
+    except Exception:
+        exists_map = {k: gui_driver.exists(app.pid, k) for k in (
+            "rules.new.toggle", "rules.new.value", "rules.new.type.keyword",
+            "rules.new.type.regex", "rules.add", "tab.rules", "packages.rename")}
+        prof_id = selected_profile(app)["id"]
+        pkg_detail = app.api("GET", f"/packages/{CUSTOM_PKG}?profile={prof_id}")
+        print("\n--- REGEX BUTTON DIAGNOSTICS ---\n", {
+            "exists": exists_map,
+            "package_meta": pkg_detail.get("package"),
+            "settings_appLanguage": app.api("GET", "/settings").get("appLanguage"),
+        }, "\nAX DUMP:\n", gui_driver.dump(app.pid), file=sys.stderr)
+        raise
     gui_driver.set_text(app.pid, "rules.new.value", pattern)
     gui_driver.click(app.pid, "rules.add")
     gui_driver.wait_until(

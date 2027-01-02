@@ -352,14 +352,22 @@ QCheckBox::indicator {
     background-color: @TEXTBG@;
 }
 QCheckBox::indicator:checked {
-    image: url(:/icons/checkmark.svg);
+    background-color: @CHECKACCENT@;
+    border: 1px solid @CHECKACCENT@;
+    image: url(:/icons/checkmark.png);
 }
 QCheckBox::indicator:hover {
     border: 1px solid @FOCUS@;
 }
+QCheckBox::indicator:checked:hover {
+    background-color: @CHECKACCENTHOVER@;
+    border: 1px solid @CHECKACCENTHOVER@;
+}
 )QSS")
         .replace(QStringLiteral("@CHECKBORDER@"), dark ? QStringLiteral("#8A8A8A") : QStringLiteral("#4A4A4A"))
         .replace(QStringLiteral("@TEXTBG@"), textBg)
+        .replace(QStringLiteral("@CHECKACCENT@"), accent)
+        .replace(QStringLiteral("@CHECKACCENTHOVER@"), accentHover)
         .replace(QStringLiteral("@FOCUS@"), focusBorder);
 
     return qss;
@@ -451,6 +459,11 @@ private:
 };
 
 } // namespace
+
+void Theme::ApplyMode(QApplication& app, bool dark) {
+    app.setPalette(buildPalette(dark));
+    app.setStyleSheet(stylesheet(dark));
+}
 
 void Theme::Apply(QApplication& app) {
     apply(app);

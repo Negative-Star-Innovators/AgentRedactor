@@ -13,7 +13,11 @@
 #include <vector>
 
 #include <QApplication>
+#include <QCheckBox>
+#include <QColor>
 #include <QDir>
+#include <QImage>
+#include <QPalette>
 #include <QLockFile>
 #include <QLocalServer>
 #include <QLocalSocket>
@@ -184,6 +188,61 @@ bool ForwardToRunningGui() {
     return true;
 }
 
+int RunCheckboxStyleSelfTest(QApplication& app) {
+    for (const bool dark : {false, true}) {
+        Theme::ApplyMode(app, dark);
+        const QImage icon(QStringLiteral(":/icons/checkmark.png"));
+        int iconPixels = 0;
+        for (int y = 0; y < icon.height(); ++y) {
+            for (int x = 0; x < icon.width(); ++x) {
+                if (icon.pixelColor(x, y).alpha() > 128) ++iconPixels;
+            }
+        }
+        if (icon.isNull() || iconPixels < 10) {
+            std::fprintf(stderr, "CHECKBOX_STYLE_FAIL png resource missing or not decoded (%s)\n",
+                icon.isNull() ? "null" : "too few opaque pixels");
+            return 1;
+        }
+
+        const QColor windowBg = app.palette().color(QPalette::Window);
+        auto renderCheck = [&](bool checked, QImage& out) {
+            QCheckBox cb;
+            cb.setLayoutDirection(Qt::LeftToRight);
+            cb.setChecked(checked);
+            cb.setFixedSize(24, 24);
+            cb.ensurePolished();
+            out = QImage(24, 24, QImage::Format_ARGB32);
+            out.fill(windowBg);
+            cb.render(&out);
+        };
+        QImage imgOff, imgOn;
+        renderCheck(false, imgOff);
+        renderCheck(true, imgOn);
+
+        const QColor accent(dark ? QStringLiteral("#0067C0") : QStringLiteral("#005FB8"));
+        int diffPixels = 0, onAccentPixels = 0, offAccentPixels = 0;
+        for (int y = 0; y < imgOff.height(); ++y) {
+            for (int x = 0; x < imgOff.width(); ++x) {
+                const QColor a = imgOff.pixelColor(x, y);
+                const QColor b = imgOn.pixelColor(x, y);
+                if (a != b) ++diffPixels;
+                if (a.rgb() == accent.rgb()) ++offAccentPixels;
+                if (b.rgb() == accent.rgb()) ++onAccentPixels;
+            }
+        }
+        if (diffPixels < 20 || onAccentPixels < 40 || offAccentPixels != 0) {
+            std::fprintf(stderr,
+                "CHECKBOX_STYLE_FAIL dark=%d diff=%d onAccent=%d offAccent=%d\n",
+                dark ? 1 : 0, diffPixels, onAccentPixels, offAccentPixels);
+            return 1;
+        }
+        std::fprintf(stderr, "CHECKBOX_STYLE_OK dark=%d diff=%d onAccent=%d\n",
+            dark ? 1 : 0, diffPixels, onAccentPixels);
+    }
+    std::fflush(stderr);
+    return 0;
+}
+
 } // namespace
 
 int main(int argc, char* argv[]) {
@@ -206,6 +265,9 @@ int main(int argc, char* argv[]) {
     }
 
     QApplication app(argc, argv);
+    if (argc > 1 && std::strcmp(argv[1], "--selftest-checkbox-style") == 0) {
+        return RunCheckboxStyleSelfTest(app);
+    }
     Theme::Apply(app);
     QApplication::setApplicationName(QStringLiteral("agentredactor"));
     QApplication::setOrganizationName(QStringLiteral("NegativeStarInnovators"));

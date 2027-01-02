@@ -144,6 +144,18 @@ def _start_engine(config_dir: Path, proxy_port: int) -> None:
         raise RuntimeError("engine proxy port did not open")
 
 
+def test_checkbox_style_renders_distinct_check_and_box(tmp_path: Path) -> None:
+    env = dict(os.environ)
+    env["QT_QPA_PLATFORM"] = "offscreen"
+    env["AGENTREDACTOR_CONFIG_DIR"] = str(tmp_path / "config")
+    res = subprocess.run(
+        [str(GUI_BIN), "--selftest-checkbox-style"],
+        env=env, capture_output=True, text=True, timeout=30,
+    )
+    assert res.returncode == 0, f"{res.stdout}\n{res.stderr}"
+    assert "CHECKBOX_STYLE_OK" in res.stderr, res.stderr
+
+
 def test_gui_connects_to_running_engine(gui_env) -> None:
     config_dir, xdg_home, proxy_port = gui_env
     _start_engine(config_dir, proxy_port)

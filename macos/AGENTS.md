@@ -6,7 +6,20 @@ This folder builds the engine/CLI (`macos/engine/`, CMake — see
 ## Layout
 
 - `engine/` — dual-mode engine/CLI binary (`agentredactor`) built via CMake;
-  output lands in `macos/build/engine/agentredactor`.
+  output lands in `macos/build/engine/agentredactor`. `AcquireSingleInstanceLock`
+  opens `engine.lock` with `O_CLOEXEC` and retries `flock(LOCK_EX|LOCK_NB)` every
+  25 ms up to a ~2 s `steady_clock` deadline before exiting 0 (with stderr notice)
+  on contention, absorbing
+  the window where an outgoing engine closed its listener but has not finished
+  process exit yet. On the GUI side, `AppState.ensureEngineRunningBlocking`
+  (on `engineQueue`) waits for the old engine's real PID exit (`kill(pid, 0)`
+  ESRCH, SIGTERM escalation to verified `agentredactor` executable paths only),
+  keeps `engineProcess` in memory and checks `isRunning` in
+  `waitForEngineReady` (accepting only once `control.json` pid matches the
+  spawned child), and retries spawning up to 3 times before showing the startup
+  failure alert. `AppDelegate.showEngineStartFailure` sets `terminating = true`
+  before `NSApp.terminate(nil)` so Exit does not trigger a second quit-confirm
+  dialog via `applicationShouldTerminate`.
 - `gui/` — SwiftUI thin client over the engine's loopback control API (zero
   C++; HTTP+JSON only). Project is generated with XcodeGen from
   `gui/project.yml` (folder source `AgentRedactor` includes new `.swift` files

@@ -18,6 +18,7 @@
 #include "logging.h"
 #include "uninstall.h"
 
+#include <chrono>
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
@@ -28,6 +29,7 @@
 #include <sys/file.h>
 #include <sys/stat.h>
 #include <termios.h>
+#include <thread>
 #include <unistd.h>
 
 using namespace AgentRedactor;
@@ -40,14 +42,21 @@ namespace {
 int g_lockFd = -1;
 
 bool AcquireSingleInstanceLock(const std::filesystem::path& configDir) {
-    g_lockFd = open((configDir / "engine.lock").c_str(), O_RDWR | O_CREAT, 0600);
+    g_lockFd = open((configDir / "engine.lock").c_str(), O_RDWR | O_CREAT | O_CLOEXEC, 0600);
     if (g_lockFd < 0) return true; // cannot lock -> do not block startup
-    if (flock(g_lockFd, LOCK_EX | LOCK_NB) != 0) {
-        close(g_lockFd);
-        g_lockFd = -1;
-        return false;
+    // Bounded retry (~2 s steady_clock deadline): outgoing engine process
+    // teardown can briefly overlap a new engine spawn after its listener has
+    // already closed. Deadline-based so OS sleep coalescing cannot stretch it.
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(2000);
+    while (std::chrono::steady_clock::now() < deadline) {
+        if (flock(g_lockFd, LOCK_EX | LOCK_NB) == 0) {
+            return true;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(25));
     }
-    return true;
+    close(g_lockFd);
+    g_lockFd = -1;
+    return false;
 }
 
 int RunEngine() {
@@ -56,6 +65,8 @@ int RunEngine() {
     chmod(configDir.c_str(), 0700);
 
     if (!AcquireSingleInstanceLock(configDir)) {
+        std::fprintf(stderr, "[engine] engine.lock held by another running instance; exiting\n");
+        std::fflush(stderr);
         return 0; // another engine instance is already running
     }
 
